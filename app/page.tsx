@@ -4,7 +4,6 @@ import { useState, useRef, useEffect } from "react"
 import { ChevronRight, Download, Plus, Grid2x2, ChevronDown } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
-import { Logo } from "@/components/logo"
 import { ImportDrawer } from "@/components/import-drawer"
 import { useTranslation } from "@/lib/language-context"
 import { Language, languageNames } from "@/lib/translations"
@@ -69,7 +68,7 @@ function HeroBg() {
         alt=""
         fill
         className="object-cover"
-        style={{ objectPosition: "center 20%" }}
+        style={{ objectPosition: "center 0%" }}
         priority
       />
 
@@ -280,16 +279,7 @@ export default function OnboardingPage() {
       </div>
 
       {/* ── Header floating above canvas ── */}
-      <header className="relative z-10 flex items-center justify-between px-5 pt-12 pb-4">
-        <div className="flex items-center gap-3">
-          <Logo className="w-8 h-8" />
-          <span
-            className="text-[20px] font-semibold text-[#e7e0ed] tracking-tight"
-            style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
-          >
-            Omniporta
-          </span>
-        </div>
+      <header className="relative z-10 flex items-center justify-end px-5 pt-12 pb-4">
         <LanguagePicker />
       </header>
 
