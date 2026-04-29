@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
 import { ChevronRight, Download, Plus, Grid2x2, ChevronDown } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
