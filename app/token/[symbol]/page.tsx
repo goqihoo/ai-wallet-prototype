@@ -1,8 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
-import { useParams } from "next/navigation"
+import { useParams, useRouter } from "next/navigation"
+
 import { ChevronLeft, Star, Send, QrCode, DollarSign, ScrollText, HelpCircle, ShieldCheck } from "lucide-react"
 import { AreaChart, Area, XAxis, ResponsiveContainer, Tooltip } from "recharts"
 
@@ -113,6 +113,7 @@ const periods = ["1H", "1D", "1W", "1M", "YTD", "ALL"]
 
 export default function TokenDetailPage() {
   const params = useParams()
+  const router = useRouter()
   const symbol = (params.symbol as string).toUpperCase()
   const token = tokenData[symbol] || tokenData["ETH"]
   const [activePeriod, setActivePeriod] = useState("1D")
@@ -125,12 +126,12 @@ export default function TokenDetailPage() {
     <div className="min-h-screen bg-[#15121b] flex flex-col">
       {/* Header */}
       <header className="flex items-center justify-between px-5 pt-14 pb-4 shrink-0">
-        <Link
-          href="/home?from=import"
+        <button
+          onClick={() => router.back()}
           className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#211e27] transition-colors"
         >
           <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
-        </Link>
+        </button>
 
         <div className="flex items-center gap-2">
           {/* Token icon placeholder */}
