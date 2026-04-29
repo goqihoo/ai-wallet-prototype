@@ -21,9 +21,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setMounted(true)
+    // 只在 localStorage 中有有效的语言设置时才覆盖默认的中文
     const saved = localStorage.getItem(STORAGE_KEY) as Language | null
     if (saved && translations[saved]) {
       setLanguageState(saved)
+    } else {
+      // 如果没有保存的语言或保存的语言无效，则默认使用中文并保存
+      setLanguageState("zh-CN")
+      localStorage.setItem(STORAGE_KEY, "zh-CN")
     }
   }, [])
 
