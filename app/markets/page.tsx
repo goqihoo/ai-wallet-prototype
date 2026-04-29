@@ -55,8 +55,8 @@ function BottomTabBar() {
           { icon: Wallet,          label: "钱包",  href: "/home?from=import", active: false },
           { icon: BarChart3,       label: "行情",  href: "/markets",           active: true  },
           { icon: ArrowLeftRight,  label: "兑换",  href: "/swap",              active: false },
-          { icon: Gift,            label: "空投",  href: "#",                  active: false },
-          { icon: Settings,        label: "设置",  href: "#",                  active: false },
+          { icon: Gift,           label: "空投",  href: "#",         active: false },
+          { icon: Settings,       label: "设置",  href: "/settings", active: false },
         ].map((item) => (
           <Link
             key={item.label}
