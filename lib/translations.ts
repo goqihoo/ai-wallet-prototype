@@ -474,7 +474,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "airdrop.inviteFriendDesc": "Mời 1 bạn sử dụng ví",
     "airdrop.followTwitter": "Theo dõi Twitter chính thức",
     "airdrop.joinTelegram": "Tham gia Cộng đồng Telegram",
-    "airdrop.shareOnSocial": "Chia sẻ trên Phương tiện truyền thông xã hội",
+    "airdrop.shareOnSocial": "Chia sẻ trên Phương tiện truyền thông x�� hội",
     "airdrop.points": "điểm",
     "airdrop.completed": "Hoàn tất",
     "airdrop.reward": "phần thưởng",
@@ -1467,7 +1467,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "network.title": "选择网络",
     "network.mainnet": "主网",
     "network.testnet": "测试网",
+  },
 
+  "zh-TW": {
     // Onboarding
     "onboarding.heroTitle": "讓你的幣真正屬於你",
     "onboarding.heroSubtitle": "選一個適合你的方式，AI 陪你開始",
