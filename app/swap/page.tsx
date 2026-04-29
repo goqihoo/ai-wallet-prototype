@@ -145,7 +145,7 @@ export default function SwapPage() {
         {/* Fee Estimate */}
         <div className="flex items-center justify-between mt-6 px-1">
           <div className="flex items-center gap-1.5">
-            <span className="text-[14px] text-[#958ea0]">预估手续费</span>
+            <span className="text-[14px] text-[#958ea0]">{t("swap.estimatedFee")}</span>
             <HelpCircle className="w-4 h-4 text-[#958ea0]" />
           </div>
           <span className="text-[14px] text-[#e7e0ed]">0.0005 USDT</span>
@@ -157,13 +157,13 @@ export default function SwapPage() {
           className="mt-8 w-full h-14 rounded-[8px] bg-[#a078ff] text-[#340080] text-[16px] font-semibold transition-all active:scale-[0.98]"
           style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
         >
-          兑换
+          {t("swap.swap")}
         </button>
 
         {/* Security Footer */}
         <div className="flex items-center justify-center gap-2 mt-8">
           <ShieldCheck className="w-5 h-5 text-[#958ea0]" />
-          <span className="text-[13px] text-[#958ea0]">交易由 Omniporta 协议安全保护</span>
+          <span className="text-[13px] text-[#958ea0]">{t("swap.protectedBy")}</span>
         </div>
       </main>
 
@@ -186,7 +186,7 @@ export default function SwapPage() {
                 <CheckCircle2 className="w-9 h-9 text-[#22c55e]" />
               </div>
               <div className="text-center">
-                <p className="text-[22px] font-bold text-[#e7e0ed]">交易成功</p>
+                <p className="text-[22px] font-bold text-[#e7e0ed]">{t("swap.successTitle")}</p>
                 <p className="text-[13px] text-[#958ea0] mt-1">{txTime}</p>
               </div>
             </div>
@@ -197,17 +197,17 @@ export default function SwapPage() {
               <div className="px-4 pt-4 pb-3 flex flex-col gap-3">
                 {/* Sent */}
                 <div className="flex items-center justify-between">
-                  <span className="text-[14px] text-[#958ea0]">支付</span>
+                  <span className="text-[14px] text-[#958ea0]">{t("swap.sent")}</span>
                   <div className="text-right">
                     <p className="text-[15px] font-semibold text-[#e7e0ed]">{payAmount} USDT</p>
                   </div>
                 </div>
                 {/* Received */}
                 <div className="flex items-center justify-between">
-                  <span className="text-[14px] text-[#958ea0]">实际收到</span>
+                  <span className="text-[14px] text-[#958ea0]">{t("swap.received")}</span>
                   <div className="text-right">
                     <p className="text-[15px] font-semibold text-[#a078ff]">{receiveAmount} {selectedToken.symbol}</p>
-                    <p className="text-[12px] text-[#958ea0]">汇率: 1 {selectedToken.symbol} ≈ {(1 / selectedToken.rate).toFixed(2)} USDT</p>
+                    <p className="text-[12px] text-[#958ea0]">{t("swap.rate")}: 1 {selectedToken.symbol} ≈ {(1 / selectedToken.rate).toFixed(2)} USDT</p>
                   </div>
                 </div>
               </div>
@@ -226,12 +226,12 @@ export default function SwapPage() {
                 <div className="px-4 pb-4 flex flex-col gap-3 border-t border-[#2c2832]">
                   {/* Fee */}
                   <div className="flex items-center justify-between pt-3">
-                    <span className="text-[14px] text-[#958ea0]">网络手续费</span>
+                    <span className="text-[14px] text-[#958ea0]">{t("swap.networkFee")}</span>
                     <span className="text-[14px] text-[#e7e0ed]">0.0005 USDT</span>
                   </div>
                   {/* TxID */}
                   <div>
-                    <p className="text-[13px] text-[#958ea0] mb-1.5">交易哈希 (TxID)</p>
+                    <p className="text-[13px] text-[#958ea0] mb-1.5">{t("swap.txHash")}</p>
                     <div className="flex items-start justify-between gap-2 p-3 bg-[#15121b] rounded-[12px]">
                       <p className="text-[13px] text-[#e7e0ed] break-all leading-relaxed flex-1">{txHash}</p>
                       <button onClick={handleCopy} className="shrink-0 p-1 mt-0.5">
@@ -252,7 +252,7 @@ export default function SwapPage() {
               className="w-full h-14 rounded-[12px] bg-[#a078ff] text-[#340080] text-[16px] font-semibold active:scale-[0.98] transition-transform"
               style={{ boxShadow: "0 0 20px rgba(160,120,255,0.25)" }}
             >
-              确认
+              {t("swap.confirm")}
             </button>
           </div>
         </div>
