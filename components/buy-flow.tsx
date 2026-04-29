@@ -85,33 +85,32 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
         {/* Step 1: Input Amount */}
         {step === 1 && (
           <div className="flex flex-col h-full">
-            {/* Header */}
+            {/* Header — left is empty placeholder, right is the only close button */}
             <header className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832]">
-              <button onClick={onClose} className="p-1">
-                <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
-              </button>
+              <div className="w-8" />
               <h1 className="text-[17px] font-semibold text-[#e7e0ed]">{getTitle()}</h1>
               <button onClick={onClose} className="p-1">
                 <X className="w-6 h-6 text-[#e7e0ed]" />
               </button>
             </header>
 
-            <div className="flex-1 flex flex-col px-4 py-6">
+            <div className="flex-1 flex flex-col px-4 py-4 min-h-0">
               {/* Amount Display */}
-              <div className="flex flex-col items-center mb-6">
-                <div className="flex items-baseline gap-1 mb-2">
-                  <span className="text-[48px] font-semibold text-[#e7e0ed]">{amount || "0"}</span>
+              <div className="flex flex-col items-center mb-4">
+                <div className="flex items-baseline gap-1 mb-1">
+                  <span className="text-[40px] font-semibold text-[#958ea0]">$</span>
+                  <span className="text-[48px] font-semibold text-[#e7e0ed] leading-none">{amount || "0"}</span>
                 </div>
                 <p className="text-[15px] text-[#958ea0]">{ethAmount} ETH</p>
               </div>
 
               {/* Payment Channel */}
-              <div className="mb-5">
+              <div className="mb-4">
                 <p className="text-[13px] text-[#958ea0] mb-2">支付渠道</p>
-                <button className="w-full flex items-center justify-between p-4 bg-[#211e27] border border-[#2c2832] rounded-[16px]">
+                <button className="w-full flex items-center justify-between p-3 bg-[#211e27] border border-[#2c2832] rounded-[14px]">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-[10px] bg-[#a078ff]/20 flex items-center justify-center">
-                      <Wallet className="w-5 h-5 text-[#a078ff]" />
+                    <div className="w-9 h-9 rounded-[9px] bg-[#a078ff]/20 flex items-center justify-center">
+                      <Wallet className="w-4 h-4 text-[#a078ff]" />
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-[15px] font-medium text-[#e7e0ed]">MoonPay</span>
@@ -123,12 +122,12 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
               </div>
 
               {/* Preset Amounts */}
-              <div className="flex gap-2 mb-6">
+              <div className="flex gap-2 mb-4">
                 {presetAmounts.map((preset) => (
                   <button
                     key={preset}
                     onClick={() => handlePresetClick(preset)}
-                    className={`flex-1 py-2.5 rounded-full text-[14px] font-medium transition-all ${
+                    className={`flex-1 py-2 rounded-full text-[14px] font-medium transition-all ${
                       amount === preset.toString()
                         ? "bg-[#a078ff] text-[#340080]"
                         : "bg-[#211e27] border border-[#2c2832] text-[#e7e0ed]"
@@ -140,19 +139,19 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
               </div>
 
               {/* Keypad */}
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-1.5">
                 {keypadKeys.map(({ key, label }) => (
                   <button
                     key={key}
                     onClick={() => handleKeyPress(key)}
-                    className="h-14 rounded-[12px] bg-[#211e27] border border-[#2c2832] flex flex-col items-center justify-center active:bg-[#2c2832] active:scale-95 transition-all"
+                    className="h-12 rounded-[12px] bg-[#211e27] border border-[#2c2832] flex flex-col items-center justify-center active:bg-[#2c2832] active:scale-95 transition-all"
                   >
                     {key === "delete" ? (
-                      <Delete className="w-6 h-6 text-[#958ea0]" />
+                      <Delete className="w-5 h-5 text-[#958ea0]" />
                     ) : (
                       <>
-                        <span className="text-[20px] font-medium text-[#e7e0ed]">{key}</span>
-                        {label && <span className="text-[9px] text-[#958ea0] -mt-0.5">{label}</span>}
+                        <span className="text-[19px] font-medium text-[#e7e0ed] leading-tight">{key}</span>
+                        {label && <span className="text-[9px] text-[#958ea0] leading-none">{label}</span>}
                       </>
                     )}
                   </button>
@@ -161,7 +160,7 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
             </div>
 
             {/* CTA */}
-            <div className="px-4 pb-8 pt-4">
+            <div className="px-4 pb-8 pt-3 shrink-0">
               <button
                 onClick={handleContinue}
                 disabled={!amount || parseFloat(amount) <= 0}
