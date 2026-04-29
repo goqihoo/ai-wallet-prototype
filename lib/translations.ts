@@ -226,6 +226,12 @@ export const translations: Record<Language, Record<string, string>> = {
     "network.testnet": "Testnet",
 
     // Onboarding
+    "onboarding.heroTitle": "Your Crypto, Truly Yours",
+    "onboarding.heroSubtitle": "Choose how you'd like to start, AI guides you along the way",
+    "onboarding.termsPrefix": "By continuing you agree to our",
+    "onboarding.termsLink": "Terms of Service",
+    "onboarding.termsAnd": "and",
+    "onboarding.privacyLink": "Privacy Policy",
     "onboarding.fromExchange": "From Exchange",
     "onboarding.fromExchangeDesc": "Transfer from Binance/OKX etc",
     "onboarding.importWallet": "Import Wallet",
@@ -353,6 +359,20 @@ export const translations: Record<Language, Record<string, string>> = {
   },
 
   "th": {
+    // Onboarding
+    "onboarding.heroTitle": "เหรียญของคุณ เป็นของคุณจริงๆ",
+    "onboarding.heroSubtitle": "เลือกวิธีเริ่มต้นที่เหมาะกับคุณ AI จะช่วยแนะนำ",
+    "onboarding.termsPrefix": "การใช้งานถือว่าคุณยอมรับ",
+    "onboarding.termsLink": "ข้อกำหนดการใช้บริการ",
+    "onboarding.termsAnd": "และ",
+    "onboarding.privacyLink": "นโยบายความเป็นส่วนตัว",
+    "onboarding.fromExchange": "จากตลาดซื้อขาย",
+    "onboarding.fromExchangeDesc": "โอนจาก Binance/OKX เป็นต้น",
+    "onboarding.importWallet": "นำเข้ากระเป๋า",
+    "onboarding.importWalletDesc": "ป้อน seed phrase/private key",
+    "onboarding.createWallet": "สร้างกระเป๋าใหม่",
+    "onboarding.createWalletDesc": "สร้างกระเป๋าก่อน โอนทีหลัง",
+
     // Bottom Nav
     "nav.home": "หน้าหลัก",
     "nav.markets": "ตลาด",
@@ -393,7 +413,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // Markets
     "markets.hot": "ยอดนิยม",
     "markets.favorites": "รายการโปรด",
-    "markets.searchPlaceholder": "ค้นหาชื่อโทเค็น",
+    "markets.searchPlaceholder": "ค้��หาชื่อโทเค็น",
     "markets.noFavorites": "ยังไม่มีรายการโปรด แตะดาวเพื่อเพิ่ม",
     "markets.noResults": "ไม่พบโทเค็น",
     "markets.name": "ชื่อ",
@@ -561,6 +581,20 @@ export const translations: Record<Language, Record<string, string>> = {
   },
 
   "vi": {
+    // Onboarding
+    "onboarding.heroTitle": "Crypto của bạn, thực sự thuộc về bạn",
+    "onboarding.heroSubtitle": "Chọn cách bắt đầu phù hợp, AI sẽ hướng dẫn bạn",
+    "onboarding.termsPrefix": "Tiếp tục đồng nghĩa bạn đồng ý với",
+    "onboarding.termsLink": "Điều khoản dịch vụ",
+    "onboarding.termsAnd": "và",
+    "onboarding.privacyLink": "Chính sách bảo mật",
+    "onboarding.fromExchange": "Từ sàn giao dịch",
+    "onboarding.fromExchangeDesc": "Chuyển từ Binance/OKX v.v.",
+    "onboarding.importWallet": "Nhập ví có sẵn",
+    "onboarding.importWalletDesc": "Nhập seed phrase/private key",
+    "onboarding.createWallet": "Tạo ví mới",
+    "onboarding.createWalletDesc": "Tạo ví trước, chuyển tiền sau",
+
     // Bottom Nav
     "nav.home": "Trang chủ",
     "nav.markets": "Thị trường",
@@ -769,6 +803,20 @@ export const translations: Record<Language, Record<string, string>> = {
   },
 
   "id": {
+    // Onboarding
+    "onboarding.heroTitle": "Kriptomu, Benar-benar Milikmu",
+    "onboarding.heroSubtitle": "Pilih cara mulai yang sesuai, AI akan membimbing kamu",
+    "onboarding.termsPrefix": "Dengan melanjutkan kamu menyetujui",
+    "onboarding.termsLink": "Ketentuan Layanan",
+    "onboarding.termsAnd": "dan",
+    "onboarding.privacyLink": "Kebijakan Privasi",
+    "onboarding.fromExchange": "Dari Bursa",
+    "onboarding.fromExchangeDesc": "Transfer dari Binance/OKX dll",
+    "onboarding.importWallet": "Impor Dompet",
+    "onboarding.importWalletDesc": "Masukkan seed phrase/private key",
+    "onboarding.createWallet": "Buat Dompet Baru",
+    "onboarding.createWalletDesc": "Buat dompet dulu, transfer kemudian",
+
     // Bottom Nav
     "nav.home": "Beranda",
     "nav.markets": "Pasar",
@@ -977,6 +1025,20 @@ export const translations: Record<Language, Record<string, string>> = {
   },
 
   "ms": {
+    // Onboarding
+    "onboarding.heroTitle": "Kripto Anda, Benar-benar Milik Anda",
+    "onboarding.heroSubtitle": "Pilih cara bermula yang sesuai, AI akan membimbing anda",
+    "onboarding.termsPrefix": "Dengan meneruskan anda bersetuju dengan",
+    "onboarding.termsLink": "Syarat Perkhidmatan",
+    "onboarding.termsAnd": "dan",
+    "onboarding.privacyLink": "Dasar Privasi",
+    "onboarding.fromExchange": "Dari Bursa",
+    "onboarding.fromExchangeDesc": "Pindah dari Binance/OKX dll",
+    "onboarding.importWallet": "Import Dompet",
+    "onboarding.importWalletDesc": "Masukkan seed phrase/private key",
+    "onboarding.createWallet": "Buat Dompet Baru",
+    "onboarding.createWalletDesc": "Buat dompet dahulu, pindah kemudian",
+
     // Bottom Nav
     "nav.home": "Utama",
     "nav.markets": "Pasaran",
@@ -1334,7 +1396,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "contacts.namePlaceholder": "输入联系人姓名/昵称",
     "contacts.address": "地址",
     "contacts.addressPlaceholder": "输入或长按粘贴地址",
-    "contacts.saveContact": "保存联系人",
+    "contacts.saveContact": "���存联系人",
     "contacts.deleteContact": "删除联系人",
     "contacts.deleteConfirm": "确定要删除",
     "contacts.invalidAddress": "地址格式不正确，请检查后重试",
@@ -1390,6 +1452,12 @@ export const translations: Record<Language, Record<string, string>> = {
     "network.testnet": "测试网",
 
     // Onboarding
+    "onboarding.heroTitle": "让你的币真正属于你",
+    "onboarding.heroSubtitle": "选一个适合你的方式，AI 陪你开始",
+    "onboarding.termsPrefix": "使用即表示同意",
+    "onboarding.termsLink": "《服务条款》",
+    "onboarding.termsAnd": "和",
+    "onboarding.privacyLink": "《隐私政策》",
     "onboarding.fromExchange": "从交易所开始",
     "onboarding.fromExchangeDesc": "从币安/OKX等交易所转币过来",
     "onboarding.importWallet": "导入已有钱包",
@@ -1500,6 +1568,20 @@ export const translations: Record<Language, Record<string, string>> = {
   },
 
   "zh-TW": {
+    // Onboarding
+    "onboarding.heroTitle": "讓你的幣真正屬於你",
+    "onboarding.heroSubtitle": "選一個適合你的方式，AI 陪你開始",
+    "onboarding.termsPrefix": "使用即表示同意",
+    "onboarding.termsLink": "《服務條款》",
+    "onboarding.termsAnd": "和",
+    "onboarding.privacyLink": "《隱私政策》",
+    "onboarding.fromExchange": "從交易所開始",
+    "onboarding.fromExchangeDesc": "從幣安/OKX等交易所轉幣過來",
+    "onboarding.importWallet": "匯入已有錢包",
+    "onboarding.importWalletDesc": "輸入你其他錢包的助記詞/私鑰",
+    "onboarding.createWallet": "建立新錢包",
+    "onboarding.createWalletDesc": "先建立錢包，稍後轉幣",
+
     // Bottom Nav
     "nav.home": "首頁",
     "nav.markets": "行情",
@@ -1532,7 +1614,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "home.receive": "收款",
     "home.buy": "購買",
     "home.history": "交易記錄",
-    "home.exchangeWithdraw": "交易所提幣",
+    "home.exchangeWithdraw": "交易所���幣",
     "home.myAssets": "我的資產",
     "home.noAssets": "暫無資產",
     "home.addAssets": "新增您的第一個加密資產",
@@ -1717,7 +1799,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "backup.risk1Desc1": "助記詞就像是您錢包的",
     "backup.risk1Link": "主鑰匙",
     "backup.risk2Title": "防止資金被盜",
-    "backup.risk2Desc1": "如果他人獲取了您的助記詞，他們將能完全控制並",
+    "backup.risk2Desc1": "如果��人獲取了您的助記詞，他們將能完全控制並",
     "backup.risk2Link": "轉移您的全部資金",
     "backup.risk3Title": "不可逆轉性",
     "backup.risk3Desc1": "助記詞一旦遺失，官方無法幫您找回，",
