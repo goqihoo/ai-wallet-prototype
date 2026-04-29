@@ -1,8 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
-import { Search, ChevronDown, TrendingUp, TrendingDown, Wallet, BarChart3, ArrowLeftRight, Gift, Settings, ShieldCheck } from "lucide-react"
+import { Search, ChevronDown, TrendingUp, TrendingDown, ShieldCheck } from "lucide-react"
+import { WalletHeader } from "@/components/wallet-header"
+import { BottomNav } from "@/components/bottom-nav"
 
 const tokens = [
   { rank: 1,  symbol: "ETH",   name: "Ethereum",     volume: "$619.62M", price: "$2,084.77", change: +0.13,  verified: true },
@@ -47,32 +48,7 @@ function TokenIcon({ symbol }: { symbol: string }) {
   )
 }
 
-function BottomTabBar() {
-  return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-[#15121b] border-t border-[#2c2832] px-2 pb-6 pt-2">
-      <div className="flex items-center justify-around max-w-md mx-auto">
-        {[
-          { icon: Wallet,          label: "钱包",  href: "/home?from=import", active: false },
-          { icon: BarChart3,       label: "行情",  href: "/markets",           active: true  },
-          { icon: ArrowLeftRight,  label: "兑换",  href: "/swap",              active: false },
-          { icon: Gift,           label: "空投",  href: "#",         active: false },
-          { icon: Settings,       label: "设置",  href: "/settings", active: false },
-        ].map((item) => (
-          <Link
-            key={item.label}
-            href={item.href}
-            className={`flex flex-col items-center gap-1 px-4 py-1 ${
-              item.active ? "text-[#a078ff]" : "text-[#958ea0]"
-            }`}
-          >
-            <item.icon className="w-6 h-6" strokeWidth={1.5} />
-            <span className="text-[11px]">{item.label}</span>
-          </Link>
-        ))}
-      </div>
-    </nav>
-  )
-}
+
 
 export default function MarketsPage() {
   const [search, setSearch] = useState("")
@@ -86,21 +62,15 @@ export default function MarketsPage() {
 
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
-      {/* Header */}
-      <header className="px-5 pt-14 pb-3 shrink-0">
-        <div className="flex items-center justify-between">
-          <h1
-            className="text-[28px] font-bold text-[#e7e0ed] tracking-tight"
-            style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
-          >
-            行情
-          </h1>
-          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#211e27] border border-[#494454]">
-            <span className="text-[14px] font-medium text-[#e7e0ed]">{currency}</span>
-            <ChevronDown className="w-4 h-4 text-[#958ea0]" />
-          </button>
-        </div>
-      </header>
+      <WalletHeader />
+      {/* Page title */}
+      <div className="px-5 pb-3 flex items-center justify-between shrink-0">
+        <h1 className="text-[22px] font-bold text-[#e7e0ed] tracking-tight">行情</h1>
+        <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#211e27] border border-[#494454]">
+          <span className="text-[14px] font-medium text-[#e7e0ed]">{currency}</span>
+          <ChevronDown className="w-4 h-4 text-[#958ea0]" />
+        </button>
+      </div>
 
       {/* Search */}
       <div className="px-5 pb-4 shrink-0">
@@ -172,7 +142,7 @@ export default function MarketsPage() {
       </div>
 
       {/* Bottom Tab Bar */}
-      <BottomTabBar />
+      <BottomNav active="markets" />
     </div>
   )
 }

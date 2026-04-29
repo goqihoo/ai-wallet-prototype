@@ -4,10 +4,12 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
-  ChevronRight, ExternalLink, Settings, Wallet, BarChart3, ArrowLeftRight, Gift,
-  Shield, Users, Globe, DollarSign, Moon, BadgeCheck, ScanFace, Trash2, LayoutGrid, Code2, FileText, Lock, Info, LogOut, X, Check
+  ChevronRight, ExternalLink, Settings,
+  Shield, Users, Globe, DollarSign, Moon, BadgeCheck, ScanFace, Trash2, LayoutGrid, Code2, FileText, Lock, Info, LogOut, X, Check, Wallet
 } from 'lucide-react'
 import { useWallet, UserType } from '@/lib/wallet-context'
+import { WalletHeader } from '@/components/wallet-header'
+import { BottomNav } from '@/components/bottom-nav'
 
 function Toggle({ value, onChange }: { value: boolean; onChange: () => void }) {
   return (
@@ -75,17 +77,7 @@ export default function SettingsPage() {
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
       {/* Header */}
-      <header className="flex items-center justify-between px-5 pt-14 pb-5 shrink-0">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-[10px] bg-[#a078ff]/20 border border-[#a078ff]/30 flex items-center justify-center">
-            <Wallet className="w-[18px] h-[18px] text-[#d0bcff]" strokeWidth={1.8} />
-          </div>
-          <span className="text-[17px] font-semibold text-[#e7e0ed]" style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}>帐户1</span>
-        </div>
-        <button className="w-9 h-9 rounded-full bg-[#211e27] flex items-center justify-center border border-[#37333d]">
-          <Shield className="w-[18px] h-[18px] text-[#d0bcff]" strokeWidth={1.5} />
-        </button>
-      </header>
+      <WalletHeader />
 
       {/* Scrollable content */}
       <main className="flex-1 overflow-y-auto min-h-0 px-4 pb-24">
@@ -181,27 +173,7 @@ export default function SettingsPage() {
         </div>
       </main>
 
-      {/* Bottom Tab Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-[#15121b] border-t border-[#2c2832] px-2 pb-6 pt-2 shrink-0">
-        <div className="flex items-center justify-around max-w-md mx-auto">
-          {[
-            { icon: Wallet,          label: '钱包', href: `/home?from=${onboardingMethod ?? 'import'}`, active: false },
-            { icon: BarChart3,       label: '行情', href: '/markets',          active: false },
-            { icon: ArrowLeftRight,  label: '兑换', href: '/swap',             active: false },
-            { icon: Gift,            label: '空投', href: '#',                 active: false },
-            { icon: Settings,        label: '设置', href: '/settings',         active: true  },
-          ].map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className={`flex flex-col items-center gap-1 px-4 py-1 ${item.active ? 'text-[#a078ff]' : 'text-[#958ea0]'}`}
-            >
-              <item.icon className="w-6 h-6" strokeWidth={1.5} />
-              <span className="text-[11px]">{item.label}</span>
-            </Link>
-          ))}
-        </div>
-      </nav>
+      <BottomNav active="settings" />
 
       {/* User Level Sheet */}
       {showUserLevelSheet && (

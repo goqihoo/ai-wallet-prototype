@@ -1,7 +1,8 @@
 "use client"
 
-import Link from "next/link"
-import { ChevronLeft, Gift, CheckCircle2, Circle, Users, Twitter, MessageCircle, Share2 } from "lucide-react"
+import { Gift, CheckCircle2, Circle, Users, Twitter, MessageCircle, Share2 } from "lucide-react"
+import { WalletHeader } from "@/components/wallet-header"
+import { BottomNav } from "@/components/bottom-nav"
 
 const tasks = [
   { id: 1, title: "创建钱包", description: "完成钱包创建流程", reward: "10 积分", completed: true, icon: CheckCircle2 },
@@ -24,13 +25,10 @@ export default function AirdropPage() {
 
   return (
     <div className="min-h-screen bg-[#15121b]">
-      {/* Header */}
-      <header className="flex items-center gap-3 px-5 pt-14 pb-4">
-        <Link href="/home?from=new" className="p-1">
-          <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
-        </Link>
-        <h1 className="text-[17px] font-semibold text-[#e7e0ed]">空投计划</h1>
-      </header>
+      <WalletHeader />
+      <div className="px-5 pb-3">
+        <h1 className="text-[22px] font-bold text-[#e7e0ed]">空投计划</h1>
+      </div>
 
       {/* Hero Banner */}
       <div className="mx-5 mb-6 p-6 rounded-[20px] bg-gradient-to-br from-[#a078ff] to-[#7c5ce0] relative overflow-hidden">
@@ -108,6 +106,7 @@ export default function AirdropPage() {
           ))}
         </div>
       </div>
+      <BottomNav active="airdrop" />
     </div>
   )
 }
