@@ -37,7 +37,7 @@ const tokenData: Record<string, {
     marketCap: "$325,482,192,405",
     totalSupply: "120,123,456 ETH",
     circulation: "120,123,456 ETH",
-    description: "以太坊（Ethereum）是一个开源的有智能合约功能的公共区块链平台。它通过其专用加密货币以太币（Ether，简称"ETH"）提供去中心化的以太虚拟机（Ethereum Virtual Machine）来处理点对点合约。以太坊的概念首次在2013至2014年间由维塔利克·布特林受比特币启发后提出，大意为"下一代加密货币与去中心化应用平台"。",
+    description: `以太坊（Ethereum）是一个开源的有智能合约功能的公共区块链平台。它通过其专用加密货币以太币（Ether，简称 ETH）提供去中心化的以太虚拟机（Ethereum Virtual Machine）来处理点对点合约。以太坊的概念首次在2013至2014年间由维塔利克·布特林受比特币启发后提出，大意为"下一代加密货币与去中心化应用平台"。`,
     color: "#627eea",
   },
   USDC: {
@@ -54,7 +54,7 @@ const tokenData: Record<string, {
     marketCap: "$43,200,000,000",
     totalSupply: "43,200,000,000 USDC",
     circulation: "43,200,000,000 USDC",
-    description: "USD Coin（USDC）是一种与美元1:1挂钩的稳定币，由Circle和Coinbase联合发行。USDC建立在以太坊区块链上，每一枚USDC均有对应的美元储备支撑，提供透明、可信赖的数字美元。",
+    description: `USD Coin（USDC）是一种与美元1:1挂钩的稳定币，由Circle和Coinbase联合发行。USDC建立在以太坊区块链上，每一枚USDC均有对应的美元储备支撑，提供透明、可信赖的数字美元。`,
     color: "#2775ca",
   },
   DAI: {
@@ -71,7 +71,7 @@ const tokenData: Record<string, {
     marketCap: "$5,300,000,000",
     totalSupply: "5,300,000,000 DAI",
     circulation: "5,300,000,000 DAI",
-    description: "Dai是MakerDAO协议发行的去中心化稳定币，与美元软锚定。与中心化稳定币不同，Dai通过超额抵押加密资产（如ETH）在链上生成，无需信任任何中心化机构。",
+    description: `Dai是MakerDAO协议发行的去中心化稳定币，与美元软锚定。与中心化稳定币不同，Dai通过超额抵押加密资产（如ETH）在链上生成，无需信任任何中心化机构。`,
     color: "#f5ac37",
   },
   UNI: {
@@ -88,7 +88,7 @@ const tokenData: Record<string, {
     marketCap: "$4,060,000,000",
     totalSupply: "1,000,000,000 UNI",
     circulation: "600,000,000 UNI",
-    description: "Uniswap是建立在以太坊上的去中心化交易协议，允许用户无需中介即可交换ERC-20代币。其自动做市商（AMM）机制通过流动性池实现代币互换，UNI是其治理代币。",
+    description: `Uniswap是建立在以太坊上的去中心化交易协议，允许用户无需中介即可交换ERC-20代币。其自动做市商（AMM）机制通过流动性池实现代币互换，UNI是其治理代币。`,
     color: "#ff007a",
   },
 }
