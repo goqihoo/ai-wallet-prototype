@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   title: 'Omniporta - AI 智能钱包',
   description: '让你的币真正属于你。AI 驱动的安全自托管钱包。',
   generator: 'v0.app',
+  manifest: '/manifest.json',
   // PWA / Add to Home Screen
   applicationName: 'Omniporta',
   appleWebApp: {
@@ -33,19 +34,22 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
+        url: '/logo.png',
+        type: 'image/png',
+        sizes: '251x251',
       },
       {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
+        url: '/icon-192.png',
+        type: 'image/png',
+        sizes: '192x192',
       },
       {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
+        url: '/icon-512.png',
+        type: 'image/png',
+        sizes: '512x512',
       },
     ],
-    apple: '/apple-icon.png',
+    apple: '/apple-touch-icon.png',
   },
 }
 
