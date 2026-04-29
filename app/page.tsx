@@ -54,7 +54,7 @@ export default function OnboardingPage() {
       icon: <Grid2x2 className="w-6 h-6" strokeWidth={1.5} />,
       title: "从交易所开始",
       description: "从币安/OKX 等交易所转币过来",
-      href: "/create/biometric",
+      href: "/create/biometric?from=exchange",
     },
     {
       icon: <Download className="w-6 h-6" strokeWidth={1.5} />,

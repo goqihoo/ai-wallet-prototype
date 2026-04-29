@@ -1,7 +1,9 @@
 "use client"
 
-import { ChevronLeft, Lock, Scan } from "lucide-react"
+import { ChevronLeft, Lock } from "lucide-react"
 import Link from "next/link"
+import { useSearchParams } from "next/navigation"
+import { Suspense } from "react"
 
 function FaceIdIcon({ className }: { className?: string }) {
   return (
@@ -30,7 +32,11 @@ function FaceIdIcon({ className }: { className?: string }) {
   )
 }
 
-export default function BiometricSetupPage() {
+function BiometricSetupContent() {
+  const searchParams = useSearchParams()
+  const fromExchange = searchParams.get("from") === "exchange"
+  const successUrl = fromExchange ? "/create/success?from=exchange" : "/create/success"
+
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
       {/* Header with back button */}
@@ -111,7 +117,7 @@ export default function BiometricSetupPage() {
       {/* Bottom CTA */}
       <footer className="px-5 pb-10 pt-4 shrink-0">
         <Link
-          href="/create/success"
+          href={successUrl}
           className="flex items-center justify-center w-full h-14 rounded-[8px] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] text-[16px] font-semibold transition-all active:scale-[0.98]"
           style={{ boxShadow: '0 0 20px rgba(160,120,255,0.30)' }}
         >
@@ -119,5 +125,13 @@ export default function BiometricSetupPage() {
         </Link>
       </footer>
     </div>
+  )
+}
+
+export default function BiometricSetupPage() {
+  return (
+    <Suspense fallback={<div className="h-screen bg-[#15121b]" />}>
+      <BiometricSetupContent />
+    </Suspense>
   )
 }

@@ -65,7 +65,7 @@ export default function ImportSuccessPage() {
       {/* Bottom CTA */}
       <footer className="px-5 pb-10 pt-4 shrink-0">
         <Link
-          href="/home"
+          href="/home?from=import"
           className="flex items-center justify-center w-full h-14 rounded-[8px] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] text-[16px] font-semibold transition-all active:scale-[0.98]"
           style={{ boxShadow: '0 0 20px rgba(160,120,255,0.30)' }}
         >

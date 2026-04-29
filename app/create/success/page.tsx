@@ -2,8 +2,14 @@
 
 import { Check, Wallet, Shield, Sparkles } from "lucide-react"
 import Link from "next/link"
+import { useSearchParams } from "next/navigation"
+import { Suspense } from "react"
 
-export default function WalletSuccessPage() {
+function SuccessContent() {
+  const searchParams = useSearchParams()
+  const fromExchange = searchParams.get("from") === "exchange"
+  const homeUrl = fromExchange ? "/home?from=exchange" : "/home?from=new"
+
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
       {/* Main Content */}
@@ -65,7 +71,7 @@ export default function WalletSuccessPage() {
       {/* Bottom CTA */}
       <footer className="px-5 pb-10 pt-4 shrink-0">
         <Link
-          href="/home"
+          href={homeUrl}
           className="flex items-center justify-center w-full h-14 rounded-[8px] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] text-[16px] font-semibold transition-all active:scale-[0.98]"
           style={{ boxShadow: '0 0 20px rgba(160,120,255,0.30)' }}
         >
@@ -73,5 +79,13 @@ export default function WalletSuccessPage() {
         </Link>
       </footer>
     </div>
+  )
+}
+
+export default function WalletSuccessPage() {
+  return (
+    <Suspense fallback={<div className="h-screen bg-[#15121b]" />}>
+      <SuccessContent />
+    </Suspense>
   )
 }
