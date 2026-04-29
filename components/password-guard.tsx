@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Lock, Eye, EyeOff, Download, Upload, X } from 'lucide-react'
+import { Lock, Eye, EyeOff, Download } from 'lucide-react'
 import { Logo } from './logo'
 
 export function PasswordGuard({ children }: { children: React.ReactNode }) {
@@ -12,26 +12,20 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true)
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null)
   const [canInstall, setCanInstall] = useState(false)
-  const [isIOS, setIsIOS] = useState(false)
-  const [showIOSGuide, setShowIOSGuide] = useState(false)
 
-  const CORRECT_PASSWORD = 'Omniporta2026' // 修改这里设置你的密码
+  const CORRECT_PASSWORD = 'Omniporta2026'
 
   useEffect(() => {
-    // 临时禁用自动登录，用于预览密码页
-    // const saved = localStorage.getItem('app_authenticated')
-    // if (saved === 'true') {
-    //   setIsAuthenticated(true)
-    // }
+    // 检查 localStorage 是否已保存认证状态
+    const saved = localStorage.getItem('app_authenticated')
+    if (saved === 'true') {
+      setIsAuthenticated(true)
+    }
     setIsLoading(false)
   }, [])
 
   useEffect(() => {
-    // 检测是否是 iOS
-    const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent)
-    setIsIOS(iOS)
-
-    // 处理 PWA 安装提示 (仅 Android Chrome 支持)
+    // 处理 PWA 安装提示
     const handleBeforeInstallPrompt = (e: any) => {
       e.preventDefault()
       setDeferredPrompt(e)
@@ -64,13 +58,6 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
   }, [])
 
   const handleInstall = async () => {
-    // iOS 需要手动引导
-    if (isIOS) {
-      setShowIOSGuide(true)
-      return
-    }
-    
-    // Android Chrome 可以直接触发安装
     if (deferredPrompt) {
       deferredPrompt.prompt()
       const { outcome } = await deferredPrompt.userChoice
@@ -164,7 +151,7 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
             </button>
           </form>
 
-          {/* Install to Home Screen Button - 仅在手机上显示 */}
+          {/* Install to Home Screen Button */}
           {canInstall && (
             <button
               onClick={handleInstall}
@@ -179,59 +166,6 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
           <p className="text-center text-[12px] text-[#494454] mt-8">
             这是一个私密项目，请输入密码访问
           </p>
-
-          {/* iOS Install Guide Modal */}
-          {showIOSGuide && (
-            <div className="fixed inset-0 bg-black/70 flex items-end justify-center z-50 p-4">
-              <div className="w-full max-w-sm bg-[#1a1720] rounded-[20px] p-5 mb-4">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-[17px] font-semibold text-[#e7e0ed]">添加到主屏幕</h3>
-                  <button 
-                    onClick={() => setShowIOSGuide(false)}
-                    className="w-8 h-8 flex items-center justify-center rounded-full bg-[#2c2832]"
-                  >
-                    <X className="w-4 h-4 text-[#958ea0]" />
-                  </button>
-                </div>
-                
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[#a078ff]/20 flex items-center justify-center shrink-0">
-                      <span className="text-[14px] font-bold text-[#a078ff]">1</span>
-                    </div>
-                    <div>
-                      <p className="text-[14px] text-[#e7e0ed]">点击底部的 <Upload className="w-4 h-4 inline text-[#a078ff]" /> 分享按钮</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[#a078ff]/20 flex items-center justify-center shrink-0">
-                      <span className="text-[14px] font-bold text-[#a078ff]">2</span>
-                    </div>
-                    <div>
-                      <p className="text-[14px] text-[#e7e0ed]">向下滑动，点击「添加到主屏幕」</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[#a078ff]/20 flex items-center justify-center shrink-0">
-                      <span className="text-[14px] font-bold text-[#a078ff]">3</span>
-                    </div>
-                    <div>
-                      <p className="text-[14px] text-[#e7e0ed]">点击右上角「添加」完成安装</p>
-                    </div>
-                  </div>
-                </div>
-                
-                <button
-                  onClick={() => setShowIOSGuide(false)}
-                  className="mt-5 w-full h-12 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-[15px] font-semibold"
-                >
-                  知道了
-                </button>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     )
