@@ -152,7 +152,7 @@ export default function SettingsPage() {
               label={t("settings.activityConfig")}
               right={
                 <div className="flex items-center gap-2">
-                  <span className="text-[12px] text-[#958ea0]">PROD</span>
+                  <span className="text-[12px] text-[#958ea0]">{t("settings.production")}</span>
                   <Toggle value={activityConfig} onChange={() => setActivityConfig(v => !v)} />
                 </div>
               }
