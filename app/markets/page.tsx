@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Search, TrendingUp, TrendingDown, ShieldCheck, Star, ChevronLeft } from "lucide-react"
+import { Search, TrendingUp, TrendingDown, ShieldCheck, Star } from "lucide-react"
 
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
@@ -81,23 +81,9 @@ export default function MarketsPage() {
     )
   }
 
-  function handleBack() {
-    router.push("/home")
-  }
-
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
       <WalletHeader />
-
-      {/* Back button row */}
-      <div className="px-5 pb-2 shrink-0">
-        <button
-          onClick={handleBack}
-          className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#211e27] transition-colors"
-        >
-          <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
-        </button>
-      </div>
 
       {/* Tabs */}
       <div className="px-5 pb-3 shrink-0 flex items-center gap-3">
