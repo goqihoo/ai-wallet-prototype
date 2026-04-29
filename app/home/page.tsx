@@ -26,6 +26,7 @@ import {
 } from "lucide-react"
 import { AreaChart, Area, XAxis, ResponsiveContainer, Tooltip } from "recharts"
 import { SendFlow } from "@/components/send-flow"
+import { ReceiveSheet } from "@/components/receive-sheet"
 
 type WalletEntryType = "new" | "exchange" | "import"
 
@@ -416,7 +417,7 @@ function EmptyWalletHome({ entryType }: { entryType: "new" | "exchange" }) {
   )
 }
 
-function ImportedWalletHome({ onTokenClick, onSendClick }: { onTokenClick: (t: typeof tokens[0]) => void; onSendClick: () => void }) {
+function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick }: { onTokenClick: (t: typeof tokens[0]) => void; onSendClick: () => void; onReceiveClick: () => void }) {
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(true)
 
@@ -441,7 +442,7 @@ function ImportedWalletHome({ onTokenClick, onSendClick }: { onTokenClick: (t: t
       <div className="mx-5 mb-4 flex gap-3">
         {[
           { icon: Send, label: "发送", onClick: onSendClick },
-          { icon: QrCode, label: "收款", onClick: () => {} },
+          { icon: QrCode, label: "收款", onClick: onReceiveClick },
           { icon: DollarSign, label: "现金购买", onClick: () => {} },
           { icon: ArrowLeftRight, label: "兑换", onClick: () => {} },
         ].map((action) => (
@@ -535,6 +536,7 @@ export default function HomePage() {
   const [entryType, setEntryType] = useState<WalletEntryType>("import")
   const [activeToken, setActiveToken] = useState<typeof tokens[0] | null>(null)
   const [showSendFlow, setShowSendFlow] = useState(false)
+  const [showReceive, setShowReceive] = useState(false)
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -571,7 +573,7 @@ export default function HomePage() {
       </header>
 
       {hasBalance ? (
-        <ImportedWalletHome onTokenClick={setActiveToken} onSendClick={() => setShowSendFlow(true)} />
+        <ImportedWalletHome onTokenClick={setActiveToken} onSendClick={() => setShowSendFlow(true)} onReceiveClick={() => setShowReceive(true)} />
       ) : (
         <EmptyWalletHome entryType={entryType as "new" | "exchange"} />
       )}
@@ -588,6 +590,7 @@ export default function HomePage() {
       )}
 
       <SendFlow open={showSendFlow} onClose={() => setShowSendFlow(false)} />
+      <ReceiveSheet open={showReceive} onClose={() => setShowReceive(false)} />
     </div>
   )
 }
