@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react"
 import { ChevronRight, Download, Plus, Grid2x2, ChevronDown } from "lucide-react"
 import { Logo } from "@/components/logo"
 import Link from "next/link"
+import Image from "next/image"
 import { ImportDrawer } from "@/components/import-drawer"
 import { useTranslation } from "@/lib/language-context"
 import { Language, languageFlags, languageNames } from "@/lib/translations"
@@ -126,7 +127,7 @@ export default function OnboardingPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#15121b]">
       {/* Header */}
-      <header className="flex items-center justify-between gap-3 pt-12 pb-8 px-5">
+      <header className="flex items-center justify-between gap-3 pt-12 pb-4 px-5">
         <div className="flex items-center gap-3">
           <Logo className="w-8 h-8" />
           <span
@@ -139,31 +140,43 @@ export default function OnboardingPage() {
         <LanguagePicker />
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1 flex flex-col justify-center px-5 pb-8">
-        {/* Hero Section */}
-        <div className="text-center mb-10">
-          <h1
-            className="text-[32px] font-semibold text-[#e7e0ed] mb-3 leading-10 tracking-[-0.01em]"
-            style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
-          >
-            {t("onboarding.heroTitle")}
-          </h1>
-          <p className="text-[16px] text-[#cbc3d7] leading-6">
-            {t("onboarding.heroSubtitle")}
-          </p>
-        </div>
+      {/* Hero Text */}
+      <div className="text-center px-5 pt-4 pb-2">
+        <h1
+          className="text-[30px] font-semibold text-[#e7e0ed] mb-2 leading-[1.25] tracking-[-0.01em]"
+          style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
+        >
+          {t("onboarding.heroTitle")}
+        </h1>
+        <p className="text-[15px] text-[#958ea0] leading-6">
+          {t("onboarding.heroSubtitle")}
+        </p>
+      </div>
 
-        {/* Options */}
-        <div className="flex flex-col gap-3 max-w-sm mx-auto w-full">
-          {options.map((option, index) => (
-            <OnboardingCard key={index} option={option} />
-          ))}
+      {/* Hero Image */}
+      <div className="flex-1 flex items-center justify-center px-5 py-4 min-h-0">
+        <div className="relative w-full max-w-sm aspect-[4/3] rounded-[24px] overflow-hidden">
+          <Image
+            src="/onboarding-hero.jpg"
+            alt="Crypto wallet illustration"
+            fill
+            className="object-cover"
+            priority
+          />
+          {/* subtle vignette overlay to blend with page bg */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#15121b]/60 via-transparent to-transparent" />
         </div>
-      </main>
+      </div>
+
+      {/* Options */}
+      <div className="px-5 pb-4 flex flex-col gap-3 max-w-sm mx-auto w-full">
+        {options.map((option, index) => (
+          <OnboardingCard key={index} option={option} />
+        ))}
+      </div>
 
       {/* Footer */}
-      <footer className="px-5 pb-10 pt-4">
+      <footer className="px-5 pb-10 pt-3">
         <p className="text-center text-[12px] text-[#958ea0] leading-4">
           {t("onboarding.termsPrefix")}
           <button className="text-[#d0bcff] hover:underline mx-1">{t("onboarding.termsLink")}</button>
