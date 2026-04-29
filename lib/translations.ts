@@ -531,6 +531,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "account.switchAccount": "เปลี่ยนบัญชี",
     "account.addAccount": "เพิ่มบัญชี",
     "account.importAccount": "นำเข้าบัญชี",
+    "account.exchangeAccount": "บัญชีตลาดซื้อขาย",
+    "account.newAccount": "บัญชีใหม่",
     "account.current": "ปัจจุบัน",
 
     // Network
@@ -736,6 +738,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "account.switchAccount": "Đổi tài khoản",
     "account.addAccount": "Thêm tài khoản",
     "account.importAccount": "Nhập tài khoản",
+    "account.exchangeAccount": "Tài khoản sàn",
+    "account.newAccount": "Tài khoản mới",
     "account.current": "Hiện tại",
 
     // Network
@@ -941,6 +945,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "account.switchAccount": "Ganti Akun",
     "account.addAccount": "Tambah Akun",
     "account.importAccount": "Impor Akun",
+    "account.exchangeAccount": "Akun Bursa",
+    "account.newAccount": "Akun Baru",
     "account.current": "Saat ini",
 
     // Network
@@ -1146,6 +1152,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "account.switchAccount": "Tukar Akaun",
     "account.addAccount": "Tambah Akaun",
     "account.importAccount": "Import Akaun",
+    "account.exchangeAccount": "Akaun Pertukaran",
+    "account.newAccount": "Akaun Baru",
     "account.current": "Semasa",
 
     // Network
@@ -1561,7 +1569,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "swap.balance": "餘額",
     "swap.rate": "匯率",
     "swap.slippage": "滑點",
-    "swap.priceImpact": "價格影響",
+    "swap.priceImpact": "價格��響",
     "swap.minimumReceived": "最少收到",
     "swap.networkFee": "網路手續費",
     "swap.confirmSwap": "確認兌換",
@@ -1648,6 +1656,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "account.switchAccount": "切換帳戶",
     "account.addAccount": "新增帳戶",
     "account.importAccount": "匯入帳戶",
+    "account.exchangeAccount": "交易所帳戶",
+    "account.newAccount": "新建帳戶",
     "account.current": "目前",
 
     // Network

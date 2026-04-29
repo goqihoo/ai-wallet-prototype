@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { Wallet, Copy, Check } from "lucide-react"
 import { useWallet } from "@/lib/wallet-context"
+import { useTranslation } from "@/lib/language-context"
 import { AccountSheet } from "@/components/account-sheet"
 import { NetworkSheet } from "@/components/network-sheet"
 
@@ -16,13 +17,14 @@ export const chainConfig: Record<string, { icon: string; color: string; name: st
 
 export function WalletHeader() {
   const { userType, currentChain, currentAccount, onboardingMethod, isBackedUp } = useWallet()
+  const { t } = useTranslation()
   const [showAccountSheet, setShowAccountSheet] = useState(false)
   const [showNetworkSheet, setShowNetworkSheet] = useState(false)
 
   const onboardingLabelMap: Record<string, string> = {
-    exchange: "交易所帐户",
-    new: "新建帐户",
-    import: "导入帐户",
+    exchange: t("account.exchangeAccount"),
+    new: t("account.newAccount"),
+    import: t("account.importAccount"),
   }
 
   const displayAccountName = onboardingMethod ? onboardingLabelMap[onboardingMethod] : currentAccount.name
