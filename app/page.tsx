@@ -177,7 +177,7 @@ function HeroCanvas() {
       // ── 中心光晕（为 CSS 球体提供背景辉光）
       const breathe = Math.sin(time * 0.8) * 0.1 + 1
       const glowR = Math.min(w, h) * 0.15
-      
+
       for (let i = 3; i >= 0; i--) {
         const r = glowR * (1 + i * 0.4) * breathe
         const alpha = (0.06 - i * 0.012) * breathe
@@ -188,6 +188,71 @@ function HeroCanvas() {
         ctx.fillStyle = grad
         ctx.beginPath()
         ctx.arc(cx, cy, r, 0, Math.PI * 2)
+        ctx.fill()
+      }
+
+      // ── 球体周围环绕弧光（多条旋转弧线，模拟流动保护层）
+      const orbR = 52 // 与 CSS 球体半径对应
+      const arcConfigs = [
+        { radius: orbR + 14, arcLen: 1.1, speed: 0.55, hue: 260, opacity: 0.55, width: 2.5 },
+        { radius: orbR + 22, arcLen: 0.8, speed: -0.35, hue: 240, opacity: 0.4, width: 1.8 },
+        { radius: orbR + 32, arcLen: 1.4, speed: 0.22, hue: 280, opacity: 0.3, width: 1.5 },
+        { radius: orbR + 44, arcLen: 0.6, speed: -0.18, hue: 250, opacity: 0.22, width: 1.2 },
+      ]
+      for (const cfg of arcConfigs) {
+        const startAngle = time * cfg.speed
+        const endAngle = startAngle + cfg.arcLen
+
+        // 弧线头尾渐隐：用多段短弧叠加实现
+        const SEGS = 24
+        for (let s = 0; s < SEGS; s++) {
+          const t0 = s / SEGS
+          const t1 = (s + 1) / SEGS
+          const a0 = startAngle + t0 * cfg.arcLen
+          const a1 = startAngle + t1 * cfg.arcLen
+          // 头尾淡出
+          const fade = Math.sin(t0 * Math.PI)
+          const segAlpha = cfg.opacity * fade
+          ctx.beginPath()
+          ctx.arc(cx, cy, cfg.radius, a0, a1)
+          ctx.strokeStyle = `hsla(${cfg.hue}, 80%, 80%, ${segAlpha})`
+          ctx.lineWidth = cfg.width
+          ctx.lineCap = "round"
+          ctx.stroke()
+        }
+
+        // 弧线起始端的亮点
+        const dotX = cx + Math.cos(endAngle) * cfg.radius
+        const dotY = cy + Math.sin(endAngle) * cfg.radius
+        const dotG = ctx.createRadialGradient(dotX, dotY, 0, dotX, dotY, cfg.width * 3)
+        dotG.addColorStop(0, `hsla(${cfg.hue}, 80%, 95%, ${cfg.opacity * 0.9})`)
+        dotG.addColorStop(1, `hsla(${cfg.hue}, 80%, 80%, 0)`)
+        ctx.fillStyle = dotG
+        ctx.beginPath()
+        ctx.arc(dotX, dotY, cfg.width * 3, 0, Math.PI * 2)
+        ctx.fill()
+      }
+
+      // ── 球体周围漂浮小粒子（缓慢环绕）
+      const ORBITERS = 6
+      for (let i = 0; i < ORBITERS; i++) {
+        const baseAngle = (i / ORBITERS) * Math.PI * 2
+        const orbitR = orbR + 18 + Math.sin(time * 0.4 + i * 1.3) * 12
+        const angle = baseAngle + time * (0.2 + i * 0.04)
+        const px = cx + Math.cos(angle) * orbitR
+        const py = cy + Math.sin(angle) * orbitR
+        const pAlpha = (Math.sin(time * 0.6 + i * 2.1) * 0.3 + 0.5)
+        const pg = ctx.createRadialGradient(px, py, 0, px, py, 5)
+        pg.addColorStop(0, `rgba(210, 185, 255, ${pAlpha})`)
+        pg.addColorStop(1, "rgba(180, 150, 255, 0)")
+        ctx.fillStyle = pg
+        ctx.beginPath()
+        ctx.arc(px, py, 5, 0, Math.PI * 2)
+        ctx.fill()
+        // 核心亮点
+        ctx.beginPath()
+        ctx.arc(px, py, 1.5, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(240, 225, 255, ${pAlpha})`
         ctx.fill()
       }
 
@@ -364,16 +429,7 @@ export default function OnboardingPage() {
       </div>
 
       {/* ── Header floating above canvas ── */}
-      <header className="relative z-10 flex items-center justify-between px-5 pt-12 pb-4">
-        <div className="flex items-center gap-3">
-          <Logo className="w-8 h-8" />
-          <span
-            className="text-[20px] font-semibold text-[#e7e0ed] tracking-tight"
-            style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
-          >
-            Omniporta
-          </span>
-        </div>
+      <header className="relative z-10 flex items-center justify-end px-5 pt-12 pb-4">
         <LanguagePicker />
       </header>
 
