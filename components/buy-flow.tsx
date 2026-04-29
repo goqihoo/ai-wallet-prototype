@@ -183,23 +183,86 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
           </div>
         )}
 
-        {/* Step 2: Third-party Payment */}
+        {/* Step 2: Third-party Payment (MoonPay simulation) */}
         {step === 2 && (
-          <div className="flex flex-col flex-1 min-h-0 bg-white">
-            <div className="flex-1 flex flex-col items-center justify-center px-8">
-              <p className="text-[16px] text-[#999] text-center leading-relaxed">
-                第三方支付平台<br />的操作页面<br />及流程
-              </p>
+          <div className="flex flex-col flex-1 min-h-0">
+            <div className="flex-1 flex flex-col px-4 py-5 overflow-auto">
+
+              {/* MoonPay branding */}
+              <div className="flex items-center gap-2 mb-5">
+                <div className="w-8 h-8 rounded-[8px] bg-[#a078ff]/20 flex items-center justify-center">
+                  <Wallet className="w-4 h-4 text-[#a078ff]" />
+                </div>
+                <span className="text-[15px] font-semibold text-[#e7e0ed]">MoonPay</span>
+                <span className="ml-auto text-[12px] text-[#22c55e] bg-[#22c55e]/10 px-2 py-0.5 rounded-full">SSL 加密</span>
+              </div>
+
+              {/* Order summary */}
+              <div className="bg-[#211e27] border border-[#2c2832] rounded-[16px] p-4 mb-4">
+                <p className="text-[12px] text-[#958ea0] mb-3">订单摘要</p>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[14px] text-[#cbc3d7]">购买数量</span>
+                  <span className="text-[15px] font-semibold text-[#e7e0ed]">{ethAmount} ETH</span>
+                </div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[14px] text-[#cbc3d7]">支付金额</span>
+                  <span className="text-[15px] font-semibold text-[#e7e0ed]">${amount}.00</span>
+                </div>
+                <div className="border-t border-[#2c2832] my-3" />
+                <div className="flex items-center justify-between">
+                  <span className="text-[14px] text-[#cbc3d7]">手续费</span>
+                  <span className="text-[14px] text-[#958ea0]">~$2.00</span>
+                </div>
+              </div>
+
+              {/* Card input simulation */}
+              <div className="mb-4">
+                <p className="text-[12px] text-[#958ea0] mb-2">卡号</p>
+                <div className="flex items-center gap-3 px-4 py-3 bg-[#211e27] border border-[#2c2832] rounded-[12px]">
+                  <div className="flex gap-1">
+                    {[0,1,2,3].map(i => (
+                      <div key={i} className="flex gap-0.5">
+                        {[0,1,2,3].map(j => (
+                          <div key={j} className="w-1.5 h-1.5 rounded-full bg-[#494454]" />
+                        ))}
+                        {i < 3 && <div className="w-2" />}
+                      </div>
+                    ))}
+                  </div>
+                  <span className="ml-auto text-[13px] text-[#494454]">•••• 4242</span>
+                </div>
+              </div>
+
+              <div className="flex gap-3 mb-5">
+                <div className="flex-1">
+                  <p className="text-[12px] text-[#958ea0] mb-2">有效期</p>
+                  <div className="px-4 py-3 bg-[#211e27] border border-[#2c2832] rounded-[12px]">
+                    <span className="text-[14px] text-[#494454]">MM / YY</span>
+                  </div>
+                </div>
+                <div className="flex-1">
+                  <p className="text-[12px] text-[#958ea0] mb-2">CVV</p>
+                  <div className="px-4 py-3 bg-[#211e27] border border-[#2c2832] rounded-[12px]">
+                    <span className="text-[14px] text-[#494454]">•••</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Security note */}
+              <div className="flex items-center gap-2 px-3 py-2.5 bg-[#a078ff]/8 border border-[#a078ff]/20 rounded-[10px]">
+                <Wallet className="w-4 h-4 text-[#a078ff] shrink-0" />
+                <p className="text-[12px] text-[#a078ff]/80 leading-relaxed">您的支付信息通过 256 位 SSL 加密保护，MoonPay 持有合规金融牌照</p>
+              </div>
             </div>
 
             {/* CTA */}
-            <div className="px-4 pb-8 pt-4">
+            <div className="px-4 pb-8 pt-3 shrink-0">
               <button
                 onClick={handleContinue}
                 className="w-full py-4 rounded-[8px] text-[16px] font-semibold bg-[#a078ff] text-[#340080]"
                 style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
               >
-                继续
+                确认支付 ${amount}.00
               </button>
             </div>
           </div>
