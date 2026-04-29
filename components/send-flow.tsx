@@ -280,7 +280,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 </div>
                 <div>
                   <p className="text-[14px] font-medium text-[#e7e0ed] mb-1">安全支付提示</p>
-                  <p className="text-[13px] text-[#cbc3d7] leading-relaxed">转账前请务必仔细核对收款地址。Omniporta AI 会在下一步自��为您检查交易安全性。</p>
+                  <p className="text-[13px] text-[#cbc3d7] leading-relaxed">转账前请务必仔细核对收款地址。Omniporta AI 会���下一步自��为您检查交易安全性。</p>
                 </div>
               </div>
             </div>
@@ -505,14 +505,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </div>
                 )}
 
-                {/* Dangerous reason banner */}
-                {aiResult === "dangerous" && (
-                  <div className="w-full p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-[16px]">
-                    <p className="text-[14px] font-semibold text-[#ef4444] mb-1.5">为什么危险？</p>
-                    <p className="text-[13px] text-[#ef4444]/80 leading-relaxed">该交易存在高风险，检测到异常交易模式与已知诈骗高度吻合。</p>
-                  </div>
-                )}
-
                 {/* Transaction Summary — no network fee */}
                 <div className="w-full p-4 bg-[#211e27] border border-[#2c2832] rounded-[16px]">
                   <div className="flex items-start gap-3">
@@ -526,6 +518,14 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                     </div>
                   </div>
                 </div>
+
+                {/* Dangerous reason banner */}
+                {aiResult === "dangerous" && (
+                  <div className="w-full p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-[16px]">
+                    <p className="text-[14px] font-semibold text-[#ef4444] mb-1.5">为什么危险？</p>
+                    <p className="text-[13px] text-[#ef4444]/80 leading-relaxed">该交易存在高风险，检测到异常交易模式与已知诈骗高度吻合。</p>
+                  </div>
+                )}
               </div>
 
               {/* Bottom: Powered by label */}
