@@ -311,11 +311,12 @@ function TokenBottomSheet({
 }
 
 function BottomTabBar() {
+  const { onboardingMethod } = useWallet()
   return (
     <nav className="fixed bottom-0 left-0 right-0 bg-[#15121b] border-t border-[#2c2832] px-2 pb-6 pt-2">
       <div className="flex items-center justify-around max-w-md mx-auto">
         {[
-          { icon: Wallet,         label: "钱包", href: `/home?from=${entryType}`, active: true  },
+          { icon: Wallet,         label: "钱包", href: `/home?from=${onboardingMethod ?? 'import'}`, active: true  },
           { icon: BarChart3,      label: "行情", href: "/markets",  active: false },
           { icon: ArrowLeftRight, label: "兑换", href: "/swap",     active: false },
           { icon: Gift,           label: "空投", href: "/airdrop",  active: false },
