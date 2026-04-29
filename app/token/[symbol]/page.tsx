@@ -145,21 +145,23 @@ export default function TokenDetailPage() {
   const [buyStep, setBuyStep] = useState<"input" | "confirm">("input")
   const [buyAmount, setBuyAmount] = useState("")
   const [showSellConfirm, setShowSellConfirm] = useState(false)
+  const [sellStep, setSellStep] = useState<"input" | "confirm">("input")
+  const [sellAmount, setSellAmount] = useState("")
   const [showTradeSuccess, setShowTradeSuccess] = useState(false)
   const [tradeType, setTradeType] = useState<"buy" | "sell">("buy")
   const [copied, setCopied] = useState(false)
   
   // Mock available balance for trading
   const availableUsdt = 2000.00
+  const availableToken = 1.5000
 
   const chartData = generateChartData(token.priceNum, activePeriod)
   const xLabels = ["04:00", "08:00", "12:00", "16:00", "20:00", "23:59"]
 
-  // Mock trade values
-  const buyUsdtAmount = 1200
-  const buyTokenAmount = (buyUsdtAmount / token.usdtRate).toFixed(4)
-  const sellTokenAmount = 0.4582
-  const sellUsdtAmount = (sellTokenAmount * token.usdtRate).toFixed(2)
+  // Mock trade values (buy side - legacy refs for success sheet)
+  const buyUsdtAmount = parseFloat(buyAmount) || 0
+  const sellTokenAmount = parseFloat(sellAmount) || 0
+  const sellUsdtAmount = sellTokenAmount > 0 ? (sellTokenAmount * token.usdtRate).toFixed(2) : "0"
   const txHash = "0x8f3c9a2b4e5d6f7a8b9c0d1e2f3a4b5c6d7e8f9a"
   const txTime = new Date().toLocaleString("zh-CN", { hour12: false }).replace(/\//g, "-")
 
@@ -193,7 +195,19 @@ export default function TokenDetailPage() {
 
   function handleSellClick() {
     setTradeType("sell")
+    setSellStep("input")
+    setSellAmount("")
     setShowSellConfirm(true)
+  }
+  
+  function handleSellAmountPercent(percent: number) {
+    const amount = (availableToken * percent / 100).toFixed(4)
+    setSellAmount(amount)
+  }
+  
+  function handleSellProceed() {
+    if (!sellAmount || parseFloat(sellAmount) <= 0) return
+    setSellStep("confirm")
   }
 
   function handleConfirmTrade() {
@@ -620,90 +634,177 @@ export default function TokenDetailPage() {
       )}
 
       {/* Sell Confirmation Sheet */}
+      {/* Sell Flow Sheet - Two Steps: Input -> Confirm */}
       {showSellConfirm && (
         <div className="fixed inset-0 z-50 flex flex-col justify-end">
           <div className="absolute inset-0 bg-black/60" onClick={() => setShowSellConfirm(false)} />
-          <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[90vh]">
+          <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[85vh]">
+            {/* Drag handle */}
             <div className="absolute top-3 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[#2c2832]" />
-            
-            {/* Header */}
-            <div className="flex items-center justify-between px-5 pt-8 pb-4">
-              <button onClick={() => setShowSellConfirm(false)} className="w-9 h-9 flex items-center justify-center">
-                <ChevronLeft className="w-5 h-5 text-[#958ea0]" />
-              </button>
-              <h2 className="text-[17px] font-semibold text-[#e7e0ed]">卖出{token.symbol}</h2>
-              <button onClick={() => setShowSellConfirm(false)} className="w-9 h-9 flex items-center justify-center">
-                <X className="w-5 h-5 text-[#958ea0]" />
-              </button>
-            </div>
 
-            {/* Content */}
-            <div className="flex-1 overflow-y-auto px-5 pb-6">
-              {/* Expected receive */}
-              <div className="flex flex-col items-center py-8">
-                <p className="text-[14px] text-[#958ea0] mb-2">预计收到</p>
-                <p className="text-[42px] font-bold text-[#a078ff]">{sellUsdtAmount} USDT</p>
-                <div className="mt-3 px-4 py-1.5 rounded-full bg-[#a078ff]/10 border border-[#a078ff]/30">
-                  <span className="text-[13px] text-[#a078ff]">1 {token.symbol} = {token.usdtRate.toLocaleString()} USDT</span>
+            {sellStep === "input" ? (
+              /* ── Step 1: Amount Input ── */
+              <div className="flex flex-col h-full">
+                <div className="flex-1 px-5 pt-10 pb-4">
+                  {/* Title */}
+                  <h2 className="text-[22px] font-bold text-[#e7e0ed] mb-6">出售 {token.symbol}</h2>
+
+                  {/* Amount Input Card */}
+                  <div className="bg-[#1a1720] border border-[#2c2832] rounded-[20px] p-5 mb-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <input
+                        type="text"
+                        inputMode="decimal"
+                        value={sellAmount}
+                        onChange={(e) => {
+                          const val = e.target.value.replace(/[^0-9.]/g, "")
+                          if (val === "" || /^\d*\.?\d*$/.test(val)) setSellAmount(val)
+                        }}
+                        placeholder="0.00"
+                        className="flex-1 text-[42px] font-bold text-[#e7e0ed] bg-transparent outline-none placeholder:text-[#494454]"
+                        style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
+                      />
+                      <button className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#211e27] border border-[#2c2832]">
+                        <span className="text-[15px] font-semibold text-[#e7e0ed]">{token.symbol}</span>
+                        <ArrowDownUp className="w-4 h-4 text-[#958ea0]" />
+                      </button>
+                    </div>
+                    {/* USDT equivalent */}
+                    <p className="text-[15px] text-[#a078ff]">
+                      ≈ {sellTokenAmount > 0 ? sellUsdtAmount : "0.00"} USDT
+                    </p>
+                  </div>
+
+                  {/* Percentage Buttons */}
+                  <div className="flex items-center gap-2 mb-6">
+                    {[25, 50, 75, 100].map((pct) => (
+                      <button
+                        key={pct}
+                        onClick={() => handleSellAmountPercent(pct)}
+                        className={`flex-1 py-3 rounded-[12px] text-[14px] font-medium transition-all ${
+                          sellAmount === (availableToken * pct / 100).toFixed(4)
+                            ? "bg-[#a078ff]/20 text-[#a078ff] border border-[#a078ff]/40"
+                            : "bg-[#211e27] text-[#958ea0] border border-[#2c2832]"
+                        }`}
+                      >
+                        {pct}%
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Info Rows */}
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[14px] text-[#958ea0]">可用余额</span>
+                      <span className="text-[14px] font-semibold text-[#a078ff]">{availableToken.toFixed(4)} {token.symbol}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[14px] text-[#958ea0]">预估手续费</span>
+                        <Info className="w-3.5 h-3.5 text-[#494454]" />
+                      </div>
+                      <span className="text-[14px] text-[#e7e0ed]">0.0005 {token.symbol}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Button */}
+                <div className="px-5 pb-10 pt-4">
+                  <button
+                    onClick={handleSellProceed}
+                    disabled={!sellAmount || parseFloat(sellAmount) <= 0 || parseFloat(sellAmount) > availableToken}
+                    className={`w-full h-14 rounded-[12px] text-[16px] font-semibold transition-all active:scale-[0.98] ${
+                      sellAmount && parseFloat(sellAmount) > 0 && parseFloat(sellAmount) <= availableToken
+                        ? "bg-[#a078ff] text-[#1a1425]"
+                        : "bg-[#2c2832] text-[#958ea0]"
+                    }`}
+                    style={sellAmount && parseFloat(sellAmount) > 0 && parseFloat(sellAmount) <= availableToken ? { boxShadow: "0 0 20px rgba(160,120,255,0.25)" } : {}}
+                  >
+                    卖出
+                  </button>
                 </div>
               </div>
+            ) : (
+              /* ── Step 2: Confirm ── */
+              <div className="flex flex-col h-full">
+                {/* Header */}
+                <div className="flex items-center justify-between px-5 pt-8 pb-4">
+                  <button onClick={() => setSellStep("input")} className="w-9 h-9 flex items-center justify-center">
+                    <ChevronLeft className="w-5 h-5 text-[#958ea0]" />
+                  </button>
+                  <h2 className="text-[17px] font-semibold text-[#e7e0ed]">确认卖出</h2>
+                  <div className="w-9" />
+                </div>
 
-              {/* Details card */}
-              <div className="bg-[#211e27] border border-[#2c2832] rounded-[18px] overflow-hidden">
-                <div className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832]">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-[#a078ff]/10 flex items-center justify-center">
-                      <Send className="w-4 h-4 text-[#a078ff] rotate-180" />
+                {/* Content */}
+                <div className="flex-1 overflow-y-auto px-5 pb-6">
+                  {/* Expected receive */}
+                  <div className="flex flex-col items-center py-6">
+                    <p className="text-[14px] text-[#958ea0] mb-2">预计收到</p>
+                    <p className="text-[38px] font-bold text-[#a078ff]">{sellUsdtAmount} USDT</p>
+                    <div className="mt-3 px-4 py-1.5 rounded-full bg-[#a078ff]/10 border border-[#a078ff]/30">
+                      <span className="text-[13px] text-[#a078ff]">1 {token.symbol} = {token.usdtRate.toLocaleString()} USDT</span>
                     </div>
-                    <span className="text-[14px] text-[#958ea0]">支付金额</span>
                   </div>
-                  <div className="text-right">
-                    <p className="text-[16px] font-semibold text-[#e7e0ed]">{sellTokenAmount} {token.symbol}</p>
-                    <p className="text-[12px] text-[#958ea0]">≈ ¥{(parseFloat(sellUsdtAmount) * 7.2).toLocaleString()}</p>
+
+                  {/* Details card */}
+                  <div className="bg-[#211e27] border border-[#2c2832] rounded-[18px] overflow-hidden">
+                    <div className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832]">
+                      <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-full bg-[#a078ff]/10 flex items-center justify-center">
+                          <Send className="w-4 h-4 text-[#a078ff] rotate-180" />
+                        </div>
+                        <span className="text-[14px] text-[#958ea0]">卖出数量</span>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-[16px] font-semibold text-[#e7e0ed]">{sellTokenAmount} {token.symbol}</p>
+                        <p className="text-[12px] text-[#958ea0]">≈ ¥{(parseFloat(sellUsdtAmount) * 7.2).toLocaleString()}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832]">
+                      <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-full bg-[#958ea0]/10 flex items-center justify-center">
+                          <HelpCircle className="w-4 h-4 text-[#958ea0]" />
+                        </div>
+                        <span className="text-[14px] text-[#958ea0]">网络手续费</span>
+                      </div>
+                      <p className="text-[14px] text-[#e7e0ed]">0.0005 {token.symbol}</p>
+                    </div>
+
+                    <div className="flex items-center justify-between px-4 py-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-full bg-[#a078ff]/10 flex items-center justify-center">
+                          <ShieldCheck className="w-4 h-4 text-[#a078ff]" />
+                        </div>
+                        <span className="text-[14px] text-[#958ea0]">价格保护 (最大滑点)</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <span className="text-[14px] text-[#a078ff]">0.5%</span>
+                        <ChevronRight className="w-4 h-4 text-[#958ea0]" />
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832]">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-[#958ea0]/10 flex items-center justify-center">
-                      <HelpCircle className="w-4 h-4 text-[#958ea0]" />
-                    </div>
-                    <span className="text-[14px] text-[#958ea0]">网络手续费</span>
-                  </div>
-                  <p className="text-[14px] text-[#e7e0ed]">0.0005 USDT</p>
-                </div>
-
-                <div className="flex items-center justify-between px-4 py-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-[#a078ff]/10 flex items-center justify-center">
-                      <ShieldCheck className="w-4 h-4 text-[#a078ff]" />
-                    </div>
-                    <span className="text-[14px] text-[#958ea0]">价格保护 (最大滑点)</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <span className="text-[14px] text-[#a078ff]">0.5%</span>
-                    <ChevronRight className="w-4 h-4 text-[#958ea0]" />
-                  </div>
+                {/* Bottom buttons */}
+                <div className="px-5 pb-10 pt-4 flex flex-col gap-3">
+                  <button
+                    onClick={handleConfirmTrade}
+                    className="w-full h-14 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-[16px] font-semibold active:scale-[0.98] transition-transform"
+                    style={{ boxShadow: "0 0 20px rgba(160,120,255,0.25)" }}
+                  >
+                    确认交易
+                  </button>
+                  <button
+                    onClick={() => setShowSellConfirm(false)}
+                    className="w-full h-14 rounded-[12px] bg-[#211e27] border border-[#2c2832] text-[#e7e0ed] text-[16px] font-semibold active:scale-[0.98] transition-transform"
+                  >
+                    取消
+                  </button>
                 </div>
               </div>
-            </div>
-
-            {/* Bottom buttons */}
-            <div className="px-5 pb-10 pt-4 flex flex-col gap-3">
-              <button
-                onClick={handleConfirmTrade}
-                className="w-full h-14 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-[16px] font-semibold active:scale-[0.98] transition-transform"
-                style={{ boxShadow: "0 0 20px rgba(160,120,255,0.25)" }}
-              >
-                确认交易
-              </button>
-              <button
-                onClick={() => setShowSellConfirm(false)}
-                className="w-full h-14 rounded-[12px] bg-[#211e27] border border-[#2c2832] text-[#e7e0ed] text-[16px] font-semibold active:scale-[0.98] transition-transform"
-              >
-                取消
-              </button>
-            </div>
+            )}
           </div>
         </div>
       )}
