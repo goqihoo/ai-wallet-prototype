@@ -125,10 +125,11 @@ function AddContactSheet({
   onClose: () => void
   onSave: (name: string, address: string) => void
 }) {
+  const [step, setStep] = useState<1 | 2>(1)
   const [address, setAddress] = useState("")
   const [name, setName] = useState("")
-  const addressEntered = address.trim().length > 10
-  const canSave = addressEntered && name.trim().length > 0
+  const addressValid = address.trim().length > 10
+  const canSave = addressValid && name.trim().length > 0
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end">
@@ -152,7 +153,7 @@ function AddContactSheet({
 
         {/* Body */}
         <div className="px-5 py-5 flex flex-col gap-5">
-          {!addressEntered ? (
+          {step === 1 ? (
             <>
               {/* Step 1: enter address first */}
               <div>
@@ -218,18 +219,21 @@ function AddContactSheet({
         {/* Footer */}
         <div className="px-5 pb-10 pt-2">
           <button
-            disabled={addressEntered ? !canSave : false}
+            disabled={step === 1 ? !addressValid : !canSave}
             onClick={() => {
-              if (!addressEntered) return // let user type address first
-              if (canSave) onSave(name.trim(), address.trim())
+              if (step === 1 && addressValid) {
+                setStep(2)
+              } else if (step === 2 && canSave) {
+                onSave(name.trim(), address.trim())
+              }
             }}
             className={`w-full h-14 rounded-[14px] text-[16px] font-semibold transition-all active:scale-[0.98] ${
-              (addressEntered ? canSave : address.trim().length > 0)
+              (step === 1 ? addressValid : canSave)
                 ? "bg-[#a078ff] text-[#1a1425]"
                 : "bg-[#a078ff]/30 text-[#a078ff]/50"
             }`}
           >
-            {addressEntered ? "保存联系人" : "添加联系人"}
+            {step === 1 ? "添加联系人" : "保存联系人"}
           </button>
         </div>
       </div>
