@@ -10,8 +10,12 @@ import { Language, languageNames } from "@/lib/translations"
 
 const LANGUAGES = Object.keys(languageNames) as Language[]
 
-// ─── Flowing Waves Canvas ─────────────────────────────────────────────────────
-// 参考图风格：深蓝紫背景 + 水平流动丝绸光带 + 星点粒子 + 中心发光球体
+// ─── Guardian Flow Canvas ─────────────────────────────────────────────────────
+// 按照 Guardian Flow Lottie 方案实现：
+// - 深蓝紫渐变背景 + 星尘粒子
+// - 3 条柔和光流围绕核心缓慢移动
+// - 半透明守护罩，接近粒子时变亮
+// - 3-5 个风险粒子从外部靠近，被柔和引导开或淡出
 
 function HeroCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -28,7 +32,7 @@ function HeroCanvas() {
     let cx = 0
     let cy = 0
 
-    // ── 星点粒子
+    // ── 星尘粒子（极轻微的背景）
     interface Star {
       x: number
       y: number
@@ -38,223 +42,272 @@ function HeroCanvas() {
       twinklePhase: number
     }
     const stars: Star[] = []
-    const STAR_COUNT = 45
+    const STAR_COUNT = 25
 
-    // ── 流动光带（水平波浪形，多层叠加）
-    interface Wave {
-      baseY: number        // 基础 Y 位置（相对于中心）
-      amplitude: number    // 振幅
-      frequency: number    // 频率
-      speed: number        // 流动速度
-      phase: number        // 相位
-      thickness: number    // 厚度
-      opacity: number      // 透明度
-      hue: number          // 色相
-      saturation: number   // 饱和度
+    // ── 光流（3 条主光流 + 次级光流）
+    interface FlowStream {
+      angle: number        // 初始方向
+      speed: number        // 旋转速度
+      pathOffsetX: number  // 贝塞尔控制点 X
+      pathOffsetY: number  // 贝塞尔控制点 Y
+      colorStop: string    // 颜色（Cyan/Blue/Purple）
+      opacity: number
+      period: number       // 呼吸周期
+      phase: number
     }
-    const waves: Wave[] = []
-    const WAVE_COUNT = 8
+    const flows: FlowStream[] = []
+    const FLOW_COUNT = 3
+
+    // ── 风险粒子（从外部靠近核心）
+    interface RiskParticle {
+      x: number
+      y: number
+      targetAngle: number
+      distance: number         // 距中心的距离
+      speed: number
+      opacity: number
+      absorptionProgress: number // 0→1，被吸收的进度
+      isDead: boolean
+    }
+    const particles: RiskParticle[] = []
+    const PARTICLE_MAX = 4
 
     function initStars() {
       stars.length = 0
       for (let i = 0; i < STAR_COUNT; i++) {
         stars.push({
           x: Math.random() * w,
-          y: Math.random() * h * 0.8, // 主要分布在上方
-          size: 0.5 + Math.random() * 1.5,
-          opacity: 0.3 + Math.random() * 0.5,
-          twinkleSpeed: 0.5 + Math.random() * 1.5,
+          y: Math.random() * h * 0.7,
+          size: 0.3 + Math.random() * 0.8,
+          opacity: 0.15 + Math.random() * 0.25,
+          twinkleSpeed: 0.3 + Math.random() * 0.6,
           twinklePhase: Math.random() * Math.PI * 2,
         })
       }
     }
 
-    function initWaves() {
-      waves.length = 0
-      // 波浪集中在空白区域，上下范围约 ±60px
-      const waveSpread = 80
-      for (let i = 0; i < WAVE_COUNT; i++) {
-        const layer = i / WAVE_COUNT
-        waves.push({
-          baseY: (layer - 0.5) * waveSpread, // 围绕中心紧凑分布
-          amplitude: 12 + Math.random() * 18,
-          frequency: 0.004 + Math.random() * 0.003,
-          speed: (0.15 + Math.random() * 0.25) * (i % 2 === 0 ? 1 : -1),
-          phase: Math.random() * Math.PI * 2,
-          thickness: 25 + Math.random() * 40,
-          opacity: 0.08 + Math.random() * 0.12, // 提高可见度
-          hue: 240 + Math.random() * 40,
-          saturation: 65 + Math.random() * 20,
+    function initFlows() {
+      flows.length = 0
+      const colors = [
+        { stop: "#6DEBFF", hsl: "hsla(187, 100%, 75%, {op})" },  // Cyan
+        { stop: "#6C8CFF", hsl: "hsla(226, 100%, 75%, {op})" },  // Blue
+        { stop: "#A66CFF", hsl: "hsla(268, 100%, 75%, {op})" },  // Purple
+      ]
+      for (let i = 0; i < FLOW_COUNT; i++) {
+        const c = colors[i]
+        flows.push({
+          angle: (i / FLOW_COUNT) * Math.PI * 2,
+          speed: -0.08 - i * 0.02, // 缓慢逆时针旋转
+          pathOffsetX: Math.cos((i / FLOW_COUNT) * Math.PI * 2) * 25,
+          pathOffsetY: Math.sin((i / FLOW_COUNT) * Math.PI * 2) * 25,
+          colorStop: c.stop,
+          opacity: 0.25 + Math.random() * 0.1,
+          period: 8 + i * 0.5, // 呼吸周期 8-10s
+          phase: i * (Math.PI * 2 / FLOW_COUNT),
         })
       }
+    }
+
+    function spawnRiskParticle() {
+      if (particles.length >= PARTICLE_MAX) return
+      const angle = Math.random() * Math.PI * 2
+      const dist = Math.min(w, h) * (0.35 + Math.random() * 0.15)
+      particles.push({
+        x: cx + Math.cos(angle) * dist,
+        y: cy + Math.sin(angle) * dist,
+        targetAngle: angle,
+        distance: dist,
+        speed: 0.4 + Math.random() * 0.5,
+        opacity: 0.6 + Math.random() * 0.3,
+        absorptionProgress: 0,
+        isDead: false,
+      })
     }
 
     function resize() {
       w = canvas.offsetWidth
       h = canvas.offsetHeight
       cx = w / 2
-      // 动画中心位于空白区域中央（header ~80px，底部内容区 ~55%屏幕高度）
-      // 空白区域大约在 80px 到 45% 屏幕高度之间
-      cy = 80 + (h * 0.45 - 80) * 0.5 // 空白区域的垂直中心
+      cy = 80 + (h * 0.45 - 80) * 0.5
       canvas.width = w * devicePixelRatio
       canvas.height = h * devicePixelRatio
       ctx.scale(devicePixelRatio, devicePixelRatio)
       initStars()
-      initWaves()
+      initFlows()
     }
+
+    let lastParticleSpawn = 0
 
     function tick(ts: number) {
       const time = ts * 0.001
       ctx.clearRect(0, 0, w, h)
 
-      // ── 背景渐变（深蓝紫，上深下浅）
+      // ── 背景渐变（Guardian Flow 配色：#070B1F → #101A3D → #21134A）
       const bgGrad = ctx.createLinearGradient(0, 0, 0, h)
-      bgGrad.addColorStop(0, "#0d0a1a")    // 深蓝黑
-      bgGrad.addColorStop(0.4, "#1a1432")  // 深紫蓝
-      bgGrad.addColorStop(0.7, "#2a1f4a")  // 紫色
-      bgGrad.addColorStop(1, "#15121b")    // 回到页面背景色
+      bgGrad.addColorStop(0, "#070B1F")    // 深蓝黑顶部
+      bgGrad.addColorStop(0.35, "#101A3D") // 深蓝中部
+      bgGrad.addColorStop(0.65, "#1a1432") // 紫蓝
+      bgGrad.addColorStop(1, "#15121b")    // 底部页面背景
       ctx.fillStyle = bgGrad
       ctx.fillRect(0, 0, w, h)
 
-      // ── 中心光晕（大范围柔和光）
-      const glowGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(w, h) * 0.6)
-      glowGrad.addColorStop(0, "rgba(120, 80, 200, 0.15)")
-      glowGrad.addColorStop(0.3, "rgba(100, 60, 180, 0.08)")
-      glowGrad.addColorStop(0.6, "rgba(80, 50, 160, 0.03)")
-      glowGrad.addColorStop(1, "rgba(60, 40, 140, 0)")
-      ctx.fillStyle = glowGrad
+      // ── 中心柔和光晕
+      const ambGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(w, h) * 0.5)
+      ambGrad.addColorStop(0, "rgba(110, 80, 200, 0.08)")
+      ambGrad.addColorStop(0.4, "rgba(80, 60, 150, 0.04)")
+      ambGrad.addColorStop(1, "rgba(60, 40, 120, 0)")
+      ctx.fillStyle = ambGrad
       ctx.fillRect(0, 0, w, h)
 
-      // ── 绘制星点
+      // ── 绘制星尘（极轻微）
       for (const star of stars) {
-        const twinkle = Math.sin(time * star.twinkleSpeed + star.twinklePhase) * 0.3 + 0.7
+        const twinkle = Math.sin(time * star.twinkleSpeed + star.twinklePhase) * 0.25 + 0.75
         const alpha = star.opacity * twinkle
-        
         ctx.beginPath()
         ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(200, 180, 255, ${alpha})`
+        ctx.fillStyle = `rgba(180, 160, 220, ${alpha})`
         ctx.fill()
       }
 
-      // ── 绘制流动光带（从左到右的波浪）
-      for (const wave of waves) {
-        wave.phase += wave.speed * 0.016 // 基于时间流动
-        
-        ctx.beginPath()
-        
-        // 绘制波浪路径
-        for (let x = -50; x <= w + 50; x += 3) {
-          const waveY = cy + wave.baseY + 
-            Math.sin(x * wave.frequency + wave.phase) * wave.amplitude +
-            Math.sin(x * wave.frequency * 0.5 + wave.phase * 0.7) * wave.amplitude * 0.5
-          
-          if (x === -50) {
-            ctx.moveTo(x, waveY)
-          } else {
-            ctx.lineTo(x, waveY)
-          }
-        }
-        
-        // 创建渐变描边
-        const gradient = ctx.createLinearGradient(0, cy + wave.baseY - wave.thickness, 0, cy + wave.baseY + wave.thickness)
-        gradient.addColorStop(0, `hsla(${wave.hue}, ${wave.saturation}%, 75%, 0)`)
-        gradient.addColorStop(0.3, `hsla(${wave.hue}, ${wave.saturation}%, 75%, ${wave.opacity})`)
-        gradient.addColorStop(0.5, `hsla(${wave.hue}, ${wave.saturation}%, 85%, ${wave.opacity * 1.5})`)
-        gradient.addColorStop(0.7, `hsla(${wave.hue}, ${wave.saturation}%, 75%, ${wave.opacity})`)
-        gradient.addColorStop(1, `hsla(${wave.hue}, ${wave.saturation}%, 75%, 0)`)
-        
-        ctx.strokeStyle = gradient
-        ctx.lineWidth = wave.thickness
-        ctx.lineCap = "round"
-        ctx.stroke()
+      // ── 守护罩基础层（静态底层）
+      const shieldBaseR = 72
+      const shieldGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, shieldBaseR)
+      shieldGrad.addColorStop(0, "rgba(160, 120, 220, 0.08)")
+      shieldGrad.addColorStop(0.6, "rgba(140, 100, 200, 0.04)")
+      shieldGrad.addColorStop(1, "rgba(120, 90, 180, 0)")
+      ctx.fillStyle = shieldGrad
+      ctx.beginPath()
+      ctx.arc(cx, cy, shieldBaseR, 0, Math.PI * 2)
+      ctx.fill()
 
-        // 添加光晕效果
-        ctx.strokeStyle = `hsla(${wave.hue}, ${wave.saturation}%, 90%, ${wave.opacity * 0.3})`
-        ctx.lineWidth = wave.thickness * 1.8
-        ctx.stroke()
+      // ── 光流层（3 条环绕流线）
+      const flowRadius = 75 // 光流距中心的基础半径
+      for (const flow of flows) {
+        flow.angle += flow.speed * 0.016
+        
+        // 光流的呼吸效果
+        const breatheFactor = Math.sin(time / flow.period * Math.PI * 2) * 0.2 + 1
+        const flowOpacity = flow.opacity * breatheFactor
+
+        // 绘制流线（贝塞尔曲线）
+        const SEGMENTS = 60
+        const radius0 = flowRadius * breatheFactor
+        
+        for (let seg = 0; seg < SEGMENTS; seg++) {
+          const t0 = seg / SEGMENTS
+          const t1 = (seg + 1) / SEGMENTS
+          
+          // 控制弧线走向和形状
+          const a0 = flow.angle + t0 * Math.PI * 1.2
+          const a1 = flow.angle + t1 * Math.PI * 1.2
+          
+          const x0 = cx + Math.cos(a0) * (radius0 + Math.sin(t0 * Math.PI) * 15)
+          const y0 = cy + Math.sin(a0) * (radius0 + Math.sin(t0 * Math.PI) * 15)
+          const x1 = cx + Math.cos(a1) * (radius0 + Math.sin(t1 * Math.PI) * 15)
+          const y1 = cy + Math.sin(a1) * (radius0 + Math.sin(t1 * Math.PI) * 15)
+
+          // 流线段渐变（头尾淡出）
+          const segAlpha = flowOpacity * Math.sin(t0 * Math.PI)
+          ctx.beginPath()
+          ctx.moveTo(x0, y0)
+          ctx.lineTo(x1, y1)
+          ctx.strokeStyle = flow.colorStop.replace(/#[0-9a-f]{6}/i, 
+            (m) => `rgba(${parseInt(m.slice(1,3),16)}, ${parseInt(m.slice(3,5),16)}, ${parseInt(m.slice(5,7),16)}, ${segAlpha})`
+          )
+          ctx.lineWidth = 8 + Math.sin(t0 * Math.PI) * 4
+          ctx.lineCap = "round"
+          ctx.stroke()
+
+          // 外层辉光
+          ctx.strokeStyle = flow.colorStop.replace(/#[0-9a-f]{6}/i, 
+            (m) => `rgba(${parseInt(m.slice(1,3),16)}, ${parseInt(m.slice(3,5),16)}, ${parseInt(m.slice(5,7),16)}, ${segAlpha * 0.4})`
+          )
+          ctx.lineWidth = 16 + Math.sin(t0 * Math.PI) * 6
+          ctx.stroke()
+        }
       }
 
-      // ── 中心光晕（为 CSS 球体提供背景辉光）
-      const breathe = Math.sin(time * 0.8) * 0.1 + 1
-      const glowR = Math.min(w, h) * 0.15
+      // ── 风险粒子生成和更新
+      if (ts - lastParticleSpawn > 3000 + Math.random() * 2000) {
+        spawnRiskParticle()
+        lastParticleSpawn = ts
+      }
 
+      const shieldRadius = 65
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i]
+        if (p.isDead) {
+          particles.splice(i, 1)
+          continue
+        }
+
+        // 粒子向中心靠近
+        p.distance -= p.speed
+        p.x = cx + Math.cos(p.targetAngle) * p.distance
+        p.y = cy + Math.sin(p.targetAngle) * p.distance
+        p.absorptionProgress += 0.004
+
+        // 接近守护罩时的吸收效果
+        if (p.distance < shieldRadius) {
+          p.absorptionProgress = Math.min(1, p.absorptionProgress + 0.008)
+        }
+
+        // 粒子淡出和消失
+        if (p.absorptionProgress > 0.8 || p.distance < 20) {
+          p.isDead = true
+          continue
+        }
+
+        const alpha = p.opacity * (1 - p.absorptionProgress * 0.6)
+
+        // 粒子辉光
+        const pg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 8)
+        pg.addColorStop(0, `rgba(200, 150, 255, ${alpha * 0.5})`)
+        pg.addColorStop(1, "rgba(180, 120, 240, 0)")
+        ctx.fillStyle = pg
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, 8, 0, Math.PI * 2)
+        ctx.fill()
+
+        // 粒子核心
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(220, 190, 255, ${alpha})`
+        ctx.fill()
+      }
+
+      // ── 中心球体背景光晕（呼吸效果 8-12s 周期）
+      const coreBreathe = Math.sin(time * (Math.PI * 2 / 10)) * 0.12 + 1
+      const coreGlowR = 70
       for (let i = 3; i >= 0; i--) {
-        const r = glowR * (1 + i * 0.4) * breathe
-        const alpha = (0.06 - i * 0.012) * breathe
-        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r)
-        grad.addColorStop(0, `rgba(180, 150, 255, ${alpha * 1.5})`)
-        grad.addColorStop(0.5, `rgba(140, 110, 240, ${alpha})`)
-        grad.addColorStop(1, "rgba(120, 90, 220, 0)")
-        ctx.fillStyle = grad
+        const r = coreGlowR * (1 + i * 0.35) * coreBreathe
+        const alpha = (0.07 - i * 0.015) * coreBreathe
+        const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r)
+        coreGrad.addColorStop(0, `rgba(180, 150, 255, ${alpha})`)
+        coreGrad.addColorStop(0.5, `rgba(140, 110, 240, ${alpha * 0.6})`)
+        coreGrad.addColorStop(1, "rgba(120, 90, 220, 0)")
+        ctx.fillStyle = coreGrad
         ctx.beginPath()
         ctx.arc(cx, cy, r, 0, Math.PI * 2)
         ctx.fill()
       }
 
-      // ── 球体周围环绕弧光（多条旋转弧线，模拟流动保护层）
-      const orbR = 52 // 与 CSS 球体半径对应
-      const arcConfigs = [
-        { radius: orbR + 14, arcLen: 1.1, speed: 0.55, hue: 260, opacity: 0.55, width: 2.5 },
-        { radius: orbR + 22, arcLen: 0.8, speed: -0.35, hue: 240, opacity: 0.4, width: 1.8 },
-        { radius: orbR + 32, arcLen: 1.4, speed: 0.22, hue: 280, opacity: 0.3, width: 1.5 },
-        { radius: orbR + 44, arcLen: 0.6, speed: -0.18, hue: 250, opacity: 0.22, width: 1.2 },
-      ]
-      for (const cfg of arcConfigs) {
-        const startAngle = time * cfg.speed
-        const endAngle = startAngle + cfg.arcLen
-
-        // 弧线头尾渐隐：用多段短弧叠加实现
-        const SEGS = 24
-        for (let s = 0; s < SEGS; s++) {
-          const t0 = s / SEGS
-          const t1 = (s + 1) / SEGS
-          const a0 = startAngle + t0 * cfg.arcLen
-          const a1 = startAngle + t1 * cfg.arcLen
-          // 头尾淡出
-          const fade = Math.sin(t0 * Math.PI)
-          const segAlpha = cfg.opacity * fade
-          ctx.beginPath()
-          ctx.arc(cx, cy, cfg.radius, a0, a1)
-          ctx.strokeStyle = `hsla(${cfg.hue}, 80%, 80%, ${segAlpha})`
-          ctx.lineWidth = cfg.width
-          ctx.lineCap = "round"
-          ctx.stroke()
+      // ── 守护罩响应层（粒子靠近时变亮）
+      let maxParticleProx = 0
+      for (const p of particles) {
+        if (!p.isDead) {
+          const prox = Math.max(0, 1 - (p.distance - shieldRadius) / 80)
+          maxParticleProx = Math.max(maxParticleProx, prox)
         }
-
-        // 弧线起始端的亮点
-        const dotX = cx + Math.cos(endAngle) * cfg.radius
-        const dotY = cy + Math.sin(endAngle) * cfg.radius
-        const dotG = ctx.createRadialGradient(dotX, dotY, 0, dotX, dotY, cfg.width * 3)
-        dotG.addColorStop(0, `hsla(${cfg.hue}, 80%, 95%, ${cfg.opacity * 0.9})`)
-        dotG.addColorStop(1, `hsla(${cfg.hue}, 80%, 80%, 0)`)
-        ctx.fillStyle = dotG
-        ctx.beginPath()
-        ctx.arc(dotX, dotY, cfg.width * 3, 0, Math.PI * 2)
-        ctx.fill()
       }
-
-      // ── 球体周围漂浮小粒子（缓慢环绕）
-      const ORBITERS = 6
-      for (let i = 0; i < ORBITERS; i++) {
-        const baseAngle = (i / ORBITERS) * Math.PI * 2
-        const orbitR = orbR + 18 + Math.sin(time * 0.4 + i * 1.3) * 12
-        const angle = baseAngle + time * (0.2 + i * 0.04)
-        const px = cx + Math.cos(angle) * orbitR
-        const py = cy + Math.sin(angle) * orbitR
-        const pAlpha = (Math.sin(time * 0.6 + i * 2.1) * 0.3 + 0.5)
-        const pg = ctx.createRadialGradient(px, py, 0, px, py, 5)
-        pg.addColorStop(0, `rgba(210, 185, 255, ${pAlpha})`)
-        pg.addColorStop(1, "rgba(180, 150, 255, 0)")
-        ctx.fillStyle = pg
-        ctx.beginPath()
-        ctx.arc(px, py, 5, 0, Math.PI * 2)
-        ctx.fill()
-        // 核心亮点
-        ctx.beginPath()
-        ctx.arc(px, py, 1.5, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(240, 225, 255, ${pAlpha})`
-        ctx.fill()
-      }
+      const shieldActive = 0.08 + maxParticleProx * 0.25
+      const shieldActiveGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, shieldRadius + 20)
+      shieldActiveGrad.addColorStop(0, `rgba(170, 130, 240, ${shieldActive * 0.4})`)
+      shieldActiveGrad.addColorStop(1, "rgba(150, 110, 220, 0)")
+      ctx.fillStyle = shieldActiveGrad
+      ctx.beginPath()
+      ctx.arc(cx, cy, shieldRadius + 20, 0, Math.PI * 2)
+      ctx.fill()
 
       animFrame = requestAnimationFrame(tick)
     }
