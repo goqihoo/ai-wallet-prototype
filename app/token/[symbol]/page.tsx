@@ -301,13 +301,13 @@ export default function TokenDetailPage() {
           </div>
         </div>
 
-        {/* Action Buttons - Updated style matching the image */}
+        {/* Action Buttons */}
         <div className="mx-5 mb-5 grid grid-cols-4 gap-3">
           {actionButtons.map((action) => (
             <button
               key={action.label}
               onClick={action.onClick}
-              className="flex flex-col items-center gap-3 py-4 rounded-[20px] bg-[#211e27] border border-[#2c2832] active:scale-95 transition-transform"
+              className="flex flex-col items-center gap-3 py-4 rounded-[20px] active:scale-95 transition-transform"
             >
               <div className="w-14 h-14 rounded-[16px] bg-[#2c2832] flex items-center justify-center">
                 <action.icon className="w-6 h-6 text-[#a078ff]" strokeWidth={1.5} />
