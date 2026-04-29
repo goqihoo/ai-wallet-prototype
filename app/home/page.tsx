@@ -223,11 +223,11 @@ function TokenBottomSheet({
               { icon: DollarSign, label: "现金购买" },
               { icon: ScrollText, label: "交易记录" },
             ].map((a) => (
-              <button key={a.label} className="flex flex-col items-center gap-2 py-3 rounded-[16px] bg-[#211e27] border border-[#2c2832]">
-                <div className="w-10 h-10 rounded-[12px] bg-[#2c2832] flex items-center justify-center">
-                  <a.icon className="w-5 h-5 text-[#a078ff]" />
+              <button key={a.label} className="flex flex-col items-center gap-2 py-3">
+                <div className="w-12 h-12 rounded-[16px] bg-[#a078ff]/10 flex items-center justify-center hover:bg-[#a078ff]/20 transition-colors">
+                  <a.icon className="w-6 h-6 text-[#a078ff]" />
                 </div>
-                <span className="text-[11px] text-[#cbc3d7] text-center leading-tight">{a.label}</span>
+                <span className="text-[12px] text-[#e7e0ed] text-center leading-tight font-medium">{a.label}</span>
               </button>
             ))}
           </div>
