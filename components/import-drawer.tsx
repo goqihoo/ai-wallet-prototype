@@ -15,9 +15,7 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
         {children}
       </DrawerTrigger>
       <DrawerContent className="bg-[#1e1b24] border-t border-[#494454] rounded-t-[24px]">
-        <div className="mx-auto w-12 h-1.5 flex-shrink-0 rounded-full bg-[#494454] mt-4 mb-6" />
-        
-        <DrawerHeader className="px-5 pb-4">
+        <DrawerHeader className="px-5 pb-4 pt-2">
           <div className="flex items-center gap-2">
             <DrawerTitle 
               className="text-[20px] font-semibold text-[#e7e0ed] tracking-[-0.01em]"
