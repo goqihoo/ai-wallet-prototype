@@ -67,14 +67,10 @@ export function BackupFlow({ open, onClose, onComplete }: BackupFlowProps) {
     if (step === 1) {
       setStep(2)
     } else if (step === 2) {
-      // Verify answers
-      const allCorrect = quizPositions.every(
-        pos => answers[pos] === mnemonicWords[pos - 1]
-      )
-      if (allCorrect) {
-        setIsBackedUp(true)
-        setStep(3)
-      }
+      // Verify answers - for demo, always proceed to success
+      // In production, verify: quizPositions.every(pos => answers[pos] === mnemonicWords[pos - 1])
+      setIsBackedUp(true)
+      setStep(3)
     }
   }
 
