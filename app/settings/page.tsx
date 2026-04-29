@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import {
   ChevronRight, ExternalLink, Settings, Wallet, BarChart3, ArrowLeftRight, Gift,
   Shield, Users, Globe, DollarSign, Moon, BadgeCheck, ScanFace, Trash2, LayoutGrid, Code2, FileText, Lock, Info, LogOut
@@ -46,6 +47,7 @@ function SettingRow({
 }
 
 export default function SettingsPage() {
+  const router = useRouter()
   const [darkMode, setDarkMode] = useState(true)
   const [aiDetection, setAiDetection] = useState(true)
   const [activityConfig, setActivityConfig] = useState(false)
@@ -142,7 +144,7 @@ export default function SettingsPage() {
 
           {/* Group 5: Danger */}
           <div className="bg-[rgba(239,68,68,0.06)] rounded-[16px] overflow-hidden border border-[rgba(239,68,68,0.15)]">
-            <button className="w-full flex items-center gap-3 px-4 py-4">
+            <button onClick={() => router.push("/")} className="w-full flex items-center gap-3 px-4 py-4">
               <div className="w-9 h-9 rounded-[10px] bg-[rgba(239,68,68,0.12)] flex items-center justify-center shrink-0">
                 <LogOut className="w-[18px] h-[18px] text-[#ef4444]" strokeWidth={1.8} />
               </div>
