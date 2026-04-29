@@ -24,21 +24,25 @@ function HeroCanvas() {
     let animFrame: number
     let w = 0
     let h = 0
+    let startTime = Date.now()
 
-    // Node type for network mesh
-    interface Node {
-      x: number
-      y: number
-      vx: number
-      vy: number
+    // Orbit configuration
+    interface Orbit {
       radius: number
-      pulse: number
-      pulseSpeed: number
-      type: "normal" | "ai" | "shield"
+      speed: number
+      particles: { angle: number; size: number; opacity: number }[]
     }
 
-    const nodes: Node[] = []
-    const NODE_COUNT = 28
+    const orbits: Orbit[] = []
+    const ORBIT_COUNT = 4
+
+    // Pulse waves expanding from center
+    interface PulseWave {
+      radius: number
+      opacity: number
+      speed: number
+    }
+    const pulseWaves: PulseWave[] = []
 
     function resize() {
       w = canvas.offsetWidth
@@ -46,159 +50,153 @@ function HeroCanvas() {
       canvas.width = w * devicePixelRatio
       canvas.height = h * devicePixelRatio
       ctx.scale(devicePixelRatio, devicePixelRatio)
+      initOrbits()
     }
 
-    function initNodes() {
-      nodes.length = 0
-      for (let i = 0; i < NODE_COUNT; i++) {
-        const type =
-          i === 0 ? "ai" : i < 4 ? "shield" : "normal"
-        nodes.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-          radius: type === "ai" ? 7 : type === "shield" ? 5 : 2.5,
-          pulse: Math.random() * Math.PI * 2,
-          pulseSpeed: 0.02 + Math.random() * 0.02,
-          type,
+    function initOrbits() {
+      orbits.length = 0
+      const baseRadius = Math.min(w, h) * 0.12
+      for (let i = 0; i < ORBIT_COUNT; i++) {
+        const particleCount = 3 + i * 2
+        const particles = []
+        for (let j = 0; j < particleCount; j++) {
+          particles.push({
+            angle: (Math.PI * 2 * j) / particleCount + Math.random() * 0.3,
+            size: 1.5 + Math.random() * 1.5,
+            opacity: 0.4 + Math.random() * 0.4,
+          })
+        }
+        orbits.push({
+          radius: baseRadius * (1.2 + i * 0.7),
+          speed: (0.0003 + i * 0.00015) * (i % 2 === 0 ? 1 : -1),
+          particles,
         })
       }
     }
 
-    function drawHexagon(cx: number, cy: number, r: number) {
-      ctx.beginPath()
-      for (let i = 0; i < 6; i++) {
-        const angle = (Math.PI / 3) * i - Math.PI / 6
-        const x = cx + r * Math.cos(angle)
-        const y = cy + r * Math.sin(angle)
-        if (i === 0) ctx.moveTo(x, y)
-        else ctx.lineTo(x, y)
+    function spawnPulse() {
+      if (pulseWaves.length < 3) {
+        pulseWaves.push({
+          radius: 0,
+          opacity: 0.35,
+          speed: 0.4 + Math.random() * 0.2,
+        })
       }
-      ctx.closePath()
     }
 
     function tick() {
+      const elapsed = Date.now() - startTime
       ctx.clearRect(0, 0, w, h)
 
-      // Faint radial gradient glow in the upper-center
-      const grd = ctx.createRadialGradient(w / 2, h * 0.42, 0, w / 2, h * 0.42, w * 0.55)
-      grd.addColorStop(0, "rgba(130, 80, 255, 0.12)")
-      grd.addColorStop(1, "rgba(21, 18, 27, 0)")
-      ctx.fillStyle = grd
+      const cx = w / 2
+      const cy = h * 0.5
+
+      // Background ambient glow
+      const ambientGlow = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(w, h) * 0.6)
+      ambientGlow.addColorStop(0, "rgba(120, 80, 220, 0.08)")
+      ambientGlow.addColorStop(0.5, "rgba(80, 60, 160, 0.04)")
+      ambientGlow.addColorStop(1, "rgba(21, 18, 27, 0)")
+      ctx.fillStyle = ambientGlow
       ctx.fillRect(0, 0, w, h)
 
-      // Move nodes
-      for (const n of nodes) {
-        n.x += n.vx
-        n.y += n.vy
-        n.pulse += n.pulseSpeed
-        if (n.x < 0 || n.x > w) n.vx *= -1
-        if (n.y < 0 || n.y > h) n.vy *= -1
-      }
+      // Draw expanding pulse waves
+      for (let i = pulseWaves.length - 1; i >= 0; i--) {
+        const wave = pulseWaves[i]
+        wave.radius += wave.speed
+        wave.opacity -= 0.002
 
-      // Draw edges
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const a = nodes[i]
-          const b = nodes[j]
-          const dx = a.x - b.x
-          const dy = a.y - b.y
-          const dist = Math.sqrt(dx * dx + dy * dy)
-          const maxDist = 130
-          if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.22
-            // Special edge colour for AI node connections
-            const isSpecial = a.type !== "normal" || b.type !== "normal"
-            ctx.strokeStyle = isSpecial
-              ? `rgba(160, 120, 255, ${alpha * 1.8})`
-              : `rgba(120, 100, 180, ${alpha})`
-            ctx.lineWidth = isSpecial ? 0.8 : 0.5
-            ctx.beginPath()
-            ctx.moveTo(a.x, a.y)
-            ctx.lineTo(b.x, b.y)
-            ctx.stroke()
-
-            // Tiny data-packet traveling along special edges
-            if (isSpecial && dist < 90) {
-              const t = ((Date.now() / 1200) % 1)
-              const px = a.x + (b.x - a.x) * t
-              const py = a.y + (b.y - a.y) * t
-              ctx.beginPath()
-              ctx.arc(px, py, 1.2, 0, Math.PI * 2)
-              ctx.fillStyle = `rgba(200, 170, 255, ${alpha * 3})`
-              ctx.fill()
-            }
-          }
+        if (wave.opacity <= 0) {
+          pulseWaves.splice(i, 1)
+          continue
         }
+
+        ctx.beginPath()
+        ctx.arc(cx, cy, wave.radius, 0, Math.PI * 2)
+        ctx.strokeStyle = `rgba(140, 100, 255, ${wave.opacity})`
+        ctx.lineWidth = 1
+        ctx.stroke()
       }
 
-      // Draw nodes
-      for (const n of nodes) {
-        const pulseFactor = 1 + Math.sin(n.pulse) * 0.25
+      // Spawn new pulse periodically
+      if (elapsed % 2500 < 16) {
+        spawnPulse()
+      }
 
-        if (n.type === "ai") {
-          // Central AI node – hexagonal ring
-          const r = n.radius * pulseFactor
-          const glowR = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 5)
-          glowR.addColorStop(0, "rgba(160, 120, 255, 0.35)")
-          glowR.addColorStop(1, "rgba(160, 120, 255, 0)")
-          ctx.fillStyle = glowR
+      // Draw orbit rings and particles
+      for (const orbit of orbits) {
+        // Draw subtle orbit ring
+        ctx.beginPath()
+        ctx.arc(cx, cy, orbit.radius, 0, Math.PI * 2)
+        ctx.strokeStyle = "rgba(100, 80, 160, 0.12)"
+        ctx.lineWidth = 0.5
+        ctx.stroke()
+
+        // Update and draw particles
+        for (const p of orbit.particles) {
+          p.angle += orbit.speed * 16
+          const px = cx + Math.cos(p.angle) * orbit.radius
+          const py = cy + Math.sin(p.angle) * orbit.radius
+
+          // Particle glow
+          const particleGlow = ctx.createRadialGradient(px, py, 0, px, py, p.size * 4)
+          particleGlow.addColorStop(0, `rgba(160, 120, 255, ${p.opacity * 0.5})`)
+          particleGlow.addColorStop(1, "rgba(160, 120, 255, 0)")
+          ctx.fillStyle = particleGlow
           ctx.beginPath()
-          ctx.arc(n.x, n.y, r * 5, 0, Math.PI * 2)
+          ctx.arc(px, py, p.size * 4, 0, Math.PI * 2)
           ctx.fill()
 
-          drawHexagon(n.x, n.y, r * 2.2)
-          ctx.strokeStyle = `rgba(180, 140, 255, 0.9)`
-          ctx.lineWidth = 1.2
-          ctx.stroke()
-
+          // Particle core
           ctx.beginPath()
-          ctx.arc(n.x, n.y, r, 0, Math.PI * 2)
-          ctx.fillStyle = "rgba(160, 120, 255, 0.95)"
-          ctx.fill()
-        } else if (n.type === "shield") {
-          // Shield nodes – small diamond
-          const r = n.radius * pulseFactor
-          ctx.save()
-          ctx.translate(n.x, n.y)
-          ctx.rotate(Math.PI / 4)
-          ctx.beginPath()
-          ctx.rect(-r, -r, r * 2, r * 2)
-          ctx.fillStyle = "rgba(100, 220, 200, 0.7)"
-          ctx.fill()
-          ctx.strokeStyle = "rgba(100, 220, 200, 0.4)"
-          ctx.lineWidth = 0.6
-          ctx.stroke()
-          ctx.restore()
-        } else {
-          // Normal nodes
-          ctx.beginPath()
-          ctx.arc(n.x, n.y, n.radius * pulseFactor, 0, Math.PI * 2)
-          ctx.fillStyle = "rgba(140, 110, 210, 0.55)"
+          ctx.arc(px, py, p.size, 0, Math.PI * 2)
+          ctx.fillStyle = `rgba(200, 170, 255, ${p.opacity})`
           ctx.fill()
         }
       }
 
-      // Scan line sweep – mimics AI scanning
-      const scanY = ((Date.now() / 3000) % 1) * h
-      const scanGrad = ctx.createLinearGradient(0, scanY - 30, 0, scanY + 30)
-      scanGrad.addColorStop(0, "rgba(120, 80, 255, 0)")
-      scanGrad.addColorStop(0.5, "rgba(120, 80, 255, 0.07)")
-      scanGrad.addColorStop(1, "rgba(120, 80, 255, 0)")
-      ctx.fillStyle = scanGrad
-      ctx.fillRect(0, scanY - 30, w, 60)
+      // Central core with breathing effect
+      const breathe = Math.sin(elapsed * 0.002) * 0.15 + 1
+      const coreRadius = Math.min(w, h) * 0.06 * breathe
+
+      // Outer glow layers
+      for (let i = 3; i >= 0; i--) {
+        const glowRadius = coreRadius * (2.5 + i * 0.8)
+        const glowGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, glowRadius)
+        glowGrad.addColorStop(0, `rgba(140, 100, 255, ${0.08 - i * 0.015})`)
+        glowGrad.addColorStop(1, "rgba(140, 100, 255, 0)")
+        ctx.fillStyle = glowGrad
+        ctx.beginPath()
+        ctx.arc(cx, cy, glowRadius, 0, Math.PI * 2)
+        ctx.fill()
+      }
+
+      // Core gradient
+      const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreRadius)
+      coreGrad.addColorStop(0, "rgba(200, 170, 255, 0.9)")
+      coreGrad.addColorStop(0.5, "rgba(140, 100, 255, 0.7)")
+      coreGrad.addColorStop(1, "rgba(100, 70, 200, 0.4)")
+      ctx.fillStyle = coreGrad
+      ctx.beginPath()
+      ctx.arc(cx, cy, coreRadius, 0, Math.PI * 2)
+      ctx.fill()
+
+      // Inner bright spot
+      const innerGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreRadius * 0.4)
+      innerGrad.addColorStop(0, "rgba(255, 255, 255, 0.6)")
+      innerGrad.addColorStop(1, "rgba(255, 255, 255, 0)")
+      ctx.fillStyle = innerGrad
+      ctx.beginPath()
+      ctx.arc(cx, cy, coreRadius * 0.4, 0, Math.PI * 2)
+      ctx.fill()
 
       animFrame = requestAnimationFrame(tick)
     }
 
     resize()
-    initNodes()
     tick()
 
     const ro = new ResizeObserver(() => {
       resize()
-      initNodes()
     })
     ro.observe(canvas)
 
@@ -214,29 +212,6 @@ function HeroCanvas() {
       className="absolute inset-0 w-full h-full"
       aria-hidden="true"
     />
-  )
-}
-
-// ─── Trust Badges ────────────────────────────────────────────────────────────
-
-function TrustBadges() {
-  const badges = [
-    { label: "AI 守护", icon: "⬡" },
-    { label: "零知识验证", icon: "◈" },
-    { label: "多链安全", icon: "◎" },
-  ]
-  return (
-    <div className="absolute bottom-5 left-0 right-0 flex items-center justify-center gap-3 px-5">
-      {badges.map((b) => (
-        <div
-          key={b.label}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#211e27]/70 border border-[#2c2832] backdrop-blur-sm"
-        >
-          <span className="text-[11px] text-[#a078ff] font-mono leading-none">{b.icon}</span>
-          <span className="text-[11px] text-[#958ea0] font-medium leading-none">{b.label}</span>
-        </div>
-      ))}
-    </div>
   )
 }
 
@@ -379,9 +354,6 @@ export default function OnboardingPage() {
           </div>
           <LanguagePicker />
         </div>
-
-        {/* Trust badges anchored to bottom of canvas zone */}
-        <TrustBadges />
 
         {/* Fade out to dark at the bottom */}
         <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-b from-transparent to-[#15121b] pointer-events-none" />
