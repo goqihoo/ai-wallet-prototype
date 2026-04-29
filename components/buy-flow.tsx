@@ -74,27 +74,36 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
 
   const getTitle = () => {
     if (step === 1) return "购买 ETH"
-    if (step === 2) return ""
+    if (step === 2) return "安全支付"
     return ""
   }
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none">
-        
+      <SheetContent side="bottom" className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
+
+        {/* Shared header — one close button for all steps */}
+        {step < 3 && (
+          <header className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832] shrink-0">
+            {step > 1 ? (
+              <button onClick={() => setStep(step - 1)} className="p-1">
+                <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
+              </button>
+            ) : (
+              <div className="w-8" />
+            )}
+            <h1 className="text-[17px] font-semibold text-[#e7e0ed]">{getTitle()}</h1>
+            <button onClick={onClose} className="p-1">
+              <X className="w-6 h-6 text-[#e7e0ed]" />
+            </button>
+          </header>
+        )}
+
         {/* Step 1: Input Amount */}
         {step === 1 && (
-          <div className="flex flex-col h-full">
-            {/* Header — left is empty placeholder, right is the only close button */}
-            <header className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832]">
-              <div className="w-8" />
-              <h1 className="text-[17px] font-semibold text-[#e7e0ed]">{getTitle()}</h1>
-              <button onClick={onClose} className="p-1">
-                <X className="w-6 h-6 text-[#e7e0ed]" />
-              </button>
-            </header>
+          <div className="flex flex-col flex-1 min-h-0">
 
-            <div className="flex-1 flex flex-col px-4 py-4 min-h-0">
+            <div className="flex-1 flex flex-col px-4 py-4 overflow-hidden">
               {/* Amount Display */}
               <div className="flex flex-col items-center mb-4">
                 <div className="flex items-baseline gap-1 mb-1">
@@ -179,14 +188,7 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
 
         {/* Step 2: Third-party Payment */}
         {step === 2 && (
-          <div className="flex flex-col h-full bg-white">
-            {/* Header */}
-            <header className="flex items-center justify-end px-4 py-4 border-b border-[#e5e5e5]">
-              <button onClick={onClose} className="p-1">
-                <X className="w-6 h-6 text-[#333]" />
-              </button>
-            </header>
-
+          <div className="flex flex-col flex-1 min-h-0 bg-white">
             <div className="flex-1 flex flex-col items-center justify-center px-8">
               <p className="text-[16px] text-[#999] text-center leading-relaxed">
                 第三方支付平台<br />的操作页面<br />及流程
@@ -208,9 +210,7 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
 
         {/* Step 3: Success */}
         {step === 3 && (
-          <div className="flex flex-col h-full bg-[#15121b]">
-            {/* Header spacer */}
-            <div className="h-4" />
+          <div className="flex flex-col flex-1 min-h-0 bg-[#15121b]">
 
             <div className="flex-1 flex flex-col items-center px-4 py-8">
               {/* Success Icon */}
