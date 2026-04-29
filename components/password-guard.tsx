@@ -27,10 +27,16 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // 处理 PWA 安装提示
     const handleBeforeInstallPrompt = (e: any) => {
-      console.log('[v0] beforeinstallprompt triggered')
       e.preventDefault()
       setDeferredPrompt(e)
       setCanInstall(true)
+    }
+
+    // 注册 service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {
+        // Service worker 注册失败时忽略
+      })
     }
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
@@ -39,8 +45,9 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
     if (window.matchMedia('(display-mode: standalone)').matches) {
       setCanInstall(false)
     } else {
-      // 在开发环境中，总是显示按钮用于测试
-      if (process.env.NODE_ENV === 'development') {
+      // 即使没有触发 beforeinstallprompt，也在移动设备上显示按钮
+      const isMobile = /Android|iPhone|iPad|iPod|Opera Mini/i.test(navigator.userAgent)
+      if (isMobile) {
         setCanInstall(true)
       }
     }
