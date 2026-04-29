@@ -406,7 +406,7 @@ export default function TokenDetailPage() {
             <HelpCircle className="w-4 h-4 text-[#958ea0]" />
             <h2 className="text-[16px] font-semibold text-[#e7e0ed]">项目介绍</h2>
           </div>
-          <p className="text-[14px] text-[#cbc3d7] leading-relaxed">{token.description}</p>
+          <p className="text-[13px] text-[#958ea0] leading-relaxed">{token.description}</p>
         </div>
       </div>
 

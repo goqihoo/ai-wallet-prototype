@@ -294,8 +294,13 @@ export const translations: Record<Language, Record<string, string>> = {
     "token.value": "Value",
     "token.volume24h": "24h Volume",
     // tokenInfo
+    "tokenInfo.circulation": "Circulating Supply",
     "tokenInfo.hideDetails": "Hide Details",
+    "tokenInfo.marketCap": "Market Cap",
+    "tokenInfo.name": "Name",
     "tokenInfo.showDetails": "Show Details",
+    "tokenInfo.symbol": "Symbol",
+    "tokenInfo.totalSupply": "Total Supply",
     // trade
     "trade.actualReceived": "Actually Received",
     "trade.buyTitle": "Buy {token}",
@@ -602,8 +607,13 @@ export const translations: Record<Language, Record<string, string>> = {
     "token.value": "Value",
     "token.volume24h": "24h Volume",
     // tokenInfo
+    "tokenInfo.circulation": "Circulating Supply",
     "tokenInfo.hideDetails": "Hide Details",
+    "tokenInfo.marketCap": "Market Cap",
+    "tokenInfo.name": "Name",
     "tokenInfo.showDetails": "Show Details",
+    "tokenInfo.symbol": "Symbol",
+    "tokenInfo.totalSupply": "Total Supply",
     // trade
     "trade.actualReceived": "Actually Received",
     "trade.buyTitle": "Buy {token}",
@@ -914,8 +924,13 @@ export const translations: Record<Language, Record<string, string>> = {
     "token.value": "Giá trị",
     "token.volume24h": "KL 24h",
     // tokenInfo
+    "tokenInfo.circulation": "Circulating Supply",
     "tokenInfo.hideDetails": "Hide Details",
+    "tokenInfo.marketCap": "Market Cap",
+    "tokenInfo.name": "Name",
     "tokenInfo.showDetails": "Show Details",
+    "tokenInfo.symbol": "Symbol",
+    "tokenInfo.totalSupply": "Total Supply",
     // trade
     "trade.actualReceived": "Thực nhận",
     "trade.buyTitle": "Mua {token}",
@@ -1226,8 +1241,13 @@ export const translations: Record<Language, Record<string, string>> = {
     "token.value": "Nilai",
     "token.volume24h": "Volume 24j",
     // tokenInfo
+    "tokenInfo.circulation": "Circulating Supply",
     "tokenInfo.hideDetails": "Hide Details",
+    "tokenInfo.marketCap": "Market Cap",
+    "tokenInfo.name": "Name",
     "tokenInfo.showDetails": "Show Details",
+    "tokenInfo.symbol": "Symbol",
+    "tokenInfo.totalSupply": "Total Supply",
     // trade
     "trade.actualReceived": "Diterima Sebenarnya",
     "trade.buyTitle": "Beli {token}",
@@ -1538,8 +1558,13 @@ export const translations: Record<Language, Record<string, string>> = {
     "token.value": "Nilai",
     "token.volume24h": "Volume 24j",
     // tokenInfo
+    "tokenInfo.circulation": "Circulating Supply",
     "tokenInfo.hideDetails": "Hide Details",
+    "tokenInfo.marketCap": "Market Cap",
+    "tokenInfo.name": "Name",
     "tokenInfo.showDetails": "Show Details",
+    "tokenInfo.symbol": "Symbol",
+    "tokenInfo.totalSupply": "Total Supply",
     // trade
     "trade.actualReceived": "Diterima Sebenar",
     "trade.buyTitle": "Beli {token}",
@@ -1668,7 +1693,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "contacts.deleteContact": "删除联络人",
     "contacts.editContact": "修改联络人",
     "contacts.enterAddress": "请输入地址",
-    "contacts.invalidAddress": "地址格式不正确，请檢查后重試",
+    "contacts.invalidAddress": "���址格式不正确，请檢查后重試",
     "contacts.invalidAddressFormat": "地址格式不正确，请检查",
     "contacts.name": "姓名/昵称",
     "contacts.namePlaceholder": "输入联络人姓名/昵称",
@@ -1854,8 +1879,13 @@ export const translations: Record<Language, Record<string, string>> = {
     "token.value": "价值",
     "token.volume24h": "24小时成交额",
     // tokenInfo
+    "tokenInfo.circulation": "流通量",
     "tokenInfo.hideDetails": "隐藏详情",
+    "tokenInfo.marketCap": "市值",
+    "tokenInfo.name": "名称",
     "tokenInfo.showDetails": "显示详情",
+    "tokenInfo.symbol": "代号",
+    "tokenInfo.totalSupply": "总供应量",
     // trade
     "trade.actualReceived": "实际收到",
     "trade.buyTitle": "买入{token}",
