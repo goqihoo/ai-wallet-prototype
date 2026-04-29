@@ -335,7 +335,7 @@ export const translations = {
     "tx.swapped": "Swapped",
     "tx.title": "Transactions",
     "tx.to": "To",
-    "tx.transactionHash": "Transaction Hash (TxID)",,
+    "tx.transactionHash": "Transaction Hash (TxID)",
   },
   "th": {
 
@@ -670,7 +670,7 @@ export const translations = {
     "tx.swapped": "Swapped",
     "tx.title": "Transactions",
     "tx.to": "To",
-    "tx.transactionHash": "Transaction Hash (TxID)",,
+    "tx.transactionHash": "Transaction Hash (TxID)",
   },
   "vi": {
 
@@ -1005,7 +1005,7 @@ export const translations = {
     "tx.swapped": "Đã đổi",
     "tx.title": "Lịch sử giao dịch",
     "tx.to": "Đến",
-    "tx.transactionHash": "Mã giao dịch (TxID)",,
+    "tx.transactionHash": "Mã giao dịch (TxID)",
   },
   "id": {
 
@@ -1340,7 +1340,7 @@ export const translations = {
     "tx.swapped": "Ditukar",
     "tx.title": "Riwayat Transaksi",
     "tx.to": "Ke",
-    "tx.transactionHash": "Hash Transaksi (TxID)",,
+    "tx.transactionHash": "Hash Transaksi (TxID)",
   },
   "ms": {
 
@@ -1675,7 +1675,7 @@ export const translations = {
     "tx.swapped": "Ditukar",
     "tx.title": "Sejarah Transaksi",
     "tx.to": "Ke",
-    "tx.transactionHash": "Hash Transaksi (TxID)",,
+    "tx.transactionHash": "Hash Transaksi (TxID)",
   },
   "zh-CN": {
 
@@ -2010,7 +2010,7 @@ export const translations = {
     "tx.swapped": "已兑换",
     "tx.title": "交易记录",
     "tx.to": "到",
-    "tx.transactionHash": "交易哈希 (TxID)",,
+    "tx.transactionHash": "交易哈希 (TxID)",
   },
   "zh-TW": {
 
@@ -2345,6 +2345,6 @@ export const translations = {
     "tx.swapped": "已兌換",
     "tx.title": "交易記錄",
     "tx.to": "到",
-    "tx.transactionHash": "交易雜湊 (TxID)",,
+    "tx.transactionHash": "交易雜湊 (TxID)",
   }
 };
