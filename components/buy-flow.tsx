@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet, Search } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 
 interface BuyFlowProps {
@@ -10,7 +10,18 @@ interface BuyFlowProps {
 }
 
 const presetAmounts = [10, 100, 200, 500]
-const ethPrice = 3000 // Mock ETH price in USD
+
+const recommendedTokens = [
+  { symbol: "ETH", name: "Ethereum", color: "#627eea", price: 3000 },
+  { symbol: "USDT", name: "Tether", color: "#26a17b", price: 1 },
+]
+
+const popularTokens = [
+  { symbol: "USDC", name: "USD Coin", color: "#2775ca", price: 1 },
+  { symbol: "BNB", name: "Binance Coin", color: "#f3ba2f", price: 300 },
+  { symbol: "SOL", name: "Solana", color: "#9945ff", price: 108 },
+  { symbol: "ADA", name: "Cardano", color: "#0033ad", price: 0.45 },
+]
 
 const keypadKeys = [
   { key: "1", label: "" },
@@ -29,20 +40,31 @@ const keypadKeys = [
 
 export function BuyFlow({ open, onClose }: BuyFlowProps) {
   const [step, setStep] = useState(1)
+  const [selectedToken, setSelectedToken] = useState<typeof recommendedTokens[0] | null>(null)
   const [amount, setAmount] = useState("100")
   const [copied, setCopied] = useState(false)
+  const [searchToken, setSearchToken] = useState("")
 
   useEffect(() => {
     if (!open) {
       setTimeout(() => {
         setStep(1)
+        setSelectedToken(null)
         setAmount("100")
         setCopied(false)
+        setSearchToken("")
       }, 300)
     }
   }, [open])
 
-  const ethAmount = amount ? (parseFloat(amount) / ethPrice).toFixed(4) : "0"
+  const allTokens = [...recommendedTokens, ...popularTokens]
+  const filteredPopular = popularTokens.filter(t =>
+    t.name.toLowerCase().includes(searchToken.toLowerCase()) ||
+    t.symbol.toLowerCase().includes(searchToken.toLowerCase())
+  )
+
+  const tokenPrice = selectedToken?.price || 3000
+  const tokenAmount = amount ? (parseFloat(amount) / tokenPrice).toFixed(4) : "0"
   const orderNumber = "ETH-20231027-9876"
   const transactionTime = "2023-10-27 14:32:45"
 
@@ -63,7 +85,7 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
   }
 
   const handleContinue = () => {
-    if (step < 3) setStep(step + 1)
+    if (step < 4) setStep(step + 1)
   }
 
   const handleCopyOrder = () => {
@@ -72,9 +94,15 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
     setTimeout(() => setCopied(false), 2000)
   }
 
+  const handleSelectToken = (token: typeof recommendedTokens[0]) => {
+    setSelectedToken(token)
+    setStep(2)
+  }
+
   const getTitle = () => {
-    if (step === 1) return "购买 ETH"
-    if (step === 2) return "安全支付"
+    if (step === 1) return "选择代币"
+    if (step === 2) return `购买 ${selectedToken?.symbol || "ETH"}`
+    if (step === 3) return "安全支付"
     return ""
   }
 
@@ -83,7 +111,7 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
       <SheetContent side="bottom" className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
 
         {/* Shared header — system default close button on Sheet */}
-        {step < 3 && (
+        {step < 4 && (
           <header className="flex items-center gap-3 px-4 py-4 border-b border-[#2c2832] shrink-0">
             {step > 1 ? (
               <button onClick={() => setStep(step - 1)} className="p-1">
@@ -96,8 +124,83 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
           </header>
         )}
 
-        {/* Step 1: Input Amount */}
+        {/* Step 1: Select Token */}
         {step === 1 && (
+          <div className="flex flex-col flex-1 min-h-0">
+            <div className="flex-1 overflow-auto px-4 py-4">
+              {/* Search */}
+              <div className="flex items-center gap-2 px-4 py-3 bg-[#211e27] border border-[#2c2832] rounded-[12px] mb-5">
+                <Search className="w-5 h-5 text-[#958ea0]" />
+                <input
+                  type="text"
+                  placeholder="搜索代币"
+                  value={searchToken}
+                  onChange={(e) => setSearchToken(e.target.value)}
+                  className="flex-1 bg-transparent text-[15px] text-[#e7e0ed] placeholder:text-[#958ea0] outline-none"
+                />
+              </div>
+
+              {/* Recommended */}
+              <div className="mb-5">
+                <p className="text-[13px] text-[#958ea0] mb-3">推荐</p>
+                <div className="grid grid-cols-2 gap-3">
+                  {recommendedTokens.map((token, i) => (
+                    <button
+                      key={token.symbol}
+                      onClick={() => handleSelectToken(token)}
+                      className={`flex items-center gap-3 p-3 rounded-[14px] transition-all ${
+                        i === 0
+                          ? "bg-[#a078ff]/15 border-2 border-[#a078ff]"
+                          : "bg-[#211e27] border border-[#2c2832] hover:border-[#494454]"
+                      }`}
+                    >
+                      <div
+                        className="w-10 h-10 rounded-full flex items-center justify-center text-white text-[13px] font-bold shrink-0"
+                        style={{ backgroundColor: token.color }}
+                      >
+                        {token.symbol.slice(0, 1)}
+                      </div>
+                      <div className="text-left">
+                        <p className="text-[15px] font-medium text-[#e7e0ed]">{token.name}</p>
+                        <p className="text-[13px] text-[#958ea0]">{token.symbol}</p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Popular */}
+              <div>
+                <p className="text-[13px] text-[#958ea0] mb-3">热门</p>
+                <div className="bg-[#211e27] border border-[#2c2832] rounded-[16px] overflow-hidden">
+                  {filteredPopular.map((token, i) => (
+                    <button
+                      key={token.symbol}
+                      onClick={() => handleSelectToken(token)}
+                      className={`w-full flex items-center gap-3 px-4 py-3 hover:bg-[#2c2832] transition-colors text-left ${
+                        i < filteredPopular.length - 1 ? "border-b border-[#2c2832]" : ""
+                      }`}
+                    >
+                      <div
+                        className="w-10 h-10 rounded-full flex items-center justify-center text-white text-[13px] font-bold shrink-0"
+                        style={{ backgroundColor: token.color }}
+                      >
+                        {token.symbol.slice(0, 1)}
+                      </div>
+                      <div>
+                        <p className="text-[15px] font-medium text-[#e7e0ed]">{token.name}</p>
+                        <p className="text-[13px] text-[#958ea0]">{token.symbol}</p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Step 2: Input Amount */}
+        {step === 2 && (
           <div className="flex flex-col flex-1 min-h-0">
 
             <div className="flex-1 flex flex-col px-4 py-4 overflow-hidden">
@@ -107,7 +210,7 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
                   <span className="text-[40px] font-semibold text-[#958ea0]">$</span>
                   <span className="text-[48px] font-semibold text-[#e7e0ed] leading-none">{amount || "0"}</span>
                 </div>
-                <p className="text-[15px] text-[#958ea0]">{ethAmount} ETH</p>
+                <p className="text-[15px] text-[#958ea0]">{tokenAmount} {selectedToken?.symbol || "ETH"}</p>
               </div>
 
               {/* Payment Channel */}
@@ -183,8 +286,8 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
           </div>
         )}
 
-        {/* Step 2: Third-party Payment (MoonPay simulation) */}
-        {step === 2 && (
+        {/* Step 3: Third-party Payment (MoonPay simulation) */}
+        {step === 3 && (
           <div className="flex flex-col flex-1 min-h-0">
             <div className="flex-1 flex flex-col px-4 py-5 overflow-auto">
 
@@ -202,7 +305,7 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
                 <p className="text-[12px] text-[#958ea0] mb-3">订单摘要</p>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[14px] text-[#cbc3d7]">购买数量</span>
-                  <span className="text-[15px] font-semibold text-[#e7e0ed]">{ethAmount} ETH</span>
+                  <span className="text-[15px] font-semibold text-[#e7e0ed]">{tokenAmount} {selectedToken?.symbol || "ETH"}</span>
                 </div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[14px] text-[#cbc3d7]">支付金额</span>
@@ -268,8 +371,8 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
           </div>
         )}
 
-        {/* Step 3: Success */}
-        {step === 3 && (
+        {/* Step 4: Success */}
+        {step === 4 && (
           <div className="flex flex-col flex-1 min-h-0 bg-[#15121b]">
 
             <div className="flex-1 flex flex-col items-center px-4 py-8">
@@ -281,7 +384,7 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
               </div>
 
               <h2 className="text-[22px] font-semibold text-[#e7e0ed] mb-2">购买成功</h2>
-              <p className="text-[14px] text-[#958ea0] mb-8">您已成功购买 ETH，资产已存入您的钱包</p>
+              <p className="text-[14px] text-[#958ea0] mb-8">您已成功购买 {selectedToken?.symbol || "ETH"}，资产已存入您的钱包</p>
 
               {/* Receipt Card */}
               <div className="w-full bg-[#211e27] border border-[#2c2832] rounded-[20px] p-5">
@@ -289,7 +392,7 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
                 <div className="text-center pb-5 border-b border-[#2c2832]">
                   <p className="text-[13px] text-[#958ea0] mb-2">获得数量</p>
                   <p className="text-[32px] font-bold text-[#e7e0ed]">
-                    +{ethAmount} <span className="text-[18px] font-medium text-[#958ea0]">ETH</span>
+                    +{tokenAmount} <span className="text-[18px] font-medium text-[#958ea0]">{selectedToken?.symbol || "ETH"}</span>
                   </p>
                 </div>
 
