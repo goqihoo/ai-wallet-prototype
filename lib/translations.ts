@@ -327,7 +327,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "tx.swapped": "Swapped",
     "tx.title": "Transactions",
     "tx.to": "To",
-    "tx.transactionHash": "Transaction Hash (TxID)",,
+    "tx.transactionHash": "Transaction Hash (TxID)", 
   },
   "th": {
     // account
@@ -635,7 +635,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "tx.swapped": "Swapped",
     "tx.title": "Transactions",
     "tx.to": "To",
-    "tx.transactionHash": "Transaction Hash (TxID)",,
+    "tx.transactionHash": "Transaction Hash (TxID)", 
   },
   "vi": {
     // account
@@ -947,7 +947,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "tx.swapped": "Đã đổi",
     "tx.title": "Lịch sử giao dịch",
     "tx.to": "Đến",
-    "tx.transactionHash": "Mã giao dịch (TxID)",,
+    "tx.transactionHash": "Mã giao dịch (TxID)", 
   },
   "id": {
     // account
@@ -1259,7 +1259,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "tx.swapped": "Ditukar",
     "tx.title": "Riwayat Transaksi",
     "tx.to": "Ke",
-    "tx.transactionHash": "Hash Transaksi (TxID)",,
+    "tx.transactionHash": "Hash Transaksi (TxID)", 
   },
   "ms": {
     // account
@@ -1571,7 +1571,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "tx.swapped": "Ditukar",
     "tx.title": "Sejarah Transaksi",
     "tx.to": "Ke",
-    "tx.transactionHash": "Hash Transaksi (TxID)",,
+    "tx.transactionHash": "Hash Transaksi (TxID)", 
   },
   "zh-CN": {
     // account
@@ -1883,7 +1883,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "tx.swapped": "已兌換",
     "tx.title": "交易記錄",
     "tx.to": "到",
-    "tx.transactionHash": "交易雜湊 (TxID)",,
+    "tx.transactionHash": "交易雜湊 (TxID)", 
   },
   "zh-TW": {
     // account
@@ -2191,6 +2191,6 @@ export const translations: Record<Language, Record<string, string>> = {
     "tx.swapped": "Swapped",
     "tx.title": "Transactions",
     "tx.to": "To",
-    "tx.transactionHash": "Transaction Hash (TxID)",,
+    "tx.transactionHash": "Transaction Hash (TxID)", 
   }
 };

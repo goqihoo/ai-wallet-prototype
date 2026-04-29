@@ -20,30 +20,25 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
-    // 只在 localStorage 中有有效的语言设置时才覆盖默认的中文
+    // 初始化时从 localStorage 读取用户之前选择的语言
     const saved = localStorage.getItem(STORAGE_KEY) as Language | null
     if (saved && translations[saved]) {
       setLanguageState(saved)
     } else {
-      // 如果没有保存的语言或保存的语言无效，则默认使用中文并保存
+      // 默认中文，并保存到 localStorage
       setLanguageState("zh-CN")
       localStorage.setItem(STORAGE_KEY, "zh-CN")
     }
+    setMounted(true)
   }, [])
 
   const setLanguage = useCallback((lang: Language) => {
-    console.log("[v0] setLanguage called with:", lang)
     setLanguageState(lang)
     localStorage.setItem(STORAGE_KEY, lang)
-    console.log("[v0] Language set to:", lang, "localStorage:", localStorage.getItem(STORAGE_KEY))
   }, [])
 
   const t = useCallback((key: string, params?: Record<string, string | number>): string => {
     const text = translations[language]?.[key] || translations["en"]?.[key] || key
-    if (key === "onboarding.heroTitle") {
-      console.log("[v0] t() called with key:", key, "language:", language, "result:", text)
-    }
     let result = text
     if (params) {
       Object.entries(params).forEach(([k, v]) => {
@@ -52,15 +47,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
     return result
   }, [language])
-
-  // Prevent hydration mismatch by rendering children only after mount
-  if (!mounted) {
-    return (
-      <LanguageContext.Provider value={{ language: "zh-CN", setLanguage, t, languageNames, languageFlags }}>
-        {children}
-      </LanguageContext.Provider>
-    )
-  }
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t, languageNames, languageFlags }}>
