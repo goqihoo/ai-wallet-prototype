@@ -114,7 +114,7 @@ function SuccessContent() {
         </div>
 
         {/* Title and description with fade-in */}
-        <div className="text-center mb-10 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
+        <div className="text-center mt-12 mb-10 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
           <h1 
             className="text-[32px] font-semibold text-[#e7e0ed] mb-3 leading-10 tracking-[-0.01em]"
             style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}
