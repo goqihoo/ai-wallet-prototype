@@ -2,6 +2,8 @@
 
 import { useState } from "react"
 import { X, Copy, Share2, Eye, Maximize2, Info } from "lucide-react"
+import { BackupFlow } from "@/components/backup-flow"
+import { useWallet } from "@/lib/wallet-context"
 
 interface ReceiveSheetProps {
   open: boolean
@@ -10,6 +12,11 @@ interface ReceiveSheetProps {
 
 export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
   const [copied, setCopied] = useState(false)
+  const [showBackupFlow, setShowBackupFlow] = useState(false)
+  const { isBackedUp, onboardingMethod } = useWallet()
+  
+  // Only require backup for newly created wallets, not imported ones
+  const needsBackup = onboardingMethod === "new" && !isBackedUp
   const address = "0x742d...12B44e"
   const fullAddress = "0x742dF6e5e8A2B5B3C1D4E9F0A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5D612B44e"
 
@@ -19,6 +26,58 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
   }
 
   if (!open) return null
+
+  // If needs backup, show backup flow first
+  if (needsBackup) {
+    return (
+      <>
+        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={onClose}
+          />
+
+          {/* Backup prompt sheet */}
+          <div className="relative bg-[#1a1721] rounded-t-[24px] w-full overflow-hidden">
+            {/* Drag handle */}
+            <div className="flex justify-center pt-3 pb-1">
+              <div className="w-10 h-1 rounded-full bg-[#3d3847]" />
+            </div>
+
+            {/* Content */}
+            <div className="px-5 py-8 flex flex-col items-center">
+              <div className="w-16 h-16 rounded-full bg-[#f97316]/10 flex items-center justify-center mb-4">
+                <Info className="w-8 h-8 text-[#f97316]" />
+              </div>
+              <h2 className="text-[20px] font-semibold text-[#e7e0ed] mb-2 text-center">请先备份钱包</h2>
+              <p className="text-[14px] text-[#958ea0] text-center mb-6 leading-relaxed">
+                为了保护你的资产安全，请先备份助记词。<br />备份后即可查看收款地址。
+              </p>
+              <button
+                onClick={() => setShowBackupFlow(true)}
+                className="w-full py-4 rounded-[8px] text-[16px] font-semibold bg-[#a078ff] text-[#340080] mb-3"
+                style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+              >
+                立即备份
+              </button>
+              <button
+                onClick={onClose}
+                className="w-full py-4 rounded-[8px] text-[16px] font-medium bg-[#211e27] border border-[#2c2832] text-[#958ea0]"
+              >
+                稍后再说
+              </button>
+            </div>
+          </div>
+        </div>
+        <BackupFlow 
+          open={showBackupFlow} 
+          onClose={() => setShowBackupFlow(false)}
+          onComplete={() => setShowBackupFlow(false)}
+        />
+      </>
+    )
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end">

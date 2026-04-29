@@ -29,6 +29,7 @@ import { AreaChart, Area, XAxis, ResponsiveContainer, Tooltip } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
+import { useWallet } from "@/lib/wallet-context"
 
 type WalletEntryType = "new" | "exchange" | "import"
 
@@ -541,14 +542,22 @@ export default function HomePage() {
   const [showSendFlow, setShowSendFlow] = useState(false)
   const [showReceive, setShowReceive] = useState(false)
   const [showBuyFlow, setShowBuyFlow] = useState(false)
+  const { setOnboardingMethod } = useWallet()
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const type = params.get("from")
-    if (type === "exchange") setEntryType("exchange")
-    else if (type === "new") setEntryType("new")
-    else setEntryType("import")
-  }, [])
+    if (type === "exchange") {
+      setEntryType("exchange")
+      setOnboardingMethod("exchange")
+    } else if (type === "new") {
+      setEntryType("new")
+      setOnboardingMethod("new")
+    } else {
+      setEntryType("import")
+      setOnboardingMethod("import")
+    }
+  }, [setOnboardingMethod])
 
   const hasBalance = entryType === "import"
 

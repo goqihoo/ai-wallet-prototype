@@ -1,14 +1,19 @@
 "use client"
 
-import { Check, Wallet, Shield, Sparkles } from "lucide-react"
+import { useState } from "react"
+import { Check, Wallet, Shield, Sparkles, Key, ChevronRight } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { Suspense } from "react"
+import { BackupFlow } from "@/components/backup-flow"
+import { useWallet } from "@/lib/wallet-context"
 
 function SuccessContent() {
   const searchParams = useSearchParams()
   const fromExchange = searchParams.get("from") === "exchange"
   const homeUrl = fromExchange ? "/home?from=exchange" : "/home?from=new"
+  const [showBackupFlow, setShowBackupFlow] = useState(false)
+  const { isBackedUp } = useWallet()
 
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
@@ -65,6 +70,23 @@ function SuccessContent() {
               <p className="text-[13px] text-[#cbc3d7] mt-0.5">私钥只存在你的设备上</p>
             </div>
           </div>
+
+          {/* Backup wallet entry - subtle style */}
+          {!isBackedUp && (
+            <button
+              onClick={() => setShowBackupFlow(true)}
+              className="flex items-center gap-4 p-4 bg-[#211e27]/60 border border-dashed border-[#494454]/60 rounded-[16px] hover:bg-[#211e27] hover:border-[#494454] transition-all"
+            >
+              <div className="flex items-center justify-center w-12 h-12 rounded-[12px] bg-[rgba(249,115,22,0.08)]">
+                <Key className="w-6 h-6 text-[#f97316]/70" strokeWidth={1.5} />
+              </div>
+              <div className="flex-1 text-left">
+                <h3 className="text-[15px] font-medium text-[#958ea0] leading-5">备份助记词</h3>
+                <p className="text-[13px] text-[#958ea0]/70 mt-0.5">建议立即备份以防丢失</p>
+              </div>
+              <ChevronRight className="w-5 h-5 text-[#958ea0]/50" />
+            </button>
+          )}
         </div>
       </main>
 
@@ -78,6 +100,9 @@ function SuccessContent() {
           进入钱包
         </Link>
       </footer>
+
+      {/* Backup Flow */}
+      <BackupFlow open={showBackupFlow} onClose={() => setShowBackupFlow(false)} />
     </div>
   )
 }
