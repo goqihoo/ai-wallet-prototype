@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Check, Sparkles, Key } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
@@ -9,6 +9,66 @@ import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 
+// Confetti particle component
+function Confetti() {
+  const [particles, setParticles] = useState<Array<{
+    id: number
+    left: number
+    delay: number
+    duration: number
+    color: string
+    size: number
+    rotation: number
+  }>>([])
+
+  useEffect(() => {
+    const colors = ["#10B981", "#a078ff", "#d0bcff", "#ffb869", "#60a5fa", "#f472b6"]
+    const newParticles = Array.from({ length: 50 }, (_, i) => ({
+      id: i,
+      left: Math.random() * 100,
+      delay: Math.random() * 0.5,
+      duration: 2 + Math.random() * 2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      size: 4 + Math.random() * 8,
+      rotation: Math.random() * 360,
+    }))
+    setParticles(newParticles)
+  }, [])
+
+  return (
+    <div className="fixed inset-0 pointer-events-none overflow-hidden z-50">
+      {particles.map((p) => (
+        <div
+          key={p.id}
+          className="absolute animate-confetti-fall"
+          style={{
+            left: `${p.left}%`,
+            top: -20,
+            width: p.size,
+            height: p.size * 0.6,
+            backgroundColor: p.color,
+            borderRadius: 2,
+            transform: `rotate(${p.rotation}deg)`,
+            animationDelay: `${p.delay}s`,
+            animationDuration: `${p.duration}s`,
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
+// Expanding ring effect
+function ExpandingRings() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div className="absolute w-32 h-32 rounded-full border-2 border-[#10B981]/40 animate-ring-expand-1" />
+      <div className="absolute w-32 h-32 rounded-full border-2 border-[#10B981]/30 animate-ring-expand-2" />
+      <div className="absolute w-32 h-32 rounded-full border border-[#10B981]/20 animate-ring-expand-3" />
+    </div>
+  )
+}
+
 function SuccessContent() {
   const searchParams = useSearchParams()
   const { t } = useTranslation()
@@ -16,30 +76,45 @@ function SuccessContent() {
   const homeUrl = fromExchange ? "/home?from=exchange" : "/home?from=new"
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const { isBackedUp } = useWallet()
+  const [showConfetti, setShowConfetti] = useState(true)
+
+  useEffect(() => {
+    // Hide confetti after animation
+    const timer = setTimeout(() => setShowConfetti(false), 4000)
+    return () => clearTimeout(timer)
+  }, [])
 
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
+      {/* Confetti celebration */}
+      {showConfetti && <Confetti />}
+
       {/* Main Content */}
       <main className="flex-1 flex flex-col items-center justify-center px-5 min-h-0">
-        {/* Success Icon */}
-        <div className="relative mb-8">
-          {/* Glow effect */}
-          <div className="absolute inset-0 w-28 h-28 rounded-full bg-[#10B981] opacity-20 blur-2xl" />
+        {/* Success Icon with enhanced animations */}
+        <div className="relative mb-8 animate-success-bounce">
+          {/* Expanding rings */}
+          <ExpandingRings />
+
+          {/* Glow effect - enhanced pulsing */}
+          <div className="absolute inset-0 w-32 h-32 -m-2 rounded-full bg-[#10B981] opacity-25 blur-3xl animate-glow-pulse" />
           
-          {/* Main icon container */}
-          <div className="relative flex items-center justify-center w-28 h-28 rounded-full bg-[rgba(16,185,129,0.10)] border border-[rgba(16,185,129,0.25)]">
-            <div className="flex items-center justify-center w-16 h-16 rounded-full bg-[#10B981]">
-              <Check className="w-8 h-8 text-[#0d1117]" strokeWidth={3} />
+          {/* Main icon container with scale-in animation */}
+          <div className="relative flex items-center justify-center w-28 h-28 rounded-full bg-[rgba(16,185,129,0.12)] border-2 border-[rgba(16,185,129,0.35)] animate-scale-in shadow-[0_0_60px_rgba(16,185,129,0.3)]">
+            <div className="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-[#10B981] to-[#059669] shadow-lg">
+              <Check className="w-8 h-8 text-white animate-check-draw" strokeWidth={3} />
             </div>
           </div>
 
-          {/* Decorative sparkles */}
-          <Sparkles className="absolute -top-2 -right-2 w-6 h-6 text-[#d0bcff] animate-pulse" />
-          <Sparkles className="absolute -bottom-1 -left-3 w-4 h-4 text-[#ffb869] animate-pulse" style={{ animationDelay: '0.3s' }} />
+          {/* Decorative sparkles - more dynamic */}
+          <Sparkles className="absolute -top-3 -right-3 w-7 h-7 text-[#d0bcff] animate-sparkle-1" />
+          <Sparkles className="absolute -bottom-2 -left-4 w-5 h-5 text-[#ffb869] animate-sparkle-2" />
+          <Sparkles className="absolute top-1/2 -right-6 w-4 h-4 text-[#60a5fa] animate-sparkle-3" />
+          <Sparkles className="absolute -top-1 -left-5 w-5 h-5 text-[#f472b6] animate-sparkle-4" />
         </div>
 
-        {/* Title and description */}
-        <div className="text-center mb-10">
+        {/* Title and description with fade-in */}
+        <div className="text-center mt-12 mb-10 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
           <h1 
             className="text-[32px] font-semibold text-[#e7e0ed] mb-3 leading-10 tracking-[-0.01em]"
             style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}

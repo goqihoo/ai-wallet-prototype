@@ -22,6 +22,8 @@ import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
 import { ExchangeWithdrawFlow } from "@/components/exchange-withdraw-flow"
+import { BackupReminderSheet } from "@/components/backup-reminder-sheet"
+import { BackupFlow } from "@/components/backup-flow"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useWallet } from "@/lib/wallet-context"
@@ -262,31 +264,6 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               </button>
             )}
           </div>
-          {/* Secondary entries */}
-          <div className="mx-5 space-y-3 mb-4">
-            <button
-              onClick={onBuyClick}
-              className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]"
-            >
-              <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
-                <DollarSign className="w-5 h-5 text-[#a078ff]" />
-              </div>
-              <span className="flex-1 text-left text-[15px] text-[#e7e0ed]">现金买币</span>
-              <ChevronRight className="w-5 h-5 text-[#958ea0]" />
-            </button>
-            {entryType === "exchange" && (
-              <button
-                onClick={onReceiveClick}
-                className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]"
-              >
-                <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
-                  <QrCode className="w-5 h-5 text-[#a078ff]" />
-                </div>
-                <span className="flex-1 text-left text-[15px] text-[#e7e0ed]">收款码收款</span>
-                <ChevronRight className="w-5 h-5 text-[#958ea0]" />
-              </button>
-            )}
-          </div>
         </>
       )}
 
@@ -393,7 +370,9 @@ export default function HomePage() {
   const [showReceive, setShowReceive] = useState(false)
   const [showBuyFlow, setShowBuyFlow] = useState(false)
   const [showExchangeWithdraw, setShowExchangeWithdraw] = useState(false)
-  const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance } = useWallet()
+  const [showBackupReminder, setShowBackupReminder] = useState(false)
+  const [showBackupFlow, setShowBackupFlow] = useState(false)
+  const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance, isBackedUp } = useWallet()
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -426,7 +405,14 @@ export default function HomePage() {
         onSendClick={() => setShowSendFlow(true)}
         onReceiveClick={() => setShowReceive(true)}
         onBuyClick={() => setShowBuyFlow(true)}
-        onExchangeWithdrawClick={() => setShowExchangeWithdraw(true)}
+        onExchangeWithdrawClick={() => {
+          // Show backup reminder if not backed up and coming from exchange
+          if (entryType === "exchange" && !isBackedUp) {
+            setShowBackupReminder(true)
+          } else {
+            setShowExchangeWithdraw(true)
+          }
+        }}
         balance={entryType === "import" ? "$4,852.35" : "$0.00"}
         hasAssets={entryType === "import" || contextHasBalance}
         entryType={entryType}
@@ -438,6 +424,19 @@ export default function HomePage() {
       <ReceiveSheet open={showReceive} onClose={() => setShowReceive(false)} />
       <BuyFlow open={showBuyFlow} onClose={() => setShowBuyFlow(false)} />
       <ExchangeWithdrawFlow open={showExchangeWithdraw} onClose={() => setShowExchangeWithdraw(false)} />
+      <BackupReminderSheet 
+        open={showBackupReminder} 
+        onClose={() => setShowBackupReminder(false)}
+        onBackupClick={() => {
+          setShowBackupReminder(false)
+          setShowBackupFlow(true)
+        }}
+      />
+      <BackupFlow 
+        open={showBackupFlow} 
+        onClose={() => setShowBackupFlow(false)}
+        showWarning={true}
+      />
     </div>
   )
 }
