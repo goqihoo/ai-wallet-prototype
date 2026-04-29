@@ -357,9 +357,9 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
                   </div>
                 </div>
               ) : (
-                <>
-                  {/* Amount Input */}
-                  <div className="flex items-start justify-center gap-3 mb-1">
+                <div className="flex flex-col h-full">
+                  {/* Amount Input - Top */}
+                  <div className="flex items-start justify-center gap-3 pt-6">
                     <div className="text-center">
                       <div className="flex items-baseline justify-center gap-2">
                         <p className={`text-[48px] font-semibold leading-none ${!amount ? "text-[#494454]" : "text-[#e7e0ed]"}`}>
@@ -376,31 +376,36 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
                   </div>
 
                   {/* Available Balance */}
-                  <p className="text-[13px] text-[#958ea0] mb-4">
+                  <p className="text-[13px] text-[#958ea0] text-center mt-4 mb-1">
                     {selectedToken?.balance} {selectedToken?.symbol} 可用
                   </p>
 
-                  {/* Keypad */}
-                  <div className="grid grid-cols-3 gap-2">
-                    {["1","2","3","4","5","6","7","8","9",".","0","delete"].map((key) => (
-                      <button key={key} onClick={() => handleKeyPress(key)}
-                        className="h-13 py-3 rounded-[12px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center text-[20px] font-medium text-[#e7e0ed] active:bg-[#2c2832] active:scale-95 transition-all">
-                        {key === "delete" ? <Delete className="w-6 h-6 text-[#958ea0]" /> : key}
-                      </button>
-                    ))}
-                  </div>
+                  {/* Middle spacer */}
+                  <div className="flex-1" />
 
-                  {/* CTA */}
-                  <div className="pt-4 pb-2">
-                    <button onClick={handleAmountSubmit}
-                      disabled={!amount || parseFloat(amount) <= 0}
-                      className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${amount && parseFloat(amount) > 0 ? "bg-[#a078ff] text-[#340080]" : "bg-[#2c2832] text-[#958ea0]"}`}
-                      style={amount && parseFloat(amount) > 0 ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}>
-                      继续
-                    </button>
+                  {/* Keypad + CTA - Bottom */}
+                  <div className="px-0">
+                    {/* Keypad */}
+                    <div className="grid grid-cols-3 gap-2 mb-4 px-4">
+                      {["1","2","3","4","5","6","7","8","9",".","0","delete"].map((key) => (
+                        <button key={key} onClick={() => handleKeyPress(key)}
+                          className="h-13 py-3 rounded-[12px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center text-[20px] font-medium text-[#e7e0ed] active:bg-[#2c2832] active:scale-95 transition-all">
+                          {key === "delete" ? <Delete className="w-6 h-6 text-[#958ea0]" /> : key}
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* CTA */}
+                    <div className="px-4 pb-6">
+                      <button onClick={handleAmountSubmit}
+                        disabled={!amount || parseFloat(amount) <= 0}
+                        className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${amount && parseFloat(amount) > 0 ? "bg-[#a078ff] text-[#340080]" : "bg-[#2c2832] text-[#958ea0]"}`}
+                        style={amount && parseFloat(amount) > 0 ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}>
+                        继续
+                      </button>
+                    </div>
                   </div>
-                </>
-              )}
+                </div>
             </div>
           </div>
         )}
