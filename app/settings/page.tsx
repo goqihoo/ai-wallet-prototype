@@ -111,7 +111,7 @@ export default function SettingsPage() {
 
           {/* Group 3: Advanced */}
           <div className="bg-[#1e1b24] rounded-[16px] overflow-hidden border border-[#2c2832]">
-            <button onClick={() => setShowUserLevelSheet(true)} className="w-full">
+            <button onClick={() => setShowUserLevelSheet(true)} className="w-full text-left">
               <SettingRow
                 icon={BadgeCheck}
                 label="专业级别"
