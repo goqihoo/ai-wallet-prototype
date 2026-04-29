@@ -109,12 +109,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
               <div className="w-8" />
             )}
             <h1 className="text-[17px] font-semibold text-[#e7e0ed] flex-1 text-center">{getTitle()}</h1>
-            {step === 0 && (
-              <button onClick={onClose} className="p-1">
-                <X className="w-6 h-6 text-[#e7e0ed]" />
-              </button>
-            )}
-            {step !== 0 && <div className="w-8" />}
+            <div className="w-8" />
           </header>
         )}
 
