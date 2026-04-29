@@ -2,6 +2,7 @@
 
 import { ChevronRight, Download, Plus, Grid2x2 } from "lucide-react"
 import { Logo } from "@/components/logo"
+import Link from "next/link"
 
 interface OnboardingOption {
   icon: React.ReactNode
@@ -12,7 +13,8 @@ interface OnboardingOption {
 
 function OnboardingCard({ option }: { option: OnboardingOption }) {
   return (
-    <button
+    <Link
+      href={option.href}
       className="w-full flex items-center gap-4 p-4 bg-[#211e27] hover:bg-[#2c2832] border border-[#494454] rounded-[16px] transition-all duration-200 active:scale-[0.98] group"
     >
       {/* Icon container with primary subtle background */}
@@ -24,7 +26,7 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
         <p className="text-[14px] text-[#cbc3d7] mt-0.5 leading-5">{option.description}</p>
       </div>
       <ChevronRight className="w-5 h-5 text-[#958ea0] group-hover:text-[#e7e0ed] transition-colors" />
-    </button>
+    </Link>
   )
 }
 
@@ -34,19 +36,19 @@ export default function OnboardingPage() {
       icon: <Grid2x2 className="w-6 h-6" strokeWidth={1.5} />,
       title: "从交易所开始",
       description: "从币安/OKX 等交易所转币过来",
-      href: "/onboarding/exchange",
+      href: "/create/biometric",
     },
     {
       icon: <Download className="w-6 h-6" strokeWidth={1.5} />,
       title: "导入已有钱包",
       description: "输入你其他钱包的助记词/私钥",
-      href: "/onboarding/import",
+      href: "/import",
     },
     {
       icon: <Plus className="w-6 h-6" strokeWidth={1.5} />,
       title: "创建新钱包",
       description: "先创建钱包，稍后转币",
-      href: "/onboarding/create",
+      href: "/create/biometric",
     },
   ]
 
