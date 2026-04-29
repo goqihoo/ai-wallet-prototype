@@ -337,29 +337,21 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
 
               {/* Dangerous: AI block banner */}
               {addressChecked && addressRisk === "dangerous" ? (
-                <div className="flex-1 flex flex-col justify-between">
-                  <div className="p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-[16px]">
-                    <div className="flex items-start gap-3">
-                      <div className="w-9 h-9 rounded-full bg-[#ef4444]/20 flex items-center justify-center shrink-0">
-                        <Shield className="w-5 h-5 text-[#ef4444]" />
-                      </div>
-                      <div>
-                        <p className="text-[14px] font-semibold text-[#ef4444] mb-1">AI 检测：该地址存在高风险，已阻止交易</p>
-                        <p className="text-[13px] text-[#ef4444]/80 leading-relaxed">安全库记录显示此地址近期涉及多起钓鱼和欺诈活动。为保障您的资金安全，系统已强制拦截此次转账。</p>
-                      </div>
+                <div className="p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-[16px]">
+                  <div className="flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-full bg-[#ef4444]/20 flex items-center justify-center shrink-0">
+                      <Shield className="w-5 h-5 text-[#ef4444]" />
                     </div>
-                  </div>
-                  <div className="pb-8 pt-4">
-                    <button onClick={handleBack}
-                      className="w-full py-4 rounded-[8px] text-[16px] font-semibold bg-[#211e27] border border-[#2c2832] text-[#e7e0ed]">
-                      取消转帐
-                    </button>
+                    <div>
+                      <p className="text-[14px] font-semibold text-[#ef4444] mb-1">AI 检测：该地址存在高风险，已阻止交易</p>
+                      <p className="text-[13px] text-[#ef4444]/80 leading-relaxed">安全库记录显示此地址近期涉及多起钓鱼和欺诈活动。为保障您的资金安全，系统已强制拦截此次转账。</p>
+                    </div>
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-col h-full">
+                <>
                   {/* Amount Input - Top */}
-                  <div className="flex items-start justify-center gap-3 pt-6">
+                  <div className="flex items-start justify-center gap-3 pt-2">
                     <div className="text-center">
                       <div className="flex items-baseline justify-center gap-2">
                         <p className={`text-[48px] font-semibold leading-none ${!amount ? "text-[#494454]" : "text-[#e7e0ed]"}`}>
@@ -379,33 +371,39 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
                   <p className="text-[13px] text-[#958ea0] text-center mt-4 mb-1">
                     {selectedToken?.balance} {selectedToken?.symbol} 可用
                   </p>
+                </>
+              )}
+            </div>
 
-                  {/* Middle spacer */}
-                  <div className="flex-1" />
-
-                  {/* Keypad + CTA - Bottom */}
-                  <div className="px-0">
-                    {/* Keypad */}
-                    <div className="grid grid-cols-3 gap-2 mb-4 px-4">
-                      {["1","2","3","4","5","6","7","8","9",".","0","delete"].map((key) => (
-                        <button key={key} onClick={() => handleKeyPress(key)}
-                          className="h-13 py-3 rounded-[12px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center text-[20px] font-medium text-[#e7e0ed] active:bg-[#2c2832] active:scale-95 transition-all">
-                          {key === "delete" ? <Delete className="w-6 h-6 text-[#958ea0]" /> : key}
-                        </button>
-                      ))}
-                    </div>
-
-                    {/* CTA */}
-                    <div className="px-4 pb-6">
-                      <button onClick={handleAmountSubmit}
-                        disabled={!amount || parseFloat(amount) <= 0}
-                        className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${amount && parseFloat(amount) > 0 ? "bg-[#a078ff] text-[#340080]" : "bg-[#2c2832] text-[#958ea0]"}`}
-                        style={amount && parseFloat(amount) > 0 ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}>
-                        继续
+            {/* Bottom section */}
+            <div className="px-4 pb-6 shrink-0">
+              {addressChecked && addressRisk === "dangerous" ? (
+                /* Cancel button for dangerous address */
+                <button onClick={handleBack}
+                  className="w-full py-4 rounded-[8px] text-[16px] font-semibold bg-[#211e27] border border-[#2c2832] text-[#e7e0ed]">
+                  取消转帐
+                </button>
+              ) : (
+                <>
+                  {/* Keypad */}
+                  <div className="grid grid-cols-3 gap-2 mb-4">
+                    {["1","2","3","4","5","6","7","8","9",".","0","delete"].map((key) => (
+                      <button key={key} onClick={() => handleKeyPress(key)}
+                        className="h-13 py-3 rounded-[12px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center text-[20px] font-medium text-[#e7e0ed] active:bg-[#2c2832] active:scale-95 transition-all">
+                        {key === "delete" ? <Delete className="w-6 h-6 text-[#958ea0]" /> : key}
                       </button>
-                    </div>
+                    ))}
                   </div>
-                </div>
+
+                  {/* CTA */}
+                  <button onClick={handleAmountSubmit}
+                    disabled={!amount || parseFloat(amount) <= 0}
+                    className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${amount && parseFloat(amount) > 0 ? "bg-[#a078ff] text-[#340080]" : "bg-[#2c2832] text-[#958ea0]"}`}
+                    style={amount && parseFloat(amount) > 0 ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}>
+                    继续
+                  </button>
+                </>
+              )}
             </div>
           </div>
         )}
