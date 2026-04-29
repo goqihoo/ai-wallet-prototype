@@ -53,7 +53,20 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   const [searchToken, setSearchToken] = useState("")
 
   useEffect(() => {
-    if (!open) {
+    if (open) {
+      // When opening, initialize based on preselectedToken
+      if (preselectedToken && initialToken) {
+        setStep(2)
+        setSelectedToken(initialToken)
+      } else {
+        setStep(1)
+        setSelectedToken(null)
+      }
+      setAmount("100")
+      setCopied(false)
+      setSearchToken("")
+    } else {
+      // When closing, reset after transition
       setTimeout(() => {
         setStep(preselectedToken && initialToken ? 2 : 1)
         setSelectedToken(preselectedToken && initialToken ? initialToken : null)

@@ -55,8 +55,23 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         setAddressChecking(false); setAddressChecked(false)
         setShowInUSD(false); setRiskAcknowledged(false); setShowTxDetails(false)
       }, 300)
+    } else if (open && preselectedToken && initialToken) {
+      // When opening with preselectedToken, initialize to step 2
+      setStep(2)
+      setSelectedToken(initialToken)
+      setAddress("")
+      setAddressRisk("safe")
+      setTransactionRisk("safe")
+      setAmount("")
+      setSearchToken("")
+      setAiResult(null)
+      setAddressChecking(false)
+      setAddressChecked(false)
+      setShowInUSD(false)
+      setRiskAcknowledged(false)
+      setShowTxDetails(false)
     }
-  }, [open])
+  }, [open, preselectedToken, initialToken])
 
   // Address scanning animation when entering step 3
   useEffect(() => {
