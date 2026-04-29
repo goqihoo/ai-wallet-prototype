@@ -1,0 +1,527 @@
+"use client"
+
+import { useState } from "react"
+import { useRouter } from "next/navigation"
+import {
+  ChevronLeft,
+  Minus,
+  Search,
+  Plus,
+  Pencil,
+  Copy,
+  X,
+  Check,
+  ShieldAlert,
+  QrCode,
+  ClipboardPaste,
+} from "lucide-react"
+
+// ─── Types ───────────────────────────────────────────────────────────────────
+
+type ContactStatus = "safe" | "risky"
+
+interface Contact {
+  id: string
+  name: string
+  address: string
+  status: ContactStatus
+}
+
+// ─── Mock data ────────────────────────────────────────────────────────────────
+
+const INITIAL_CONTACTS: Contact[] = [
+  {
+    id: "1",
+    name: "我的冷钱包",
+    address: "0x71C7656EC7ab88b098defB72",
+    status: "safe",
+  },
+  {
+    id: "2",
+    name: "币安充值地址",
+    address: "0x71C7656EC7ab88b098defB72",
+    status: "safe",
+  },
+  {
+    id: "3",
+    name: "小明 (朋友)",
+    address: "0x32Be343B94f860124dC4fEe2",
+    status: "risky",
+  },
+]
+
+// ─── Helpers ──────────────────────────────────────────────────────────────────
+
+function truncateAddress(addr: string, head = 10, tail = 6) {
+  if (addr.length <= head + tail) return addr
+  return `${addr.slice(0, head)}...${addr.slice(-tail)}`
+}
+
+// ─── Sub-components ───────────────────────────────────────────────────────────
+
+function ContactRow({
+  contact,
+  onEdit,
+  onCopy,
+  copied,
+}: {
+  contact: Contact
+  onEdit: (c: Contact) => void
+  onCopy: (id: string, address: string) => void
+  copied: string | null
+}) {
+  const isSafe = contact.status === "safe"
+
+  return (
+    <div className="flex items-center gap-3 px-4 py-4 border-b border-[#2c2832] last:border-b-0">
+      {/* Status indicator */}
+      <div className="shrink-0">
+        {isSafe ? (
+          <div className="w-5 h-5 rounded-full border-2 border-[#2c2832]" />
+        ) : (
+          <div className="w-6 h-6 rounded-full bg-[#ef4444]/15 flex items-center justify-center">
+            <ShieldAlert className="w-3.5 h-3.5 text-[#ef4444]" strokeWidth={2} />
+          </div>
+        )}
+      </div>
+
+      {/* Info */}
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-1.5">
+          <span className="text-[14px] font-medium text-[#e7e0ed] truncate">{contact.name}</span>
+          <button
+            onClick={() => onEdit(contact)}
+            className="shrink-0 p-0.5 rounded active:scale-90 transition-transform"
+          >
+            <Pencil className="w-3.5 h-3.5 text-[#958ea0]" strokeWidth={1.8} />
+          </button>
+        </div>
+        <p className="text-[12px] text-[#494454] mt-0.5 truncate">
+          {truncateAddress(contact.address)}
+        </p>
+      </div>
+
+      {/* Copy */}
+      <button
+        onClick={() => onCopy(contact.id, contact.address)}
+        className="shrink-0 w-8 h-8 flex items-center justify-center rounded-[8px] bg-[#211e27] active:scale-90 transition-transform"
+      >
+        {copied === contact.id ? (
+          <Check className="w-4 h-4 text-[#30a46c]" strokeWidth={2} />
+        ) : (
+          <Copy className="w-4 h-4 text-[#958ea0]" strokeWidth={1.8} />
+        )}
+      </button>
+    </div>
+  )
+}
+
+// ─── Add Contact Sheet ────────────────────────────────────────────────────────
+
+function AddContactSheet({
+  onClose,
+  onSave,
+}: {
+  onClose: () => void
+  onSave: (name: string, address: string) => void
+}) {
+  const [address, setAddress] = useState("")
+  const [name, setName] = useState("")
+  const addressEntered = address.trim().length > 10
+  const canSave = addressEntered && name.trim().length > 0
+
+  return (
+    <div className="fixed inset-0 z-50 flex flex-col justify-end">
+      <div className="absolute inset-0 bg-black/60" onClick={onClose} />
+      <div className="relative bg-[#15121b] rounded-t-[28px] w-full flex flex-col">
+        {/* Drag handle */}
+        <div className="flex justify-center pt-3 pb-1 shrink-0">
+          <div className="w-10 h-1 rounded-full bg-[#2c2832]" />
+        </div>
+
+        {/* Header */}
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#2c2832] shrink-0">
+          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#211e27] transition-colors">
+            <ChevronLeft className="w-5 h-5 text-[#e7e0ed]" strokeWidth={2} />
+          </button>
+          <h2 className="text-[17px] font-semibold text-[#e7e0ed]">添加联系人</h2>
+          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#211e27] transition-colors">
+            <X className="w-5 h-5 text-[#e7e0ed]" strokeWidth={2} />
+          </button>
+        </div>
+
+        {/* Body */}
+        <div className="px-5 py-5 flex flex-col gap-5">
+          {!addressEntered ? (
+            <>
+              {/* Step 1: enter address first */}
+              <div>
+                <label className="text-[13px] font-medium text-[#958ea0] mb-2 block">姓名/昵称</label>
+                <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-[#211e27] border border-[#2c2832]">
+                  <input
+                    type="text"
+                    placeholder="输入联系人姓名/昵称"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="flex-1 bg-transparent text-[14px] text-[#e7e0ed] placeholder-[#494454] outline-none"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="text-[13px] font-medium text-[#958ea0] mb-2 block">地址</label>
+                <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-[#211e27] border border-[#2c2832]">
+                  <input
+                    type="text"
+                    placeholder="输入或长按粘贴地址"
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    className="flex-1 bg-transparent text-[14px] text-[#e7e0ed] placeholder-[#494454] outline-none"
+                  />
+                  <button className="shrink-0">
+                    <QrCode className="w-5 h-5 text-[#a078ff]" strokeWidth={1.8} />
+                  </button>
+                </div>
+                <div className="flex justify-end mt-2">
+                  <button className="flex items-center gap-1.5 text-[13px] text-[#a078ff]">
+                    <ClipboardPaste className="w-3.5 h-3.5" strokeWidth={1.8} />
+                    粘贴
+                  </button>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* Step 2: address confirmed, enter name */}
+              <div>
+                <p className="text-[13px] font-medium text-[#a078ff] mb-1">地址</p>
+                <p className="text-[14px] font-medium text-[#e7e0ed] break-all leading-relaxed">{address}</p>
+              </div>
+              <div>
+                <label className="text-[13px] font-medium text-[#a078ff] mb-2 block">
+                  姓名/昵称 <span className="text-[#ef4444]">*</span>
+                </label>
+                <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-[#211e27] border border-[#a078ff]/40 focus-within:border-[#a078ff]">
+                  <input
+                    type="text"
+                    placeholder="输入联系人姓名/昵称"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    autoFocus
+                    className="flex-1 bg-transparent text-[14px] text-[#e7e0ed] placeholder-[#494454] outline-none"
+                  />
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+
+        {/* Footer */}
+        <div className="px-5 pb-10 pt-2">
+          <button
+            disabled={addressEntered ? !canSave : false}
+            onClick={() => {
+              if (!addressEntered) return // let user type address first
+              if (canSave) onSave(name.trim(), address.trim())
+            }}
+            className={`w-full h-14 rounded-[14px] text-[16px] font-semibold transition-all active:scale-[0.98] ${
+              (addressEntered ? canSave : address.trim().length > 0)
+                ? "bg-[#a078ff] text-[#1a1425]"
+                : "bg-[#a078ff]/30 text-[#a078ff]/50"
+            }`}
+          >
+            {addressEntered ? "保存联系人" : "添加联系人"}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ─── Edit Contact Sheet ───────────────────────────────────────────────────────
+
+function EditContactSheet({
+  contact,
+  onClose,
+  onSave,
+}: {
+  contact: Contact
+  onClose: () => void
+  onSave: (id: string, newName: string) => void
+}) {
+  const [name, setName] = useState(contact.name)
+  const canSave = name.trim().length > 0 && name.trim() !== contact.name
+
+  return (
+    <div className="fixed inset-0 z-50 flex flex-col justify-end">
+      <div className="absolute inset-0 bg-black/60" onClick={onClose} />
+      <div className="relative bg-[#15121b] rounded-t-[28px] w-full flex flex-col">
+        {/* Drag handle */}
+        <div className="flex justify-center pt-3 pb-1 shrink-0">
+          <div className="w-10 h-1 rounded-full bg-[#2c2832]" />
+        </div>
+
+        {/* Header */}
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#2c2832] shrink-0">
+          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#211e27] transition-colors">
+            <ChevronLeft className="w-5 h-5 text-[#e7e0ed]" strokeWidth={2} />
+          </button>
+          <h2 className="text-[17px] font-semibold text-[#e7e0ed]">修改联系人</h2>
+          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#211e27] transition-colors">
+            <X className="w-5 h-5 text-[#e7e0ed]" strokeWidth={2} />
+          </button>
+        </div>
+
+        {/* Body */}
+        <div className="px-5 py-5 flex flex-col gap-5">
+          {/* Address (read-only) */}
+          <div>
+            <p className="text-[13px] font-medium text-[#958ea0] mb-1">地址</p>
+            <p className="text-[13px] text-[#494454] break-all leading-relaxed">{contact.address}</p>
+          </div>
+
+          {/* Name field */}
+          <div>
+            <label className="text-[13px] font-medium text-[#a078ff] mb-2 block">
+              姓名/昵称
+            </label>
+            <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-[#211e27] border border-[#a078ff]/40 focus-within:border-[#a078ff] transition-colors">
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                autoFocus
+                className="flex-1 bg-transparent text-[14px] text-[#e7e0ed] outline-none"
+              />
+              {name.length > 0 && (
+                <button onClick={() => setName("")} className="shrink-0">
+                  <X className="w-4 h-4 text-[#494454]" />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="px-5 pb-10 pt-2">
+          <button
+            disabled={!canSave}
+            onClick={() => canSave && onSave(contact.id, name.trim())}
+            className={`w-full h-14 rounded-[14px] text-[16px] font-semibold transition-all active:scale-[0.98] ${
+              canSave
+                ? "bg-[#a078ff] text-[#1a1425]"
+                : "bg-[#a078ff]/30 text-[#a078ff]/50"
+            }`}
+          >
+            保存修改
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ─── Main Page ────────────────────────────────────────────────────────────────
+
+export default function ContactsPage() {
+  const router = useRouter()
+  const [contacts, setContacts] = useState<Contact[]>(INITIAL_CONTACTS)
+  const [search, setSearch] = useState("")
+  const [copied, setCopied] = useState<string | null>(null)
+  const [showAdd, setShowAdd] = useState(false)
+  const [editTarget, setEditTarget] = useState<Contact | null>(null)
+  const [deleteMode, setDeleteMode] = useState(false)
+
+  const safeContacts = contacts.filter((c) => c.status === "safe")
+  const riskyContacts = contacts.filter((c) => c.status === "risky")
+
+  function applySearch(list: Contact[]) {
+    const q = search.toLowerCase()
+    if (!q) return list
+    return list.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.address.toLowerCase().includes(q)
+    )
+  }
+
+  function handleCopy(id: string, address: string) {
+    navigator.clipboard.writeText(address).catch(() => {})
+    setCopied(id)
+    setTimeout(() => setCopied(null), 2000)
+  }
+
+  function handleSaveAdd(name: string, address: string) {
+    const newContact: Contact = {
+      id: Date.now().toString(),
+      name,
+      address,
+      status: "safe",
+    }
+    setContacts((prev) => [newContact, ...prev])
+    setShowAdd(false)
+  }
+
+  function handleSaveEdit(id: string, newName: string) {
+    setContacts((prev) =>
+      prev.map((c) => (c.id === id ? { ...c, name: newName } : c))
+    )
+    setEditTarget(null)
+  }
+
+  function handleDelete(id: string) {
+    setContacts((prev) => prev.filter((c) => c.id !== id))
+  }
+
+  const filteredSafe = applySearch(safeContacts)
+  const filteredRisky = applySearch(riskyContacts)
+  const hasResults = filteredSafe.length > 0 || filteredRisky.length > 0
+
+  return (
+    <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
+      {/* Header */}
+      <header className="shrink-0 flex items-center justify-between px-4 pt-14 pb-4">
+        <button
+          onClick={() => router.push("/settings")}
+          className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#211e27] transition-colors"
+        >
+          <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" strokeWidth={2} />
+        </button>
+
+        <h1 className="text-[17px] font-semibold text-[#e7e0ed]">常用联系人</h1>
+
+        <button
+          onClick={() => setDeleteMode((v) => !v)}
+          className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
+            deleteMode ? "bg-[#ef4444]/15" : "hover:bg-[#211e27]"
+          }`}
+        >
+          <Minus
+            className={`w-5 h-5 ${deleteMode ? "text-[#ef4444]" : "text-[#e7e0ed]"}`}
+            strokeWidth={2}
+          />
+        </button>
+      </header>
+
+      {/* Search */}
+      <div className="shrink-0 px-4 pb-3">
+        <div className="flex items-center gap-2.5 px-4 h-11 rounded-[12px] bg-[#211e27] border border-[#2c2832] focus-within:border-[#494454] transition-colors">
+          <Search className="w-4 h-4 text-[#494454] shrink-0" strokeWidth={1.8} />
+          <input
+            type="text"
+            placeholder="搜索姓名/昵称/钱包地址"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="flex-1 bg-transparent text-[13px] text-[#e7e0ed] placeholder-[#494454] outline-none"
+          />
+          {search.length > 0 && (
+            <button onClick={() => setSearch("")}>
+              <X className="w-4 h-4 text-[#494454]" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Add button */}
+      <div className="shrink-0 px-4 pb-4">
+        <button
+          onClick={() => setShowAdd(true)}
+          className="w-full h-11 rounded-[12px] border border-dashed border-[#a078ff]/40 flex items-center justify-center gap-2 hover:bg-[#a078ff]/5 active:scale-[0.98] transition-all"
+        >
+          <Plus className="w-4 h-4 text-[#a078ff]" strokeWidth={2} />
+          <span className="text-[14px] font-medium text-[#a078ff]">添加联系人</span>
+        </button>
+      </div>
+
+      {/* List */}
+      <div className="flex-1 overflow-y-auto min-h-0 px-4 pb-8">
+        {!hasResults ? (
+          <div className="flex flex-col items-center justify-center pt-16 gap-3">
+            <Search className="w-10 h-10 text-[#2c2832]" />
+            <p className="text-[14px] text-[#494454]">未找到相关联系人</p>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-4">
+            {/* Safe contacts */}
+            {filteredSafe.length > 0 && (
+              <div>
+                <p className="text-[12px] font-medium text-[#494454] mb-2 px-1">已存地址</p>
+                <div className="bg-[#1e1b24] rounded-[16px] overflow-hidden border border-[#2c2832]">
+                  {filteredSafe.map((contact) => (
+                    <div key={contact.id} className="flex items-center">
+                      {deleteMode && (
+                        <button
+                          onClick={() => handleDelete(contact.id)}
+                          className="pl-4 shrink-0"
+                        >
+                          <div className="w-6 h-6 rounded-full bg-[#ef4444] flex items-center justify-center">
+                            <Minus className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
+                          </div>
+                        </button>
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <ContactRow
+                          contact={contact}
+                          onEdit={setEditTarget}
+                          onCopy={handleCopy}
+                          copied={copied}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Risky contacts */}
+            {filteredRisky.length > 0 && (
+              <div>
+                <p className="text-[12px] font-medium text-[#494454] mb-2 px-1">异常地址</p>
+                <div className="bg-[#1e1b24] rounded-[16px] overflow-hidden border border-[rgba(239,68,68,0.2)]">
+                  {filteredRisky.map((contact) => (
+                    <div key={contact.id} className="flex items-center">
+                      {deleteMode && (
+                        <button
+                          onClick={() => handleDelete(contact.id)}
+                          className="pl-4 shrink-0"
+                        >
+                          <div className="w-6 h-6 rounded-full bg-[#ef4444] flex items-center justify-center">
+                            <Minus className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
+                          </div>
+                        </button>
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <ContactRow
+                          contact={contact}
+                          onEdit={setEditTarget}
+                          onCopy={handleCopy}
+                          copied={copied}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Add sheet */}
+      {showAdd && (
+        <AddContactSheet
+          onClose={() => setShowAdd(false)}
+          onSave={handleSaveAdd}
+        />
+      )}
+
+      {/* Edit sheet */}
+      {editTarget && (
+        <EditContactSheet
+          contact={editTarget}
+          onClose={() => setEditTarget(null)}
+          onSave={handleSaveEdit}
+        />
+      )}
+    </div>
+  )
+}

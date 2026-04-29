@@ -86,7 +86,9 @@ export default function SettingsPage() {
           {/* Group 1: Wallet management */}
           <div className="bg-[#1e1b24] rounded-[16px] overflow-hidden border border-[#2c2832]">
             <SettingRow icon={Wallet} label="备份钱包" sub="防止丢失手机后资产无法找回" right={chevron} />
-            <SettingRow icon={Users} label="常用联系人" sub="快速转账给信任的联系人" right={chevron} divider={false} />
+            <Link href="/contacts">
+              <SettingRow icon={Users} label="常用联系人" sub="快速转账给信任的联系人" right={chevron} divider={false} />
+            </Link>
           </div>
 
           {/* Group 2: Display preferences */}
