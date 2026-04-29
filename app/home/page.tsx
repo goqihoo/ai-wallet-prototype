@@ -597,7 +597,7 @@ export default function HomePage() {
   const [showReceive, setShowReceive] = useState(false)
   const [showBuyFlow, setShowBuyFlow] = useState(false)
   const [showExchangeWithdraw, setShowExchangeWithdraw] = useState(false)
-  const { setOnboardingMethod, setUserType, setIsBackedUp, hasBalance: contextHasBalance } = useWallet()
+  const { setOnboardingMethod, setIsBackedUp, hasBalance: contextHasBalance } = useWallet()
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -605,18 +605,15 @@ export default function HomePage() {
     if (type === "exchange") {
       setEntryType("exchange")
       setOnboardingMethod("exchange")
-      setUserType("beginner") // Exchange users start as beginners
     } else if (type === "new") {
       setEntryType("new")
       setOnboardingMethod("new")
-      setUserType("beginner") // New wallet users start as beginners
     } else {
       setEntryType("import")
       setOnboardingMethod("import")
-      setUserType("normal") // Import users are normal level (can select account/network)
       setIsBackedUp(true) // Import users already have backup (they used mnemonic to import)
     }
-  }, [setOnboardingMethod, setUserType, setIsBackedUp])
+  }, [setOnboardingMethod, setIsBackedUp])
 
   const hasAssets = entryType === "import" || contextHasBalance
 
