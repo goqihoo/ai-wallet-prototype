@@ -12,6 +12,7 @@ import { useTranslation } from '@/lib/language-context'
 import { Language } from '@/lib/translations'
 import { WalletHeader } from '@/components/wallet-header'
 import { BottomNav } from '@/components/bottom-nav'
+import { BackupFlow } from '@/components/backup-flow'
 
 function Toggle({ value, onChange }: { value: boolean; onChange: () => void }) {
   return (
@@ -71,6 +72,7 @@ export default function SettingsPage() {
   const [darkMode, setDarkMode] = useState(true)
   const [aiDetection, setAiDetection] = useState(true)
   const [activityConfig, setActivityConfig] = useState(false)
+  const [showBackupFlow, setShowBackupFlow] = useState(false)
   const [showUserLevelSheet, setShowUserLevelSheet] = useState(false)
   const [showHomeSwitchSheet, setShowHomeSwitchSheet] = useState(false)
   const [showLanguageSheet, setShowLanguageSheet] = useState(false)
@@ -89,7 +91,9 @@ export default function SettingsPage() {
 
           {/* Group 1: Wallet management */}
           <div className="bg-[#1e1b24] rounded-[16px] overflow-hidden border border-[#2c2832]">
-            <SettingRow icon={Wallet} label={t("settings.backupWallet")} sub={t("settings.backupDesc")} right={chevron} />
+            <button onClick={() => setShowBackupFlow(true)} className="w-full text-left">
+              <SettingRow icon={Wallet} label={t("settings.backupWallet")} sub={t("settings.backupDesc")} right={chevron} />
+            </button>
             <Link href="/contacts">
               <SettingRow icon={Users} label={t("settings.contacts")} sub={t("settings.contactsDesc")} right={chevron} divider={false} />
             </Link>
@@ -387,6 +391,13 @@ export default function SettingsPage() {
           </div>
         </div>
       )}
+
+      {/* Backup Flow — opens with security warning */}
+      <BackupFlow
+        open={showBackupFlow}
+        onClose={() => setShowBackupFlow(false)}
+        showWarning
+      />
     </div>
   )
 }

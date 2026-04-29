@@ -2,13 +2,16 @@
 
 import { useState, useEffect } from "react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { ChevronLeft, ChevronRight, Check, Shield, KeyRound } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Shield, KeyRound, X, KeySquare, EyeOff, ShieldAlert } from "lucide-react"
 import { useWallet } from "@/lib/wallet-context"
+import { useTranslation } from "@/lib/language-context"
 
 interface BackupFlowProps {
   open: boolean
   onClose: () => void
   onComplete?: () => void
+  /** When true, shows a security-warning page before the mnemonic display step */
+  showWarning?: boolean
 }
 
 // Mock 12-word mnemonic phrase
@@ -37,15 +40,17 @@ function getQuizOptions(correctWord: string, allWords: string[]) {
   return options.sort(() => Math.random() - 0.5)
 }
 
-export function BackupFlow({ open, onClose, onComplete }: BackupFlowProps) {
+export function BackupFlow({ open, onClose, onComplete, showWarning = false }: BackupFlowProps) {
   const { setIsBackedUp } = useWallet()
-  const [step, setStep] = useState(1)
+  const { t } = useTranslation()
+  // step 0 = security warning (optional), step 1 = show mnemonic, step 2 = quiz, step 3 = success
+  const [step, setStep] = useState(showWarning ? 0 : 1)
+  const [understood, setUnderstood] = useState(false)
   const [answers, setAnswers] = useState<{ [key: number]: string }>({})
   const [quizOptions, setQuizOptions] = useState<{ [key: number]: string[] }>({})
 
   useEffect(() => {
     if (open) {
-      // Generate quiz options when opening
       const options: { [key: number]: string[] } = {}
       quizPositions.forEach(pos => {
         options[pos] = getQuizOptions(mnemonicWords[pos - 1], mnemonicWords)
@@ -57,18 +62,19 @@ export function BackupFlow({ open, onClose, onComplete }: BackupFlowProps) {
   useEffect(() => {
     if (!open) {
       setTimeout(() => {
-        setStep(1)
+        setStep(showWarning ? 0 : 1)
+        setUnderstood(false)
         setAnswers({})
       }, 300)
     }
-  }, [open])
+  }, [open, showWarning])
 
   const handleContinue = () => {
-    if (step === 1) {
+    if (step === 0) {
+      setStep(1)
+    } else if (step === 1) {
       setStep(2)
     } else if (step === 2) {
-      // Verify answers - for demo, always proceed to success
-      // In production, verify: quizPositions.every(pos => answers[pos] === mnemonicWords[pos - 1])
       setIsBackedUp(true)
       setStep(3)
     }
@@ -82,8 +88,9 @@ export function BackupFlow({ open, onClose, onComplete }: BackupFlowProps) {
   const allAnswered = quizPositions.every(pos => answers[pos])
 
   const getTitle = () => {
-    if (step === 1) return "你的助记词"
-    if (step === 2) return "备份钱包"
+    if (step === 0) return t("backup.showMnemonic")
+    if (step === 1) return t("backup.yourMnemonic")
+    if (step === 2) return t("backup.backupWallet")
     return ""
   }
 
@@ -101,8 +108,113 @@ export function BackupFlow({ open, onClose, onComplete }: BackupFlowProps) {
             ) : (
               <div className="w-8" />
             )}
-            <h1 className="text-[17px] font-semibold text-[#e7e0ed] flex-1">{getTitle()}</h1>
+            <h1 className="text-[17px] font-semibold text-[#e7e0ed] flex-1 text-center">{getTitle()}</h1>
+            {step === 0 && (
+              <button onClick={onClose} className="p-1">
+                <X className="w-6 h-6 text-[#e7e0ed]" />
+              </button>
+            )}
+            {step !== 0 && <div className="w-8" />}
           </header>
+        )}
+
+        {/* Step 0: Security Warning */}
+        {step === 0 && (
+          <div className="flex flex-col flex-1 min-h-0">
+            <div className="flex-1 overflow-auto px-5 py-6">
+
+              {/* Top icon */}
+              <div className="flex flex-col items-center mb-6">
+                <div className="w-16 h-16 rounded-[20px] bg-[#a078ff]/10 border border-[#a078ff]/20 flex items-center justify-center mb-3">
+                  <ShieldAlert className="w-8 h-8 text-[#a078ff]" strokeWidth={1.6} />
+                </div>
+                <p className="text-[12px] text-[#a078ff] font-medium mb-1">{t("backup.securityRisk")}</p>
+                <h2 className="text-[22px] font-bold text-[#e7e0ed] text-center">
+                  {t("backup.warningTitle1")}<span className="text-[#a078ff]">{t("backup.warningTitle2")}</span>
+                </h2>
+              </div>
+
+              {/* Warning items */}
+              <div className="space-y-4 mb-8">
+                {/* Item 1 */}
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-[14px] bg-[#a078ff]/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <KeySquare className="w-5 h-5 text-[#a078ff]" strokeWidth={1.6} />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-[15px] font-semibold text-[#e7e0ed] mb-0.5">{t("backup.risk1Title")}</p>
+                    <p className="text-[13px] text-[#958ea0] leading-relaxed">
+                      {t("backup.risk1Desc1")}<span className="text-[#a078ff]">{t("backup.risk1Link")}</span>
+                    </p>
+                  </div>
+                </div>
+
+                {/* Divider */}
+                <div className="h-px bg-[#2c2832] ml-[60px]" />
+
+                {/* Item 2 */}
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-[14px] bg-[#a078ff]/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <EyeOff className="w-5 h-5 text-[#a078ff]" strokeWidth={1.6} />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-[15px] font-semibold text-[#e7e0ed] mb-0.5">{t("backup.risk2Title")}</p>
+                    <p className="text-[13px] text-[#958ea0] leading-relaxed">
+                      {t("backup.risk2Desc1")}<span className="text-[#a078ff]">{t("backup.risk2Link")}</span>
+                    </p>
+                  </div>
+                </div>
+
+                {/* Divider */}
+                <div className="h-px bg-[#2c2832] ml-[60px]" />
+
+                {/* Item 3 */}
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-[14px] bg-[#a078ff]/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <Shield className="w-5 h-5 text-[#a078ff]" strokeWidth={1.6} />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-[15px] font-semibold text-[#e7e0ed] mb-0.5">{t("backup.risk3Title")}</p>
+                    <p className="text-[13px] text-[#958ea0] leading-relaxed">
+                      {t("backup.risk3Desc1")}<span className="text-[#a078ff]">{t("backup.risk3Link")}</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Checkbox acknowledgement */}
+              <button
+                onClick={() => setUnderstood(v => !v)}
+                className="flex items-start gap-3 w-full text-left"
+              >
+                <div className={`w-5 h-5 rounded-[5px] border-2 shrink-0 mt-0.5 flex items-center justify-center transition-all ${
+                  understood ? "bg-[#a078ff] border-[#a078ff]" : "border-[#494454]"
+                }`}>
+                  {understood && <Check className="w-3 h-3 text-white" strokeWidth={3} />}
+                </div>
+                <p className="text-[13px] text-[#958ea0] leading-relaxed">
+                  {t("backup.checkboxText1")}<span className="text-[#e7e0ed] font-semibold">{t("backup.checkboxHighlight")}</span>{t("backup.checkboxText2")}
+                </p>
+              </button>
+            </div>
+
+            {/* CTA */}
+            <div className="px-4 pb-8 pt-4 shrink-0">
+              <button
+                onClick={handleContinue}
+                disabled={!understood}
+                className={`w-full py-4 rounded-[12px] text-[16px] font-semibold flex items-center justify-center gap-2 transition-all ${
+                  understood
+                    ? "bg-[#a078ff] text-[#1a0a40]"
+                    : "bg-[#2c2832] text-[#494454]"
+                }`}
+                style={understood ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}
+              >
+                {t("backup.continueCta")}
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
         )}
 
         {/* Step 1: Display Mnemonic */}
