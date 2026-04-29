@@ -490,7 +490,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "airdrop.createWalletDesc": "Hoàn thành quy trình tạo ví",
     "airdrop.backupMnemonic": "Sao lưu Cụm từ ghi nhớ",
     "airdrop.backupMnemonicDesc": "Sao lưu cụm từ ghi nhớ của bạn một cách an toàn",
-    "airdrop.firstDeposit": "Gửi tiền lần đầu",
+    "airdrop.firstDeposit": "Gửi tiền l���n đầu",
     "airdrop.firstDepositDesc": "Chuyển bất kỳ số lượng token nào vào ví của bạn",
     "airdrop.firstTransaction": "Giao dịch đầu tiên",
     "airdrop.firstTransactionDesc": "Gửi hoặc trao đổi bất kỳ token nào",
@@ -1444,7 +1444,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "onboarding.createWalletDesc": "先创建钱包，稍后转币",
     "onboarding.exchangeUser": "交易所用户",
     "onboarding.newUser": "新建钱包用户",
-    "onboarding.importUser": "导入钱包用户",
+    "onboarding.importUser": "导入钱包用���",
     "onboarding.startTransfer": "开始转帐",
     "onboarding.receiveTransfer": "接收转帐",
     "onboarding.exchangeTransferDesc": "去Binance/OKX等交易所转账到当前钱包。完成后，你的资产就会出现在这里。",
@@ -1499,7 +1499,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "settings.normal": "普通",
     "settings.professional": "专业",
     "settings.beginnerDesc": "适合刚入门的用户，简化界面",
-    "settings.normalDesc": "适合有一定经验的用户",
+    "settings.normalDesc": "适合有���定经验的用户",
     "settings.professionalDesc": "完整功能，适合资深用户",
     "settings.exchangeUserDesc": "从交易所转帐进入",
     "settings.newUserDesc": "新创建钱包进入",
@@ -1681,7 +1681,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "receive.myAddress": "我的地址",
     "receive.copyAddress": "複製地址",
     "receive.shareAddress": "分享地址",
-    "receive.scanToSend": "掃描二維碼向此地址轉帳",
+    "receive.scanToSend": "掃描二���碼向此地址轉帳",
     "receive.addressCopied": "地址已複製",
 
     // Buy Flow
@@ -1859,5 +1859,4 @@ export const translations: Record<Language, Record<string, string>> = {
     "nav.airdrop": "空投",
     "nav.settings": "設定",
   },
-}
 }
