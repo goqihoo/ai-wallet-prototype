@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
-import { ChevronDown, ArrowUpDown, ShieldCheck, HelpCircle, Check } from "lucide-react"
+import { ChevronDown, ArrowUpDown, ShieldCheck, HelpCircle, Check, CheckCircle2, Copy, ChevronUp } from "lucide-react"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 
@@ -27,11 +27,23 @@ export default function SwapPage() {
   const [payAmount, setPayAmount] = useState("1208.43")
   const [selectedToken, setSelectedToken] = useState(RECEIVE_TOKENS[0])
   const [showTokenPicker, setShowTokenPicker] = useState(false)
+  const [showSuccess, setShowSuccess] = useState(false)
+  const [summaryExpanded, setSummaryExpanded] = useState(false)
+  const [copied, setCopied] = useState(false)
   const pickerRef = useRef<HTMLDivElement>(null)
 
   const receiveAmount = payAmount
     ? (parseFloat(payAmount) * selectedToken.rate).toFixed(6).replace(/\.?0+$/, "")
     : "0"
+
+  const txHash = "0x8f3c9a2b4e5d6f7a8b9c0d1e2f3a4b5c6d7e8f9a"
+  const txTime = new Date().toLocaleString("zh-CN", { hour12: false }).replace(/\//g, "-")
+
+  function handleCopy() {
+    navigator.clipboard.writeText(txHash).catch(() => {})
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
 
   // Close picker on outside click
   useEffect(() => {
@@ -139,6 +151,7 @@ export default function SwapPage() {
 
         {/* Swap Button */}
         <button
+          onClick={() => setShowSuccess(true)}
           className="mt-8 w-full h-14 rounded-[8px] bg-[#a078ff] text-[#340080] text-[16px] font-semibold transition-all active:scale-[0.98]"
           style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
         >
@@ -153,6 +166,95 @@ export default function SwapPage() {
       </main>
 
       <BottomNav active="swap" />
+
+      {/* Success Bottom Sheet */}
+      {showSuccess && (
+        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+          {/* Backdrop */}
+          <div className="absolute inset-0 bg-black/60" onClick={() => setShowSuccess(false)} />
+
+          {/* Sheet */}
+          <div className="relative bg-[#1a1725] rounded-t-[28px] px-5 pt-6 pb-10 flex flex-col gap-5 max-h-[90vh] overflow-y-auto">
+            {/* Handle */}
+            <div className="absolute top-3 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[#2c2832]" />
+
+            {/* Success Icon */}
+            <div className="flex flex-col items-center gap-3 mt-2">
+              <div className="w-16 h-16 rounded-full bg-[#22c55e]/15 flex items-center justify-center">
+                <CheckCircle2 className="w-9 h-9 text-[#22c55e]" />
+              </div>
+              <div className="text-center">
+                <p className="text-[22px] font-bold text-[#e7e0ed]">交易成功</p>
+                <p className="text-[13px] text-[#958ea0] mt-1">{txTime}</p>
+              </div>
+            </div>
+
+            {/* Summary Card */}
+            <div className="bg-[#211e27] rounded-[18px] border border-[#2c2832] overflow-hidden">
+              {/* Always-visible: key figures */}
+              <div className="px-4 pt-4 pb-3 flex flex-col gap-3">
+                {/* Sent */}
+                <div className="flex items-center justify-between">
+                  <span className="text-[14px] text-[#958ea0]">支付</span>
+                  <div className="text-right">
+                    <p className="text-[15px] font-semibold text-[#e7e0ed]">{payAmount} USDT</p>
+                  </div>
+                </div>
+                {/* Received */}
+                <div className="flex items-center justify-between">
+                  <span className="text-[14px] text-[#958ea0]">实际收到</span>
+                  <div className="text-right">
+                    <p className="text-[15px] font-semibold text-[#a078ff]">{receiveAmount} {selectedToken.symbol}</p>
+                    <p className="text-[12px] text-[#958ea0]">汇率: 1 {selectedToken.symbol} ≈ {(1 / selectedToken.rate).toFixed(2)} USDT</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Collapsible details toggle */}
+              <button
+                onClick={() => setSummaryExpanded(v => !v)}
+                className="w-full flex items-center justify-between px-4 py-3 border-t border-[#2c2832] text-[13px] text-[#958ea0] active:bg-[#2c2832]/40 transition-colors"
+              >
+                <span>{summaryExpanded ? "收起详情" : "查看详情"}</span>
+                <ChevronUp className={`w-4 h-4 transition-transform duration-200 ${summaryExpanded ? "" : "rotate-180"}`} />
+              </button>
+
+              {/* Collapsible: fee + txid */}
+              {summaryExpanded && (
+                <div className="px-4 pb-4 flex flex-col gap-3 border-t border-[#2c2832]">
+                  {/* Fee */}
+                  <div className="flex items-center justify-between pt-3">
+                    <span className="text-[14px] text-[#958ea0]">网络手续费</span>
+                    <span className="text-[14px] text-[#e7e0ed]">0.0005 USDT</span>
+                  </div>
+                  {/* TxID */}
+                  <div>
+                    <p className="text-[13px] text-[#958ea0] mb-1.5">交易哈希 (TxID)</p>
+                    <div className="flex items-start justify-between gap-2 p-3 bg-[#15121b] rounded-[12px]">
+                      <p className="text-[13px] text-[#e7e0ed] break-all leading-relaxed flex-1">{txHash}</p>
+                      <button onClick={handleCopy} className="shrink-0 p-1 mt-0.5">
+                        {copied
+                          ? <Check className="w-4 h-4 text-[#22c55e]" />
+                          : <Copy className="w-4 h-4 text-[#958ea0]" />
+                        }
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Confirm Button */}
+            <button
+              onClick={() => setShowSuccess(false)}
+              className="w-full h-14 rounded-[12px] bg-[#a078ff] text-[#340080] text-[16px] font-semibold active:scale-[0.98] transition-transform"
+              style={{ boxShadow: "0 0 20px rgba(160,120,255,0.25)" }}
+            >
+              确认
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
