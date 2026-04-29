@@ -55,7 +55,14 @@ const userTypeLabelMap: Record<UserType, string> = {
 
 export default function SettingsPage() {
   const router = useRouter()
-  const { userType, setUserType } = useWallet()
+  const { userType, setUserType, onboardingMethod, setOnboardingMethod } = useWallet()
+
+  const onboardingLabelMap: Record<string, string> = {
+    exchange: "交易所用户",
+    new: "新建钱包用户",
+    import: "导入钱包用户",
+  }
+  const currentOnboardingLabel = onboardingMethod ? onboardingLabelMap[onboardingMethod] ?? "未设置" : "未设置"
   const [darkMode, setDarkMode] = useState(true)
   const [aiDetection, setAiDetection] = useState(true)
   const [activityConfig, setActivityConfig] = useState(false)
@@ -122,8 +129,8 @@ export default function SettingsPage() {
             <button onClick={() => setShowHomeSwitchSheet(true)} className="w-full text-left">
               <SettingRow
                 icon={LayoutGrid}
-                label="主界面切换"
-                right={<span className="flex items-center gap-1 text-[13px] text-[#cbc3d7]">测试 {chevron}</span>}
+                label="用户来源"
+                right={<span className="flex items-center gap-1 text-[13px] text-[#cbc3d7]">{currentOnboardingLabel} {chevron}</span>}
               />
             </button>
             <SettingRow
@@ -178,7 +185,7 @@ export default function SettingsPage() {
       <nav className="fixed bottom-0 left-0 right-0 bg-[#15121b] border-t border-[#2c2832] px-2 pb-6 pt-2 shrink-0">
         <div className="flex items-center justify-around max-w-md mx-auto">
           {[
-            { icon: Wallet,          label: '钱包', href: '/home?from=import', active: false },
+            { icon: Wallet,          label: '钱包', href: `/home?from=${onboardingMethod ?? 'import'}`, active: false },
             { icon: BarChart3,       label: '行情', href: '/markets',          active: false },
             { icon: ArrowLeftRight,  label: '兑换', href: '/swap',             active: false },
             { icon: Gift,            label: '空投', href: '#',                 active: false },
@@ -288,7 +295,7 @@ export default function SettingsPage() {
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-[#2c2832]">
               <div className="w-8" />
-              <h2 className="text-[17px] font-semibold text-[#e7e0ed]">主界面切换</h2>
+              <h2 className="text-[17px] font-semibold text-[#e7e0ed]">用户来源</h2>
               <button onClick={() => setShowHomeSwitchSheet(false)} className="p-1">
                 <X className="w-6 h-6 text-[#e7e0ed]" />
               </button>
@@ -304,6 +311,7 @@ export default function SettingsPage() {
                 <button
                   key={entry.id}
                   onClick={() => {
+                    setOnboardingMethod(entry.id as "exchange" | "new" | "import")
                     setShowHomeSwitchSheet(false)
                     router.push(entry.url)
                   }}
