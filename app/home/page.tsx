@@ -541,7 +541,7 @@ export default function HomePage() {
   const [showReceive, setShowReceive] = useState(false)
   const [showBuyFlow, setShowBuyFlow] = useState(false)
   const [showExchangeWithdraw, setShowExchangeWithdraw] = useState(false)
-  const { setOnboardingMethod, setUserType } = useWallet()
+  const { setOnboardingMethod, setUserType, hasBalance: contextHasBalance } = useWallet()
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -561,7 +561,8 @@ export default function HomePage() {
     }
   }, [setOnboardingMethod, setUserType])
 
-  const hasBalance = entryType === "import"
+  // import users always have balance; exchange/new users get balance once funds arrive
+  const hasBalance = entryType === "import" || contextHasBalance
 
   return (
     <div className="min-h-screen bg-[#15121b] pb-20">

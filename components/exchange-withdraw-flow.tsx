@@ -14,7 +14,7 @@ interface ExchangeWithdrawFlowProps {
 
 export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProps) {
   const router = useRouter()
-  const { isBackedUp, currentChain, currentAccount } = useWallet()
+  const { isBackedUp, currentChain, currentAccount, setHasBalance } = useWallet()
   const [step, setStep] = useState<"backup" | "guide" | "checking" | "confirming" | "success">("guide")
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -59,9 +59,9 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
   }
 
   const handleComplete = () => {
+    setHasBalance(true)
     onClose()
-    // Navigate to home with balance (import view)
-    router.push("/home?from=import")
+    router.push("/home?from=exchange")
   }
 
   const chainName = currentChain.charAt(0).toUpperCase() + currentChain.slice(1)

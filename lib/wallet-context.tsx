@@ -32,6 +32,10 @@ interface WalletState {
   // Current active account
   currentAccount: Account
   setCurrentAccount: (account: Account) => void
+
+  // Whether the wallet has received funds (controls which home view is shown)
+  hasBalance: boolean
+  setHasBalance: (has: boolean) => void
 }
 
 const WalletContext = createContext<WalletState | undefined>(undefined)
@@ -48,6 +52,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const [userType, setUserType] = useState<UserType>("beginner")
   const [currentChain, setCurrentChain] = useState<ChainType>("base")
   const [currentAccount, setCurrentAccount] = useState<Account>(defaultAccount)
+  const [hasBalance, setHasBalance] = useState(false)
 
   return (
     <WalletContext.Provider value={{
@@ -61,6 +66,8 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       setCurrentChain,
       currentAccount,
       setCurrentAccount,
+      hasBalance,
+      setHasBalance,
     }}>
       {children}
     </WalletContext.Provider>
