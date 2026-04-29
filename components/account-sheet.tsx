@@ -16,8 +16,16 @@ const mockAccounts: (Account & { balance: string })[] = [
 ]
 
 export function AccountSheet({ open, onClose }: AccountSheetProps) {
-  const { currentAccount, setCurrentAccount } = useWallet()
+  const { currentAccount, setCurrentAccount, onboardingMethod } = useWallet()
   const [selectedAddress, setSelectedAddress] = useState(currentAccount.address)
+
+  const onboardingLabelMap: Record<string, string> = {
+    exchange: "交易所帐户",
+    new: "新建帐户",
+    import: "导入帐户",
+  }
+
+  const displayAccountName = onboardingMethod ? onboardingLabelMap[onboardingMethod] : currentAccount.name
 
   const handleConfirm = () => {
     const selected = mockAccounts.find(a => a.address === selectedAddress)
@@ -81,7 +89,7 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
               {/* Info */}
               <div className="flex-1 text-left">
                 <div className="flex items-center gap-2">
-                  <span className="text-[15px] font-medium text-[#e7e0ed]">{account.name}</span>
+                  <span className="text-[15px] font-medium text-[#e7e0ed]">{selectedAddress === currentAccount.address ? displayAccountName : account.name}</span>
                   <button 
                     onClick={(e) => { e.stopPropagation() }}
                     className="p-0.5"

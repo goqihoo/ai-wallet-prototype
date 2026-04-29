@@ -19,10 +19,17 @@ interface WalletHeaderProps {
 }
 
 export function WalletHeader({ showAddress = false }: WalletHeaderProps) {
-  const { userType, currentChain, currentAccount } = useWallet()
+  const { userType, currentChain, currentAccount, onboardingMethod } = useWallet()
   const [showAccountSheet, setShowAccountSheet] = useState(false)
   const [showNetworkSheet, setShowNetworkSheet] = useState(false)
 
+  const onboardingLabelMap: Record<string, string> = {
+    exchange: "交易所帐户",
+    new: "新建帐户",
+    import: "导入帐户",
+  }
+
+  const displayAccountName = onboardingMethod ? onboardingLabelMap[onboardingMethod] : currentAccount.name
   const canSwitch = userType === "normal" || userType === "professional"
   const chain = chainConfig[currentChain] || chainConfig.base
 
@@ -39,7 +46,7 @@ export function WalletHeader({ showAddress = false }: WalletHeaderProps) {
             <Wallet className="w-5 h-5 text-[#a078ff]" />
           </div>
           <div className="text-left">
-            <p className="text-[16px] font-semibold text-[#e7e0ed]">{currentAccount.name}</p>
+            <p className="text-[16px] font-semibold text-[#e7e0ed]">{displayAccountName}</p>
             {showAddress && (
               <div className="flex items-center gap-1">
                 <span className="text-[13px] text-[#958ea0]">{currentAccount.shortAddress}</span>
