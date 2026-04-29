@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import { useSearchParams } from "next/navigation"
 import { 
   ChevronRight, 
   DollarSign, 
@@ -42,21 +43,22 @@ function BottomTabBar() {
     <nav className="fixed bottom-0 left-0 right-0 bg-[#15121b] border-t border-[#2c2832] px-2 pb-6 pt-2">
       <div className="flex items-center justify-around max-w-md mx-auto">
         {[
-          { icon: Wallet, label: "钱包", active: true },
-          { icon: BarChart3, label: "行情", active: false },
-          { icon: ArrowLeftRight, label: "兑换", active: false },
-          { icon: Gift, label: "空投", active: false },
-          { icon: Settings, label: "设置", active: false },
+          { icon: Wallet,         label: "钱包", href: "#",         active: true  },
+          { icon: BarChart3,      label: "行情", href: "/markets",  active: false },
+          { icon: ArrowLeftRight, label: "兑换", href: "#",         active: false },
+          { icon: Gift,           label: "空投", href: "#",         active: false },
+          { icon: Settings,       label: "设置", href: "#",         active: false },
         ].map((item) => (
-          <button
+          <Link
             key={item.label}
+            href={item.href}
             className={`flex flex-col items-center gap-1 px-4 py-1 ${
               item.active ? "text-[#a078ff]" : "text-[#958ea0]"
             }`}
           >
             <item.icon className="w-6 h-6" strokeWidth={1.5} />
             <span className="text-[11px]">{item.label}</span>
-          </button>
+          </Link>
         ))}
       </div>
     </nav>
