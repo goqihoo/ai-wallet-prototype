@@ -14,6 +14,7 @@ import {
   EyeOff,
   X,
   HelpCircle,
+  Wallet,
   BarChart3,
   Gift,
   Settings,
