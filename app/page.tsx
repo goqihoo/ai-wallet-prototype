@@ -11,6 +11,7 @@ import { Language, languageNames } from "@/lib/translations"
 const LANGUAGES = Object.keys(languageNames) as Language[]
 
 // ─── Background Animation Canvas ───────────────────────────────────────────
+// AI 守护感：柔和的护盾层 + 智能粒子流动 + 呼吸光晕
 
 function HeroCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -24,25 +25,31 @@ function HeroCanvas() {
     let animFrame: number
     let w = 0
     let h = 0
-    let startTime = Date.now()
 
-    // Orbit configuration
-    interface Orbit {
-      radius: number
+    // 流动粒子 - 代表数据在被 AI 保护下安全流动
+    interface Particle {
+      x: number
+      y: number
+      targetX: number
+      targetY: number
+      size: number
       speed: number
-      particles: { angle: number; size: number; opacity: number }[]
-    }
-
-    const orbits: Orbit[] = []
-    const ORBIT_COUNT = 4
-
-    // Pulse waves expanding from center
-    interface PulseWave {
-      radius: number
       opacity: number
-      speed: number
+      hue: number
     }
-    const pulseWaves: PulseWave[] = []
+    const particles: Particle[] = []
+    const PARTICLE_COUNT = 35
+
+    // 护盾弧线 - 代表保护层
+    interface ShieldArc {
+      startAngle: number
+      length: number
+      radius: number
+      speed: number
+      opacity: number
+      width: number
+    }
+    const shieldArcs: ShieldArc[] = []
 
     function resize() {
       w = canvas.offsetWidth
@@ -50,143 +57,153 @@ function HeroCanvas() {
       canvas.width = w * devicePixelRatio
       canvas.height = h * devicePixelRatio
       ctx.scale(devicePixelRatio, devicePixelRatio)
-      initOrbits()
+      initParticles()
+      initShieldArcs()
     }
 
-    function initOrbits() {
-      orbits.length = 0
-      const baseRadius = Math.min(w, h) * 0.12
-      for (let i = 0; i < ORBIT_COUNT; i++) {
-        const particleCount = 3 + i * 2
-        const particles = []
-        for (let j = 0; j < particleCount; j++) {
-          particles.push({
-            angle: (Math.PI * 2 * j) / particleCount + Math.random() * 0.3,
-            size: 1.5 + Math.random() * 1.5,
-            opacity: 0.4 + Math.random() * 0.4,
-          })
-        }
-        orbits.push({
-          radius: baseRadius * (1.2 + i * 0.7),
-          speed: (0.0003 + i * 0.00015) * (i % 2 === 0 ? 1 : -1),
-          particles,
+    function initParticles() {
+      particles.length = 0
+      const cx = w / 2
+      const cy = h * 0.48
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const angle = Math.random() * Math.PI * 2
+        const dist = 30 + Math.random() * Math.min(w, h) * 0.35
+        particles.push({
+          x: cx + Math.cos(angle) * dist,
+          y: cy + Math.sin(angle) * dist,
+          targetX: cx + Math.cos(angle + 0.5) * (dist * 0.8),
+          targetY: cy + Math.sin(angle + 0.5) * (dist * 0.8),
+          size: 1 + Math.random() * 2,
+          speed: 0.003 + Math.random() * 0.004,
+          opacity: 0.2 + Math.random() * 0.5,
+          hue: 250 + Math.random() * 30, // 紫色系
         })
       }
     }
 
-    function spawnPulse() {
-      if (pulseWaves.length < 3) {
-        pulseWaves.push({
-          radius: 0,
-          opacity: 0.35,
-          speed: 0.4 + Math.random() * 0.2,
-        })
+    function initShieldArcs() {
+      shieldArcs.length = 0
+      const baseRadius = Math.min(w, h) * 0.28
+      // 多层护盾弧线
+      const configs = [
+        { r: baseRadius * 0.6, count: 2, speed: 0.003 },
+        { r: baseRadius * 0.85, count: 3, speed: -0.002 },
+        { r: baseRadius * 1.1, count: 2, speed: 0.0015 },
+      ]
+      for (const cfg of configs) {
+        for (let i = 0; i < cfg.count; i++) {
+          shieldArcs.push({
+            startAngle: (Math.PI * 2 * i) / cfg.count + Math.random() * 0.5,
+            length: 0.4 + Math.random() * 0.8, // 弧长（弧度）
+            radius: cfg.r,
+            speed: cfg.speed * (Math.random() > 0.5 ? 1 : -1),
+            opacity: 0.15 + Math.random() * 0.2,
+            width: 1.5 + Math.random() * 1.5,
+          })
+        }
       }
     }
 
     function tick() {
-      const elapsed = Date.now() - startTime
+      const time = Date.now() * 0.001
       ctx.clearRect(0, 0, w, h)
 
       const cx = w / 2
-      const cy = h * 0.5
+      const cy = h * 0.48
 
-      // Background ambient glow
-      const ambientGlow = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(w, h) * 0.6)
-      ambientGlow.addColorStop(0, "rgba(120, 80, 220, 0.08)")
-      ambientGlow.addColorStop(0.5, "rgba(80, 60, 160, 0.04)")
-      ambientGlow.addColorStop(1, "rgba(21, 18, 27, 0)")
-      ctx.fillStyle = ambientGlow
+      // 背景渐变 - 柔和的紫色光晕
+      const bgGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(w, h) * 0.7)
+      bgGrad.addColorStop(0, "rgba(100, 70, 180, 0.06)")
+      bgGrad.addColorStop(0.4, "rgba(80, 50, 150, 0.03)")
+      bgGrad.addColorStop(1, "rgba(21, 18, 27, 0)")
+      ctx.fillStyle = bgGrad
       ctx.fillRect(0, 0, w, h)
 
-      // Draw expanding pulse waves
-      for (let i = pulseWaves.length - 1; i >= 0; i--) {
-        const wave = pulseWaves[i]
-        wave.radius += wave.speed
-        wave.opacity -= 0.002
+      // 中心呼吸光晕 - AI 核心
+      const breathe = Math.sin(time * 1.5) * 0.2 + 1
+      const coreSize = Math.min(w, h) * 0.12 * breathe
 
-        if (wave.opacity <= 0) {
-          pulseWaves.splice(i, 1)
-          continue
-        }
-
+      // 多层柔和光晕
+      for (let i = 4; i >= 0; i--) {
+        const layerSize = coreSize * (1.8 + i * 0.6)
+        const layerGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, layerSize)
+        const alpha = (0.04 - i * 0.006) * breathe
+        layerGrad.addColorStop(0, `rgba(140, 100, 220, ${alpha})`)
+        layerGrad.addColorStop(0.6, `rgba(120, 80, 200, ${alpha * 0.5})`)
+        layerGrad.addColorStop(1, "rgba(120, 80, 200, 0)")
+        ctx.fillStyle = layerGrad
         ctx.beginPath()
-        ctx.arc(cx, cy, wave.radius, 0, Math.PI * 2)
-        ctx.strokeStyle = `rgba(140, 100, 255, ${wave.opacity})`
-        ctx.lineWidth = 1
-        ctx.stroke()
-      }
-
-      // Spawn new pulse periodically
-      if (elapsed % 2500 < 16) {
-        spawnPulse()
-      }
-
-      // Draw orbit rings and particles
-      for (const orbit of orbits) {
-        // Draw subtle orbit ring
-        ctx.beginPath()
-        ctx.arc(cx, cy, orbit.radius, 0, Math.PI * 2)
-        ctx.strokeStyle = "rgba(100, 80, 160, 0.12)"
-        ctx.lineWidth = 0.5
-        ctx.stroke()
-
-        // Update and draw particles
-        for (const p of orbit.particles) {
-          p.angle += orbit.speed * 16
-          const px = cx + Math.cos(p.angle) * orbit.radius
-          const py = cy + Math.sin(p.angle) * orbit.radius
-
-          // Particle glow
-          const particleGlow = ctx.createRadialGradient(px, py, 0, px, py, p.size * 4)
-          particleGlow.addColorStop(0, `rgba(160, 120, 255, ${p.opacity * 0.5})`)
-          particleGlow.addColorStop(1, "rgba(160, 120, 255, 0)")
-          ctx.fillStyle = particleGlow
-          ctx.beginPath()
-          ctx.arc(px, py, p.size * 4, 0, Math.PI * 2)
-          ctx.fill()
-
-          // Particle core
-          ctx.beginPath()
-          ctx.arc(px, py, p.size, 0, Math.PI * 2)
-          ctx.fillStyle = `rgba(200, 170, 255, ${p.opacity})`
-          ctx.fill()
-        }
-      }
-
-      // Central core with breathing effect
-      const breathe = Math.sin(elapsed * 0.002) * 0.15 + 1
-      const coreRadius = Math.min(w, h) * 0.06 * breathe
-
-      // Outer glow layers
-      for (let i = 3; i >= 0; i--) {
-        const glowRadius = coreRadius * (2.5 + i * 0.8)
-        const glowGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, glowRadius)
-        glowGrad.addColorStop(0, `rgba(140, 100, 255, ${0.08 - i * 0.015})`)
-        glowGrad.addColorStop(1, "rgba(140, 100, 255, 0)")
-        ctx.fillStyle = glowGrad
-        ctx.beginPath()
-        ctx.arc(cx, cy, glowRadius, 0, Math.PI * 2)
+        ctx.arc(cx, cy, layerSize, 0, Math.PI * 2)
         ctx.fill()
       }
 
-      // Core gradient
-      const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreRadius)
-      coreGrad.addColorStop(0, "rgba(200, 170, 255, 0.9)")
-      coreGrad.addColorStop(0.5, "rgba(140, 100, 255, 0.7)")
-      coreGrad.addColorStop(1, "rgba(100, 70, 200, 0.4)")
+      // 护盾弧线动画
+      for (const arc of shieldArcs) {
+        arc.startAngle += arc.speed
+        
+        ctx.beginPath()
+        ctx.arc(cx, cy, arc.radius, arc.startAngle, arc.startAngle + arc.length)
+        
+        // 弧线渐变
+        const gradient = ctx.createLinearGradient(
+          cx + Math.cos(arc.startAngle) * arc.radius,
+          cy + Math.sin(arc.startAngle) * arc.radius,
+          cx + Math.cos(arc.startAngle + arc.length) * arc.radius,
+          cy + Math.sin(arc.startAngle + arc.length) * arc.radius
+        )
+        gradient.addColorStop(0, `rgba(160, 120, 255, 0)`)
+        gradient.addColorStop(0.3, `rgba(160, 120, 255, ${arc.opacity})`)
+        gradient.addColorStop(0.7, `rgba(140, 200, 255, ${arc.opacity})`)
+        gradient.addColorStop(1, `rgba(160, 120, 255, 0)`)
+        
+        ctx.strokeStyle = gradient
+        ctx.lineWidth = arc.width
+        ctx.lineCap = "round"
+        ctx.stroke()
+      }
+
+      // 粒子流动动画
+      for (const p of particles) {
+        // 粒子向目标点缓慢移动，到达后重新设置目标
+        const dx = p.targetX - p.x
+        const dy = p.targetY - p.y
+        const dist = Math.sqrt(dx * dx + dy * dy)
+        
+        if (dist < 5) {
+          // 到达目标，设置新目标（围绕中心）
+          const angle = Math.random() * Math.PI * 2
+          const newDist = 30 + Math.random() * Math.min(w, h) * 0.35
+          p.targetX = cx + Math.cos(angle) * newDist
+          p.targetY = cy + Math.sin(angle) * newDist
+        } else {
+          p.x += dx * p.speed
+          p.y += dy * p.speed
+        }
+
+        // 粒子光点
+        const particleGlow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 6)
+        particleGlow.addColorStop(0, `hsla(${p.hue}, 70%, 75%, ${p.opacity * 0.4})`)
+        particleGlow.addColorStop(1, `hsla(${p.hue}, 70%, 75%, 0)`)
+        ctx.fillStyle = particleGlow
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.size * 6, 0, Math.PI * 2)
+        ctx.fill()
+
+        // 粒子核心
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
+        ctx.fillStyle = `hsla(${p.hue}, 60%, 80%, ${p.opacity})`
+        ctx.fill()
+      }
+
+      // 中心核心点
+      const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreSize * 0.25)
+      coreGrad.addColorStop(0, `rgba(220, 200, 255, ${0.5 * breathe})`)
+      coreGrad.addColorStop(0.5, `rgba(160, 120, 255, ${0.3 * breathe})`)
+      coreGrad.addColorStop(1, "rgba(140, 100, 220, 0)")
       ctx.fillStyle = coreGrad
       ctx.beginPath()
-      ctx.arc(cx, cy, coreRadius, 0, Math.PI * 2)
-      ctx.fill()
-
-      // Inner bright spot
-      const innerGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreRadius * 0.4)
-      innerGrad.addColorStop(0, "rgba(255, 255, 255, 0.6)")
-      innerGrad.addColorStop(1, "rgba(255, 255, 255, 0)")
-      ctx.fillStyle = innerGrad
-      ctx.beginPath()
-      ctx.arc(cx, cy, coreRadius * 0.4, 0, Math.PI * 2)
+      ctx.arc(cx, cy, coreSize * 0.25, 0, Math.PI * 2)
       ctx.fill()
 
       animFrame = requestAnimationFrame(tick)
@@ -335,63 +352,70 @@ export default function OnboardingPage() {
   ]
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#15121b]">
+    <div className="min-h-screen flex flex-col bg-[#15121b] relative">
 
-      {/* ── Top animation zone ── */}
-      <div className="relative flex-1 min-h-0" style={{ minHeight: "45vh" }}>
+      {/* ── Full-height animation canvas ── */}
+      <div className="absolute inset-0 z-0">
         <HeroCanvas />
-
-        {/* Logo top-left, language top-right – float above canvas */}
-        <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-5 pt-12 z-10">
-          <div className="flex items-center gap-3">
-            <Logo className="w-8 h-8" />
-            <span
-              className="text-[20px] font-semibold text-[#e7e0ed] tracking-tight"
-              style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
-            >
-              Omniporta
-            </span>
-          </div>
-          <LanguagePicker />
-        </div>
-
-        {/* Fade out to dark at the bottom */}
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-b from-transparent to-[#15121b] pointer-events-none" />
       </div>
 
-      {/* ── Bottom content zone ── */}
-      <div className="flex flex-col px-5 pb-4 max-w-sm mx-auto w-full">
-
-        {/* Hero text */}
-        <div className="text-center mb-6">
-          <h1
-            className="text-[28px] font-semibold text-[#e7e0ed] mb-2 leading-[1.25] tracking-[-0.01em]"
+      {/* ── Header floating above canvas ── */}
+      <header className="relative z-10 flex items-center justify-between px-5 pt-12 pb-4">
+        <div className="flex items-center gap-3">
+          <Logo className="w-8 h-8" />
+          <span
+            className="text-[20px] font-semibold text-[#e7e0ed] tracking-tight"
             style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
           >
-            {t("onboarding.heroTitle")}
-          </h1>
-          <p className="text-[14px] text-[#958ea0] leading-6">
-            {t("onboarding.heroSubtitle")}
-          </p>
+            Omniporta
+          </span>
         </div>
+        <LanguagePicker />
+      </header>
 
-        {/* Option cards */}
-        <div className="flex flex-col gap-3">
-          {options.map((option, index) => (
-            <OnboardingCard key={index} option={option} />
-          ))}
+      {/* ── Spacer for animation area ── */}
+      <div className="flex-1 min-h-[28vh] relative z-0" />
+
+      {/* ── Bottom content zone with subtle background ── */}
+      <div className="relative z-10">
+        {/* Gradient fade from transparent to solid */}
+        <div className="absolute -top-20 left-0 right-0 h-20 bg-gradient-to-b from-transparent to-[#15121b]/95 pointer-events-none" />
+        
+        <div className="bg-[#15121b]/95 backdrop-blur-sm">
+          <div className="flex flex-col px-5 pb-4 max-w-sm mx-auto w-full">
+
+            {/* Hero text */}
+            <div className="text-center mb-6 pt-2">
+              <h1
+                className="text-[28px] font-semibold text-[#e7e0ed] mb-2 leading-[1.25] tracking-[-0.01em]"
+                style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
+              >
+                {t("onboarding.heroTitle")}
+              </h1>
+              <p className="text-[14px] text-[#958ea0] leading-6">
+                {t("onboarding.heroSubtitle")}
+              </p>
+            </div>
+
+            {/* Option cards */}
+            <div className="flex flex-col gap-3">
+              {options.map((option, index) => (
+                <OnboardingCard key={index} option={option} />
+              ))}
+            </div>
+          </div>
+
+          {/* Footer */}
+          <footer className="px-5 pb-10 pt-3">
+            <p className="text-center text-[12px] text-[#958ea0] leading-4">
+              {t("onboarding.termsPrefix")}
+              <button className="text-[#d0bcff] hover:underline mx-1">{t("onboarding.termsLink")}</button>
+              {t("onboarding.termsAnd")}
+              <button className="text-[#d0bcff] hover:underline mx-1">{t("onboarding.privacyLink")}</button>
+            </p>
+          </footer>
         </div>
       </div>
-
-      {/* Footer */}
-      <footer className="px-5 pb-10 pt-3">
-        <p className="text-center text-[12px] text-[#958ea0] leading-4">
-          {t("onboarding.termsPrefix")}
-          <button className="text-[#d0bcff] hover:underline mx-1">{t("onboarding.termsLink")}</button>
-          {t("onboarding.termsAnd")}
-          <button className="text-[#d0bcff] hover:underline mx-1">{t("onboarding.privacyLink")}</button>
-        </p>
-      </footer>
     </div>
   )
 }
