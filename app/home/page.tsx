@@ -424,7 +424,7 @@ function EmptyWalletHome({
 function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyClick }: { onTokenClick: (t: typeof tokens[0]) => void; onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void }) {
   const router = useRouter()
   const [showBalance, setShowBalance] = useState(true)
-  const [showHidden, setShowHidden] = useState(true)
+  const [showHidden, setShowHidden] = useState(false)
 
   return (
     <>
@@ -499,12 +499,16 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
           ))}
         </div>
 
+        <div className="mt-4 pt-4 border-t border-[#2c2832]">
+          <button onClick={() => setShowHidden(!showHidden)} className="flex items-center justify-between w-full py-2 text-[14px] text-[#958ea0]">
+            <span>已隐藏 2 个代币资产</span>
+            {showHidden
+              ? <ChevronLeft className="w-4 h-4 -rotate-90" />
+              : <ChevronLeft className="w-4 h-4 rotate-90" />
+            }
+          </button>
         {showHidden && (
-          <div className="mt-4 pt-4 border-t border-[#2c2832]">
-            <button onClick={() => setShowHidden(false)} className="flex items-center justify-center gap-2 w-full py-2 text-[14px] text-[#958ea0]">
-              已隐藏 2 个代币资产
-              <X className="w-4 h-4" />
-            </button>
+          <div>
             <div className="flex items-center gap-2 mt-3 p-3 rounded-[12px] bg-[#211e27]">
               <HelpCircle className="w-4 h-4 text-[#958ea0]" />
               <span className="text-[13px] text-[#958ea0]">了解为什么要隐藏一些代币</span>
@@ -528,6 +532,7 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
             </div>
           </div>
         )}
+        </div>
       </div>
 
       <div className="h-24" />
@@ -570,7 +575,12 @@ export default function HomePage() {
       <WalletHeader showAddress={hasBalance} />
 
       {hasBalance ? (
-        <ImportedWalletHome onTokenClick={setActiveToken} onSendClick={() => setShowSendFlow(true)} onReceiveClick={() => setShowReceive(true)} onBuyClick={() => setShowBuyFlow(true)} />
+        <ImportedWalletHome
+          onTokenClick={setActiveToken}
+          onSendClick={() => setShowSendFlow(true)}
+          onReceiveClick={() => setShowReceive(true)}
+          onBuyClick={() => setShowBuyFlow(true)}
+        />
       ) : (
         <EmptyWalletHome 
           entryType={entryType as "new" | "exchange"} 
