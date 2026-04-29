@@ -405,10 +405,6 @@ export default function HomePage() {
       setOnboardingMethod("exchange")
       // Only set initial userType if coming from a different source (first visit)
       if (onboardingMethod !== "exchange") setUserType("beginner")
-      // Show backup reminder if not backed up
-      if (!isBackedUp) {
-        setShowBackupReminder(true)
-      }
     } else if (type === "new") {
       setEntryType("new")
       setOnboardingMethod("new")
@@ -432,7 +428,14 @@ export default function HomePage() {
         onSendClick={() => setShowSendFlow(true)}
         onReceiveClick={() => setShowReceive(true)}
         onBuyClick={() => setShowBuyFlow(true)}
-        onExchangeWithdrawClick={() => setShowExchangeWithdraw(true)}
+        onExchangeWithdrawClick={() => {
+          // Show backup reminder if not backed up and coming from exchange
+          if (entryType === "exchange" && !isBackedUp) {
+            setShowBackupReminder(true)
+          } else {
+            setShowExchangeWithdraw(true)
+          }
+        }}
         balance={entryType === "import" ? "$4,852.35" : "$0.00"}
         hasAssets={entryType === "import" || contextHasBalance}
         entryType={entryType}
