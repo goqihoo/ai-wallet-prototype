@@ -22,6 +22,7 @@ import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
 import { ExchangeWithdrawFlow } from "@/components/exchange-withdraw-flow"
+import { BackupReminderSheet } from "@/components/backup-reminder-sheet"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useWallet } from "@/lib/wallet-context"
@@ -393,7 +394,8 @@ export default function HomePage() {
   const [showReceive, setShowReceive] = useState(false)
   const [showBuyFlow, setShowBuyFlow] = useState(false)
   const [showExchangeWithdraw, setShowExchangeWithdraw] = useState(false)
-  const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance } = useWallet()
+  const [showBackupReminder, setShowBackupReminder] = useState(false)
+  const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance, isBackedUp } = useWallet()
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -403,6 +405,10 @@ export default function HomePage() {
       setOnboardingMethod("exchange")
       // Only set initial userType if coming from a different source (first visit)
       if (onboardingMethod !== "exchange") setUserType("beginner")
+      // Show backup reminder if not backed up
+      if (!isBackedUp) {
+        setShowBackupReminder(true)
+      }
     } else if (type === "new") {
       setEntryType("new")
       setOnboardingMethod("new")
@@ -438,6 +444,14 @@ export default function HomePage() {
       <ReceiveSheet open={showReceive} onClose={() => setShowReceive(false)} />
       <BuyFlow open={showBuyFlow} onClose={() => setShowBuyFlow(false)} />
       <ExchangeWithdrawFlow open={showExchangeWithdraw} onClose={() => setShowExchangeWithdraw(false)} />
+      <BackupReminderSheet 
+        open={showBackupReminder} 
+        onClose={() => setShowBackupReminder(false)}
+        onBackupClick={() => {
+          setShowBackupReminder(false)
+          setShowExchangeWithdraw(true)
+        }}
+      />
     </div>
   )
 }
