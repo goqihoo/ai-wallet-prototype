@@ -345,7 +345,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "success.title": "You Have Your Own Wallet",
     "success.subtitle": "Your assets are now fully controlled by you, AI will help you manage them safely",
     "success.enterWallet": "Enter Wallet",
-    "success.backupMnemonic": "Backup Mnemonic (Recommended)",
+    "success.backupMnemonic": "Backup Wallet",
 
     // Airdrop
     "airdrop.createWallet": "Create Wallet",
@@ -418,7 +418,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "success.title": "คุณมีกระเป๋าของตัวเองแล้ว",
     "success.subtitle": "สินทรัพย์ของคุณอยู่ภายใต้การควบคุมของคุณเต็มที่ AI จะช่วยคุณจัดการอย่างปลอดภัย",
     "success.enterWallet": "เข้าไปในกระเป๋า",
-    "success.backupMnemonic": "백업助記詞（ขอแนะนำ）",
+    "success.backupMnemonic": "สำรองกระเป๋า",
 
     // Airdrop
     "airdrop.createWallet": "สร้างกระเป๋า",
@@ -483,7 +483,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "success.title": "Bạn có ví riêng của mình rồi",
     "success.subtitle": "Tài sản của bạn được kiểm soát hoàn toàn bởi bạn, AI sẽ giúp bạn quản lý an toàn",
     "success.enterWallet": "Vào Ví",
-    "success.backupMnemonic": "Sao lưu Cụm từ ghi nhớ (Được khuyến nghị)",
+    "success.backupMnemonic": "Sao lưu Ví",
 
     // Airdrop
     "airdrop.createWallet": "Tạo Ví",
@@ -738,7 +738,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "success.title": "Kamu Sudah Punya Dompetmu Sendiri",
     "success.subtitle": "Asetmu sekarang sepenuhnya dikendalikan olehmu, AI akan membantu mengelolanya dengan aman",
     "success.enterWallet": "Masuki Dompet",
-    "success.backupMnemonic": "Cadangkan Frasa Pemulihan (Disarankan)",
+    "success.backupMnemonic": "Cadangkan Dompet",
 
     // Airdrop
     "airdrop.createWallet": "Buat Dompet",
@@ -993,7 +993,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "success.title": "Kamu Sudah Ada Dompetmu Sendiri",
     "success.subtitle": "Asetmu sekarang sepenuhnya dikawal olehmu, AI akan membantu mengurusnya dengan selamat",
     "success.enterWallet": "Masuki Dompet",
-    "success.backupMnemonic": "Sandarkan Frasa Pemulihan (Disyorkan)",
+    "success.backupMnemonic": "Sandarkan Dompet",
 
     // Airdrop
     "airdrop.createWallet": "Buat Dompet",
@@ -1546,7 +1546,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "success.title": "你有自己的钱包了",
     "success.subtitle": "你的资产现在由你完全掌控，AI 将帮你安全管理",
     "success.enterWallet": "进入钱包",
-    "success.backupMnemonic": "备份助记词（建议）",
+    "success.backupMnemonic": "备份钱包",
 
     // Airdrop
     "airdrop.createWallet": "创建钱包",
@@ -1832,7 +1832,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "success.title": "你有自己的錢包了",
     "success.subtitle": "你的資產現在由你完全掌控，AI 將幫你安全管理",
     "success.enterWallet": "進入錢包",
-    "success.backupMnemonic": "備份助記詞（建議）",
+    "success.backupMnemonic": "備份錢包",
 
     // Airdrop
     "airdrop.createWallet": "建立錢包",
