@@ -597,7 +597,7 @@ export default function HomePage() {
   const [showReceive, setShowReceive] = useState(false)
   const [showBuyFlow, setShowBuyFlow] = useState(false)
   const [showExchangeWithdraw, setShowExchangeWithdraw] = useState(false)
-  const { setOnboardingMethod, setUserType, hasBalance: contextHasBalance } = useWallet()
+  const { setOnboardingMethod, setUserType, setIsBackedUp, hasBalance: contextHasBalance } = useWallet()
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -614,8 +614,9 @@ export default function HomePage() {
       setEntryType("import")
       setOnboardingMethod("import")
       setUserType("normal") // Import users are normal level (can select account/network)
+      setIsBackedUp(true) // Import users already have backup (they used mnemonic to import)
     }
-  }, [setOnboardingMethod, setUserType])
+  }, [setOnboardingMethod, setUserType, setIsBackedUp])
 
   const hasAssets = entryType === "import" || contextHasBalance
 
