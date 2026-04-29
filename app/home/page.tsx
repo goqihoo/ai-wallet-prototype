@@ -27,6 +27,7 @@ import { AreaChart, Area, XAxis, ResponsiveContainer, Tooltip } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
+import { ExchangeWithdrawFlow } from "@/components/exchange-withdraw-flow"
 import { WalletHeader } from "@/components/wallet-header"
 import { useWallet } from "@/lib/wallet-context"
 
@@ -335,11 +336,13 @@ function BottomTabBar() {
 function EmptyWalletHome({ 
   entryType, 
   onReceiveClick, 
-  onBuyClick 
+  onBuyClick,
+  onExchangeWithdrawClick
 }: { 
   entryType: "new" | "exchange"
   onReceiveClick: () => void
   onBuyClick: () => void
+  onExchangeWithdrawClick: () => void
 }) {
   const router = useRouter()
   const isFromExchange = entryType === "exchange"
@@ -380,7 +383,7 @@ function EmptyWalletHome({
             : "通过应用分享链接或二维码，朋友可直接转账给你"}
         </p>
         <button 
-          onClick={onReceiveClick}
+          onClick={isFromExchange ? onExchangeWithdrawClick : onReceiveClick}
           className="inline-flex items-center gap-1 px-5 py-3 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-[14px] font-semibold"
         >
           {isFromExchange ? "开始转帐" : "接收转帐"}
@@ -537,6 +540,7 @@ export default function HomePage() {
   const [showSendFlow, setShowSendFlow] = useState(false)
   const [showReceive, setShowReceive] = useState(false)
   const [showBuyFlow, setShowBuyFlow] = useState(false)
+  const [showExchangeWithdraw, setShowExchangeWithdraw] = useState(false)
   const { setOnboardingMethod, setUserType } = useWallet()
 
   useEffect(() => {
@@ -570,6 +574,7 @@ export default function HomePage() {
           entryType={entryType as "new" | "exchange"} 
           onReceiveClick={() => setShowReceive(true)}
           onBuyClick={() => setShowBuyFlow(true)}
+          onExchangeWithdrawClick={() => setShowExchangeWithdraw(true)}
         />
       )}
 
@@ -587,7 +592,7 @@ export default function HomePage() {
       <SendFlow open={showSendFlow} onClose={() => setShowSendFlow(false)} />
       <ReceiveSheet open={showReceive} onClose={() => setShowReceive(false)} />
       <BuyFlow open={showBuyFlow} onClose={() => setShowBuyFlow(false)} />
-
+      <ExchangeWithdrawFlow open={showExchangeWithdraw} onClose={() => setShowExchangeWithdraw(false)} />
     </div>
   )
 }
