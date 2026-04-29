@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react"
 import { ChevronRight, Download, Plus, Grid2x2, ChevronDown } from "lucide-react"
 import Link from "next/link"
+import { Logo } from "@/components/logo"
 import { ImportDrawer } from "@/components/import-drawer"
 import { useTranslation } from "@/lib/language-context"
 import { Language, languageNames } from "@/lib/translations"
@@ -381,7 +382,16 @@ export default function OnboardingPage() {
       </div>
 
       {/* ── Header floating above canvas ── */}
-      <header className="relative z-10 flex items-center justify-end px-5 pt-12 pb-4">
+      <header className="relative z-10 flex items-center justify-between px-5 pt-12 pb-4">
+        <div className="flex items-center gap-3">
+          <Logo className="w-8 h-8" />
+          <span
+            className="text-[20px] font-semibold text-[#e7e0ed] tracking-tight"
+            style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
+          >
+            Omniporta
+          </span>
+        </div>
         <LanguagePicker />
       </header>
 
