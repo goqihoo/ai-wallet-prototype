@@ -68,19 +68,19 @@ function HeroBg() {
         alt=""
         fill
         className="object-cover"
-        style={{ objectPosition: "center 0%" }}
+        style={{ objectPosition: "center -10%" }}
         priority
       />
 
-      {/* 球体呼吸光晕 */}
+      {/* 球体呼吸光晕 —— 叠加在中央logo周围 */}
       <div
         className="absolute left-1/2 rounded-full animate-orb-pulse pointer-events-none"
         style={{
-          top: "22%",
-          width: 160,
-          height: 160,
+          top: "18%",
+          width: 200,
+          height: 200,
           transform: "translateX(-50%)",
-          background: "radial-gradient(circle, rgba(120,80,255,0.25) 0%, rgba(100,60,240,0.1) 45%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(160,120,255,0.15) 0%, rgba(100,80,220,0.08) 40%, transparent 65%)",
         }}
       />
 
