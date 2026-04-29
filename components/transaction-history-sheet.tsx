@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { X, ChevronDown, Search, ArrowDownLeft, ArrowUpRight, RefreshCw, CheckCircle2 } from "lucide-react"
+import { useTranslation } from "@/lib/language-context"
 
 interface Transaction {
   id: string
@@ -35,6 +36,7 @@ export function TransactionHistorySheet({
   onClose: () => void
   tokenSymbol?: string
 }) {
+  const { t } = useTranslation()
   const [filter, setFilter] = useState(tokenSymbol || "ALL")
   const [showFilterDropdown, setShowFilterDropdown] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
@@ -64,10 +66,10 @@ export function TransactionHistorySheet({
 
   const getTypeLabel = (type: Transaction["type"]) => {
     switch (type) {
-      case "receive": return "已收到"
-      case "send": return "已发送"
-      case "buy": return "已购买"
-      case "sell": return "卖出"
+      case "receive": return t("tx.received")
+      case "send": return t("tx.sent")
+      case "buy": return t("tx.bought")
+      case "sell": return t("tx.sold")
     }
   }
 
@@ -125,7 +127,7 @@ export function TransactionHistorySheet({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="搜索地址或交易哈希"
+              placeholder={t("tx.searchPlaceholder")}
               className="flex-1 bg-transparent text-[14px] text-[#e7e0ed] placeholder:text-[#958ea0] outline-none"
             />
           </div>

@@ -51,23 +51,23 @@ function SettingRow({
   )
 }
 
-const userTypeLabelMap: Record<UserType, string> = {
-  beginner: "新手",
-  normal: "普通",
-  professional: "专业"
-}
-
 export default function SettingsPage() {
   const router = useRouter()
   const { userType, setUserType, onboardingMethod, setOnboardingMethod } = useWallet()
   const { language, setLanguage, t, languageNames, languageFlags } = useTranslation()
 
-  const onboardingLabelMap: Record<string, string> = {
-    exchange: "交易所用户",
-    new: "新建钱包用户",
-    import: "导入钱包用户",
+  const userTypeLabelMap: Record<UserType, string> = {
+    beginner: t("settings.beginner"),
+    normal: t("settings.normal"),
+    professional: t("settings.professional")
   }
-  const currentOnboardingLabel = onboardingMethod ? onboardingLabelMap[onboardingMethod] ?? "未设置" : "未设置"
+
+  const onboardingLabelMap: Record<string, string> = {
+    exchange: t("onboarding.exchangeUser"),
+    new: t("onboarding.newUser"),
+    import: t("onboarding.importUser"),
+  }
+  const currentOnboardingLabel = onboardingMethod ? onboardingLabelMap[onboardingMethod] ?? t("settings.notSet") : t("settings.notSet")
   const [darkMode, setDarkMode] = useState(true)
   const [aiDetection, setAiDetection] = useState(true)
   const [activityConfig, setActivityConfig] = useState(false)
@@ -129,7 +129,7 @@ export default function SettingsPage() {
             <button onClick={() => setShowHomeSwitchSheet(true)} className="w-full text-left">
               <SettingRow
                 icon={LayoutGrid}
-                label="用户来源"
+                label={t("settings.userSource")}
                 right={<span className="flex items-center gap-1 text-[13px] text-[#cbc3d7]">{currentOnboardingLabel} {chevron}</span>}
               />
             </button>
@@ -140,22 +140,22 @@ export default function SettingsPage() {
             />
             <SettingRow
               icon={Trash2}
-              label="清除浏览器缓存"
-              right={<span className="text-[13px] font-medium text-[#a078ff]">立即清除</span>}
+              label={t("settings.clearCache")}
+              right={<span className="text-[13px] font-medium text-[#a078ff]">{t("common.done")}</span>}
             />
             <SettingRow
               icon={LayoutGrid}
-              label="活动页配置"
+              label={t("settings.activityConfig")}
               right={
                 <div className="flex items-center gap-2">
-                  <span className="text-[12px] text-[#958ea0]">正式</span>
+                  <span className="text-[12px] text-[#958ea0]">PROD</span>
                   <Toggle value={activityConfig} onChange={() => setActivityConfig(v => !v)} />
                 </div>
               }
             />
             <SettingRow
               icon={Code2}
-              label="关闭开发模式"
+              label={t("settings.closeDevMode")}
               right={chevron}
               divider={false}
             />
@@ -163,9 +163,9 @@ export default function SettingsPage() {
 
           {/* Group 4: Legal */}
           <div className="bg-[#1e1b24] rounded-[16px] overflow-hidden border border-[#2c2832]">
-            <SettingRow icon={FileText} label="服务协议" right={extLink} />
-            <SettingRow icon={Lock} label="隐私协议" right={extLink} />
-            <SettingRow icon={Info} label="关于 Omniporta" sub="版本 v2.0.0" right={extLink} divider={false} />
+            <SettingRow icon={FileText} label={t("settings.termsOfService")} right={extLink} />
+            <SettingRow icon={Lock} label={t("settings.privacyPolicy")} right={extLink} />
+            <SettingRow icon={Info} label={t("settings.aboutApp")} sub={`${t("settings.version")} v2.0.0`} right={extLink} divider={false} />
           </div>
 
           {/* Group 5: Danger */}
@@ -202,7 +202,7 @@ export default function SettingsPage() {
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-[#2c2832]">
               <div className="w-8" />
-              <h2 className="text-[17px] font-semibold text-[#e7e0ed]">选择专业级别</h2>
+              <h2 className="text-[17px] font-semibold text-[#e7e0ed]">{t("settings.userLevel")}</h2>
               <button onClick={() => setShowUserLevelSheet(false)} className="p-1">
                 <X className="w-6 h-6 text-[#e7e0ed]" />
               </button>
@@ -211,9 +211,9 @@ export default function SettingsPage() {
             {/* Options */}
             <div className="px-4 py-4 space-y-2">
               {([
-                { id: "beginner" as UserType, name: "新手", desc: "适合刚入门的用户，简化界面" },
-                { id: "normal" as UserType, name: "普通", desc: "适合有一定经验的用户" },
-                { id: "professional" as UserType, name: "专业", desc: "完整功能，适合资深用户" },
+                { id: "beginner" as UserType, name: t("settings.beginner"), desc: t("settings.beginnerDesc") },
+                { id: "normal" as UserType, name: t("settings.normal"), desc: t("settings.normalDesc") },
+                { id: "professional" as UserType, name: t("settings.professional"), desc: t("settings.professionalDesc") },
               ]).map((level) => (
                 <button
                   key={level.id}
@@ -275,7 +275,7 @@ export default function SettingsPage() {
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-[#2c2832]">
               <div className="w-8" />
-              <h2 className="text-[17px] font-semibold text-[#e7e0ed]">用户来源</h2>
+              <h2 className="text-[17px] font-semibold text-[#e7e0ed]">{t("settings.userSource")}</h2>
               <button onClick={() => setShowHomeSwitchSheet(false)} className="p-1">
                 <X className="w-6 h-6 text-[#e7e0ed]" />
               </button>
@@ -284,9 +284,9 @@ export default function SettingsPage() {
             {/* Options */}
             <div className="px-4 py-4 space-y-2">
               {([
-                { id: "exchange", name: "交易所用户", desc: "从交易所转帐进入", url: "/home?from=exchange" },
-                { id: "new", name: "新建钱包用户", desc: "新创建钱包进入", url: "/home?from=new" },
-                { id: "import", name: "导入钱包用户", desc: "已有钱包导入进入", url: "/home?from=import" },
+                { id: "exchange", name: t("onboarding.exchangeUser"), desc: t("settings.exchangeUserDesc"), url: "/home?from=exchange" },
+                { id: "new", name: t("onboarding.newUser"), desc: t("settings.newUserDesc"), url: "/home?from=new" },
+                { id: "import", name: t("onboarding.importUser"), desc: t("settings.importUserDesc"), url: "/home?from=import" },
               ]).map((entry) => (
                 <button
                   key={entry.id}

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet, Search } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
+import { useTranslation } from "@/lib/language-context"
 
 interface BuyFlowProps {
   open: boolean
@@ -40,6 +41,7 @@ const keypadKeys = [
 ]
 
 export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
+  const { t } = useTranslation()
   const allTokens = [...recommendedTokens, ...popularTokens]
   
   // If preselectedToken provided, skip step 1 (token selection)
@@ -118,9 +120,9 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   }
 
   const getTitle = () => {
-    if (step === 1) return "选择代币"
-    if (step === 2) return `购买 ${selectedToken?.symbol || "ETH"}`
-    if (step === 3) return "安全支付"
+    if (step === 1) return t("buy.selectToken")
+    if (step === 2) return `${t("buy.title")} ${selectedToken?.symbol || "ETH"}`
+    if (step === 3) return t("buy.securePayment")
     return ""
   }
 
@@ -151,7 +153,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                 <Search className="w-5 h-5 text-[#958ea0]" />
                 <input
                   type="text"
-                  placeholder="搜索代币"
+                  placeholder={t("markets.searchPlaceholder")}
                   value={searchToken}
                   onChange={(e) => setSearchToken(e.target.value)}
                   className="flex-1 bg-transparent text-[15px] text-[#e7e0ed] placeholder:text-[#958ea0] outline-none"

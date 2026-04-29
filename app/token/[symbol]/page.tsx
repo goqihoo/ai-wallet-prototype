@@ -8,6 +8,7 @@ import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
 import { TransactionHistorySheet } from "@/components/transaction-history-sheet"
+import { useTranslation } from "@/lib/language-context"
 
 const tokenData: Record<string, {
   name: string
@@ -126,6 +127,7 @@ const periods = ["1H", "1D", "1W", "1M", "YTD", "ALL"]
 export default function TokenDetailPage() {
   const params = useParams()
   const router = useRouter()
+  const { t } = useTranslation()
   const symbol = (params.symbol as string).toUpperCase()
   const token = tokenData[symbol] || tokenData["ETH"]
   
@@ -179,10 +181,10 @@ export default function TokenDetailPage() {
   }
 
   const actionButtons = [
-    { icon: Send, label: "发送", onClick: () => setShowSendFlow(true) },
-    { icon: QrCode, label: "收款", onClick: () => setShowReceiveSheet(true) },
-    { icon: DollarSign, label: "现金购买", onClick: () => setShowBuyFlow(true) },
-    { icon: ScrollText, label: "交易记录", onClick: () => setShowTxHistory(true) },
+    { icon: Send, labelKey: "home.send", onClick: () => setShowSendFlow(true) },
+    { icon: QrCode, labelKey: "home.receive", onClick: () => setShowReceiveSheet(true) },
+    { icon: DollarSign, labelKey: "home.buy", onClick: () => setShowBuyFlow(true) },
+    { icon: ScrollText, labelKey: "home.history", onClick: () => setShowTxHistory(true) },
   ]
 
   return (
@@ -305,14 +307,14 @@ export default function TokenDetailPage() {
         <div className="mx-5 mb-5 grid grid-cols-4 gap-3">
           {actionButtons.map((action) => (
             <button
-              key={action.label}
+              key={action.labelKey}
               onClick={action.onClick}
               className="flex flex-col items-center gap-3 py-4 rounded-[20px] active:scale-95 transition-transform"
             >
               <div className="w-14 h-14 rounded-[16px] bg-[#2c2832] flex items-center justify-center">
                 <action.icon className="w-6 h-6 text-[#a078ff]" strokeWidth={1.5} />
               </div>
-              <span className="text-[12px] text-[#cbc3d7] leading-tight text-center">{action.label}</span>
+              <span className="text-[12px] text-[#cbc3d7] leading-tight text-center">{t(action.labelKey)}</span>
             </button>
           ))}
         </div>
@@ -343,19 +345,19 @@ export default function TokenDetailPage() {
           </div>
           <div className="rounded-[16px] bg-[#211e27] border border-[#2c2832] overflow-hidden">
             {[
-              { label: "名称", value: token.name },
-              { label: "符号", value: token.symbol },
-              { label: "市值", value: token.marketCap },
-              { label: "总供应量", value: token.totalSupply },
-              { label: "流通量", value: token.circulation },
+              { labelKey: "tokenInfo.name", value: token.name },
+              { labelKey: "tokenInfo.symbol", value: token.symbol },
+              { labelKey: "tokenInfo.marketCap", value: token.marketCap },
+              { labelKey: "tokenInfo.totalSupply", value: token.totalSupply },
+              { labelKey: "tokenInfo.circulation", value: token.circulation },
             ].map((row, i, arr) => (
               <div
-                key={row.label}
+                key={row.labelKey}
                 className={`flex items-center justify-between px-4 py-3.5 ${
                   i < arr.length - 1 ? "border-b border-[#2c2832]" : ""
                 }`}
               >
-                <span className="text-[14px] text-[#958ea0]">{row.label}</span>
+                <span className="text-[14px] text-[#958ea0]">{t(row.labelKey)}</span>
                 <span className="text-[14px] font-medium text-[#e7e0ed]">{row.value}</span>
               </div>
             ))}
@@ -379,13 +381,13 @@ export default function TokenDetailPage() {
           className="flex-1 h-14 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-[16px] font-semibold transition-all active:scale-[0.98]"
           style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
         >
-          买入
+          {t("token.buy")}
         </button>
         <button 
           onClick={handleSellClick}
           className="flex-1 h-14 rounded-[12px] bg-transparent border-2 border-[#a078ff] text-[#a078ff] text-[16px] font-semibold transition-all active:scale-[0.98]"
         >
-          卖出
+          {t("token.sell")}
         </button>
       </div>
 

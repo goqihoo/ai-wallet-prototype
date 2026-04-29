@@ -217,7 +217,7 @@ export default function SwapPage() {
                 onClick={() => setSummaryExpanded(v => !v)}
                 className="w-full flex items-center justify-between px-4 py-3 border-t border-[#2c2832] text-[13px] text-[#958ea0] active:bg-[#2c2832]/40 transition-colors"
               >
-                <span>{summaryExpanded ? "收起详情" : "查看详情"}</span>
+                <span>{summaryExpanded ? t("tokenInfo.hideDetails") : t("tokenInfo.showDetails")}</span>
                 <ChevronUp className={`w-4 h-4 transition-transform duration-200 ${summaryExpanded ? "" : "rotate-180"}`} />
               </button>
 

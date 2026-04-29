@@ -60,12 +60,12 @@ function truncateAddress(addr: string, head = 10, tail = 6) {
 }
 
 // Validates EVM (0x + 40 hex chars) or Solana (base58, 32-44 chars) addresses
-function validateAddress(addr: string): string | null {
+function validateAddress(addr: string, t: (key: string) => string): string | null {
   const trimmed = addr.trim()
-  if (!trimmed) return "请输入地址"
+  if (!trimmed) return t("contacts.enterAddress")
   const isEVM = /^0x[0-9a-fA-F]{40}$/.test(trimmed)
   const isSolana = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(trimmed)
-  if (!isEVM && !isSolana) return "地址格式不正确，请检查后重试"
+  if (!isEVM && !isSolana) return t("contacts.invalidAddress")
   return null
 }
 
@@ -75,10 +75,12 @@ function DeleteConfirmDialog({
   contact,
   onCancel,
   onConfirm,
+  t,
 }: {
   contact: Contact
   onCancel: () => void
   onConfirm: () => void
+  t: (key: string) => string
 }) {
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center px-6">
@@ -89,9 +91,9 @@ function DeleteConfirmDialog({
           <div className="w-14 h-14 rounded-full bg-[#ef4444]/12 flex items-center justify-center mb-4">
             <Trash2 className="w-7 h-7 text-[#ef4444]" strokeWidth={1.8} />
           </div>
-          <h3 className="text-[17px] font-semibold text-[#e7e0ed] mb-1.5">删除联系人</h3>
+          <h3 className="text-[17px] font-semibold text-[#e7e0ed] mb-1.5">{t("contacts.deleteContact")}</h3>
           <p className="text-[13px] text-[#958ea0] text-center leading-relaxed">
-            确定要删除 <span className="text-[#e7e0ed] font-medium">{contact.name}</span> 吗？
+            {t("contacts.deleteConfirm")} <span className="text-[#e7e0ed] font-medium">{contact.name}</span>?
           </p>
           <p className="text-[12px] text-[#494454] text-center mt-1 font-mono leading-relaxed">
             {truncateAddress(contact.address)}
@@ -104,13 +106,13 @@ function DeleteConfirmDialog({
             onClick={onCancel}
             className="flex-1 h-13 py-4 text-[15px] font-medium text-[#958ea0] border-r border-[#2c2832] active:bg-[#211e27] transition-colors"
           >
-            取消
+            {t("common.cancel")}
           </button>
           <button
             onClick={onConfirm}
             className="flex-1 h-13 py-4 text-[15px] font-semibold text-[#ef4444] active:bg-[#ef4444]/10 transition-colors"
           >
-            删除
+            {t("common.delete")}
           </button>
         </div>
       </div>
@@ -182,19 +184,21 @@ function ContactRow({
 function AddContactSheet({
   onClose,
   onSave,
+  t,
 }: {
   onClose: () => void
   onSave: (name: string, address: string) => void
+  t: (key: string) => string
 }) {
   const [step, setStep] = useState<1 | 2>(1)
   const [address, setAddress] = useState("")
   const [name, setName] = useState("")
   const [addressError, setAddressError] = useState<string | null>(null)
-  const addressValid = validateAddress(address) === null
+  const addressValid = validateAddress(address, t) === null
   const canSave = addressValid && name.trim().length > 0
 
   function handleNextStep() {
-    const error = validateAddress(address)
+    const error = validateAddress(address, t)
     if (error) {
       setAddressError(error)
       return
@@ -217,7 +221,7 @@ function AddContactSheet({
           <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#211e27] transition-colors">
             <ChevronLeft className="w-5 h-5 text-[#e7e0ed]" strokeWidth={2} />
           </button>
-          <h2 className="text-[17px] font-semibold text-[#e7e0ed]">添加联系人</h2>
+          <h2 className="text-[17px] font-semibold text-[#e7e0ed]">{t("contacts.addContact")}</h2>
           <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#211e27] transition-colors">
             <X className="w-5 h-5 text-[#e7e0ed]" strokeWidth={2} />
           </button>
@@ -229,11 +233,11 @@ function AddContactSheet({
             <>
               {/* Step 1: enter address first */}
               <div>
-                <label className="text-[13px] font-medium text-[#958ea0] mb-2 block">姓名/昵称</label>
+                <label className="text-[13px] font-medium text-[#958ea0] mb-2 block">{t("contacts.name")}</label>
                 <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-[#211e27] border border-[#2c2832]">
                   <input
                     type="text"
-                    placeholder="输入联系人姓名/昵称"
+                    placeholder={t("contacts.namePlaceholder")}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     className="flex-1 bg-transparent text-[14px] text-[#e7e0ed] placeholder-[#494454] outline-none"
@@ -241,11 +245,11 @@ function AddContactSheet({
                 </div>
               </div>
               <div>
-                <label className="text-[13px] font-medium text-[#958ea0] mb-2 block">地址</label>
+                <label className="text-[13px] font-medium text-[#958ea0] mb-2 block">{t("contacts.address")}</label>
                 <div className={`flex items-center gap-3 px-4 h-12 rounded-[12px] bg-[#211e27] border transition-colors ${addressError ? "border-[#ef4444]" : "border-[#2c2832] focus-within:border-[#494454]"}`}>
                   <input
                     type="text"
-                    placeholder="输入或长按粘贴地址"
+                    placeholder={t("contacts.addressPlaceholder")}
                     value={address}
                     onChange={(e) => { setAddress(e.target.value); setAddressError(null) }}
                     className="flex-1 bg-transparent text-[14px] text-[#e7e0ed] placeholder-[#494454] outline-none"
@@ -269,7 +273,7 @@ function AddContactSheet({
                       className="flex items-center gap-1.5 text-[13px] text-[#a078ff]"
                     >
                       <ClipboardPaste className="w-3.5 h-3.5" strokeWidth={1.8} />
-                      粘贴
+                      {t("common.paste")}
                     </button>
                   </div>
                 )}
@@ -279,17 +283,17 @@ function AddContactSheet({
             <>
               {/* Step 2: address confirmed, enter name */}
               <div>
-                <p className="text-[13px] font-medium text-[#a078ff] mb-1">地址</p>
+                <p className="text-[13px] font-medium text-[#a078ff] mb-1">{t("contacts.address")}</p>
                 <p className="text-[14px] font-medium text-[#e7e0ed] break-all leading-relaxed">{address}</p>
               </div>
               <div>
                 <label className="text-[13px] font-medium text-[#a078ff] mb-2 block">
-                  姓名/昵称 <span className="text-[#ef4444]">*</span>
+                  {t("contacts.name")} <span className="text-[#ef4444]">*</span>
                 </label>
                 <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-[#211e27] border border-[#a078ff]/40 focus-within:border-[#a078ff]">
                   <input
                     type="text"
-                    placeholder="输入联系人姓名/昵称"
+                    placeholder={t("contacts.namePlaceholder")}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     autoFocus
@@ -318,7 +322,7 @@ function AddContactSheet({
                 : "bg-[#a078ff] text-[#1a1425]"
             }`}
           >
-            {step === 1 ? "添加联系人" : "保存联系人"}
+            {step === 1 ? t("contacts.addContact") : t("contacts.saveContact")}
           </button>
         </div>
       </div>
@@ -332,10 +336,12 @@ function EditContactSheet({
   contact,
   onClose,
   onSave,
+  t,
 }: {
   contact: Contact
   onClose: () => void
   onSave: (id: string, newName: string) => void
+  t: (key: string) => string
 }) {
   const [name, setName] = useState(contact.name)
   const canSave = name.trim().length > 0 && name.trim() !== contact.name
@@ -354,7 +360,7 @@ function EditContactSheet({
           <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#211e27] transition-colors">
             <ChevronLeft className="w-5 h-5 text-[#e7e0ed]" strokeWidth={2} />
           </button>
-          <h2 className="text-[17px] font-semibold text-[#e7e0ed]">修改联系人</h2>
+          <h2 className="text-[17px] font-semibold text-[#e7e0ed]">{t("contacts.editContact")}</h2>
           <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#211e27] transition-colors">
             <X className="w-5 h-5 text-[#e7e0ed]" strokeWidth={2} />
           </button>
@@ -364,14 +370,14 @@ function EditContactSheet({
         <div className="px-5 py-5 flex flex-col gap-5">
           {/* Address (read-only) */}
           <div>
-            <p className="text-[13px] font-medium text-[#958ea0] mb-1">地址</p>
+            <p className="text-[13px] font-medium text-[#958ea0] mb-1">{t("contacts.address")}</p>
             <p className="text-[13px] text-[#494454] break-all leading-relaxed">{contact.address}</p>
           </div>
 
           {/* Name field */}
           <div>
             <label className="text-[13px] font-medium text-[#a078ff] mb-2 block">
-              姓名/昵称
+              {t("contacts.name")}
             </label>
             <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-[#211e27] border border-[#a078ff]/40 focus-within:border-[#a078ff] transition-colors">
               <input
@@ -401,7 +407,7 @@ function EditContactSheet({
                 : "bg-[#a078ff]/30 text-[#a078ff]/50"
             }`}
           >
-            保��修改
+            {t("common.save")}
           </button>
         </div>
       </div>
@@ -602,6 +608,7 @@ export default function ContactsPage() {
         <AddContactSheet
           onClose={() => setShowAdd(false)}
           onSave={handleSaveAdd}
+          t={t}
         />
       )}
 
@@ -611,6 +618,7 @@ export default function ContactsPage() {
           contact={editTarget}
           onClose={() => setEditTarget(null)}
           onSave={handleSaveEdit}
+          t={t}
         />
       )}
 
@@ -623,6 +631,7 @@ export default function ContactsPage() {
             handleDelete(deleteTarget.id)
             setDeleteTarget(null)
           }}
+          t={t}
         />
       )}
     </div>

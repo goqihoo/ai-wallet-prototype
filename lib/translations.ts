@@ -224,6 +224,114 @@ export const translations: Record<Language, Record<string, string>> = {
     "network.title": "Select Network",
     "network.mainnet": "Mainnet",
     "network.testnet": "Testnet",
+
+    // Onboarding
+    "onboarding.fromExchange": "From Exchange",
+    "onboarding.fromExchangeDesc": "Transfer from Binance/OKX etc",
+    "onboarding.importWallet": "Import Wallet",
+    "onboarding.importWalletDesc": "Enter your mnemonic/private key",
+    "onboarding.createWallet": "Create New Wallet",
+    "onboarding.createWalletDesc": "Create wallet first, transfer later",
+    "onboarding.exchangeUser": "Exchange User",
+    "onboarding.newUser": "New Wallet User",
+    "onboarding.importUser": "Import Wallet User",
+    "onboarding.startTransfer": "Start Transfer",
+    "onboarding.receiveTransfer": "Receive Transfer",
+    "onboarding.exchangeTransferDesc": "Go to Binance/OKX and transfer to this wallet. Your assets will appear here once done.",
+    "onboarding.walletTransferDesc": "Share the link or QR code via the app, friends can transfer to you directly.",
+    "onboarding.fromExchangeTransfer": "Transfer from Exchange",
+    "onboarding.receiveWalletTransfer": "Receive Wallet Transfer",
+
+    // Account
+    "account.account1": "Account 1",
+    "account.account2": "Account 2",
+    "account.account3": "Account 3",
+    "account.exchangeAccount": "Exchange Account",
+    "account.newAccount": "New Account",
+    "account.importAccount": "Import Account",
+
+    // Token Info
+    "tokenInfo.name": "Name",
+    "tokenInfo.symbol": "Symbol",
+    "tokenInfo.marketCap": "Market Cap",
+    "tokenInfo.totalSupply": "Total Supply",
+    "tokenInfo.circulation": "Circulating Supply",
+    "tokenInfo.price": "Price",
+    "tokenInfo.showDetails": "Show Details",
+    "tokenInfo.hideDetails": "Hide Details",
+
+    // Airdrop
+    "airdrop.createWallet": "Create Wallet",
+    "airdrop.createWalletDesc": "Complete wallet creation",
+    "airdrop.backupMnemonic": "Backup Mnemonic",
+    "airdrop.backupMnemonicDesc": "Safely backup your mnemonic",
+    "airdrop.firstDeposit": "First Deposit",
+    "airdrop.firstDepositDesc": "Transfer any token to wallet",
+    "airdrop.firstTransaction": "First Transaction",
+    "airdrop.firstTransactionDesc": "Send or swap any token",
+    "airdrop.inviteFriends": "Invite Friends",
+    "airdrop.inviteFriendsDesc": "Invite 1 friend to use wallet",
+    "airdrop.followTwitter": "Follow Twitter",
+    "airdrop.joinTelegram": "Join Telegram",
+    "airdrop.shareToSocial": "Share to Social",
+    "airdrop.points": "Points",
+    "airdrop.completed": "Completed",
+
+    // Settings Extra
+    "settings.userSource": "User Source",
+    "settings.clearCache": "Clear Browser Cache",
+    "settings.activityConfig": "Activity Config",
+    "settings.closeDevMode": "Close Dev Mode",
+    "settings.termsOfService": "Terms of Service",
+    "settings.privacyPolicy": "Privacy Policy",
+    "settings.aboutApp": "About Omniporta",
+    "settings.notSet": "Not Set",
+    "settings.beginner": "Beginner",
+    "settings.normal": "Normal",
+    "settings.professional": "Professional",
+    "settings.beginnerDesc": "For new users, simplified interface",
+    "settings.normalDesc": "For users with some experience",
+    "settings.professionalDesc": "Full features, for advanced users",
+    "settings.exchangeUserDesc": "Enter from exchange transfer",
+    "settings.newUserDesc": "Enter from new wallet creation",
+    "settings.importUserDesc": "Enter from wallet import",
+
+    // Receive Sheet
+    "receive.copyAddress": "Copy Address",
+    "receive.shareQR": "Share QR",
+    "receive.viewFull": "View Full",
+
+    // Exchange Withdraw
+    "exchange.copied": "Copied",
+    "exchange.copy": "Copy",
+    "exchange.step1": "Step 1: Enter Withdraw Page",
+    "exchange.step2": "Step 2: Select ETH Token",
+    "exchange.step3": "Step 3: Fill Withdraw Info",
+
+    // Backup Flow
+    "backup.yourMnemonic": "Your Mnemonic",
+    "backup.backupWallet": "Backup Wallet",
+
+    // Import Page
+    "import.privateKeyPlaceholder": "Enter or paste your private key here...",
+    "import.mnemonicPlaceholder": "e.g.: abandon ability able about above absent absorb abstract absurd abuse access accident...",
+
+    // Search Placeholders
+    "search.tokenName": "Search token name",
+    "search.addressOrHash": "Search address or hash",
+
+    // Buy Flow
+    "buy.securePayment": "Secure Payment",
+
+    // Transaction Status
+    "tx.received": "Received",
+    "tx.sent": "Sent",
+    "tx.bought": "Bought",
+    "tx.sold": "Sold",
+
+    // Contacts validation
+    "contacts.pleaseEnterAddress": "Please enter address",
+    "contacts.invalidAddressFormat": "Invalid address format, please check",
   },
 
   "th": {
@@ -355,7 +463,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "settings.currency": "สกุลเงินที่ต้องการ",
     "settings.darkMode": "โหมดมืด",
     "settings.security": "ความปลอดภัย",
-    "settings.aiDetection": "การตรวจจับความเสี่ยง AI",
+    "settings.aiDetection": "การตรวจ��ับความเสี่ยง AI",
     "settings.aiDetectionDesc": "สแกนธุรกรรมเพื่อหาความเสี่ยง",
     "settings.activityMonitor": "ตรวจสอบกิจกรรม",
     "settings.activityDesc": "ติดตามกิจกรรมกระเป๋า",
@@ -1249,6 +1357,98 @@ export const translations: Record<Language, Record<string, string>> = {
     "network.title": "选择网络",
     "network.mainnet": "主网",
     "network.testnet": "测试网",
+
+    // Onboarding
+    "onboarding.fromExchange": "从交易所开始",
+    "onboarding.fromExchangeDesc": "从币安/OKX等交易所转币过来",
+    "onboarding.importWallet": "导入已有钱包",
+    "onboarding.importWalletDesc": "输入你其他钱包的助记词/私钥",
+    "onboarding.createWallet": "创建新钱包",
+    "onboarding.createWalletDesc": "先创建钱包，稍后转币",
+    "onboarding.exchangeUser": "交易所用户",
+    "onboarding.newUser": "新建钱包用户",
+    "onboarding.importUser": "导入钱包用户",
+    "onboarding.startTransfer": "开始转帐",
+    "onboarding.receiveTransfer": "接收转帐",
+    "onboarding.exchangeTransferDesc": "去Binance/OKX等交易所转账到当前钱包。完成后，你的资产就会出现在这里。",
+    "onboarding.walletTransferDesc": "通过应用分享链接或二维码，朋友可直接转账给你",
+    "onboarding.fromExchangeTransfer": "从交易所转账",
+    "onboarding.receiveWalletTransfer": "接收钱包转帐",
+
+    // Account
+    "account.account1": "帐户1",
+    "account.account2": "帐户2",
+    "account.account3": "帐户3",
+    "account.exchangeAccount": "交易所帐户",
+    "account.newAccount": "新建帐户",
+
+    // Token Info
+    "tokenInfo.name": "名称",
+    "tokenInfo.symbol": "符号",
+    "tokenInfo.marketCap": "市值",
+    "tokenInfo.totalSupply": "总供应量",
+    "tokenInfo.circulation": "流通量",
+    "tokenInfo.price": "价格",
+    "tokenInfo.showDetails": "查看详情",
+    "tokenInfo.hideDetails": "收起详情",
+
+    // Airdrop
+    "airdrop.createWallet": "创建钱包",
+    "airdrop.createWalletDesc": "完成钱包创建流程",
+    "airdrop.backupMnemonic": "备份助记词",
+    "airdrop.backupMnemonicDesc": "安全备份你的助记词",
+    "airdrop.firstDeposit": "首次充值",
+    "airdrop.firstDepositDesc": "向钱包转入任意数量的代币",
+    "airdrop.firstTransaction": "完成首笔交易",
+    "airdrop.firstTransactionDesc": "发送或兑换任意代币",
+    "airdrop.inviteFriends": "邀请好友",
+    "airdrop.inviteFriendsDesc": "邀请1位好友使用钱包",
+    "airdrop.followTwitter": "关注官方Twitter",
+    "airdrop.joinTelegram": "加入Telegram社群",
+    "airdrop.shareToSocial": "分享到社交媒体",
+    "airdrop.points": "积分",
+    "airdrop.completed": "已完成",
+
+    // Settings Extra
+    "settings.userSource": "用户来源",
+    "settings.clearCache": "清除浏览器缓存",
+    "settings.activityConfig": "活动页配置",
+    "settings.closeDevMode": "关闭开发模式",
+    "settings.termsOfService": "服务协议",
+    "settings.privacyPolicy": "隐私协议",
+    "settings.aboutApp": "关于 Omniporta",
+    "settings.notSet": "未设置",
+    "settings.beginner": "新手",
+    "settings.normal": "普通",
+    "settings.professional": "专业",
+    "settings.beginnerDesc": "适合刚入门的用户，简化界面",
+    "settings.normalDesc": "适合有一定经验的用户",
+    "settings.professionalDesc": "完整功能，适合资深用户",
+    "settings.exchangeUserDesc": "从交易所转帐进入",
+    "settings.newUserDesc": "新创建钱包进入",
+    "settings.importUserDesc": "已有钱包导入进入",
+
+    // Receive Sheet
+    "receive.shareQR": "分享二维码",
+    "receive.viewFull": "查看完整",
+
+    // Exchange Withdraw
+    "exchange.copied": "已复制",
+    "exchange.copy": "复制",
+    "exchange.step1": "图1：进入提现页面",
+    "exchange.step2": "图2：选择ETH代币",
+    "exchange.step3": "图3：填写提现信息",
+
+    // Backup Flow
+    "backup.yourMnemonic": "你的助记词",
+    "backup.backupWallet": "备份钱包",
+
+    // Import Page
+    "import.privateKeyPlaceholder": "在此输入或粘贴你的私钥...",
+    "import.mnemonicPlaceholder": "例如: abandon ability able about above absent absorb abstract absurd abuse access accident...",
+
+    // Buy Flow
+    "buy.securePayment": "安全支付",
   },
 
   "zh-TW": {
@@ -1377,7 +1577,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "settings.contactsDesc": "快速轉帳給信任的聯絡人",
     "settings.display": "顯示",
     "settings.language": "顯示語言",
-    "settings.currency": "現金偏好",
+    "settings.currency": "現��偏好",
     "settings.darkMode": "深色模式",
     "settings.security": "安全",
     "settings.aiDetection": "AI風險檢測",
