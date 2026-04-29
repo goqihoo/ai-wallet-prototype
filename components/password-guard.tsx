@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Lock, Eye, EyeOff, Download, Share, X } from 'lucide-react'
+import { Lock, Eye, EyeOff, Download, Upload, X } from 'lucide-react'
 import { Logo } from './logo'
 
 export function PasswordGuard({ children }: { children: React.ReactNode }) {
@@ -200,7 +200,7 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
                       <span className="text-[14px] font-bold text-[#a078ff]">1</span>
                     </div>
                     <div>
-                      <p className="text-[14px] text-[#e7e0ed]">点击底部的 <Share className="w-4 h-4 inline text-[#a078ff]" /> 分享按钮</p>
+                      <p className="text-[14px] text-[#e7e0ed]">点击底部的 <Upload className="w-4 h-4 inline text-[#a078ff]" /> 分享按钮</p>
                     </div>
                   </div>
                   
