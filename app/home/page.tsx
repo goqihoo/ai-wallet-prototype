@@ -263,31 +263,6 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               </button>
             )}
           </div>
-          {/* Secondary entries */}
-          <div className="mx-5 space-y-3 mb-4">
-            <button
-              onClick={onBuyClick}
-              className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]"
-            >
-              <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
-                <DollarSign className="w-5 h-5 text-[#a078ff]" />
-              </div>
-              <span className="flex-1 text-left text-[15px] text-[#e7e0ed]">现金买币</span>
-              <ChevronRight className="w-5 h-5 text-[#958ea0]" />
-            </button>
-            {entryType === "exchange" && (
-              <button
-                onClick={onReceiveClick}
-                className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]"
-              >
-                <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
-                  <QrCode className="w-5 h-5 text-[#a078ff]" />
-                </div>
-                <span className="flex-1 text-left text-[15px] text-[#e7e0ed]">收款码收款</span>
-                <ChevronRight className="w-5 h-5 text-[#958ea0]" />
-              </button>
-            )}
-          </div>
         </>
       )}
 
