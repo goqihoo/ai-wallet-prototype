@@ -278,9 +278,9 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
             <div className="flex-1 px-4 py-2 flex flex-col min-h-0">
 
               {/* Recipient address card */}
-              <div className={`px-3 py-2.5 bg-[#211e27] rounded-[14px] mb-3 relative overflow-hidden transition-all ${scanBorderClass()}`}>
+              <div className={`px-4 py-4 bg-[#211e27] rounded-[18px] mb-3 relative overflow-hidden transition-all ${scanBorderClass()}`}>
                 {addressChecking && (
-                  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[14px]">
+                  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[18px]">
                     <div className="scan-line absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#a078ff] to-transparent" />
                   </div>
                 )}
@@ -289,51 +289,48 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
                   .scan-line { animation: scanLine 1s linear infinite; }
                 `}</style>
                 <div className="flex items-center justify-between gap-3">
-                  {/* Address icon + value */}
-                  <div className="flex items-center gap-2 min-w-0">
-                    <div className={`w-7 h-7 rounded-[7px] shrink-0 flex items-center justify-center ${addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-[#a078ff]/20"}`}>
-                      <Wallet className={`w-3.5 h-3.5 ${addressRisk === "dangerous" ? "text-[#ef4444]" : addressRisk === "risky" ? "text-[#f59e0b]" : "text-[#a078ff]"}`} />
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className={`w-10 h-10 rounded-[12px] shrink-0 flex items-center justify-center ${addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-[#a078ff]/20"}`}>
+                      <Wallet className={`w-5 h-5 ${addressRisk === "dangerous" ? "text-[#ef4444]" : addressRisk === "risky" ? "text-[#f59e0b]" : "text-[#a078ff]"}`} />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[11px] text-[#958ea0] leading-none mb-0.5">收款方地址</p>
-                      <p className="text-[14px] font-medium text-[#e7e0ed] truncate">{address}</p>
+                      <p className="text-[12px] text-[#958ea0] mb-0.5">收款方地址</p>
+                      <p className="text-[15px] font-medium text-[#e7e0ed] truncate">{address}</p>
                     </div>
                   </div>
-                  {/* Risk badge */}
                   <div className="shrink-0">
                     {addressChecking ? (
                       <div className="flex items-center gap-1 text-[#a078ff]">
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span className="text-[11px]">检测中</span>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span className="text-[12px]">检测中</span>
                       </div>
                     ) : addressChecked && addressRisk === "safe" ? (
                       <div className="flex items-center gap-1 text-[#22c55e]">
-                        <Shield className="w-3.5 h-3.5" />
-                        <span className="text-[11px]">未发现风险</span>
+                        <Shield className="w-4 h-4" />
+                        <span className="text-[12px]">未发现风险</span>
                       </div>
                     ) : addressChecked && addressRisk === "risky" ? (
                       <div className="flex items-center gap-1 text-[#f59e0b]">
-                        <AlertTriangle className="w-3.5 h-3.5" />
-                        <span className="text-[11px]">存在风险</span>
+                        <AlertTriangle className="w-4 h-4" />
+                        <span className="text-[12px]">存在风险</span>
                       </div>
                     ) : addressChecked && addressRisk === "dangerous" ? (
                       <div className="flex items-center gap-1 text-[#ef4444]">
-                        <XCircle className="w-3.5 h-3.5" />
-                        <span className="text-[11px]">危险地址</span>
+                        <XCircle className="w-4 h-4" />
+                        <span className="text-[12px]">危险地址</span>
                       </div>
                     ) : null}
                   </div>
                 </div>
-                {/* Inline risk tip */}
                 {addressChecked && addressRisk === "risky" && (
-                  <p className="text-[11px] text-[#f59e0b] mt-1.5 flex items-center gap-1">
-                    <AlertTriangle className="w-3 h-3 shrink-0" />
+                  <p className="text-[12px] text-[#f59e0b] mt-2 flex items-center gap-1.5">
+                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                     该地址近期有可疑交易记录，请谨慎操作
                   </p>
                 )}
                 {addressChecked && addressRisk === "dangerous" && (
-                  <p className="text-[11px] text-[#ef4444] mt-1.5 flex items-center gap-1">
-                    <XCircle className="w-3 h-3 shrink-0" />
+                  <p className="text-[12px] text-[#ef4444] mt-2 flex items-center gap-1.5">
+                    <XCircle className="w-3.5 h-3.5 shrink-0" />
                     该地址已被标记为诈骗地址，请勿转账
                   </p>
                 )}
@@ -353,31 +350,21 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-col items-center pt-6 pb-2">
-                  {/* Main amount row */}
+                /* Amount input — vertically and horizontally centered */
+                <div className="flex flex-col items-center justify-center flex-1 py-4">
                   <div className="flex items-center gap-3">
                     <p className={`text-[56px] font-semibold leading-none tabular-nums ${!amount ? "text-[#2e2a38]" : "text-[#e7e0ed]"}`}>
                       {getDisplayAmount()}
                     </p>
-                    <div className="flex flex-col items-start gap-1">
+                    <div className="flex flex-col items-start gap-1.5">
                       <span className="text-[16px] font-medium text-[#958ea0]">{getUnitLabel()}</span>
                       <button onClick={() => setShowInUSD(v => !v)}
-                        className="p-1 rounded-[6px] bg-[#211e27] border border-[#2c2832] active:scale-95 transition-all">
-                        <ArrowUpDown className="w-3.5 h-3.5 text-[#958ea0]" />
+                        className="p-1.5 rounded-[8px] bg-[#211e27] border border-[#2c2832] active:scale-95 transition-all">
+                        <ArrowUpDown className="w-4 h-4 text-[#958ea0]" />
                       </button>
                     </div>
                   </div>
-                  {/* Secondary amount */}
                   <p className="text-[15px] text-[#958ea0] mt-3">{getSecondaryAmount()}</p>
-                  {/* Available balance */}
-                  <button
-                    onClick={() => {
-                      if (selectedToken) setAmount(selectedToken.balance)
-                    }}
-                    className="mt-2 px-3 py-1 rounded-full bg-[#211e27] border border-[#2c2832] text-[12px] text-[#958ea0] active:scale-95 transition-all"
-                  >
-                    {selectedToken?.balance} {selectedToken?.symbol} 可用 · 全部
-                  </button>
                 </div>
               )}
             </div>
@@ -385,13 +372,25 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
             {/* Bottom section */}
             <div className="px-4 pb-6 shrink-0">
               {addressChecked && addressRisk === "dangerous" ? (
-                /* Cancel button for dangerous address */
                 <button onClick={handleBack}
                   className="w-full py-4 rounded-[8px] text-[16px] font-semibold bg-[#211e27] border border-[#2c2832] text-[#e7e0ed]">
                   取消转帐
                 </button>
               ) : (
                 <>
+                  {/* Available balance above keypad */}
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[13px] text-[#958ea0]">
+                      {selectedToken?.balance} {selectedToken?.symbol} 可用
+                    </span>
+                    <button
+                      onClick={() => { if (selectedToken) setAmount(selectedToken.balance) }}
+                      className="text-[13px] text-[#a078ff] font-medium"
+                    >
+                      全部
+                    </button>
+                  </div>
+
                   {/* Keypad */}
                   <div className="grid grid-cols-3 gap-2 mb-4">
                     {["1","2","3","4","5","6","7","8","9",".","0","delete"].map((key) => (
