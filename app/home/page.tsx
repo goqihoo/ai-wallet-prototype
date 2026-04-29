@@ -23,6 +23,7 @@ import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
 import { ExchangeWithdrawFlow } from "@/components/exchange-withdraw-flow"
 import { BackupReminderSheet } from "@/components/backup-reminder-sheet"
+import { BackupFlow } from "@/components/backup-flow"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useWallet } from "@/lib/wallet-context"
@@ -370,6 +371,7 @@ export default function HomePage() {
   const [showBuyFlow, setShowBuyFlow] = useState(false)
   const [showExchangeWithdraw, setShowExchangeWithdraw] = useState(false)
   const [showBackupReminder, setShowBackupReminder] = useState(false)
+  const [showBackupFlow, setShowBackupFlow] = useState(false)
   const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance, isBackedUp } = useWallet()
 
   useEffect(() => {
@@ -427,8 +429,13 @@ export default function HomePage() {
         onClose={() => setShowBackupReminder(false)}
         onBackupClick={() => {
           setShowBackupReminder(false)
-          setShowExchangeWithdraw(true)
+          setShowBackupFlow(true)
         }}
+      />
+      <BackupFlow 
+        open={showBackupFlow} 
+        onClose={() => setShowBackupFlow(false)}
+        showWarning={true}
       />
     </div>
   )
