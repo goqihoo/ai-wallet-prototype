@@ -3,31 +3,46 @@
 import { Gift, CheckCircle2, Circle, Users, Twitter, MessageCircle, Share2 } from "lucide-react"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
+import { useTranslation } from "@/lib/language-context"
 
-const tasks = [
-  { id: 1, title: "创建钱包", description: "完成钱包创建流程", reward: "10 积分", completed: true, icon: CheckCircle2 },
-  { id: 2, title: "备份助记词", description: "安全备份你的助记词", reward: "20 积分", completed: false, icon: Circle },
-  { id: 3, title: "首次充值", description: "向钱包转入任意数量的代币", reward: "50 积分", completed: false, icon: Circle },
-  { id: 4, title: "完成首笔交易", description: "发送或兑换任意代币", reward: "30 积分", completed: false, icon: Circle },
-  { id: 5, title: "邀请好友", description: "邀请 1 位好友使用钱包", reward: "100 积分", completed: false, icon: Users },
+const tasksConfig = [
+  { id: 1, titleKey: "airdrop.createWallet", descKey: "airdrop.createWalletDesc", reward: "10", completed: true, icon: CheckCircle2 },
+  { id: 2, titleKey: "airdrop.backupMnemonic", descKey: "airdrop.backupMnemonicDesc", reward: "20", completed: false, icon: Circle },
+  { id: 3, titleKey: "airdrop.firstDeposit", descKey: "airdrop.firstDepositDesc", reward: "50", completed: false, icon: Circle },
+  { id: 4, titleKey: "airdrop.firstTransaction", descKey: "airdrop.firstTransactionDesc", reward: "30", completed: false, icon: Circle },
+  { id: 5, titleKey: "airdrop.inviteFriend", descKey: "airdrop.inviteFriendDesc", reward: "100", completed: false, icon: Users },
 ]
 
-const socialTasks = [
-  { id: "twitter", title: "关注官方 Twitter", icon: Twitter, reward: "15 积分" },
-  { id: "telegram", title: "加入 Telegram 社群", icon: MessageCircle, reward: "15 积分" },
-  { id: "share", title: "分享到社交媒体", icon: Share2, reward: "10 积分" },
+const socialTasksConfig = [
+  { id: "twitter", titleKey: "airdrop.followTwitter", icon: Twitter, reward: "15" },
+  { id: "telegram", titleKey: "airdrop.joinTelegram", icon: MessageCircle, reward: "15" },
+  { id: "share", titleKey: "airdrop.shareOnSocial", icon: Share2, reward: "10" },
 ]
 
 export default function AirdropPage() {
-  const completedCount = tasks.filter(t => t.completed).length
+  const { t } = useTranslation()
+  const completedCount = tasksConfig.filter(t => t.completed).length
   const totalPoints = 250
   const earnedPoints = 10
+
+  const tasks = tasksConfig.map(task => ({
+    ...task,
+    title: t(task.titleKey),
+    description: t(task.descKey),
+    rewardText: `${task.reward} ${t("airdrop.points")}`,
+  }))
+
+  const socialTasks = socialTasksConfig.map(task => ({
+    ...task,
+    title: t(task.titleKey),
+    rewardText: `${task.reward} ${t("airdrop.points")}`,
+  }))
 
   return (
     <div className="min-h-screen bg-[#15121b]">
       <WalletHeader />
       <div className="px-5 pb-3">
-        <h1 className="text-[22px] font-bold text-[#e7e0ed]">空投计划</h1>
+        <h1 className="text-[22px] font-bold text-[#e7e0ed]">{t("nav.airdrop")}</h1>
       </div>
 
       {/* Hero Banner */}
@@ -39,13 +54,13 @@ export default function AirdropPage() {
             <Gift className="w-7 h-7 text-white" />
           </div>
           <div>
-            <h2 className="text-[20px] font-bold text-white">新用户空投</h2>
-            <p className="text-[14px] text-white/80">完成任务赢取奖励</p>
+            <h2 className="text-[20px] font-bold text-white">{t("nav.airdrop")}</h2>
+            <p className="text-[14px] text-white/80">{t("airdrop.completed")} {t("airdrop.reward")}</p>
           </div>
         </div>
         <div className="flex items-baseline gap-2 mb-2">
           <span className="text-[36px] font-bold text-white">{earnedPoints}</span>
-          <span className="text-[16px] text-white/70">/ {totalPoints} 积分</span>
+          <span className="text-[16px] text-white/70">/ {totalPoints} {t("airdrop.points")}</span>
         </div>
         <div className="w-full h-2 bg-white/20 rounded-full overflow-hidden">
           <div 
@@ -53,12 +68,12 @@ export default function AirdropPage() {
             style={{ width: `${(earnedPoints / totalPoints) * 100}%` }}
           />
         </div>
-        <p className="text-[13px] text-white/70 mt-2">{completedCount}/{tasks.length} 任务已完成</p>
+        <p className="text-[13px] text-white/70 mt-2">{completedCount}/{tasks.length} {t("airdrop.completed")}</p>
       </div>
 
       {/* Main Tasks */}
       <div className="px-5 mb-6">
-        <h3 className="text-[15px] font-semibold text-[#e7e0ed] mb-3">主线任务</h3>
+        <h3 className="text-[15px] font-semibold text-[#e7e0ed] mb-3">{t("airdrop.mainTasks")}</h3>
         <div className="bg-[#211e27] border border-[#2c2832] rounded-[16px] overflow-hidden">
           {tasks.map((task, i) => (
             <div 
@@ -81,7 +96,7 @@ export default function AirdropPage() {
                 <p className="text-[13px] text-[#958ea0]">{task.description}</p>
               </div>
               <span className={`text-[13px] font-medium ${task.completed ? "text-[#22c55e]" : "text-[#a078ff]"}`}>
-                {task.completed ? "已完成" : task.reward}
+                {task.completed ? t("airdrop.completed") : task.rewardText}
               </span>
             </div>
           ))}
@@ -90,7 +105,7 @@ export default function AirdropPage() {
 
       {/* Social Tasks */}
       <div className="px-5 pb-10">
-        <h3 className="text-[15px] font-semibold text-[#e7e0ed] mb-3">社交任务</h3>
+        <h3 className="text-[15px] font-semibold text-[#e7e0ed] mb-3">{t("airdrop.socialTasks")}</h3>
         <div className="grid grid-cols-3 gap-3">
           {socialTasks.map((task) => (
             <button 
@@ -101,7 +116,7 @@ export default function AirdropPage() {
                 <task.icon className="w-5 h-5 text-[#a078ff]" />
               </div>
               <p className="text-[12px] text-[#e7e0ed] text-center leading-tight">{task.title}</p>
-              <span className="text-[11px] text-[#a078ff]">{task.reward}</span>
+              <span className="text-[11px] text-[#a078ff]">{task.rewardText}</span>
             </button>
           ))}
         </div>

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle, Copy, ChevronDown } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
+import { useTranslation } from "@/lib/language-context"
 
 interface SendFlowProps {
   open: boolean
@@ -29,6 +30,7 @@ const contacts = [
 ]
 
 export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
+  const { t } = useTranslation()
   // If preselectedToken provided, skip step 1 (token selection)
   const initialToken = preselectedToken ? tokens.find(t => t.symbol === preselectedToken) || null : null
   const initialStep = preselectedToken && initialToken ? 2 : 1
@@ -155,7 +157,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
   const getUnitLabel = () => showInUSD ? "USDT" : (selectedToken?.symbol || "")
 
-  const getTitle = () => step === 1 ? "选择代币" : `${selectedToken?.symbol || ""} 转帐`
+  const getTitle = () => step === 1 ? t("send.selectToken") : `${selectedToken?.symbol || ""} ${t("send.title")}`
 
   // Risk styling helpers
   const riskBorderClass = () => {
@@ -192,7 +194,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               <div className="flex items-center gap-2 px-4 py-3 bg-[#211e27] border border-[#2c2832] rounded-[12px]">
                 <Search className="w-5 h-5 text-[#958ea0]" />
                 <input
-                  type="text" placeholder="搜索代币名称"
+                  type="text" placeholder={t("markets.searchPlaceholder")}
                   value={searchToken} onChange={(e) => setSearchToken(e.target.value)}
                   className="flex-1 bg-transparent text-[15px] text-[#e7e0ed] placeholder:text-[#958ea0] outline-none"
                 />
@@ -226,7 +228,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               <div className="flex items-center gap-2 px-4 py-3 bg-[#211e27] border border-[#2c2832] rounded-[12px] mb-3">
                 <Search className="w-5 h-5 text-[#958ea0]" />
                 <input
-                  type="text" placeholder="输入或粘贴钱包地址"
+                  type="text" placeholder={t("send.addressPlaceholder")}
                   value={address} onChange={(e) => setAddress(e.target.value)}
                   className="flex-1 bg-transparent text-[15px] text-[#e7e0ed] placeholder:text-[#958ea0] outline-none"
                 />
@@ -278,7 +280,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 </div>
                 <div>
                   <p className="text-[14px] font-medium text-[#e7e0ed] mb-1">安全支付提示</p>
-                  <p className="text-[13px] text-[#cbc3d7] leading-relaxed">转账前请务必仔细核对收款地址。Omniporta AI 会在下一步自动为您检查交易安全性。</p>
+                  <p className="text-[13px] text-[#cbc3d7] leading-relaxed">转账前请务必仔细核对收款地址。Omniporta AI 会在下一步自��为您检查交易安全性。</p>
                 </div>
               </div>
             </div>

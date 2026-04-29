@@ -1,8 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { Wallet, Copy } from "lucide-react"
+import { Wallet, Copy, Check } from "lucide-react"
 import { useWallet } from "@/lib/wallet-context"
+import { useTranslation } from "@/lib/language-context"
 import { AccountSheet } from "@/components/account-sheet"
 import { NetworkSheet } from "@/components/network-sheet"
 
@@ -16,18 +17,27 @@ export const chainConfig: Record<string, { icon: string; color: string; name: st
 
 export function WalletHeader() {
   const { userType, currentChain, currentAccount, onboardingMethod, isBackedUp } = useWallet()
+  const { t } = useTranslation()
   const [showAccountSheet, setShowAccountSheet] = useState(false)
   const [showNetworkSheet, setShowNetworkSheet] = useState(false)
 
   const onboardingLabelMap: Record<string, string> = {
-    exchange: "交易所帐户",
-    new: "新建帐户",
-    import: "导入帐户",
+    exchange: t("account.exchangeAccount"),
+    new: t("account.newAccount"),
+    import: t("account.importAccount"),
   }
 
   const displayAccountName = onboardingMethod ? onboardingLabelMap[onboardingMethod] : currentAccount.name
+  const [copied, setCopied] = useState(false)
   const canSwitch = userType === "normal" || userType === "professional"
   const chain = chainConfig[currentChain] || chainConfig.base
+
+  function handleCopy(e: React.MouseEvent) {
+    e.stopPropagation()
+    navigator.clipboard.writeText(currentAccount.address || currentAccount.shortAddress).catch(() => {})
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
 
   return (
     <>
@@ -46,7 +56,15 @@ export function WalletHeader() {
             {isBackedUp && (
               <div className="flex items-center gap-1">
                 <span className="text-[13px] text-[#958ea0]">{currentAccount.shortAddress}</span>
-                <Copy className="w-3.5 h-3.5 text-[#958ea0]" />
+                <button
+                  onClick={handleCopy}
+                  className="p-0.5 rounded active:opacity-60 transition-opacity"
+                >
+                  {copied
+                    ? <Check className="w-3.5 h-3.5 text-[#30a46c]" strokeWidth={2.5} />
+                    : <Copy className="w-3.5 h-3.5 text-[#958ea0]" />
+                  }
+                </button>
               </div>
             )}
           </div>

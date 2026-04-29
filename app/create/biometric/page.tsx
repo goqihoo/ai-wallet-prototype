@@ -4,6 +4,7 @@ import { ChevronLeft, Lock } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { Suspense } from "react"
+import { useTranslation } from "@/lib/language-context"
 
 function FaceIdIcon({ className }: { className?: string }) {
   return (
@@ -34,6 +35,7 @@ function FaceIdIcon({ className }: { className?: string }) {
 
 function BiometricSetupContent() {
   const searchParams = useSearchParams()
+  const { t } = useTranslation()
   const fromExchange = searchParams.get("from") === "exchange"
   const successUrl = fromExchange ? "/create/success?from=exchange" : "/create/success"
 
@@ -70,10 +72,10 @@ function BiometricSetupContent() {
             className="text-[28px] font-semibold text-[#e7e0ed] mb-3 leading-9 tracking-[-0.01em]"
             style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}
           >
-            保护您的钱包
+            {t("biometric.title")}
           </h1>
           <p className="text-[16px] text-[#cbc3d7] leading-6 px-4">
-            每次转账时需要面容 ID 确认，保护你的资产
+            {t("biometric.description")}
           </p>
         </div>
 
@@ -121,7 +123,7 @@ function BiometricSetupContent() {
           className="flex items-center justify-center w-full h-14 rounded-[8px] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] text-[16px] font-semibold transition-all active:scale-[0.98]"
           style={{ boxShadow: '0 0 20px rgba(160,120,255,0.30)' }}
         >
-          启用面容 ID
+          {t("biometric.enable")}
         </Link>
       </footer>
     </div>

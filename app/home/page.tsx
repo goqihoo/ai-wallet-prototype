@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import {
   ChevronRight,
   DollarSign,
@@ -26,6 +25,7 @@ import { ExchangeWithdrawFlow } from "@/components/exchange-withdraw-flow"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useWallet } from "@/lib/wallet-context"
+import { useTranslation } from "@/lib/language-context"
 
 type WalletEntryType = "new" | "exchange" | "import"
 
@@ -53,13 +53,77 @@ function EmptyWalletHome({
   onBuyClick: () => void
   onExchangeWithdrawClick: () => void
 }) {
-  const router = useRouter()
+  const { t } = useTranslation()
   const isFromExchange = entryType === "exchange"
   return (
     <>
       <div className="mx-5 mb-4 p-5 rounded-[20px] bg-[#211e27] border border-[#2c2832]">
-        <p className="text-[14px] text-[#958ea0] mb-2 text-center">当前总资产</p>
+        <p className="text-[14px] text-[#958ea0] mb-2 text-center">{t("home.totalAssets")}</p>
         <p className="text-[36px] font-bold text-[#e7e0ed] text-center tracking-tight">$0.00</p>
+      </div>
+      {/* Airdrop banner with click handler */}
+      <div 
+        onClick={() => router.push("/airdrop")}
+        className="mx-5 mb-4 p-5 rounded-[16px] bg-gradient-to-br from-[#a078ff] to-[#7c5ce0] relative overflow-hidden cursor-pointer active:scale-[0.98] transition-transform"
+      >
+        <div className="absolute top-2 right-2 text-white/20 text-4xl">✦</div>
+        <div className="absolute bottom-4 right-8 text-white/10 text-2xl">+</div>
+        <div className="flex items-start gap-3 mb-4">
+          <div className="w-10 h-10 rounded-[12px] bg-white/20 flex items-center justify-center shrink-0">
+            <Gift className="w-5 h-5 text-white" />
+          </div>
+          <div>
+            <h3 className="text-[16px] font-semibold text-white mb-1">{t("home.airdropTitle")}</h3>
+            <p className="text-[13px] text-white/80 leading-5">{t("home.airdropDesc")}</p>
+            <p className="text-[13px] text-white/80 leading-5">{t("home.airdropSubDesc")}</p>
+          </div>
+        </div>
+        <button className="w-full py-3 rounded-[12px] bg-white text-[#7c5ce0] text-[15px] font-semibold">
+          {t("home.joinNow")}
+        </button>
+      </div>
+      <div className="mx-5 mb-4 p-5 rounded-[16px] bg-[#211e27] border border-[#2c2832]">
+        <h3 className="text-[16px] font-semibold text-[#e7e0ed] mb-2">
+          {isFromExchange ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
+        </h3>
+        <p className="text-[14px] text-[#958ea0] leading-6 mb-4">
+          {isFromExchange
+            ? t("home.exchangeTransferDesc")
+            : t("home.walletTransferDesc")}
+        </p>
+        <button 
+          onClick={isFromExchange ? onExchangeWithdrawClick : onReceiveClick}
+          className="inline-flex items-center gap-1 px-5 py-3 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-[14px] font-semibold"
+        >
+          {isFromExchange ? t("home.startTransfer") : t("home.receiveTransfer")}
+          <ChevronRight className="w-4 h-4" />
+        </button>
+      </div>
+      <div className="mx-5 space-y-3 mb-24">
+        <button 
+          onClick={onBuyClick}
+          className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]"
+        >
+          <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
+            <DollarSign className="w-5 h-5 text-[#a078ff]" />
+          </div>
+          <span className="flex-1 text-left text-[15px] text-[#e7e0ed]">{t("home.cashBuy")}</span>
+          <ChevronRight className="w-5 h-5 text-[#958ea0]" />
+        </button>
+        <button 
+          onClick={onReceiveClick}
+          className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]"
+        >
+          <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
+            {isFromExchange
+              ? <QrCode className="w-5 h-5 text-[#a078ff]" />
+              : <Building2 className="w-5 h-5 text-[#a078ff]" />}
+          </div>
+          <span className="flex-1 text-left text-[15px] text-[#e7e0ed]">
+            {isFromExchange ? t("home.receiveQR") : t("home.exchangeTransferTitle")}
+          </span>
+          <ChevronRight className="w-5 h-5 text-[#958ea0]" />
+        </button>
       </div>
       {/* Airdrop banner with click handler */}
       <div 
@@ -129,8 +193,8 @@ function EmptyWalletHome({
   )
 }
 
-function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, balance = "$4,852.35", hasAssets = true, entryType = "import" }: { onTokenClick: (t: typeof tokens[0]) => void; onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType }) {
-  const router = useRouter()
+function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, balance = "$4,852.35", hasAssets = true, entryType = "import" }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType }) {
+  const { t } = useTranslation()
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(false)
 
@@ -138,7 +202,7 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
     <>
       <div className="mx-5 mb-4 p-5 rounded-[20px] bg-[#211e27] border border-[#2c2832]">
         <div className="flex items-center justify-center gap-2 mb-2">
-          <p className="text-[14px] text-[#958ea0]">预估总资产</p>
+          <p className="text-[14px] text-[#958ea0]">{t("home.totalAssets")}</p>
           <button onClick={() => setShowBalance(!showBalance)}>
             {showBalance ? <Eye className="w-4 h-4 text-[#958ea0]" /> : <EyeOff className="w-4 h-4 text-[#958ea0]" />}
           </button>
@@ -148,7 +212,6 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
         </p>
         {hasAssets && (
           <p className="text-[14px] text-center">
-            <span className="text-[#958ea0]">今日盈亏 </span>
             <span className="text-[#e5484d]">-$20 (-2.78%)</span>
           </p>
         )}
@@ -159,20 +222,45 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
           {/* Main guidance card */}
           <div className="mx-5 mb-4 p-5 rounded-[16px] bg-[#211e27] border border-[#2c2832]">
             <h3 className="text-[16px] font-semibold text-[#e7e0ed] mb-2">
-              {entryType === "exchange" ? "从交易所转账" : "接收钱包转帐"}
+              {entryType === "exchange" ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
             </h3>
             <p className="text-[14px] text-[#958ea0] leading-6 mb-4">
               {entryType === "exchange"
-                ? "去 Binance/OKX 等交易所转账到当前钱包。完成后，你的资产就会出现在这里。"
-                : "通过应用分享链接或二维码，朋友可直接转账给你"}
+                ? t("home.exchangeTransferDesc")
+                : t("home.walletTransferDesc")}
             </p>
             <button
               onClick={entryType === "exchange" ? onExchangeWithdrawClick : onReceiveClick}
               className="inline-flex items-center gap-1 px-5 py-3 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-[14px] font-semibold"
             >
-              {entryType === "exchange" ? "开始转帐" : "接收转帐"}
+              {entryType === "exchange" ? t("home.startTransfer") : t("home.receiveTransfer")}
               <ChevronRight className="w-4 h-4" />
             </button>
+          </div>
+          {/* Secondary entries */}
+          <div className="mx-5 space-y-3 mb-4">
+            <button
+              onClick={onBuyClick}
+              className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]"
+            >
+              <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
+                <DollarSign className="w-5 h-5 text-[#a078ff]" />
+              </div>
+              <span className="flex-1 text-left text-[15px] text-[#e7e0ed]">{t("home.cashBuy")}</span>
+              <ChevronRight className="w-5 h-5 text-[#958ea0]" />
+            </button>
+            {entryType === "exchange" && (
+              <button
+                onClick={onReceiveClick}
+                className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]"
+              >
+                <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
+                  <QrCode className="w-5 h-5 text-[#a078ff]" />
+                </div>
+                <span className="flex-1 text-left text-[15px] text-[#e7e0ed]">{t("home.receiveQR")}</span>
+                <ChevronRight className="w-5 h-5 text-[#958ea0]" />
+              </button>
+            )}
           </div>
           {/* Secondary entries */}
           <div className="mx-5 space-y-3 mb-4">
@@ -204,34 +292,35 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
 
       {hasAssets && <div className="mx-5 mb-4 flex gap-3">
         {[
-          { icon: Send, label: "发送", onClick: onSendClick },
-          { icon: QrCode, label: "收款", onClick: onReceiveClick },
-          { icon: DollarSign, label: "现金购买", onClick: onBuyClick },
-          { icon: ArrowLeftRight, label: "兑换", onClick: () => router.push("/swap") },
+          { icon: Send, labelKey: "home.send", onClick: onSendClick },
+          { icon: QrCode, labelKey: "home.receive", onClick: onReceiveClick },
+          { icon: DollarSign, labelKey: "home.buy", onClick: onBuyClick },
+          { icon: ArrowLeftRight, labelKey: "nav.swap", onClick: () => {} },
         ].map((action) => (
           <button
-            key={action.label}
+            key={action.labelKey}
             onClick={action.onClick}
             className="flex-1 flex flex-col items-center gap-2 py-3 active:scale-95 transition-transform"
           >
             <div className="w-12 h-12 rounded-[16px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center">
               <action.icon className="w-5 h-5 text-[#a078ff]" />
             </div>
-            <span className="text-[12px] text-[#cbc3d7]">{action.label}</span>
+            <span className="text-[12px] text-[#cbc3d7]">{t(action.labelKey)}</span>
           </button>
         ))}
       </div>}
 
       {hasAssets && <div className="mx-5 mb-4">
         <div className="flex items-center gap-2 mb-4">
-          <h3 className="text-[16px] font-semibold text-[#e7e0ed]">我的代币</h3>
+          <h3 className="text-[16px] font-semibold text-[#e7e0ed]">{t("home.myAssets")}</h3>
           <HelpCircle className="w-4 h-4 text-[#958ea0]" />
         </div>
         <div className="space-y-1">
           {tokens.map((token) => (
-            <button
+            <Link
               key={token.symbol}
-              onClick={() => onTokenClick(token)}
+              href={`/token/${token.symbol}`}
+              prefetch={true}
               className="w-full flex items-center gap-3 p-3 rounded-[12px] hover:bg-[#211e27] transition-colors"
             >
               <div
@@ -253,13 +342,13 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
                 <p className="text-[15px] font-medium text-[#e7e0ed]">{token.amount}</p>
                 <p className="text-[13px] text-[#958ea0]">{token.value}</p>
               </div>
-            </button>
+            </Link>
           ))}
         </div>
 
         <div className="mt-4 pt-4 border-t border-[#2c2832]">
           <button onClick={() => setShowHidden(!showHidden)} className="flex items-center justify-between w-full py-2 text-[14px] text-[#958ea0]">
-            <span>已隐藏 2 个代币资产</span>
+            <span>{t("home.hiddenTokens")}</span>
             {showHidden
               ? <ChevronLeft className="w-4 h-4 -rotate-90" />
               : <ChevronLeft className="w-4 h-4 rotate-90" />
@@ -269,7 +358,7 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
           <div>
             <div className="flex items-center gap-2 mt-3 p-3 rounded-[12px] bg-[#211e27]">
               <HelpCircle className="w-4 h-4 text-[#958ea0]" />
-              <span className="text-[13px] text-[#958ea0]">了解为什么要隐藏一些代币</span>
+              <span className="text-[13px] text-[#958ea0]">{t("home.learnWhy")}</span>
             </div>
             <div className="mt-3 space-y-1">
               {hiddenTokens.map((token) => (
@@ -299,7 +388,6 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
 }
 
 export default function HomePage() {
-  const router = useRouter()
   const [entryType, setEntryType] = useState<WalletEntryType>("import")
   const [showSendFlow, setShowSendFlow] = useState(false)
   const [showReceive, setShowReceive] = useState(false)
@@ -335,7 +423,6 @@ export default function HomePage() {
       <WalletHeader />
 
       <ImportedWalletHome
-        onTokenClick={(t) => router.push(`/token/${t.symbol}`)}
         onSendClick={() => setShowSendFlow(true)}
         onReceiveClick={() => setShowReceive(true)}
         onBuyClick={() => setShowBuyFlow(true)}

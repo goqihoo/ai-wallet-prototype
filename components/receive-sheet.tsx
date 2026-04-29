@@ -4,6 +4,7 @@ import { useState } from "react"
 import { X, Copy, Share2, Eye, Maximize2, Info } from "lucide-react"
 import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
+import { useTranslation } from "@/lib/language-context"
 
 interface ReceiveSheetProps {
   open: boolean
@@ -11,6 +12,7 @@ interface ReceiveSheetProps {
 }
 
 export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
+  const { t } = useTranslation()
   const [copied, setCopied] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const { isBackedUp, onboardingMethod } = useWallet()
@@ -201,17 +203,17 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
         {/* Action buttons */}
         <div className="mx-5 mb-8 grid grid-cols-3 gap-3">
           {[
-            { icon: Copy,    label: "复制地址",   onClick: handleCopy },
-            { icon: Share2,  label: "分享二维码", onClick: () => {} },
-            { icon: Eye,     label: "查看完整",   onClick: () => {} },
+            { icon: Copy,    labelKey: "receive.copyAddress",   onClick: handleCopy },
+            { icon: Share2,  labelKey: "receive.shareQR", onClick: () => {} },
+            { icon: Eye,     labelKey: "receive.viewFull",   onClick: () => {} },
           ].map((action) => (
             <button
-              key={action.label}
+              key={action.labelKey}
               onClick={action.onClick}
               className="flex flex-col items-center gap-2 py-3.5 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:bg-[#2c2832] active:scale-95 transition-all"
             >
               <action.icon className="w-5 h-5 text-[#a078ff]" strokeWidth={1.5} />
-              <span className="text-[12px] text-[#cbc3d7] font-medium">{action.label}</span>
+              <span className="text-[12px] text-[#cbc3d7] font-medium">{t(action.labelKey)}</span>
             </button>
           ))}
         </div>
