@@ -295,6 +295,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "settings.exchangeUserDesc": "Enter from exchange transfer",
     "settings.newUserDesc": "Enter from new wallet creation",
     "settings.importUserDesc": "Enter from wallet import",
+    "settings.logout": "Logout",
 
     // Receive Sheet
     "receive.copyAddress": "Copy Address",
@@ -488,6 +489,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "settings.userLevel": "ระ���ับผู้ใช้",
     "settings.homeSwitch": "รูปแบบหน้าหลัก",
     "settings.version": "เวอร์ชัน",
+    "settings.logout": "ออกจากระบบ",
 
     // Contacts
     "contacts.title": "ผู้ติดต่อ",
@@ -695,6 +697,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "settings.userLevel": "Cấp độ người dùng",
     "settings.homeSwitch": "Kiểu trang chủ",
     "settings.version": "Phiên bản",
+    "settings.logout": "Đăng xuất",
 
     // Contacts
     "contacts.title": "Danh bạ",
@@ -902,6 +905,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "settings.userLevel": "Level Pengguna",
     "settings.homeSwitch": "Gaya Halaman Utama",
     "settings.version": "Versi",
+    "settings.logout": "Keluar",
 
     // Contacts
     "contacts.title": "Kontak",
@@ -1109,6 +1113,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "settings.userLevel": "Tahap Pengguna",
     "settings.homeSwitch": "Gaya Halaman Utama",
     "settings.version": "Versi",
+    "settings.logout": "Keluar",
 
     // Contacts
     "contacts.title": "Kenalan",
@@ -1316,6 +1321,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "settings.userLevel": "用户等级",
     "settings.homeSwitch": "首页样式",
     "settings.version": "版本号",
+    "settings.logout": "退出钱包",
 
     // Contacts
     "contacts.title": "常用联系人",
@@ -1630,6 +1636,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "settings.userLevel": "使用者等級",
     "settings.homeSwitch": "首頁樣式",
     "settings.version": "版本號",
+    "settings.logout": "退出錢包",
 
     // Contacts
     "contacts.title": "常用聯絡人",

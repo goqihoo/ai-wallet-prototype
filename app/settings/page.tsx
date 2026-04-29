@@ -178,7 +178,7 @@ export default function SettingsPage() {
               <div className="w-9 h-9 rounded-[10px] bg-[rgba(239,68,68,0.12)] flex items-center justify-center shrink-0">
                 <LogOut className="w-[18px] h-[18px] text-[#ef4444]" strokeWidth={1.8} />
               </div>
-              <span className="text-[14px] font-medium text-[#ef4444]">退出钱包</span>
+              <span className="text-[14px] font-medium text-[#ef4444]">{t("settings.logout")}</span>
             </button>
           </div>
 
