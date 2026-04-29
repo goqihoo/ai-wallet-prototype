@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { X, ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet } from "lucide-react"
+import { X, ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 
 interface SendFlowProps {
@@ -9,158 +9,139 @@ interface SendFlowProps {
   onClose: () => void
 }
 
+type RiskLevel = "safe" | "risky" | "dangerous"
+
 const tokens = [
-  { symbol: "ETH", name: "Ethereum", balance: "2.45", value: "$5,820.40", price: 2375.67, color: "#627eea" },
-  { symbol: "USDT", name: "Tether", balance: "1,250.00", value: "$1,250.00", price: 1, color: "#26a17b" },
-  { symbol: "USDC", name: "USD Coin", balance: "420.50", value: "$420.50", price: 1, color: "#2775ca" },
-  { symbol: "BNB", name: "Binance Coin", balance: "12.80", value: "$3,840.00", price: 300, color: "#f3ba2f" },
-  { symbol: "SOL", name: "Solana", balance: "85.20", value: "$9,200.00", price: 108, color: "#9945ff" },
-  { symbol: "ADA", name: "Cardano", balance: "1,500.00", value: "$675.00", price: 0.45, color: "#0033ad" },
+  { symbol: "ETH",  name: "Ethereum",     balance: "2.45",     value: "$5,820.40", price: 2375.67, color: "#627eea" },
+  { symbol: "USDT", name: "Tether",        balance: "1,250.00", value: "$1,250.00", price: 1,       color: "#26a17b" },
+  { symbol: "USDC", name: "USD Coin",      balance: "420.50",   value: "$420.50",   price: 1,       color: "#2775ca" },
+  { symbol: "BNB",  name: "Binance Coin",  balance: "12.80",    value: "$3,840.00", price: 300,     color: "#f3ba2f" },
+  { symbol: "SOL",  name: "Solana",        balance: "85.20",    value: "$9,200.00", price: 108,     color: "#9945ff" },
+  { symbol: "ADA",  name: "Cardano",       balance: "1,500.00", value: "$675.00",   price: 0.45,    color: "#0033ad" },
 ]
 
 const contacts = [
-  { name: "王小明 (Binance)", address: "0x742d...f44e1A", avatar: "👤", safe: true },
-  { name: "风险地址（测试）", address: "0x123f...c2ac2A", avatar: "🏠", safe: false },
-  { name: "危险地址 (测试)", address: "0x8626...11993A", avatar: "🏢", safe: false },
+  { name: "王小明 (Binance)",   address: "0x742d...f44e1A", shortAddr: "0x742d...f44e1A", risk: "safe"      as RiskLevel },
+  { name: "风险地址（测试）",   address: "0x7a59...82AF92", shortAddr: "0x7a59...82AF92", risk: "risky"     as RiskLevel },
+  { name: "危险地址（测试）",   address: "0x7a59...83AF92", shortAddr: "0x7a59...83AF92", risk: "dangerous" as RiskLevel },
 ]
 
 export function SendFlow({ open, onClose }: SendFlowProps) {
   const [step, setStep] = useState(1)
   const [selectedToken, setSelectedToken] = useState<typeof tokens[0] | null>(null)
   const [address, setAddress] = useState("")
+  const [addressRisk, setAddressRisk] = useState<RiskLevel>("safe")
   const [amount, setAmount] = useState("")
   const [searchToken, setSearchToken] = useState("")
-  const [aiChecking, setAiChecking] = useState(false)
-  const [aiResult, setAiResult] = useState<"safe" | "checking" | null>(null)
+  const [aiResult, setAiResult] = useState<"checking" | "safe" | "risky" | null>(null)
   const [addressChecking, setAddressChecking] = useState(false)
-  const [addressSafe, setAddressSafe] = useState(false)
+  const [addressChecked, setAddressChecked] = useState(false)
   const [showInUSD, setShowInUSD] = useState(false)
+  const [riskAcknowledged, setRiskAcknowledged] = useState(false)
 
-  // Reset state when closed
   useEffect(() => {
     if (!open) {
       setTimeout(() => {
-        setStep(1)
-        setSelectedToken(null)
-        setAddress("")
-        setAmount("")
-        setSearchToken("")
-        setAiChecking(false)
-        setAiResult(null)
-        setAddressChecking(false)
-        setAddressSafe(false)
-        setShowInUSD(false)
+        setStep(1); setSelectedToken(null); setAddress(""); setAddressRisk("safe")
+        setAmount(""); setSearchToken(""); setAiResult(null)
+        setAddressChecking(false); setAddressChecked(false)
+        setShowInUSD(false); setRiskAcknowledged(false)
       }, 300)
     }
   }, [open])
 
-  // Simulate address checking when address changes
+  // Address scanning animation when entering step 3
   useEffect(() => {
-    if (address.length > 8) {
+    if (step === 3) {
+      setAddressChecked(false)
       setAddressChecking(true)
-      setAddressSafe(false)
-      const timer = setTimeout(() => {
-        setAddressChecking(false)
-        setAddressSafe(true)
-      }, 1500)
-      return () => clearTimeout(timer)
-    } else {
-      setAddressChecking(false)
-      setAddressSafe(false)
+      const t = setTimeout(() => { setAddressChecking(false); setAddressChecked(true) }, 1800)
+      return () => clearTimeout(t)
     }
-  }, [address])
+  }, [step])
 
   const handleSelectToken = (token: typeof tokens[0]) => {
     setSelectedToken(token)
     setStep(2)
   }
 
+  const handleSelectContact = (contact: typeof contacts[0]) => {
+    setAddress(contact.address)
+    setAddressRisk(contact.risk)
+    setStep(3)
+  }
+
   const handleAddressSubmit = () => {
-    if (address.length > 0 && addressSafe) {
+    if (address.length > 0) {
+      setAddressRisk("safe")
       setStep(3)
     }
   }
 
   const handleAmountSubmit = () => {
-    if (amount.length > 0 && parseFloat(amount) > 0) {
+    if (amount.length > 0 && parseFloat(amount) > 0 && addressRisk !== "dangerous") {
       setStep(4)
-      setAiChecking(true)
       setAiResult("checking")
       setTimeout(() => {
-        setAiChecking(false)
-        setAiResult("safe")
-      }, 2000)
+        setAiResult(addressRisk === "risky" ? "risky" : "safe")
+      }, 2200)
     }
   }
 
-  const handleConfirmSend = () => {
-    setStep(5)
-  }
+  const handleConfirmSend = () => { setStep(5) }
 
   const handleKeyPress = (key: string) => {
-    if (key === "delete") {
-      setAmount(prev => prev.slice(0, -1))
-    } else if (key === ".") {
-      if (!amount.includes(".")) {
-        setAmount(prev => prev + key)
-      }
-    } else {
-      setAmount(prev => prev + key)
-    }
+    if (addressRisk === "dangerous") return
+    if (key === "delete") { setAmount(p => p.slice(0, -1)) }
+    else if (key === ".") { if (!amount.includes(".")) setAmount(p => p + key) }
+    else { setAmount(p => p + key) }
   }
 
   const handleBack = () => {
     if (step > 1) {
       setStep(step - 1)
-      if (step === 4) {
-        setAiChecking(false)
-        setAiResult(null)
-      }
+      if (step === 4) { setAiResult(null) }
+      if (step === 3) { setAddressChecking(false); setAddressChecked(false) }
     }
   }
 
-  const toggleUnit = () => {
-    setShowInUSD(!showInUSD)
-  }
-
-  const filteredTokens = tokens.filter(t => 
+  const filteredTokens = tokens.filter(t =>
     t.name.toLowerCase().includes(searchToken.toLowerCase()) ||
     t.symbol.toLowerCase().includes(searchToken.toLowerCase())
   )
 
-  const getTitle = () => {
-    if (step === 1) return "选择代币"
-    return `${selectedToken?.symbol || ""} 转帐`
-  }
-
-  // Calculate display values based on unit toggle
   const getDisplayAmount = () => {
     if (!amount) return "0"
-    if (showInUSD && selectedToken) {
-      return (parseFloat(amount) * selectedToken.price).toFixed(2)
-    }
+    if (showInUSD && selectedToken) return (parseFloat(amount) * selectedToken.price).toFixed(2)
     return amount
   }
 
   const getSecondaryAmount = () => {
-    if (!amount || !selectedToken) return "≈ $0.00"
-    if (showInUSD) {
-      return `≈ ${(parseFloat(amount)).toFixed(4)} ${selectedToken.symbol}`
-    }
+    if (!amount || !selectedToken) return showInUSD ? `≈ 0 ${selectedToken?.symbol || ""}` : "≈ $0.00"
+    if (showInUSD) return `≈ ${(parseFloat(amount) / selectedToken.price).toFixed(6)} ${selectedToken.symbol}`
     return `≈ $${(parseFloat(amount) * selectedToken.price).toFixed(2)}`
   }
 
-  const getUnitLabel = () => {
-    if (showInUSD) return "USDT"
-    return selectedToken?.symbol || ""
+  const getUnitLabel = () => showInUSD ? "USDT" : (selectedToken?.symbol || "")
+
+  const getTitle = () => step === 1 ? "选择代币" : `${selectedToken?.symbol || ""} 转帐`
+
+  // Risk styling helpers
+  const riskBorderClass = () => {
+    if (!addressChecked) return "border border-[#2c2832]"
+    if (addressRisk === "dangerous") return "border-2 border-[#ef4444]"
+    if (addressRisk === "risky") return "border-2 border-[#f59e0b]"
+    return "border border-[#2c2832]"
+  }
+
+  const scanBorderClass = () => {
+    if (addressChecking) return "border-2 border-[#a078ff]"
+    return riskBorderClass()
   }
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent 
-        side="bottom" 
-        className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0"
-      >
+      <SheetContent side="bottom" className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none">
         {/* Header */}
         <header className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832]">
           {step > 1 ? (
@@ -182,39 +163,24 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
           )}
         </header>
 
-        {/* Step 1: Select Token */}
+        {/* ── Step 1: Select Token ── */}
         {step === 1 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
-            {/* Search */}
             <div className="px-4 py-3">
               <div className="flex items-center gap-2 px-4 py-3 bg-[#211e27] border border-[#2c2832] rounded-[12px]">
                 <Search className="w-5 h-5 text-[#958ea0]" />
                 <input
-                  type="text"
-                  placeholder="搜索代币名称"
-                  value={searchToken}
-                  onChange={(e) => setSearchToken(e.target.value)}
+                  type="text" placeholder="搜索代币名称"
+                  value={searchToken} onChange={(e) => setSearchToken(e.target.value)}
                   className="flex-1 bg-transparent text-[15px] text-[#e7e0ed] placeholder:text-[#958ea0] outline-none"
                 />
               </div>
             </div>
-
-            {/* Token List */}
             <div className="flex-1 overflow-auto px-4">
-              {filteredTokens.map((token, index) => (
-                <button
-                  key={token.symbol}
-                  onClick={() => handleSelectToken(token)}
-                  className={`w-full flex items-center gap-3 p-4 rounded-[16px] mb-2 transition-all ${
-                    index === 0
-                      ? "bg-[#211e27] border-2 border-[#a078ff]" 
-                      : "hover:bg-[#211e27] border-2 border-transparent"
-                  }`}
-                >
-                  <div 
-                    className="w-12 h-12 rounded-full flex items-center justify-center text-white text-[14px] font-bold"
-                    style={{ backgroundColor: token.color }}
-                  >
+              {filteredTokens.map((token, i) => (
+                <button key={token.symbol} onClick={() => handleSelectToken(token)}
+                  className={`w-full flex items-center gap-3 p-4 rounded-[16px] mb-2 transition-all ${i === 0 ? "bg-[#211e27] border-2 border-[#a078ff]" : "hover:bg-[#211e27] border-2 border-transparent"}`}>
+                  <div className="w-12 h-12 rounded-full flex items-center justify-center text-white text-[14px] font-bold" style={{ backgroundColor: token.color }}>
                     {token.symbol.slice(0, 1)}
                   </div>
                   <div className="flex-1 text-left">
@@ -231,28 +197,21 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
           </div>
         )}
 
-        {/* Step 2: Input Address */}
+        {/* ── Step 2: Input Address ── */}
         {step === 2 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
             <div className="flex-1 overflow-auto px-4 py-4">
-              {/* Address Input */}
               <div className="flex items-center gap-2 px-4 py-3 bg-[#211e27] border border-[#2c2832] rounded-[12px] mb-3">
                 <Search className="w-5 h-5 text-[#958ea0]" />
                 <input
-                  type="text"
-                  placeholder="输入或粘贴钱包地址"
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
+                  type="text" placeholder="输入或粘贴钱包地址"
+                  value={address} onChange={(e) => setAddress(e.target.value)}
                   className="flex-1 bg-transparent text-[15px] text-[#e7e0ed] placeholder:text-[#958ea0] outline-none"
                 />
               </div>
-
-              {/* Quick Actions */}
               <div className="flex gap-3 mb-6">
-                <button 
-                  onClick={() => setAddress("0x7a59...8F1A92")}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-[12px] border border-[#2c2832] bg-[#211e27] active:scale-95 transition-transform"
-                >
+                <button onClick={() => { setAddress("0x742d...f44e1A"); setAddressRisk("safe") }}
+                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-[12px] border border-[#2c2832] bg-[#211e27] active:scale-95 transition-transform">
                   <Clipboard className="w-4 h-4 text-[#a078ff]" />
                   <span className="text-[14px] text-[#e7e0ed]">粘贴地址</span>
                 </button>
@@ -262,196 +221,241 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
                 </button>
               </div>
 
-              {/* Frequent Contacts */}
+              {/* Frequent Contacts - click directly goes to step 3 */}
               <div className="mb-4">
                 <div className="flex items-center gap-2 mb-3">
                   <Clock className="w-4 h-4 text-[#958ea0]" />
                   <span className="text-[14px] text-[#958ea0]">常用联系人</span>
                 </div>
-                {contacts.map((contact, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setAddress(contact.address)}
-                    className="w-full flex items-center gap-3 p-3 rounded-[12px] hover:bg-[#211e27] transition-colors"
-                  >
-                    <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center text-[18px]">
-                      {contact.avatar}
-                    </div>
-                    <div className="flex-1 text-left">
-                      <p className="text-[15px] font-medium text-[#e7e0ed]">{contact.name}</p>
-                      <p className="text-[13px] text-[#958ea0]">{contact.address}</p>
-                    </div>
-                    <ChevronLeft className="w-5 h-5 text-[#494454] rotate-180" />
-                  </button>
-                ))}
+                <div className="bg-[#211e27] border border-[#2c2832] rounded-[16px] overflow-hidden">
+                  {contacts.map((contact, i) => (
+                    <button key={i} onClick={() => handleSelectContact(contact)}
+                      className={`w-full flex items-center gap-3 px-4 py-3 hover:bg-[#2c2832] transition-colors text-left ${i < contacts.length - 1 ? "border-b border-[#2c2832]" : ""}`}>
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${contact.risk === "dangerous" ? "bg-[#ef4444]/20" : contact.risk === "risky" ? "bg-[#f59e0b]/20" : "bg-[#a078ff]/20"}`}>
+                        {contact.risk === "dangerous"
+                          ? <XCircle className="w-5 h-5 text-[#ef4444]" />
+                          : contact.risk === "risky"
+                          ? <AlertTriangle className="w-5 h-5 text-[#f59e0b]" />
+                          : <Wallet className="w-5 h-5 text-[#a078ff]" />
+                        }
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-[15px] font-medium text-[#e7e0ed] truncate">{contact.name}</p>
+                        <p className="text-[13px] text-[#958ea0] truncate">{contact.shortAddr}</p>
+                      </div>
+                      <ChevronLeft className="w-5 h-5 text-[#494454] rotate-180 shrink-0" />
+                    </button>
+                  ))}
+                </div>
               </div>
 
               {/* Security Tip */}
-              <div className="flex gap-3 p-4 bg-[#211e27] border border-[#2c2832] rounded-[16px]">
-                <div className="w-10 h-10 rounded-full bg-[#a078ff]/20 flex items-center justify-center shrink-0">
+              <div className="flex gap-3 p-4 bg-[#a078ff]/8 border border-[#a078ff]/20 rounded-[16px]">
+                <div className="w-9 h-9 rounded-full bg-[#a078ff]/20 flex items-center justify-center shrink-0">
                   <Shield className="w-5 h-5 text-[#a078ff]" />
                 </div>
                 <div>
                   <p className="text-[14px] font-medium text-[#e7e0ed] mb-1">安全支付提示</p>
-                  <p className="text-[13px] text-[#958ea0] leading-relaxed">
-                    转账前请务必仔细核对收款地址。Omniporta AI 会在下一步自动为您检交易安全性。
-                  </p>
+                  <p className="text-[13px] text-[#cbc3d7] leading-relaxed">转账前请务必仔细核对收款地址。Omniporta AI 会在下一步自动为您检查交易安全性。</p>
                 </div>
               </div>
             </div>
-
-            {/* CTA */}
             <div className="px-4 pb-8 pt-4">
-              <button
-                onClick={handleAddressSubmit}
-                disabled={!address || !addressSafe}
-                className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${
-                  address && addressSafe
-                    ? "bg-[#a078ff] text-[#340080]" 
-                    : "bg-[#2c2832] text-[#958ea0]"
-                }`}
-                style={address && addressSafe ? { boxShadow: '0 0 20px rgba(160,120,255,0.30)' } : {}}
-              >
+              <button onClick={handleAddressSubmit} disabled={!address}
+                className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${address ? "bg-[#a078ff] text-[#340080]" : "bg-[#2c2832] text-[#958ea0]"}`}
+                style={address ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}>
                 继续
               </button>
             </div>
           </div>
         )}
 
-        {/* Step 3: Input Amount */}
+        {/* ── Step 3: Input Amount ── */}
         {step === 3 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
-            <div className="flex-1 px-4 py-4">
-              {/* Recipient Card with scanning animation */}
-              <div 
-                className={`p-4 bg-[#211e27] rounded-[16px] mb-6 relative overflow-hidden transition-all ${
-                  addressChecking ? "border-2 border-[#a078ff]" : "border border-[#2c2832]"
-                }`}
-              >
-                {/* Scanning animation overlay */}
+            <div className="flex-1 px-4 py-4 overflow-hidden flex flex-col">
+
+              {/* Recipient address card with scan animation */}
+              <div className={`p-4 bg-[#211e27] rounded-[16px] mb-3 relative overflow-hidden transition-all ${scanBorderClass()}`}>
+                {/* Scanning line animation */}
                 {addressChecking && (
-                  <div className="absolute inset-0 pointer-events-none">
-                    <div className="absolute inset-0 bg-gradient-to-b from-[#a078ff]/20 via-transparent to-transparent animate-pulse" />
-                    <div 
-                      className="absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#a078ff] to-transparent"
-                      style={{
-                        animation: 'scan 1.5s ease-in-out infinite',
-                      }}
-                    />
+                  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[16px]">
+                    <div className="scan-line absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#a078ff] to-transparent" />
                   </div>
                 )}
-                <style jsx>{`
-                  @keyframes scan {
-                    0% { top: 0; opacity: 1; }
-                    50% { top: 100%; opacity: 0.5; }
-                    100% { top: 0; opacity: 1; }
-                  }
+                <style>{`
+                  @keyframes scanLine { 0% { top: 0%; } 100% { top: 100%; } }
+                  .scan-line { animation: scanLine 1s linear infinite; }
                 `}</style>
-                
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[13px] text-[#958ea0]">收款方地址</span>
                   {addressChecking ? (
                     <div className="flex items-center gap-1 text-[#a078ff]">
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span className="text-[13px]">检测中...</span>
+                      <span className="text-[12px]">检测中...</span>
                     </div>
-                  ) : addressSafe ? (
+                  ) : addressChecked && addressRisk === "safe" ? (
                     <div className="flex items-center gap-1 text-[#22c55e]">
                       <Shield className="w-4 h-4" />
-                      <span className="text-[13px]">未发现风险</span>
+                      <span className="text-[12px]">未发现风险</span>
+                    </div>
+                  ) : addressChecked && addressRisk === "risky" ? (
+                    <div className="flex items-center gap-1 text-[#f59e0b]">
+                      <AlertTriangle className="w-4 h-4" />
+                      <span className="text-[12px]">地址存在风险</span>
+                    </div>
+                  ) : addressChecked && addressRisk === "dangerous" ? (
+                    <div className="flex items-center gap-1 text-[#ef4444]">
+                      <XCircle className="w-4 h-4" />
+                      <span className="text-[12px]">危险地址</span>
                     </div>
                   ) : null}
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-[8px] bg-[#a078ff]/20 flex items-center justify-center">
-                    <Wallet className="w-4 h-4 text-[#a078ff]" />
+                  <div className={`w-8 h-8 rounded-[8px] flex items-center justify-center ${addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-[#a078ff]/20"}`}>
+                    <Wallet className={`w-4 h-4 ${addressRisk === "dangerous" ? "text-[#ef4444]" : addressRisk === "risky" ? "text-[#f59e0b]" : "text-[#a078ff]"}`} />
                   </div>
                   <span className="text-[15px] font-medium text-[#e7e0ed]">{address}</span>
                 </div>
               </div>
 
-              {/* Amount Input */}
-              <div className="flex items-center justify-center gap-3 mb-2">
-                <div className="text-center">
-                  <div className="flex items-center justify-center gap-2">
-                    <p className="text-[48px] font-semibold text-[#e7e0ed] leading-none">
-                      {getDisplayAmount()}
-                    </p>
-                    <span className="text-[18px] text-[#958ea0] font-medium">{getUnitLabel()}</span>
+              {/* Risk warning text */}
+              {addressChecked && addressRisk === "risky" && (
+                <p className="text-[13px] text-[#f59e0b] mb-3 flex items-center gap-1">
+                  <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                  该地址近期有可疑交易记录，请谨慎操作
+                </p>
+              )}
+              {addressChecked && addressRisk === "dangerous" && (
+                <p className="text-[13px] text-[#ef4444] mb-3 flex items-center gap-1">
+                  <XCircle className="w-3.5 h-3.5 shrink-0" />
+                  该地址已被标记为诈骗地址，请勿转账
+                </p>
+              )}
+
+              {/* Dangerous: AI block banner */}
+              {addressChecked && addressRisk === "dangerous" ? (
+                <div className="flex-1 flex flex-col justify-between">
+                  <div className="p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-[16px]">
+                    <div className="flex items-start gap-3">
+                      <div className="w-9 h-9 rounded-full bg-[#ef4444]/20 flex items-center justify-center shrink-0">
+                        <Shield className="w-5 h-5 text-[#ef4444]" />
+                      </div>
+                      <div>
+                        <p className="text-[14px] font-semibold text-[#ef4444] mb-1">AI 检测：该地址存在高风险，已阻止交易</p>
+                        <p className="text-[13px] text-[#ef4444]/80 leading-relaxed">安全库记录显示此地址近期涉及多起钓鱼和欺诈活动。为保障您的资金安全，系统已强制拦截此次转账。</p>
+                      </div>
+                    </div>
                   </div>
-                  <p className="text-[14px] text-[#958ea0] mt-2">{getSecondaryAmount()}</p>
+                  <div className="pb-8 pt-4">
+                    <button onClick={handleBack}
+                      className="w-full py-4 rounded-[8px] text-[16px] font-semibold bg-[#211e27] border border-[#2c2832] text-[#e7e0ed]">
+                      取消转帐
+                    </button>
+                  </div>
                 </div>
-                <button 
-                  onClick={toggleUnit}
-                  className="p-2 rounded-[8px] hover:bg-[#211e27] active:scale-95 transition-all"
-                >
-                  <ArrowUpDown className="w-5 h-5 text-[#958ea0]" />
-                </button>
-              </div>
+              ) : (
+                <>
+                  {/* Amount Input */}
+                  <div className="flex items-start justify-center gap-3 mb-1">
+                    <div className="text-center">
+                      <div className="flex items-baseline justify-center gap-2">
+                        <p className={`text-[48px] font-semibold leading-none ${!amount ? "text-[#494454]" : "text-[#e7e0ed]"}`}>
+                          {getDisplayAmount()}
+                        </p>
+                        <span className="text-[18px] text-[#958ea0] font-medium">{getUnitLabel()}</span>
+                      </div>
+                      <p className="text-[14px] text-[#958ea0] mt-2">{getSecondaryAmount()}</p>
+                    </div>
+                    <button onClick={() => setShowInUSD(v => !v)}
+                      className="mt-3 p-2 rounded-[8px] hover:bg-[#211e27] active:scale-95 transition-all">
+                      <ArrowUpDown className="w-5 h-5 text-[#958ea0]" />
+                    </button>
+                  </div>
 
-              {/* Available Balance */}
-              <div className="text-center mb-6 py-3 border-t border-[#2c2832]">
-                <span className="text-[14px] text-[#958ea0]">
-                  {selectedToken?.balance} {selectedToken?.symbol} 可用
-                </span>
-              </div>
+                  {/* Available Balance */}
+                  <p className="text-[13px] text-[#958ea0] mb-4">
+                    {selectedToken?.balance} {selectedToken?.symbol} 可用
+                  </p>
 
-              {/* Number Keypad */}
-              <div className="grid grid-cols-3 gap-2">
-                {["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "delete"].map((key) => (
-                  <button
-                    key={key}
-                    onClick={() => handleKeyPress(key)}
-                    className="h-14 rounded-[12px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center text-[20px] font-medium text-[#e7e0ed] active:bg-[#2c2832] active:scale-95 transition-all"
-                  >
-                    {key === "delete" ? <Delete className="w-6 h-6 text-[#958ea0]" /> : key}
-                  </button>
-                ))}
-              </div>
-            </div>
+                  {/* Keypad */}
+                  <div className="grid grid-cols-3 gap-2">
+                    {["1","2","3","4","5","6","7","8","9",".","0","delete"].map((key) => (
+                      <button key={key} onClick={() => handleKeyPress(key)}
+                        className="h-13 py-3 rounded-[12px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center text-[20px] font-medium text-[#e7e0ed] active:bg-[#2c2832] active:scale-95 transition-all">
+                        {key === "delete" ? <Delete className="w-6 h-6 text-[#958ea0]" /> : key}
+                      </button>
+                    ))}
+                  </div>
 
-            {/* CTA */}
-            <div className="px-4 pb-8 pt-4">
-              <button
-                onClick={handleAmountSubmit}
-                disabled={!amount || parseFloat(amount) <= 0}
-                className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${
-                  amount && parseFloat(amount) > 0
-                    ? "bg-[#a078ff] text-[#340080]" 
-                    : "bg-[#2c2832] text-[#958ea0]"
-                }`}
-                style={amount && parseFloat(amount) > 0 ? { boxShadow: '0 0 20px rgba(160,120,255,0.30)' } : {}}
-              >
-                继续
-              </button>
+                  {/* CTA */}
+                  <div className="pt-4 pb-2">
+                    <button onClick={handleAmountSubmit}
+                      disabled={!amount || parseFloat(amount) <= 0}
+                      className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${amount && parseFloat(amount) > 0 ? "bg-[#a078ff] text-[#340080]" : "bg-[#2c2832] text-[#958ea0]"}`}
+                      style={amount && parseFloat(amount) > 0 ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}>
+                      继续
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         )}
 
-        {/* Step 4: AI Check */}
+        {/* ── Step 4: AI Check ── */}
         {step === 4 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
-            <div className="flex-1 flex flex-col items-center px-4 py-8">
-              {/* AI Status */}
-              <div className="flex flex-col items-center mb-8">
-                {aiResult === "checking" ? (
-                  <>
-                    <div className="w-20 h-20 rounded-full bg-[#a078ff]/10 flex items-center justify-center mb-4">
-                      <div className="w-16 h-16 rounded-full border-2 border-[#a078ff] border-t-transparent animate-spin" />
+            <div className="flex-1 flex flex-col items-center px-4 py-10">
+              {/* Status icon */}
+              {aiResult === "checking" && (
+                <div className="flex flex-col items-center mb-8">
+                  <div className="w-20 h-20 rounded-full bg-[#a078ff]/10 flex items-center justify-center mb-4">
+                    <Loader2 className="w-10 h-10 text-[#a078ff] animate-spin" />
+                  </div>
+                  <p className="text-[18px] font-semibold text-[#a078ff]">AI 检测中...</p>
+                </div>
+              )}
+              {aiResult === "safe" && (
+                <div className="flex flex-col items-center mb-8">
+                  <div className="w-20 h-20 rounded-full bg-[#a078ff]/10 flex items-center justify-center mb-4">
+                    <div className="w-14 h-14 rounded-full border-2 border-[#a078ff] flex items-center justify-center">
+                      <Shield className="w-7 h-7 text-[#a078ff]" />
                     </div>
-                    <p className="text-[18px] font-semibold text-[#a078ff]">AI检测中...</p>
-                  </>
-                ) : (
-                  <>
-                    <div className="w-20 h-20 rounded-full bg-[#a078ff]/10 flex items-center justify-center mb-4">
-                      <div className="w-14 h-14 rounded-full border-2 border-[#a078ff] flex items-center justify-center">
-                        <Shield className="w-7 h-7 text-[#a078ff]" />
-                      </div>
+                  </div>
+                  <p className="text-[18px] font-semibold text-[#a078ff]">正常交易</p>
+                </div>
+              )}
+              {aiResult === "risky" && (
+                <div className="flex flex-col items-center mb-8">
+                  <div className="w-20 h-20 rounded-full bg-[#f59e0b]/10 flex items-center justify-center mb-4">
+                    <div className="w-14 h-14 rounded-full border-2 border-[#f59e0b] flex items-center justify-center">
+                      <AlertTriangle className="w-7 h-7 text-[#f59e0b]" />
                     </div>
-                    <p className="text-[18px] font-semibold text-[#a078ff]">正常交易</p>
-                  </>
-                )}
-              </div>
+                  </div>
+                  <p className="text-[18px] font-semibold text-[#f59e0b]">检测到风险</p>
+                </div>
+              )}
+
+              {/* Risk detail banner */}
+              {aiResult === "risky" && (
+                <div className="w-full p-4 bg-[#f59e0b]/10 border border-[#f59e0b]/30 rounded-[16px] mb-4">
+                  <div className="flex items-start gap-3">
+                    <AlertTriangle className="w-5 h-5 text-[#f59e0b] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-[14px] font-semibold text-[#f59e0b] mb-1">AI 发现该地址存在风险</p>
+                      <p className="text-[13px] text-[#f59e0b]/80 leading-relaxed">该地址近期有可疑交易记录。继续转账将由您自行承担风险。</p>
+                    </div>
+                  </div>
+                  <label className="flex items-center gap-2 mt-4 cursor-pointer">
+                    <div onClick={() => setRiskAcknowledged(v => !v)}
+                      className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${riskAcknowledged ? "bg-[#f59e0b] border-[#f59e0b]" : "border-[#f59e0b]/50"}`}>
+                      {riskAcknowledged && <Check className="w-3 h-3 text-white" />}
+                    </div>
+                    <span className="text-[13px] text-[#f59e0b]">我知晓风险，仍要继续</span>
+                  </label>
+                </div>
+              )}
 
               {/* Transaction Summary */}
               <div className="w-full p-4 bg-[#211e27] border border-[#2c2832] rounded-[16px] mb-auto">
@@ -462,74 +466,56 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
                   <div className="flex-1">
                     <p className="text-[13px] text-[#958ea0] mb-1">你正在向</p>
                     <p className="text-[15px] font-medium text-[#e7e0ed] mb-2">{address}</p>
-                    <p className="text-[17px] font-semibold text-[#e7e0ed]">
-                      发送 {amount} {selectedToken?.symbol}
-                    </p>
+                    <p className="text-[17px] font-semibold text-[#e7e0ed]">发送 {amount} {selectedToken?.symbol}</p>
                   </div>
                 </div>
                 <div className="mt-4 pt-4 border-t border-[#2c2832]">
-                  <p className="text-[13px] text-[#a078ff]">
-                    网络手续费从你的 ETH 余额中扣除，约 $0.01
-                  </p>
+                  <p className="text-[13px] text-[#a078ff]">网络手续费从你的 ETH 余额中扣除，约 $0.01</p>
                 </div>
               </div>
 
-              {/* AI Footer */}
               <div className="flex items-center gap-2 mt-6">
-                <div className="w-5 h-5 rounded-full border border-[#494454] flex items-center justify-center">
-                  <span className="text-[10px] text-[#958ea0]">AI</span>
-                </div>
+                <Shield className="w-4 h-4 text-[#494454]" />
                 <span className="text-[13px] text-[#958ea0]">Omniporta AI 实时提供安全防护</span>
               </div>
             </div>
 
-            {/* CTA */}
             <div className="px-4 pb-8 pt-4">
               <button
                 onClick={handleConfirmSend}
-                disabled={aiResult !== "safe"}
+                disabled={aiResult === "checking" || (aiResult === "risky" && !riskAcknowledged)}
                 className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${
-                  aiResult === "safe"
-                    ? "bg-[#a078ff] text-[#340080]" 
+                  aiResult === "safe" || (aiResult === "risky" && riskAcknowledged)
+                    ? "bg-[#a078ff] text-[#340080]"
                     : "bg-[#2c2832] text-[#958ea0]"
                 }`}
-                style={aiResult === "safe" ? { boxShadow: '0 0 20px rgba(160,120,255,0.30)' } : {}}
-              >
+                style={aiResult === "safe" || (aiResult === "risky" && riskAcknowledged) ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}>
                 确认发送
               </button>
             </div>
           </div>
         )}
 
-        {/* Step 5: Success */}
+        {/* ── Step 5: Success ── */}
         {step === 5 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
             <div className="flex-1 flex flex-col items-center justify-center px-4">
-              {/* Success Icon */}
-              <div className="w-20 h-20 rounded-full border-2 border-[#a078ff] flex items-center justify-center mb-4">
+              <div className="w-20 h-20 rounded-full border-2 border-[#a078ff] flex items-center justify-center mb-4" style={{ boxShadow: "0 0 32px rgba(160,120,255,0.30)" }}>
                 <Check className="w-10 h-10 text-[#a078ff]" />
               </div>
               <p className="text-[20px] font-semibold text-[#a078ff] mb-6">转账成功</p>
-
-              {/* Amount */}
               <p className="text-[40px] font-bold text-[#e7e0ed] mb-2">
                 {amount} <span className="text-[24px] font-medium text-[#958ea0]">{selectedToken?.symbol}</span>
               </p>
-
-              {/* View Details */}
               <button className="flex items-center gap-1 text-[14px] text-[#958ea0]">
                 点击查看详情
                 <ChevronLeft className="w-4 h-4 rotate-[-90deg]" />
               </button>
             </div>
-
-            {/* CTA */}
             <div className="px-4 pb-8 pt-4">
-              <button
-                onClick={onClose}
+              <button onClick={onClose}
                 className="w-full py-4 rounded-[8px] text-[16px] font-semibold bg-[#a078ff] text-[#340080]"
-                style={{ boxShadow: '0 0 20px rgba(160,120,255,0.30)' }}
-              >
+                style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}>
                 完成
               </button>
             </div>
