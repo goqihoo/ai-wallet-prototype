@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { ChevronLeft, Shield, ChevronRight, Check, KeyRound } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Shield, KeyRound } from "lucide-react"
 import { useWallet } from "@/lib/wallet-context"
 
 interface BackupFlowProps {
@@ -224,31 +224,9 @@ export function BackupFlow({ open, onClose, onComplete }: BackupFlowProps) {
               <h2 className="text-[24px] font-semibold text-[#e7e0ed] mb-3 text-balance text-center">
                 备份成功
               </h2>
-              <p className="text-[15px] text-[#958ea0] text-center leading-relaxed mb-10 text-pretty">
+              <p className="text-[15px] text-[#958ea0] text-center leading-relaxed text-pretty">
                 你的助记词已安全记录。请妥善保管，切勿泄露给任何人。
               </p>
-
-              {/* Info cards */}
-              <div className="w-full space-y-3">
-                <div className="flex items-center gap-3 px-4 py-3 bg-[#211e27] border border-[#2c2832] rounded-[14px]">
-                  <div className="w-8 h-8 rounded-[8px] bg-[#22c55e]/10 flex items-center justify-center shrink-0">
-                    <Check className="w-4 h-4 text-[#22c55e]" strokeWidth={2} />
-                  </div>
-                  <div>
-                    <p className="text-[14px] font-medium text-[#e7e0ed]">助记词已验证</p>
-                    <p className="text-[12px] text-[#958ea0] mt-0.5">12 个词均已正确确认</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 px-4 py-3 bg-[#211e27] border border-[#2c2832] rounded-[14px]">
-                  <div className="w-8 h-8 rounded-[8px] bg-[#a078ff]/10 flex items-center justify-center shrink-0">
-                    <Shield className="w-4 h-4 text-[#a078ff]" strokeWidth={1.8} />
-                  </div>
-                  <div>
-                    <p className="text-[14px] font-medium text-[#e7e0ed]">钱包已受保护</p>
-                    <p className="text-[12px] text-[#958ea0] mt-0.5">即使设备丢失也可恢复资产</p>
-                  </div>
-                </div>
-              </div>
             </div>
 
             {/* CTA */}

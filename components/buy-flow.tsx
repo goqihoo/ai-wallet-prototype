@@ -7,6 +7,7 @@ import { Sheet, SheetContent } from "@/components/ui/sheet"
 interface BuyFlowProps {
   open: boolean
   onClose: () => void
+  preselectedToken?: string // Skip token selection if provided
 }
 
 const presetAmounts = [10, 100, 200, 500]
@@ -38,26 +39,43 @@ const keypadKeys = [
   { key: "delete", label: "" },
 ]
 
-export function BuyFlow({ open, onClose }: BuyFlowProps) {
-  const [step, setStep] = useState(1)
-  const [selectedToken, setSelectedToken] = useState<typeof recommendedTokens[0] | null>(null)
+export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
+  const allTokens = [...recommendedTokens, ...popularTokens]
+  
+  // If preselectedToken provided, skip step 1 (token selection)
+  const initialToken = preselectedToken ? allTokens.find(t => t.symbol === preselectedToken) || null : null
+  const initialStep = preselectedToken && initialToken ? 2 : 1
+  
+  const [step, setStep] = useState(initialStep)
+  const [selectedToken, setSelectedToken] = useState<typeof recommendedTokens[0] | null>(initialToken)
   const [amount, setAmount] = useState("100")
   const [copied, setCopied] = useState(false)
   const [searchToken, setSearchToken] = useState("")
 
   useEffect(() => {
-    if (!open) {
-      setTimeout(() => {
+    if (open) {
+      // When opening, initialize based on preselectedToken
+      if (preselectedToken && initialToken) {
+        setStep(2)
+        setSelectedToken(initialToken)
+      } else {
         setStep(1)
         setSelectedToken(null)
+      }
+      setAmount("100")
+      setCopied(false)
+      setSearchToken("")
+    } else {
+      // When closing, reset after transition
+      setTimeout(() => {
+        setStep(preselectedToken && initialToken ? 2 : 1)
+        setSelectedToken(preselectedToken && initialToken ? initialToken : null)
         setAmount("100")
         setCopied(false)
         setSearchToken("")
       }, 300)
     }
-  }, [open])
-
-  const allTokens = [...recommendedTokens, ...popularTokens]
+  }, [open, preselectedToken, initialToken])
   const filteredPopular = popularTokens.filter(t =>
     t.name.toLowerCase().includes(searchToken.toLowerCase()) ||
     t.symbol.toLowerCase().includes(searchToken.toLowerCase())
@@ -202,8 +220,8 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
         {/* Step 2: Input Amount */}
         {step === 2 && (
           <div className="flex flex-col flex-1 min-h-0">
-
-            <div className="flex-1 flex flex-col px-4 py-4 overflow-hidden">
+            {/* Top: Amount Display + Payment Channel */}
+            <div className="px-4 pt-6">
               {/* Amount Display */}
               <div className="flex flex-col items-center mb-4">
                 <div className="flex items-baseline gap-1 mb-1">
@@ -229,7 +247,13 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
                   <ChevronRight className="w-5 h-5 text-[#494454]" />
                 </button>
               </div>
+            </div>
 
+            {/* Middle spacer */}
+            <div className="flex-1" />
+
+            {/* Bottom: Preset + Keypad + CTA */}
+            <div className="px-4">
               {/* Preset Amounts */}
               <div className="flex gap-2 mb-4">
                 {presetAmounts.map((preset) => (
@@ -248,7 +272,7 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
               </div>
 
               {/* Keypad */}
-              <div className="grid grid-cols-3 gap-1.5">
+              <div className="grid grid-cols-3 gap-1.5 mb-4">
                 {keypadKeys.map(({ key, label }) => (
                   <button
                     key={key}
@@ -266,22 +290,22 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
                   </button>
                 ))}
               </div>
-            </div>
 
-            {/* CTA */}
-            <div className="px-4 pb-8 pt-3 shrink-0">
-              <button
-                onClick={handleContinue}
-                disabled={!amount || parseFloat(amount) <= 0}
-                className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${
-                  amount && parseFloat(amount) > 0
-                    ? "bg-[#a078ff] text-[#340080]"
-                    : "bg-[#2c2832] text-[#958ea0]"
-                }`}
-                style={amount && parseFloat(amount) > 0 ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}
-              >
-                继续
-              </button>
+              {/* CTA */}
+              <div className="pb-6">
+                <button
+                  onClick={handleContinue}
+                  disabled={!amount || parseFloat(amount) <= 0}
+                  className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${
+                    amount && parseFloat(amount) > 0
+                      ? "bg-[#a078ff] text-[#340080]"
+                      : "bg-[#2c2832] text-[#958ea0]"
+                  }`}
+                  style={amount && parseFloat(amount) > 0 ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}
+                >
+                  继续
+                </button>
+              </div>
             </div>
           </div>
         )}
@@ -354,7 +378,7 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
               {/* Security note */}
               <div className="flex items-center gap-2 px-3 py-2.5 bg-[#a078ff]/8 border border-[#a078ff]/20 rounded-[10px]">
                 <Wallet className="w-4 h-4 text-[#a078ff] shrink-0" />
-                <p className="text-[12px] text-[#a078ff]/80 leading-relaxed">您的支付信息通过 256 位 SSL 加密保护，MoonPay 持有合规金融牌照</p>
+                <p className="text-[12px] text-[#a078ff]/80 leading-relaxed">您的支付信息通过 256 位 SSL 加密保护，MoonPay 持有合���金融牌照</p>
               </div>
             </div>
 

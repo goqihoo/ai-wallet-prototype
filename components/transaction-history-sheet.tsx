@@ -1,0 +1,188 @@
+"use client"
+
+import { useState } from "react"
+import { X, ChevronDown, Search, ArrowDownLeft, ArrowUpRight, RefreshCw, CheckCircle2 } from "lucide-react"
+
+interface Transaction {
+  id: string
+  type: "receive" | "send" | "buy" | "sell"
+  status: "success" | "failed" | "pending"
+  amount: string
+  symbol: string
+  usdValue: string
+  from: string
+  date: string
+  group: string
+}
+
+const mockTransactions: Transaction[] = [
+  { id: "1", type: "receive", status: "success", amount: "+0.52", symbol: "ETH", usdValue: "$1,240.50", from: "0x71C...3E4D", date: "14:32", group: "今天" },
+  { id: "2", type: "send", status: "success", amount: "-500.00", symbol: "USDT", usdValue: "$500.00", from: "0x71C...3E4D", date: "10:15", group: "今天" },
+  { id: "3", type: "buy", status: "success", amount: "+450.00", symbol: "OP", usdValue: "$980.00", from: "Uniswap", date: "昨天 18:42", group: "昨天" },
+  { id: "4", type: "sell", status: "failed", amount: "-1.20", symbol: "ETH", usdValue: "$2,860.00", from: "Uniswap", date: "昨天 15:20", group: "昨天" },
+  { id: "5", type: "buy", status: "success", amount: "+450.00", symbol: "OP", usdValue: "$980.00", from: "Uniswap", date: "2天前 12:30", group: "2天前" },
+  { id: "6", type: "sell", status: "failed", amount: "-1.20", symbol: "ETH", usdValue: "$2,860.00", from: "Uniswap", date: "2天前 09:15", group: "2天前" },
+]
+
+const filterOptions = ["ALL", "ETH", "USDT", "OP"]
+
+export function TransactionHistorySheet({
+  isOpen,
+  onClose,
+  tokenSymbol,
+}: {
+  isOpen: boolean
+  onClose: () => void
+  tokenSymbol?: string
+}) {
+  const [filter, setFilter] = useState(tokenSymbol || "ALL")
+  const [showFilterDropdown, setShowFilterDropdown] = useState(false)
+  const [searchQuery, setSearchQuery] = useState("")
+
+  if (!isOpen) return null
+
+  const filteredTx = mockTransactions.filter((tx) => {
+    if (filter !== "ALL" && tx.symbol !== filter) return false
+    if (searchQuery && !tx.from.toLowerCase().includes(searchQuery.toLowerCase())) return false
+    return true
+  })
+
+  const groupedTx = filteredTx.reduce((acc, tx) => {
+    if (!acc[tx.group]) acc[tx.group] = []
+    acc[tx.group].push(tx)
+    return acc
+  }, {} as Record<string, Transaction[]>)
+
+  const getIcon = (type: Transaction["type"]) => {
+    switch (type) {
+      case "receive": return <ArrowDownLeft className="w-4 h-4 text-[#a078ff]" />
+      case "send": return <ArrowUpRight className="w-4 h-4 text-[#a078ff]" />
+      case "buy":
+      case "sell": return <RefreshCw className="w-4 h-4 text-[#a078ff]" />
+    }
+  }
+
+  const getTypeLabel = (type: Transaction["type"]) => {
+    switch (type) {
+      case "receive": return "已收到"
+      case "send": return "已发送"
+      case "buy": return "已购买"
+      case "sell": return "卖出"
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex flex-col justify-end">
+      {/* Backdrop */}
+      <div className="absolute inset-0 bg-black/60" onClick={onClose} />
+
+      {/* Sheet */}
+      <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[90vh]">
+        {/* Handle */}
+        <div className="absolute top-3 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[#2c2832]" />
+
+        {/* Header */}
+        <div className="flex items-center justify-between px-5 pt-8 pb-4 shrink-0">
+          <button onClick={onClose} className="w-9 h-9 flex items-center justify-center">
+            <X className="w-5 h-5 text-[#958ea0]" />
+          </button>
+          <h2 className="text-[17px] font-semibold text-[#e7e0ed]">交易记录</h2>
+          <div className="w-9" />
+        </div>
+
+        {/* Filter + Search */}
+        <div className="flex items-center gap-3 px-5 pb-4 shrink-0">
+          {/* Filter dropdown */}
+          <div className="relative">
+            <button
+              onClick={() => setShowFilterDropdown(!showFilterDropdown)}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-[12px] bg-[#211e27] border border-[#2c2832] text-[14px] text-[#e7e0ed]"
+            >
+              {filter}
+              <ChevronDown className="w-4 h-4 text-[#958ea0]" />
+            </button>
+            {showFilterDropdown && (
+              <div className="absolute top-full left-0 mt-2 w-28 bg-[#211e27] border border-[#2c2832] rounded-[12px] overflow-hidden z-10 shadow-xl">
+                {filterOptions.map((opt) => (
+                  <button
+                    key={opt}
+                    onClick={() => { setFilter(opt); setShowFilterDropdown(false) }}
+                    className={`w-full px-4 py-2.5 text-left text-[14px] transition-colors ${
+                      filter === opt ? "bg-[#a078ff]/20 text-[#a078ff]" : "text-[#e7e0ed] hover:bg-[#2c2832]"
+                    }`}
+                  >
+                    {opt}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Search */}
+          <div className="flex-1 flex items-center gap-2 px-4 py-2.5 rounded-[12px] bg-[#211e27] border border-[#2c2832]">
+            <Search className="w-4 h-4 text-[#958ea0]" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="搜索地址或交易哈希"
+              className="flex-1 bg-transparent text-[14px] text-[#e7e0ed] placeholder:text-[#958ea0] outline-none"
+            />
+          </div>
+        </div>
+
+        {/* Scrollable transaction list */}
+        <div className="flex-1 overflow-y-auto px-5 pb-10">
+          {Object.entries(groupedTx).map(([group, txs]) => (
+            <div key={group} className="mb-4">
+              <p className="text-[13px] text-[#958ea0] mb-2">{group}</p>
+              <div className="flex flex-col gap-2">
+                {txs.map((tx) => (
+                  <div
+                    key={tx.id}
+                    className="flex items-center justify-between p-4 bg-[#211e27] border border-[#2c2832] rounded-[16px]"
+                  >
+                    <div className="flex items-center gap-3">
+                      {/* Icon */}
+                      <div className="w-10 h-10 rounded-full bg-[#a078ff]/10 flex items-center justify-center relative">
+                        {getIcon(tx.type)}
+                        {tx.status === "success" && (
+                          <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#22c55e] flex items-center justify-center">
+                            <CheckCircle2 className="w-3 h-3 text-white" />
+                          </div>
+                        )}
+                      </div>
+                      {/* Info */}
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[15px] font-medium text-[#e7e0ed]">{getTypeLabel(tx.type)}</span>
+                          {tx.status === "failed" && (
+                            <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#ef4444]/20 text-[#ef4444]">失败</span>
+                          )}
+                        </div>
+                        <p className="text-[13px] text-[#958ea0]">来自 {tx.from}</p>
+                      </div>
+                    </div>
+                    {/* Amount */}
+                    <div className="text-right">
+                      <p className={`text-[15px] font-semibold ${tx.amount.startsWith("+") ? "text-[#22c55e]" : "text-[#e7e0ed]"}`}>
+                        {tx.amount} {tx.symbol}
+                      </p>
+                      <p className="text-[13px] text-[#958ea0]">≈ {tx.usdValue}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          {Object.keys(groupedTx).length === 0 && (
+            <div className="flex flex-col items-center justify-center py-16">
+              <p className="text-[15px] text-[#958ea0]">暂无交易记录</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

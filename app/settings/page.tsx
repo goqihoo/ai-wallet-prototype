@@ -4,9 +4,12 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import {
-  ChevronRight, ExternalLink, Settings, Wallet, BarChart3, ArrowLeftRight, Gift,
-  Shield, Users, Globe, DollarSign, Moon, BadgeCheck, ScanFace, Trash2, LayoutGrid, Code2, FileText, Lock, Info, LogOut
+  ChevronRight, ExternalLink, Settings,
+  Shield, Users, Globe, DollarSign, Moon, BadgeCheck, ScanFace, Trash2, LayoutGrid, Code2, FileText, Lock, Info, LogOut, X, Check, Wallet
 } from 'lucide-react'
+import { useWallet, UserType } from '@/lib/wallet-context'
+import { WalletHeader } from '@/components/wallet-header'
+import { BottomNav } from '@/components/bottom-nav'
 
 function Toggle({ value, onChange }: { value: boolean; onChange: () => void }) {
   return (
@@ -46,11 +49,27 @@ function SettingRow({
   )
 }
 
+const userTypeLabelMap: Record<UserType, string> = {
+  beginner: "新手",
+  normal: "普通",
+  professional: "专业"
+}
+
 export default function SettingsPage() {
   const router = useRouter()
+  const { userType, setUserType, onboardingMethod, setOnboardingMethod } = useWallet()
+
+  const onboardingLabelMap: Record<string, string> = {
+    exchange: "交易所用户",
+    new: "新建钱包用户",
+    import: "导入钱包用户",
+  }
+  const currentOnboardingLabel = onboardingMethod ? onboardingLabelMap[onboardingMethod] ?? "未设置" : "未设置"
   const [darkMode, setDarkMode] = useState(true)
   const [aiDetection, setAiDetection] = useState(true)
   const [activityConfig, setActivityConfig] = useState(false)
+  const [showUserLevelSheet, setShowUserLevelSheet] = useState(false)
+  const [showHomeSwitchSheet, setShowHomeSwitchSheet] = useState(false)
 
   const chevron = <ChevronRight className="w-5 h-5 text-[#494454] shrink-0" strokeWidth={1.5} />
   const extLink = <ExternalLink className="w-4 h-4 text-[#494454] shrink-0" strokeWidth={1.5} />
@@ -58,17 +77,7 @@ export default function SettingsPage() {
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
       {/* Header */}
-      <header className="flex items-center justify-between px-5 pt-14 pb-5 shrink-0">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-[10px] bg-[#a078ff]/20 border border-[#a078ff]/30 flex items-center justify-center">
-            <Wallet className="w-[18px] h-[18px] text-[#d0bcff]" strokeWidth={1.8} />
-          </div>
-          <span className="text-[17px] font-semibold text-[#e7e0ed]" style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}>帐户1</span>
-        </div>
-        <button className="w-9 h-9 rounded-full bg-[#211e27] flex items-center justify-center border border-[#37333d]">
-          <Shield className="w-[18px] h-[18px] text-[#d0bcff]" strokeWidth={1.5} />
-        </button>
-      </header>
+      <WalletHeader />
 
       {/* Scrollable content */}
       <main className="flex-1 overflow-y-auto min-h-0 px-4 pb-24">
@@ -102,11 +111,20 @@ export default function SettingsPage() {
 
           {/* Group 3: Advanced */}
           <div className="bg-[#1e1b24] rounded-[16px] overflow-hidden border border-[#2c2832]">
-            <SettingRow
-              icon={BadgeCheck}
-              label="专业级别"
-              right={<span className="flex items-center gap-1 text-[13px] text-[#cbc3d7]">普通 {chevron}</span>}
-            />
+            <button onClick={() => setShowUserLevelSheet(true)} className="w-full text-left">
+              <SettingRow
+                icon={BadgeCheck}
+                label="专业级别"
+                right={<span className="flex items-center gap-1 text-[13px] text-[#cbc3d7]">{userTypeLabelMap[userType]} {chevron}</span>}
+              />
+            </button>
+            <button onClick={() => setShowHomeSwitchSheet(true)} className="w-full text-left">
+              <SettingRow
+                icon={LayoutGrid}
+                label="用户来源"
+                right={<span className="flex items-center gap-1 text-[13px] text-[#cbc3d7]">{currentOnboardingLabel} {chevron}</span>}
+              />
+            </button>
             <SettingRow
               icon={ScanFace}
               label="开启 AI 检测"
@@ -155,27 +173,144 @@ export default function SettingsPage() {
         </div>
       </main>
 
-      {/* Bottom Tab Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-[#15121b] border-t border-[#2c2832] px-2 pb-6 pt-2 shrink-0">
-        <div className="flex items-center justify-around max-w-md mx-auto">
-          {[
-            { icon: Wallet,          label: '钱包', href: '/home?from=import', active: false },
-            { icon: BarChart3,       label: '行情', href: '/markets',          active: false },
-            { icon: ArrowLeftRight,  label: '兑换', href: '/swap',             active: false },
-            { icon: Gift,            label: '空投', href: '#',                 active: false },
-            { icon: Settings,        label: '设置', href: '/settings',         active: true  },
-          ].map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className={`flex flex-col items-center gap-1 px-4 py-1 ${item.active ? 'text-[#a078ff]' : 'text-[#958ea0]'}`}
-            >
-              <item.icon className="w-6 h-6" strokeWidth={1.5} />
-              <span className="text-[11px]">{item.label}</span>
-            </Link>
-          ))}
+      <BottomNav active="settings" />
+
+      {/* User Level Sheet */}
+      {showUserLevelSheet && (
+        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={() => setShowUserLevelSheet(false)}
+          />
+
+          {/* Sheet */}
+          <div className="relative bg-[#15121b] rounded-t-[24px] w-full overflow-hidden">
+            {/* Drag handle */}
+            <div className="flex justify-center pt-3 pb-1">
+              <div className="w-10 h-1 rounded-full bg-[#3d3847]" />
+            </div>
+
+            {/* Header */}
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#2c2832]">
+              <div className="w-8" />
+              <h2 className="text-[17px] font-semibold text-[#e7e0ed]">选择专业级别</h2>
+              <button onClick={() => setShowUserLevelSheet(false)} className="p-1">
+                <X className="w-6 h-6 text-[#e7e0ed]" />
+              </button>
+            </div>
+
+            {/* Options */}
+            <div className="px-4 py-4 space-y-2">
+              {([
+                { id: "beginner" as UserType, name: "新手", desc: "适合刚入门的用户，简化界面" },
+                { id: "normal" as UserType, name: "普通", desc: "适合有一定经验的用户" },
+                { id: "professional" as UserType, name: "专业", desc: "完整功能，适合资深用户" },
+              ]).map((level) => (
+                <button
+                  key={level.id}
+                  onClick={() => {
+                    setUserType(level.id)
+                    setShowUserLevelSheet(false)
+                  }}
+                  className={`w-full flex items-center gap-3 p-4 rounded-[16px] transition-all ${
+                    userType === level.id
+                      ? "bg-[#a078ff]/10 border-2 border-[#a078ff]"
+                      : "bg-[#211e27] border border-[#2c2832]"
+                  }`}
+                >
+                  {/* Icon */}
+                  <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
+                    <BadgeCheck className="w-5 h-5 text-[#a078ff]" />
+                  </div>
+
+                  {/* Info */}
+                  <div className="flex-1 text-left">
+                    <p className="text-[15px] font-medium text-[#e7e0ed]">{level.name}</p>
+                    <p className="text-[12px] text-[#958ea0] mt-0.5">{level.desc}</p>
+                  </div>
+
+                  {/* Selection indicator */}
+                  {userType === level.id ? (
+                    <div className="w-6 h-6 rounded-full bg-[#a078ff] flex items-center justify-center">
+                      <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
+                    </div>
+                  ) : (
+                    <div className="w-6 h-6 rounded-full border-2 border-[#494454]" />
+                  )}
+                </button>
+              ))}
+            </div>
+
+            {/* Bottom padding */}
+            <div className="h-8" />
+          </div>
         </div>
-      </nav>
+      )}
+
+      {/* Home Switch Sheet */}
+      {showHomeSwitchSheet && (
+        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={() => setShowHomeSwitchSheet(false)}
+          />
+
+          {/* Sheet */}
+          <div className="relative bg-[#15121b] rounded-t-[24px] w-full overflow-hidden">
+            {/* Drag handle */}
+            <div className="flex justify-center pt-3 pb-1">
+              <div className="w-10 h-1 rounded-full bg-[#3d3847]" />
+            </div>
+
+            {/* Header */}
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#2c2832]">
+              <div className="w-8" />
+              <h2 className="text-[17px] font-semibold text-[#e7e0ed]">用户来源</h2>
+              <button onClick={() => setShowHomeSwitchSheet(false)} className="p-1">
+                <X className="w-6 h-6 text-[#e7e0ed]" />
+              </button>
+            </div>
+
+            {/* Options */}
+            <div className="px-4 py-4 space-y-2">
+              {([
+                { id: "exchange", name: "交易所用户", desc: "从交易所转帐进入", url: "/home?from=exchange" },
+                { id: "new", name: "新建钱包用户", desc: "新创建钱包进入", url: "/home?from=new" },
+                { id: "import", name: "导入钱包用户", desc: "已有钱包导入进入", url: "/home?from=import" },
+              ]).map((entry) => (
+                <button
+                  key={entry.id}
+                  onClick={() => {
+                    setOnboardingMethod(entry.id as "exchange" | "new" | "import")
+                    setShowHomeSwitchSheet(false)
+                    router.push(entry.url)
+                  }}
+                  className="w-full flex items-center gap-3 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] transition-all"
+                >
+                  {/* Icon */}
+                  <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
+                    <Wallet className="w-5 h-5 text-[#a078ff]" />
+                  </div>
+
+                  {/* Info */}
+                  <div className="flex-1 text-left">
+                    <p className="text-[15px] font-medium text-[#e7e0ed]">{entry.name}</p>
+                    <p className="text-[12px] text-[#958ea0] mt-0.5">{entry.desc}</p>
+                  </div>
+
+                  {/* Arrow */}
+                  <ChevronRight className="w-5 h-5 text-[#958ea0]" />
+                </button>
+              ))}
+            </div>
+
+            {/* Bottom padding */}
+            <div className="h-8" />
+          </div>
+        </div>
+      )}
     </div>
   )
 }
