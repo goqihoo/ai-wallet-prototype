@@ -461,8 +461,6 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
         ))}
       </div>
 
-      <AirdropBanner compact />
-
       <div className="mx-5 mb-4">
         <div className="flex items-center gap-2 mb-4">
           <h3 className="text-[16px] font-semibold text-[#e7e0ed]">我的代币</h3>
