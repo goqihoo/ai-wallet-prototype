@@ -225,14 +225,12 @@ function TokenBottomSheet({
             ].map((a) => (
               <button
                 key={a.label}
-                className="flex flex-col items-center gap-2.5 py-2 px-1 rounded-[16px] hover:bg-[#211e27]/50 active:scale-95 transition-all"
+                className="flex flex-col items-center gap-2"
               >
-                <div className="w-14 h-14 rounded-[16px] bg-[#a078ff]/12 flex items-center justify-center hover:bg-[#a078ff]/20 transition-colors">
+                <div className="w-14 h-14 rounded-[16px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center active:scale-95 transition-transform">
                   <a.icon className="w-6 h-6 text-[#a078ff]" strokeWidth={1.5} />
                 </div>
-                <span className="text-[12px] text-[#e7e0ed] text-center leading-snug font-medium">
-                  {a.label}
-                </span>
+                <span className="text-[12px] text-[#cbc3d7] text-center">{a.label}</span>
               </button>
             ))}
           </div>
