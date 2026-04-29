@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Check, Wallet, Shield, Sparkles, Key, ChevronRight } from "lucide-react"
+import { Check, Sparkles, Key } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { Suspense } from "react"
@@ -49,49 +49,10 @@ function SuccessContent() {
           </p>
         </div>
 
-        {/* Feature cards */}
-        <div className="w-full max-w-sm flex flex-col gap-3">
-          <div className="flex items-center gap-4 p-4 bg-[#211e27] border border-[#494454] rounded-[16px]">
-            <div className="flex items-center justify-center w-12 h-12 rounded-[12px] bg-[rgba(16,185,129,0.10)]">
-              <Shield className="w-6 h-6 text-[#10B981]" strokeWidth={1.5} />
-            </div>
-            <div className="flex-1">
-              <h3 className="text-[15px] font-medium text-[#e7e0ed] leading-5">生物识别已开启</h3>
-              <p className="text-[13px] text-[#cbc3d7] mt-0.5">每笔交易都需要你的确认</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4 p-4 bg-[#211e27] border border-[#494454] rounded-[16px]">
-            <div className="flex items-center justify-center w-12 h-12 rounded-[12px] bg-[rgba(208,188,255,0.08)]">
-              <Wallet className="w-6 h-6 text-[#d0bcff]" strokeWidth={1.5} />
-            </div>
-            <div className="flex-1">
-              <h3 className="text-[15px] font-medium text-[#e7e0ed] leading-5">自托管钱包</h3>
-              <p className="text-[13px] text-[#cbc3d7] mt-0.5">私钥只存在你的设备上</p>
-            </div>
-          </div>
-
-          {/* Backup wallet entry - subtle style */}
-          {!isBackedUp && (
-            <button
-              onClick={() => setShowBackupFlow(true)}
-              className="flex items-center gap-4 p-4 bg-[#211e27]/60 border border-dashed border-[#494454]/60 rounded-[16px] hover:bg-[#211e27] hover:border-[#494454] transition-all"
-            >
-              <div className="flex items-center justify-center w-12 h-12 rounded-[12px] bg-[rgba(249,115,22,0.08)]">
-                <Key className="w-6 h-6 text-[#f97316]/70" strokeWidth={1.5} />
-              </div>
-              <div className="flex-1 text-left">
-                <h3 className="text-[15px] font-medium text-[#958ea0] leading-5">备份助记词</h3>
-                <p className="text-[13px] text-[#958ea0]/70 mt-0.5">建议立即备份以防丢失</p>
-              </div>
-              <ChevronRight className="w-5 h-5 text-[#958ea0]/50" />
-            </button>
-          )}
-        </div>
       </main>
 
       {/* Bottom CTA */}
-      <footer className="px-5 pb-10 pt-4 shrink-0">
+      <footer className="px-5 pb-10 pt-4 shrink-0 flex flex-col gap-3">
         <Link
           href={homeUrl}
           className="flex items-center justify-center w-full h-14 rounded-[8px] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] text-[16px] font-semibold transition-all active:scale-[0.98]"
@@ -99,6 +60,17 @@ function SuccessContent() {
         >
           进入钱包
         </Link>
+
+        {/* Backup entry — subtle ghost button below */}
+        {!isBackedUp && (
+          <button
+            onClick={() => setShowBackupFlow(true)}
+            className="flex items-center justify-center gap-2 w-full h-12 rounded-[8px] bg-transparent border border-[#2c2832] text-[#958ea0] text-[14px] font-medium hover:border-[#494454] hover:text-[#cbc3d7] transition-all"
+          >
+            <Key className="w-4 h-4" strokeWidth={1.8} />
+            备份助记词（建议）
+          </button>
+        )}
       </footer>
 
       {/* Backup Flow */}
