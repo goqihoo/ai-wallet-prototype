@@ -82,11 +82,7 @@ export default function MarketsPage() {
   }
 
   function handleBack() {
-    if (window.history.length > 1) {
-      router.back()
-    } else {
-      router.push("/home")
-    }
+    router.push("/home")
   }
 
   return (
