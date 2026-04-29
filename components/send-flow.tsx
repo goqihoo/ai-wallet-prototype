@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { X, ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle, Copy, ChevronDown } from "lucide-react"
+import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle, Copy, ChevronDown } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 
 interface SendFlowProps {
@@ -154,7 +154,7 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent side="bottom" className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none">
         {/* Header */}
-        <header className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832]">
+        <header className="flex items-center gap-3 px-4 py-4 border-b border-[#2c2832]">
           {step > 1 && step < 5 ? (
             <button onClick={handleBack} className="p-1">
               <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
@@ -162,14 +162,7 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
           ) : (
             <div className="w-8" />
           )}
-          <h1 className="text-[17px] font-semibold text-[#e7e0ed]">{getTitle()}</h1>
-          {step < 5 ? (
-            <button onClick={onClose} className="p-1">
-              <X className="w-6 h-6 text-[#e7e0ed]" />
-            </button>
-          ) : (
-            <div className="w-8" />
-          )}
+          <h1 className="text-[17px] font-semibold text-[#e7e0ed] flex-1">{getTitle()}</h1>
         </header>
 
         {/* ── Step 1: Select Token ── */}

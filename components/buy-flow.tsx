@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { X, ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 
 interface BuyFlowProps {
@@ -82,9 +82,9 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent side="bottom" className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
 
-        {/* Shared header — one close button for all steps */}
+        {/* Shared header — system default close button on Sheet */}
         {step < 3 && (
-          <header className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832] shrink-0">
+          <header className="flex items-center gap-3 px-4 py-4 border-b border-[#2c2832] shrink-0">
             {step > 1 ? (
               <button onClick={() => setStep(step - 1)} className="p-1">
                 <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
@@ -92,10 +92,7 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
             ) : (
               <div className="w-8" />
             )}
-            <h1 className="text-[17px] font-semibold text-[#e7e0ed]">{getTitle()}</h1>
-            <button onClick={onClose} className="p-1">
-              <X className="w-6 h-6 text-[#e7e0ed]" />
-            </button>
+            <h1 className="text-[17px] font-semibold text-[#e7e0ed] flex-1">{getTitle()}</h1>
           </header>
         )}
 
