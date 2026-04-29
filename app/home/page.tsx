@@ -12,14 +12,11 @@ import {
   ArrowLeftRight,
   Eye,
   EyeOff,
-  Copy,
   X,
   HelpCircle,
-  Wallet,
   BarChart3,
   Gift,
   Settings,
-  Scan,
   ChevronLeft,
   Star,
   ScrollText,
@@ -29,8 +26,7 @@ import { AreaChart, Area, XAxis, ResponsiveContainer, Tooltip } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
-import { AccountSheet } from "@/components/account-sheet"
-import { NetworkSheet } from "@/components/network-sheet"
+import { WalletHeader } from "@/components/wallet-header"
 import { useWallet } from "@/lib/wallet-context"
 
 type WalletEntryType = "new" | "exchange" | "import"
@@ -540,22 +536,7 @@ export default function HomePage() {
   const [showSendFlow, setShowSendFlow] = useState(false)
   const [showReceive, setShowReceive] = useState(false)
   const [showBuyFlow, setShowBuyFlow] = useState(false)
-  const [showAccountSheet, setShowAccountSheet] = useState(false)
-  const [showNetworkSheet, setShowNetworkSheet] = useState(false)
-  const { setOnboardingMethod, setUserType, userType, currentChain, currentAccount } = useWallet()
-
-  // Check if user can access account/network selectors (normal or professional only)
-  const canSelectAccountNetwork = userType === "normal" || userType === "professional"
-
-  // Chain icon mapping
-  const chainIcons: Record<string, { icon: string; color: string; name: string }> = {
-    base: { icon: "B", color: "#0052FF", name: "Base" },
-    ethereum: { icon: "E", color: "#627eea", name: "Ethereum" },
-    arbitrum: { icon: "A", color: "#28A0F0", name: "Arbitrum" },
-    optimism: { icon: "O", color: "#FF0420", name: "Optimism" },
-    polygon: { icon: "P", color: "#8247E5", name: "Polygon" },
-  }
-  const chain = chainIcons[currentChain] || chainIcons.base
+  const { setOnboardingMethod, setUserType } = useWallet()
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -579,37 +560,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#15121b] pb-20">
-      <header className="flex items-center justify-between px-5 pt-14 pb-4">
-        {/* Account selector - clickable only for normal/professional users */}
-        <button 
-          onClick={() => canSelectAccountNetwork && setShowAccountSheet(true)}
-          className={`flex items-center gap-3 ${canSelectAccountNetwork ? "active:opacity-70" : "cursor-default"}`}
-          disabled={!canSelectAccountNetwork}
-        >
-          <div className="w-10 h-10 rounded-[12px] bg-[#2c2832] border border-[#494454] flex items-center justify-center">
-            <Wallet className="w-5 h-5 text-[#a078ff]" />
-          </div>
-          <div className="text-left">
-            <p className="text-[16px] font-semibold text-[#e7e0ed]">{currentAccount.name}</p>
-            {hasBalance && (
-              <div className="flex items-center gap-1">
-                <span className="text-[13px] text-[#958ea0]">{currentAccount.shortAddress}</span>
-                <Copy className="w-3.5 h-3.5 text-[#958ea0]" />
-              </div>
-            )}
-          </div>
-        </button>
-        {/* Chain selector - clickable only for normal/professional users */}
-        <button 
-          onClick={() => canSelectAccountNetwork && setShowNetworkSheet(true)}
-          className={`w-10 h-10 rounded-full flex items-center justify-center text-white text-[14px] font-bold transition-opacity ${canSelectAccountNetwork ? "active:opacity-70" : "cursor-default opacity-80"}`}
-          style={{ backgroundColor: chain.color }}
-          title={chain.name}
-          disabled={!canSelectAccountNetwork}
-        >
-          {chain.icon}
-        </button>
-      </header>
+      <WalletHeader showAddress={hasBalance} />
 
       {hasBalance ? (
         <ImportedWalletHome onTokenClick={setActiveToken} onSendClick={() => setShowSendFlow(true)} onReceiveClick={() => setShowReceive(true)} onBuyClick={() => setShowBuyFlow(true)} />
@@ -635,8 +586,7 @@ export default function HomePage() {
       <SendFlow open={showSendFlow} onClose={() => setShowSendFlow(false)} />
       <ReceiveSheet open={showReceive} onClose={() => setShowReceive(false)} />
       <BuyFlow open={showBuyFlow} onClose={() => setShowBuyFlow(false)} />
-      <AccountSheet open={showAccountSheet} onClose={() => setShowAccountSheet(false)} />
-      <NetworkSheet open={showNetworkSheet} onClose={() => setShowNetworkSheet(false)} />
+
     </div>
   )
 }
