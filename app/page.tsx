@@ -3,20 +3,19 @@
 import { ChevronRight, Download, Plus, Grid2x2 } from "lucide-react"
 import { Logo } from "@/components/logo"
 import Link from "next/link"
+import { ImportDrawer } from "@/components/import-drawer"
 
 interface OnboardingOption {
   icon: React.ReactNode
   title: string
   description: string
-  href: string
+  href?: string
+  isDrawer?: boolean
 }
 
 function OnboardingCard({ option }: { option: OnboardingOption }) {
-  return (
-    <Link
-      href={option.href}
-      className="w-full flex items-center gap-4 p-4 bg-[#211e27] hover:bg-[#2c2832] border border-[#494454] rounded-[16px] transition-all duration-200 active:scale-[0.98] group"
-    >
+  const content = (
+    <>
       {/* Icon container with primary subtle background */}
       <div className="flex items-center justify-center w-12 h-12 rounded-[12px] bg-[rgba(208,188,255,0.08)] text-[#d0bcff]">
         {option.icon}
@@ -26,6 +25,25 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
         <p className="text-[14px] text-[#cbc3d7] mt-0.5 leading-5">{option.description}</p>
       </div>
       <ChevronRight className="w-5 h-5 text-[#958ea0] group-hover:text-[#e7e0ed] transition-colors" />
+    </>
+  )
+
+  if (option.isDrawer) {
+    return (
+      <ImportDrawer>
+        <button className="w-full flex items-center gap-4 p-4 bg-[#211e27] hover:bg-[#2c2832] border border-[#494454] rounded-[16px] transition-all duration-200 active:scale-[0.98] group">
+          {content}
+        </button>
+      </ImportDrawer>
+    )
+  }
+
+  return (
+    <Link
+      href={option.href || "/"}
+      className="w-full flex items-center gap-4 p-4 bg-[#211e27] hover:bg-[#2c2832] border border-[#494454] rounded-[16px] transition-all duration-200 active:scale-[0.98] group"
+    >
+      {content}
     </Link>
   )
 }
@@ -42,7 +60,7 @@ export default function OnboardingPage() {
       icon: <Download className="w-6 h-6" strokeWidth={1.5} />,
       title: "导入已有钱包",
       description: "输入你其他钱包的助记词/私钥",
-      href: "/import",
+      isDrawer: true,
     },
     {
       icon: <Plus className="w-6 h-6" strokeWidth={1.5} />,
