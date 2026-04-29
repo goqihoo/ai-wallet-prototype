@@ -274,8 +274,8 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
 
         {/* ── Step 3: Input Amount ── */}
         {step === 3 && (
-          <div className="flex flex-col h-[calc(100%-60px)]">
-            <div className="flex-1 px-4 py-4 overflow-hidden flex flex-col">
+          <div className="flex flex-col flex-1 min-h-0">
+            <div className="flex-1 px-4 py-2 flex flex-col min-h-0">
 
               {/* Recipient address card with scan animation */}
               <div className={`p-4 bg-[#211e27] rounded-[16px] mb-3 relative overflow-hidden transition-all ${scanBorderClass()}`}>

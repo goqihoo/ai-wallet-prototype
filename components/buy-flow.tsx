@@ -202,8 +202,8 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
         {/* Step 2: Input Amount */}
         {step === 2 && (
           <div className="flex flex-col flex-1 min-h-0">
-
-            <div className="flex-1 flex flex-col px-4 py-4 overflow-hidden">
+            {/* Top: Amount Display + Payment Channel */}
+            <div className="px-4 pt-6">
               {/* Amount Display */}
               <div className="flex flex-col items-center mb-4">
                 <div className="flex items-baseline gap-1 mb-1">
@@ -229,7 +229,13 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
                   <ChevronRight className="w-5 h-5 text-[#494454]" />
                 </button>
               </div>
+            </div>
 
+            {/* Middle spacer */}
+            <div className="flex-1" />
+
+            {/* Bottom: Preset + Keypad + CTA */}
+            <div className="px-4">
               {/* Preset Amounts */}
               <div className="flex gap-2 mb-4">
                 {presetAmounts.map((preset) => (
@@ -248,7 +254,7 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
               </div>
 
               {/* Keypad */}
-              <div className="grid grid-cols-3 gap-1.5">
+              <div className="grid grid-cols-3 gap-1.5 mb-4">
                 {keypadKeys.map(({ key, label }) => (
                   <button
                     key={key}
@@ -266,22 +272,22 @@ export function BuyFlow({ open, onClose }: BuyFlowProps) {
                   </button>
                 ))}
               </div>
-            </div>
 
-            {/* CTA */}
-            <div className="px-4 pb-8 pt-3 shrink-0">
-              <button
-                onClick={handleContinue}
-                disabled={!amount || parseFloat(amount) <= 0}
-                className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${
-                  amount && parseFloat(amount) > 0
-                    ? "bg-[#a078ff] text-[#340080]"
-                    : "bg-[#2c2832] text-[#958ea0]"
-                }`}
-                style={amount && parseFloat(amount) > 0 ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}
-              >
-                继续
-              </button>
+              {/* CTA */}
+              <div className="pb-6">
+                <button
+                  onClick={handleContinue}
+                  disabled={!amount || parseFloat(amount) <= 0}
+                  className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${
+                    amount && parseFloat(amount) > 0
+                      ? "bg-[#a078ff] text-[#340080]"
+                      : "bg-[#2c2832] text-[#958ea0]"
+                  }`}
+                  style={amount && parseFloat(amount) > 0 ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}
+                >
+                  继续
+                </button>
+              </div>
             </div>
           </div>
         )}
