@@ -496,7 +496,7 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
 
       {hasAssets && <div className="mx-5 mb-4 flex gap-3">
         {[
-          { icon: Send, label: "发���", onClick: onSendClick },
+          { icon: Send, label: "发送", onClick: onSendClick },
           { icon: QrCode, label: "收款", onClick: onReceiveClick },
           { icon: DollarSign, label: "现金购买", onClick: onBuyClick },
           { icon: ArrowLeftRight, label: "兑换", onClick: () => router.push("/swap") },
