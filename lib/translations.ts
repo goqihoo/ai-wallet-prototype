@@ -26,7 +26,28 @@ export const translations: Record<Language, Record<string, string>> = {
     "nav.home": "Home",
     "nav.markets": "Markets",
     "nav.swap": "Swap",
+    "nav.airdrop": "Airdrop",
     "nav.settings": "Settings",
+
+    // Airdrop
+    "airdrop.createWallet": "Create Wallet",
+    "airdrop.createWalletDesc": "Complete wallet creation",
+    "airdrop.backupMnemonic": "Backup Mnemonic",
+    "airdrop.backupMnemonicDesc": "Safely backup your mnemonic",
+    "airdrop.firstDeposit": "First Deposit",
+    "airdrop.firstDepositDesc": "Transfer any amount of tokens to your wallet",
+    "airdrop.firstTransaction": "First Transaction",
+    "airdrop.firstTransactionDesc": "Send or swap any token",
+    "airdrop.inviteFriend": "Invite Friend",
+    "airdrop.inviteFriendDesc": "Invite 1 friend to use the wallet",
+    "airdrop.followTwitter": "Follow Official Twitter",
+    "airdrop.joinTelegram": "Join Telegram Community",
+    "airdrop.shareOnSocial": "Share on Social Media",
+    "airdrop.points": "points",
+    "airdrop.completed": "Completed",
+    "airdrop.reward": "reward",
+    "airdrop.mainTasks": "Main Tasks",
+    "airdrop.socialTasks": "Social Tasks",
 
     // Common
     "common.confirm": "Confirm",
@@ -152,6 +173,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "airdrop.points": "คะแนน",
     "airdrop.completed": "เสร็จสิ้น",
     "airdrop.reward": "รางวัล",
+    "airdrop.mainTasks": "ภารกิจหลัก",
+    "airdrop.socialTasks": "ภารกิจทางสังคม",
 
     // Bottom Nav
     "nav.home": "หน้าหลัก",
@@ -235,6 +258,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "airdrop.points": "điểm",
     "airdrop.completed": "Hoàn tất",
     "airdrop.reward": "phần thưởng",
+    "airdrop.mainTasks": "Nhiệm vụ chính",
+    "airdrop.socialTasks": "Nhiệm vụ xã hội",
 
     // Bottom Nav
     "nav.home": "Trang chủ",
@@ -508,6 +533,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "airdrop.points": "poin",
     "airdrop.completed": "Selesai",
     "airdrop.reward": "hadiah",
+    "airdrop.mainTasks": "Tugas Utama",
+    "airdrop.socialTasks": "Tugas Sosial",
 
     // Bottom Nav
     "nav.home": "Beranda",
@@ -763,6 +790,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "airdrop.points": "mata",
     "airdrop.completed": "Selesai",
     "airdrop.reward": "ganjaran",
+    "airdrop.mainTasks": "Tugas Utama",
+    "airdrop.socialTasks": "Tugas Sosial",
 
     // Bottom Nav
     "nav.home": "Utama",
@@ -998,7 +1027,28 @@ export const translations: Record<Language, Record<string, string>> = {
     "nav.home": "首页",
     "nav.markets": "行情",
     "nav.swap": "兑换",
+    "nav.airdrop": "空投",
     "nav.settings": "设置",
+
+    // Airdrop
+    "airdrop.createWallet": "创建钱包",
+    "airdrop.createWalletDesc": "完成钱包创建流程",
+    "airdrop.backupMnemonic": "备份助记词",
+    "airdrop.backupMnemonicDesc": "安全备份你的助记词",
+    "airdrop.firstDeposit": "首次充值",
+    "airdrop.firstDepositDesc": "向钱包转入任意数量的代币",
+    "airdrop.firstTransaction": "完成首笔交易",
+    "airdrop.firstTransactionDesc": "发送或兑换任意代币",
+    "airdrop.inviteFriend": "邀请好友",
+    "airdrop.inviteFriendDesc": "邀请 1 位好友使用钱包",
+    "airdrop.followTwitter": "关注官方 Twitter",
+    "airdrop.joinTelegram": "加入 Telegram 社群",
+    "airdrop.shareOnSocial": "分享到社交媒体",
+    "airdrop.points": "积分",
+    "airdrop.completed": "已完成",
+    "airdrop.reward": "奖励",
+    "airdrop.mainTasks": "主线任务",
+    "airdrop.socialTasks": "社交任务",
 
     // Common
     "common.confirm": "确认",
@@ -1369,6 +1419,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "airdrop.points": "積分",
     "airdrop.completed": "已完成",
     "airdrop.reward": "獎勵",
+    "airdrop.mainTasks": "主線任務",
+    "airdrop.socialTasks": "社交任務",
 
     // Bottom Nav
     "nav.home": "首頁",

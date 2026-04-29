@@ -73,7 +73,7 @@ export default function AirdropPage() {
 
       {/* Main Tasks */}
       <div className="px-5 mb-6">
-        <h3 className="text-[15px] font-semibold text-[#e7e0ed] mb-3">{t("airdrop.createWallet")}</h3>
+        <h3 className="text-[15px] font-semibold text-[#e7e0ed] mb-3">{t("airdrop.mainTasks")}</h3>
         <div className="bg-[#211e27] border border-[#2c2832] rounded-[16px] overflow-hidden">
           {tasks.map((task, i) => (
             <div 
@@ -105,7 +105,7 @@ export default function AirdropPage() {
 
       {/* Social Tasks */}
       <div className="px-5 pb-10">
-        <h3 className="text-[15px] font-semibold text-[#e7e0ed] mb-3">{t("airdrop.createWallet")}</h3>
+        <h3 className="text-[15px] font-semibold text-[#e7e0ed] mb-3">{t("airdrop.socialTasks")}</h3>
         <div className="grid grid-cols-3 gap-3">
           {socialTasks.map((task) => (
             <button 
