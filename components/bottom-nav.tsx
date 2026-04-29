@@ -16,7 +16,7 @@ export function BottomNav({ active }: { active: NavTab }) {
     { id: "wallet"   as NavTab, icon: Wallet,         labelKey: "nav.home",     href: walletHref     },
     { id: "markets"  as NavTab, icon: BarChart3,      labelKey: "nav.markets",  href: "/markets"     },
     { id: "swap"     as NavTab, icon: ArrowLeftRight, labelKey: "nav.swap",     href: "/swap"        },
-    { id: "airdrop"  as NavTab, icon: Gift,           labelKey: "nav.home",     href: "/airdrop"     },
+    { id: "airdrop"  as NavTab, icon: Gift,           labelKey: "nav.airdrop",  href: "/airdrop"     },
     { id: "settings" as NavTab, icon: Settings,       labelKey: "nav.settings", href: "/settings"    },
   ]
 
