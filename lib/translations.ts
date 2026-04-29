@@ -336,6 +336,11 @@ export const translations: Record<Language, Record<string, string>> = {
     "backup.checkboxText2": " of all digital assets in the wallet and cannot be recovered by any means.",
     "backup.continueCta": "Continue Backup",
 
+    // Biometric
+    "biometric.title": "Protect Your Wallet",
+    "biometric.description": "Face ID verification required for each transaction to protect your assets",
+    "biometric.enable": "Enable Face ID",
+
     // Import Page
     "import.privateKeyPlaceholder": "Enter or paste your private key here...",
     "import.mnemonicPlaceholder": "e.g.: abandon ability able about above absent absorb abstract absurd abuse access accident...",
@@ -372,6 +377,11 @@ export const translations: Record<Language, Record<string, string>> = {
     "onboarding.importWalletDesc": "ป้อน seed phrase/private key",
     "onboarding.createWallet": "สร้างกระเป๋าใหม่",
     "onboarding.createWalletDesc": "สร้างกระเป๋าก่อน โอนทีหลัง",
+
+    // Biometric
+    "biometric.title": "ป้องกันกระเป๋าของคุณ",
+    "biometric.description": "จำเป็นต้องยืนยันตัวตนด้วย Face ID สำหรับแต่ละธุรกรรมเพื่อป้องกันสินทรัพย์ของคุณ",
+    "biometric.enable": "เปิดใช้ Face ID",
 
     // Bottom Nav
     "nav.home": "หน้าหลัก",
@@ -595,6 +605,11 @@ export const translations: Record<Language, Record<string, string>> = {
     "onboarding.createWallet": "Tạo ví mới",
     "onboarding.createWalletDesc": "Tạo ví trước, chuyển tiền sau",
 
+    // Biometric
+    "biometric.title": "Bảo vệ ví của bạn",
+    "biometric.description": "Yêu cầu xác minh Face ID cho mỗi giao dịch để bảo vệ tài sản của bạn",
+    "biometric.enable": "Kích hoạt Face ID",
+
     // Bottom Nav
     "nav.home": "Trang chủ",
     "nav.markets": "Thị trường",
@@ -817,6 +832,11 @@ export const translations: Record<Language, Record<string, string>> = {
     "onboarding.createWallet": "Buat Dompet Baru",
     "onboarding.createWalletDesc": "Buat dompet dulu, transfer kemudian",
 
+    // Biometric
+    "biometric.title": "Lindungi Dompetmu",
+    "biometric.description": "Verifikasi Face ID diperlukan untuk setiap transaksi untuk melindungi asetmu",
+    "biometric.enable": "Aktifkan Face ID",
+
     // Bottom Nav
     "nav.home": "Beranda",
     "nav.markets": "Pasar",
@@ -1038,6 +1058,11 @@ export const translations: Record<Language, Record<string, string>> = {
     "onboarding.importWalletDesc": "Masukkan seed phrase/private key",
     "onboarding.createWallet": "Buat Dompet Baru",
     "onboarding.createWalletDesc": "Buat dompet dahulu, pindah kemudian",
+
+    // Biometric
+    "biometric.title": "Lindungi Dompetmu",
+    "biometric.description": "Pengesahan Face ID diperlukan untuk setiap transaksi untuk melindungi asetmu",
+    "biometric.enable": "Aktifkan Face ID",
 
     // Bottom Nav
     "nav.home": "Utama",
@@ -1452,7 +1477,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "network.testnet": "测试网",
 
     // Onboarding
-    "onboarding.heroTitle": "让你的币真正属于你",
+    "onboarding.heroTitle": "让你��币真正属于你",
     "onboarding.heroSubtitle": "选一个适合你的方式，AI 陪你开始",
     "onboarding.termsPrefix": "使用即表示同意",
     "onboarding.termsLink": "《服务条款》",
@@ -1558,6 +1583,11 @@ export const translations: Record<Language, Record<string, string>> = {
     "backup.checkboxHighlight": "永久性丢失",
     "backup.checkboxText2": "且无法通过任何途径找回。",
     "backup.continueCta": "继续备份",
+
+    // Biometric
+    "biometric.title": "保护您的钱包",
+    "biometric.description": "每次转账时需要面容 ID 确认，保护你的资产",
+    "biometric.enable": "启用面容 ID",
 
     // Import Page
     "import.privateKeyPlaceholder": "在此输入或粘贴你的私钥...",
@@ -1808,5 +1838,10 @@ export const translations: Record<Language, Record<string, string>> = {
     "backup.checkboxHighlight": "永久性遺失",
     "backup.checkboxText2": "且無法透過任何途徑找回。",
     "backup.continueCta": "繼續備份",
+
+    // Biometric
+    "biometric.title": "保護您的錢包",
+    "biometric.description": "每次轉賬時需要面容 ID 確認，保護你的資產",
+    "biometric.enable": "啟用面容 ID",
   },
 }
