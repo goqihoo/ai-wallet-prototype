@@ -1,6 +1,28 @@
 // Auto-generated translation file
 // Do not edit manually - use the translation management script
 
+export type Language = "en" | "th" | "vi" | "id" | "ms" | "zh-CN" | "zh-TW"
+
+export const languageNames: Record<Language, string> = {
+  en: "English",
+  th: "ไทย",
+  vi: "Tiếng Việt",
+  id: "Bahasa Indonesia",
+  ms: "Bahasa Melayu",
+  "zh-CN": "简体中文",
+  "zh-TW": "繁體中文",
+}
+
+export const languageFlags: Record<Language, string> = {
+  en: "🇺🇸",
+  th: "🇹🇭",
+  vi: "🇻🇳",
+  id: "🇮🇩",
+  ms: "🇲🇾",
+  "zh-CN": "🇨🇳",
+  "zh-TW": "🇹🇼",
+}
+
 export const translations = {
   "en": {
 
@@ -506,7 +528,7 @@ export const translations = {
     "onboarding.createWallet": "สร้างกระเป๋าใหม่",
     "onboarding.createWalletDesc": "สร้างกระเป๋าก่อน โอนทีหลัง",
     "onboarding.exchangeUser": "Exchange User",
-    "onboarding.fromExchange": "จากตลาดซื้อขาย",
+    "onboarding.fromExchange": "จากตลา���ซื้อขาย",
     "onboarding.fromExchangeDesc": "โอนจาก Binance/OKX เป็นต้น",
     "onboarding.fromExchangeTransfer": "Transfer from Exchange",
     "onboarding.heroSubtitle": "เลือกวิธีเริ่มต้นที่เหมาะกับคุณ AI จะช่วยแนะนำ",
@@ -1781,7 +1803,7 @@ export const translations = {
     "contacts.invalidAddress": "地址格式不正确，请检查后重试",
     "contacts.invalidAddressFormat": "Invalid address format, please check",
     "contacts.name": "姓名/昵称",
-    "contacts.namePlaceholder": "输入联系人姓名/昵称",
+    "contacts.namePlaceholder": "输入��系人姓名/昵称",
     "contacts.pleaseEnterAddress": "Please enter address",
     "contacts.riskyAddresses": "异常地址",
     "contacts.saveContact": "���存联系人",
@@ -2147,7 +2169,7 @@ export const translations = {
     "home.send": "Send",
     "home.startTransfer": "開始轉帳",
     "home.totalAssets": "當前總資產",
-    "home.walletTransferDesc": "通過應用分享鏈接或二維碼，朋友可直接轉賬給你",
+    "home.walletTransferDesc": "通��應用分享鏈接或二維碼，朋友可直接轉賬給你",
     "home.walletTransferTitle": "接收錢包轉帳",
 
     // import
