@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { ChevronLeft, X, Copy, Check, Clock, Loader2, Info, Wallet } from "lucide-react"
+import { ChevronLeft, Copy, Check, Clock, Loader2, Info, Wallet } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
@@ -70,7 +70,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
   if (step === "backup" && !showBackupFlow) {
     return (
       <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-        <SheetContent side="bottom" className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none flex flex-col" hideCloseButton>
+      <SheetContent side="bottom" className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
           <div className="flex-1 flex flex-col items-center justify-center px-6">
             <div className="w-16 h-16 rounded-full bg-[#f97316]/10 flex items-center justify-center mb-4">
               <Info className="w-8 h-8 text-[#f97316]" />
@@ -121,7 +121,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none flex flex-col" hideCloseButton>
+      <SheetContent side="bottom" className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
         
         {/* Header */}
         <header className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832] shrink-0">
@@ -129,9 +129,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
             <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
           </button>
           <h1 className="text-[17px] font-semibold text-[#e7e0ed]">交易所提现</h1>
-          <button onClick={onClose} className="p-1">
-            <X className="w-6 h-6 text-[#e7e0ed]" />
-          </button>
+          <div className="w-6"></div>
         </header>
 
         {/* Step 1: Guide */}
