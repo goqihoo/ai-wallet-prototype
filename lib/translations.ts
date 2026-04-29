@@ -17,7 +17,7 @@ export const languageFlags: Record<Language, string> = {
   "id": "🇮🇩",
   "ms": "🇲🇾",
   "zh-CN": "🇨🇳",
-  "zh-TW": "🇹🇼",
+  "zh-TW": "🇨🇳",
 }
 
 export const translations: Record<Language, Record<string, string>> = {
