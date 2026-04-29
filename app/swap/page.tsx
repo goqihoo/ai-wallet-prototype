@@ -1,84 +1,129 @@
 "use client"
 
-import { ChevronDown, ArrowUpDown, ShieldCheck, HelpCircle } from "lucide-react"
+import { useState, useRef, useEffect } from "react"
+import { ChevronDown, ArrowUpDown, ShieldCheck, HelpCircle, Check } from "lucide-react"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 
-// Token icons as simple colored circles with letters
-function TokenIcon({ token, className = "" }: { token: string; className?: string }) {
-  const colors: Record<string, string> = {
-    USDT: "bg-[#26A17B]",
-    ETH: "bg-[#627EEA]",
-    BTC: "bg-[#F7931A]",
-    USDC: "bg-[#2775CA]",
-  }
+const RECEIVE_TOKENS = [
+  { symbol: "ETH",  name: "Ethereum",       color: "bg-[#627EEA]", rate: 0.000373 },
+  { symbol: "BTC",  name: "Bitcoin",         color: "bg-[#F7931A]", rate: 0.0000156 },
+  { symbol: "BNB",  name: "BNB",             color: "bg-[#F3BA2F]", rate: 0.00174 },
+  { symbol: "SOL",  name: "Solana",          color: "bg-[#9945FF]", rate: 0.00624 },
+  { symbol: "MATIC",name: "Polygon",         color: "bg-[#8247E5]", rate: 0.891  },
+  { symbol: "AVAX", name: "Avalanche",       color: "bg-[#E84142]", rate: 0.0411  },
+]
+
+function TokenIcon({ symbol, color, size = "w-6 h-6" }: { symbol: string; color: string; size?: string }) {
   return (
-    <div className={`flex items-center justify-center rounded-full text-white text-[10px] font-bold ${colors[token] || "bg-[#958ea0]"} ${className}`}>
-      {token.charAt(0)}
+    <div className={`${size} ${color} rounded-full flex items-center justify-center text-white font-bold`}
+      style={{ fontSize: size === "w-5 h-5" ? 9 : 10 }}>
+      {symbol.charAt(0)}
     </div>
   )
 }
 
-
-
 export default function SwapPage() {
+  const [payAmount, setPayAmount] = useState("1208.43")
+  const [selectedToken, setSelectedToken] = useState(RECEIVE_TOKENS[0])
+  const [showTokenPicker, setShowTokenPicker] = useState(false)
+  const pickerRef = useRef<HTMLDivElement>(null)
+
+  const receiveAmount = payAmount
+    ? (parseFloat(payAmount) * selectedToken.rate).toFixed(6).replace(/\.?0+$/, "")
+    : "0"
+
+  // Close picker on outside click
+  useEffect(() => {
+    function handleClick(e: MouseEvent) {
+      if (pickerRef.current && !pickerRef.current.contains(e.target as Node)) {
+        setShowTokenPicker(false)
+      }
+    }
+    if (showTokenPicker) document.addEventListener("mousedown", handleClick)
+    return () => document.removeEventListener("mousedown", handleClick)
+  }, [showTokenPicker])
+
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
       <WalletHeader />
 
-      {/* Main Content */}
       <main className="flex-1 flex flex-col px-5 min-h-0 overflow-y-auto pb-28">
-        {/* Swap Cards Container */}
         <div className="relative mt-4">
-          {/* Pay Card */}
+
+          {/* Pay Card — USDT fixed */}
           <div className="bg-[#211e27] rounded-[16px] border border-[#494454] p-4 mb-2">
             <p className="text-[14px] text-[#958ea0] mb-2">支付</p>
             <div className="flex items-center justify-between mb-3">
               <input
-                type="text"
-                defaultValue="1208.43"
+                type="number"
+                value={payAmount}
+                onChange={e => setPayAmount(e.target.value)}
                 className="bg-transparent text-[36px] font-semibold text-[#e7e0ed] w-[60%] outline-none"
-                style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}
+                placeholder="0"
               />
-              <button className="flex items-center gap-2 px-3 py-2 bg-[#15121b] rounded-full border border-[#494454]">
-                <TokenIcon token="USDT" className="w-5 h-5" />
+              {/* USDT — not selectable */}
+              <div className="flex items-center gap-2 px-3 py-2 bg-[#15121b] rounded-full border border-[#494454]">
+                <div className="w-5 h-5 bg-[#26A17B] rounded-full flex items-center justify-center text-white font-bold" style={{ fontSize: 9 }}>T</div>
                 <span className="text-[15px] font-medium text-[#e7e0ed]">USDT</span>
-                <ChevronDown className="w-4 h-4 text-[#958ea0]" />
-              </button>
+              </div>
             </div>
             <div className="flex items-center justify-between">
-              <p className="text-[14px] text-[#958ea0]">≈ 0.45 ETH</p>
+              <p className="text-[14px] text-[#958ea0]">≈ {receiveAmount} {selectedToken.symbol}</p>
               <p className="text-[14px] text-[#958ea0]">可用: 2000 USDT</p>
             </div>
           </div>
 
           {/* Swap Direction Button */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-[calc(50%-12px)] z-10">
+          <div className="absolute left-1/2 -translate-x-1/2 top-[calc(50%-20px)] z-10">
             <button className="flex items-center justify-center w-10 h-10 rounded-full bg-[#15121b] border-4 border-[#15121b]">
               <ArrowUpDown className="w-5 h-5 text-[#a078ff]" />
             </button>
           </div>
 
-          {/* Receive Card */}
+          {/* Receive Card — token selectable */}
           <div className="bg-[#211e27] rounded-[16px] border border-[#494454] p-4">
             <p className="text-[14px] text-[#958ea0] mb-2">接收</p>
             <div className="flex items-center justify-between mb-3">
-              <input
-                type="text"
-                defaultValue="0.45"
-                className="bg-transparent text-[36px] font-semibold text-[#e7e0ed] w-[60%] outline-none"
-                style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}
-                readOnly
-              />
-              <button className="flex items-center gap-2 px-3 py-2 bg-[#15121b] rounded-full border border-[#494454]">
-                <TokenIcon token="ETH" className="w-5 h-5" />
-                <span className="text-[15px] font-medium text-[#e7e0ed]">ETH</span>
-                <ChevronDown className="w-4 h-4 text-[#958ea0]" />
-              </button>
+              <p className="text-[36px] font-semibold text-[#e7e0ed]">{receiveAmount}</p>
+
+              {/* Token selector */}
+              <div className="relative" ref={pickerRef}>
+                <button
+                  onClick={() => setShowTokenPicker(v => !v)}
+                  className="flex items-center gap-2 px-3 py-2 bg-[#15121b] rounded-full border border-[#494454] active:scale-95 transition-transform"
+                >
+                  <TokenIcon symbol={selectedToken.symbol} color={selectedToken.color} size="w-5 h-5" />
+                  <span className="text-[15px] font-medium text-[#e7e0ed]">{selectedToken.symbol}</span>
+                  <ChevronDown className={`w-4 h-4 text-[#958ea0] transition-transform ${showTokenPicker ? "rotate-180" : ""}`} />
+                </button>
+
+                {/* Dropdown */}
+                {showTokenPicker && (
+                  <div className="absolute right-0 top-[calc(100%+8px)] w-52 bg-[#211e27] border border-[#2c2832] rounded-[16px] overflow-hidden z-50 shadow-xl">
+                    {RECEIVE_TOKENS.map(token => (
+                      <button
+                        key={token.symbol}
+                        onClick={() => { setSelectedToken(token); setShowTokenPicker(false) }}
+                        className="w-full flex items-center gap-3 px-4 py-3 hover:bg-[#2c2832] transition-colors"
+                      >
+                        <TokenIcon symbol={token.symbol} color={token.color} size="w-7 h-7" />
+                        <div className="flex-1 text-left">
+                          <p className="text-[14px] font-medium text-[#e7e0ed]">{token.symbol}</p>
+                          <p className="text-[12px] text-[#958ea0]">{token.name}</p>
+                        </div>
+                        {selectedToken.symbol === token.symbol && (
+                          <Check className="w-4 h-4 text-[#a078ff]" />
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
             <div className="flex items-center justify-between">
-              <p className="text-[14px] text-[#a078ff]">≈ 1,208.43 USDT</p>
-              <p className="text-[14px] text-[#958ea0]">可用: 2.1 ETH</p>
+              <p className="text-[14px] text-[#a078ff]">≈ {payAmount || "0"} USDT</p>
+              <p className="text-[14px] text-[#958ea0]">1 {selectedToken.symbol} ≈ {(1 / selectedToken.rate).toFixed(2)} USDT</p>
             </div>
           </div>
         </div>
@@ -94,8 +139,8 @@ export default function SwapPage() {
 
         {/* Swap Button */}
         <button
-          className="mt-8 flex items-center justify-center w-full h-14 rounded-[8px] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] text-[16px] font-semibold transition-all active:scale-[0.98]"
-          style={{ boxShadow: '0 0 20px rgba(160,120,255,0.30)' }}
+          className="mt-8 w-full h-14 rounded-[8px] bg-[#a078ff] text-[#340080] text-[16px] font-semibold transition-all active:scale-[0.98]"
+          style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
         >
           兑换
         </button>
@@ -107,7 +152,6 @@ export default function SwapPage() {
         </div>
       </main>
 
-      {/* Bottom Tab Bar */}
       <BottomNav active="swap" />
     </div>
   )
