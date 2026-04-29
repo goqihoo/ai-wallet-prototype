@@ -190,7 +190,13 @@ export default function TokenDetailPage() {
       {/* Header */}
       <header className="flex items-center justify-between px-5 pt-14 pb-4 shrink-0">
         <button
-          onClick={() => router.back()}
+          onClick={() => {
+            if (window.history.length > 1) {
+              router.back()
+            } else {
+              router.push("/home")
+            }
+          }}
           className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#211e27] transition-colors"
         >
           <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
