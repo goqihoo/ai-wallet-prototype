@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import {
   ChevronRight,
   DollarSign,
@@ -419,6 +420,7 @@ function EmptyWalletHome({ entryType }: { entryType: "new" | "exchange" }) {
 }
 
 function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyClick }: { onTokenClick: (t: typeof tokens[0]) => void; onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void }) {
+  const router = useRouter()
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(true)
 
@@ -445,7 +447,7 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
           { icon: Send, label: "发送", onClick: onSendClick },
           { icon: QrCode, label: "收款", onClick: onReceiveClick },
           { icon: DollarSign, label: "现金购买", onClick: onBuyClick },
-          { icon: ArrowLeftRight, label: "兑换", onClick: () => {} },
+          { icon: ArrowLeftRight, label: "兑换", onClick: () => router.push("/swap") },
         ].map((action) => (
           <button
             key={action.label}
