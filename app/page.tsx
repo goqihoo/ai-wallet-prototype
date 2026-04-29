@@ -46,7 +46,8 @@ function HeroBg() {
         src="/onboarding-bg.jpg"
         alt=""
         fill
-        className="object-cover object-top"
+        className="object-cover"
+        style={{ objectPosition: "center 15%" }}
         priority
       />
 
