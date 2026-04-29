@@ -190,3 +190,23 @@
 .bg-safe-subtle {
   background: rgba(16, 185, 129, 0.10);
 }
+
+/* Onboarding hero animations */
+@keyframes orb-pulse {
+  0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+  50%       { opacity: 1;   transform: translate(-50%, -50%) scale(1.18); }
+}
+.animate-orb-pulse {
+  animation: orb-pulse 4s ease-in-out infinite;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0; }
+  50%      { opacity: 0.9; }
+}
+.animate-star-twinkle {
+  animation: star-twinkle var(--duration, 3s) ease-in-out infinite;
+}
