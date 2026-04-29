@@ -5,9 +5,9 @@ import Link from "next/link"
 
 export default function WalletSuccessPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#15121b]">
+    <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
       {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center justify-center px-5">
+      <main className="flex-1 flex flex-col items-center justify-center px-5 min-h-0">
         {/* Success Icon */}
         <div className="relative mb-8">
           {/* Glow effect */}
@@ -63,10 +63,11 @@ export default function WalletSuccessPage() {
       </main>
 
       {/* Bottom CTA */}
-      <footer className="px-5 pb-10 pt-6">
+      <footer className="px-5 pb-10 pt-4 shrink-0">
         <Link
           href="/home"
-          className="flex items-center justify-center w-full h-14 rounded-[16px] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] text-[16px] font-semibold transition-all active:scale-[0.98] glow-primary"
+          className="flex items-center justify-center w-full h-14 rounded-[8px] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] text-[16px] font-semibold transition-all active:scale-[0.98]"
+          style={{ boxShadow: '0 0 20px rgba(160,120,255,0.30)' }}
         >
           进入钱包
         </Link>

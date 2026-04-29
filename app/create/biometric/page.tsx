@@ -32,10 +32,10 @@ function FaceIdIcon({ className }: { className?: string }) {
 
 export default function BiometricSetupPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#15121b]">
+    <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
       {/* Header with back button */}
-      <header className="flex items-center px-4 pt-14 pb-4">
-        <Link 
+      <header className="flex items-center px-4 pt-12 pb-2 shrink-0">
+        <Link
           href="/"
           className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-[#211e27] transition-colors"
         >
@@ -44,9 +44,9 @@ export default function BiometricSetupPage() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col px-5">
+      <main className="flex-1 flex flex-col px-5 min-h-0">
         {/* Icon with lock badge */}
-        <div className="flex justify-center mt-4 mb-8">
+        <div className="flex justify-center mt-4 mb-6 shrink-0">
           <div className="relative">
             <div className="flex items-center justify-center w-20 h-20 rounded-[20px] bg-[rgba(208,188,255,0.08)] border border-[#494454]">
               <FaceIdIcon className="w-10 h-10 text-[#d0bcff]" />
@@ -59,8 +59,8 @@ export default function BiometricSetupPage() {
         </div>
 
         {/* Title and description */}
-        <div className="text-center mb-8">
-          <h1 
+        <div className="text-center mb-6 shrink-0">
+          <h1
             className="text-[28px] font-semibold text-[#e7e0ed] mb-3 leading-9 tracking-[-0.01em]"
             style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}
           >
@@ -72,32 +72,25 @@ export default function BiometricSetupPage() {
         </div>
 
         {/* Phone mockup illustration */}
-        <div className="flex-1 flex items-center justify-center">
-          <div className="relative w-[240px] h-[320px]">
+        <div className="flex-1 flex items-center justify-center min-h-0">
+          <div className="relative w-[200px] h-[260px]">
             {/* Phone frame */}
-            <div className="absolute inset-0 rounded-[32px] bg-gradient-to-b from-[#2c2832] to-[#211e27] border border-[#494454] shadow-2xl overflow-hidden">
+            <div className="absolute inset-0 rounded-[28px] bg-gradient-to-b from-[#2c2832] to-[#211e27] border border-[#494454] shadow-2xl overflow-hidden">
               {/* Screen content */}
               <div className="flex flex-col items-center justify-center h-full px-6">
                 {/* Face ID scanning area */}
-                <div className="relative mb-6">
-                  {/* Outer scanning frame */}
-                  <div className="relative w-24 h-24">
+                <div className="relative mb-5">
+                  <div className="relative w-20 h-20">
                     {/* Corner brackets */}
                     <svg className="absolute inset-0 w-full h-full text-[#a078ff]" viewBox="0 0 96 96" fill="none">
-                      {/* Top left */}
                       <path d="M8 24V12a4 4 0 0 1 4-4h12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                      {/* Top right */}
                       <path d="M72 8h12a4 4 0 0 1 4 4v12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                      {/* Bottom left */}
                       <path d="M8 72v12a4 4 0 0 0 4 4h12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                      {/* Bottom right */}
                       <path d="M88 72v12a4 4 0 0 1-4 4H72" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
                     </svg>
-                    
-                    {/* Inner face icon */}
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-14 h-14 rounded-[12px] bg-[#37333d] flex items-center justify-center">
-                        <FaceIdIcon className="w-8 h-8 text-[#e7e0ed]" />
+                      <div className="w-12 h-12 rounded-[10px] bg-[#37333d] flex items-center justify-center">
+                        <FaceIdIcon className="w-7 h-7 text-[#e7e0ed]" />
                       </div>
                     </div>
                   </div>
@@ -116,10 +109,11 @@ export default function BiometricSetupPage() {
       </main>
 
       {/* Bottom CTA */}
-      <footer className="px-5 pb-10 pt-6">
+      <footer className="px-5 pb-10 pt-4 shrink-0">
         <Link
           href="/create/success"
-          className="flex items-center justify-center w-full h-14 rounded-[16px] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] text-[16px] font-semibold transition-all active:scale-[0.98] glow-primary"
+          className="flex items-center justify-center w-full h-14 rounded-[8px] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] text-[16px] font-semibold transition-all active:scale-[0.98]"
+          style={{ boxShadow: '0 0 20px rgba(160,120,255,0.30)' }}
         >
           启用面容 ID
         </Link>
