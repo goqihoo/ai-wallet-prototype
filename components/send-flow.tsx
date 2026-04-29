@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { X, ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle } from "lucide-react"
+import { X, ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle, Copy, ChevronDown } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 
 interface SendFlowProps {
@@ -21,9 +21,10 @@ const tokens = [
 ]
 
 const contacts = [
-  { name: "王小明 (Binance)",   address: "0x742d...f44e1A", shortAddr: "0x742d...f44e1A", risk: "safe"      as RiskLevel },
-  { name: "风险地址（测试）",   address: "0x7a59...82AF92", shortAddr: "0x7a59...82AF92", risk: "risky"     as RiskLevel },
-  { name: "危险地址（测试）",   address: "0x7a59...83AF92", shortAddr: "0x7a59...83AF92", risk: "dangerous" as RiskLevel },
+  { name: "王小明 (Binance)",   address: "0x742d...f44e1A", shortAddr: "0x742d...f44e1A", risk: "safe"      as RiskLevel, txRisk: "safe"      as RiskLevel },
+  { name: "风险地址（测试）",   address: "0x7a59...82AF92", shortAddr: "0x7a59...82AF92", risk: "risky"     as RiskLevel, txRisk: "risky"     as RiskLevel },
+  { name: "危险地址（测试）",   address: "0x7a59...83AF92", shortAddr: "0x7a59...83AF92", risk: "dangerous" as RiskLevel, txRisk: "dangerous" as RiskLevel },
+  { name: "危险交易（测试）",   address: "0x1234...abcD3C", shortAddr: "0x1234...abcD3C", risk: "safe"      as RiskLevel, txRisk: "dangerous" as RiskLevel },
 ]
 
 export function SendFlow({ open, onClose }: SendFlowProps) {
@@ -31,21 +32,23 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
   const [selectedToken, setSelectedToken] = useState<typeof tokens[0] | null>(null)
   const [address, setAddress] = useState("")
   const [addressRisk, setAddressRisk] = useState<RiskLevel>("safe")
+  const [transactionRisk, setTransactionRisk] = useState<RiskLevel>("safe")
   const [amount, setAmount] = useState("")
   const [searchToken, setSearchToken] = useState("")
-  const [aiResult, setAiResult] = useState<"checking" | "safe" | "risky" | null>(null)
+  const [aiResult, setAiResult] = useState<"checking" | "safe" | "risky" | "dangerous" | null>(null)
   const [addressChecking, setAddressChecking] = useState(false)
   const [addressChecked, setAddressChecked] = useState(false)
   const [showInUSD, setShowInUSD] = useState(false)
   const [riskAcknowledged, setRiskAcknowledged] = useState(false)
+  const [showTxDetails, setShowTxDetails] = useState(false)
 
   useEffect(() => {
     if (!open) {
       setTimeout(() => {
-        setStep(1); setSelectedToken(null); setAddress(""); setAddressRisk("safe")
+        setStep(1); setSelectedToken(null); setAddress(""); setAddressRisk("safe"); setTransactionRisk("safe")
         setAmount(""); setSearchToken(""); setAiResult(null)
         setAddressChecking(false); setAddressChecked(false)
-        setShowInUSD(false); setRiskAcknowledged(false)
+        setShowInUSD(false); setRiskAcknowledged(false); setShowTxDetails(false)
       }, 300)
     }
   }, [open])
@@ -68,12 +71,14 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
   const handleSelectContact = (contact: typeof contacts[0]) => {
     setAddress(contact.address)
     setAddressRisk(contact.risk)
+    setTransactionRisk(contact.txRisk)
     setStep(3)
   }
 
   const handleAddressSubmit = () => {
     if (address.length > 0) {
       setAddressRisk("safe")
+      setTransactionRisk("safe")
       setStep(3)
     }
   }
@@ -83,7 +88,13 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
       setStep(4)
       setAiResult("checking")
       setTimeout(() => {
-        setAiResult(addressRisk === "risky" ? "risky" : "safe")
+        if (transactionRisk === "dangerous") {
+          setAiResult("dangerous")
+        } else if (addressRisk === "risky" || transactionRisk === "risky") {
+          setAiResult("risky")
+        } else {
+          setAiResult("safe")
+        }
       }, 2200)
     }
   }
@@ -144,17 +155,15 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
       <SheetContent side="bottom" className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none">
         {/* Header */}
         <header className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832]">
-          {step > 1 ? (
+          {step > 1 && step < 5 ? (
             <button onClick={handleBack} className="p-1">
               <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
             </button>
           ) : (
-            <button onClick={onClose} className="p-1">
-              <X className="w-6 h-6 text-[#e7e0ed]" />
-            </button>
+            <div className="w-8" />
           )}
           <h1 className="text-[17px] font-semibold text-[#e7e0ed]">{getTitle()}</h1>
-          {step > 1 ? (
+          {step < 5 ? (
             <button onClick={onClose} className="p-1">
               <X className="w-6 h-6 text-[#e7e0ed]" />
             </button>
@@ -436,6 +445,16 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
                   <p className="text-[18px] font-semibold text-[#f59e0b]">检测到风险</p>
                 </div>
               )}
+              {aiResult === "dangerous" && (
+                <div className="flex flex-col items-center mb-8">
+                  <div className="w-20 h-20 rounded-full bg-[#ef4444]/10 flex items-center justify-center mb-4">
+                    <div className="w-14 h-14 rounded-full border-2 border-[#ef4444] flex items-center justify-center">
+                      <Shield className="w-7 h-7 text-[#ef4444]" />
+                    </div>
+                  </div>
+                  <p className="text-[18px] font-semibold text-[#ef4444]">危险交易</p>
+                </div>
+              )}
 
               {/* Risk detail banner */}
               {aiResult === "risky" && (
@@ -454,6 +473,14 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
                     </div>
                     <span className="text-[13px] text-[#f59e0b]">我知晓风险，仍要继续</span>
                   </label>
+                </div>
+              )}
+              
+              {/* Dangerous transaction banner */}
+              {aiResult === "dangerous" && (
+                <div className="w-full p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-[16px] mb-4">
+                  <p className="text-[14px] font-semibold text-[#ef4444] mb-2">为什么危险？</p>
+                  <p className="text-[13px] text-[#ef4444]/80 leading-relaxed">该交易存在高风险，检测到异常交易模式与已知诈骗高度吻合</p>
                 </div>
               )}
 
@@ -481,17 +508,26 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
             </div>
 
             <div className="px-4 pb-8 pt-4">
-              <button
-                onClick={handleConfirmSend}
-                disabled={aiResult === "checking" || (aiResult === "risky" && !riskAcknowledged)}
-                className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${
-                  aiResult === "safe" || (aiResult === "risky" && riskAcknowledged)
-                    ? "bg-[#a078ff] text-[#340080]"
-                    : "bg-[#2c2832] text-[#958ea0]"
-                }`}
-                style={aiResult === "safe" || (aiResult === "risky" && riskAcknowledged) ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}>
-                确认发送
-              </button>
+              {aiResult === "dangerous" ? (
+                <button
+                  onClick={handleBack}
+                  className="w-full py-4 rounded-[8px] text-[16px] font-semibold bg-[#a078ff] text-[#340080]"
+                  style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}>
+                  返回修改
+                </button>
+              ) : (
+                <button
+                  onClick={handleConfirmSend}
+                  disabled={aiResult === "checking" || (aiResult === "risky" && !riskAcknowledged)}
+                  className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${
+                    aiResult === "safe" || (aiResult === "risky" && riskAcknowledged)
+                      ? "bg-[#a078ff] text-[#340080]"
+                      : "bg-[#2c2832] text-[#958ea0]"
+                  }`}
+                  style={aiResult === "safe" || (aiResult === "risky" && riskAcknowledged) ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}>
+                  确认发送
+                </button>
+              )}
             </div>
           </div>
         )}
@@ -499,7 +535,7 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
         {/* ── Step 5: Success ── */}
         {step === 5 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
-            <div className="flex-1 flex flex-col items-center justify-center px-4">
+            <div className="flex-1 flex flex-col items-center px-4 py-10 overflow-auto">
               <div className="w-20 h-20 rounded-full border-2 border-[#a078ff] flex items-center justify-center mb-4" style={{ boxShadow: "0 0 32px rgba(160,120,255,0.30)" }}>
                 <Check className="w-10 h-10 text-[#a078ff]" />
               </div>
@@ -507,10 +543,48 @@ export function SendFlow({ open, onClose }: SendFlowProps) {
               <p className="text-[40px] font-bold text-[#e7e0ed] mb-2">
                 {amount} <span className="text-[24px] font-medium text-[#958ea0]">{selectedToken?.symbol}</span>
               </p>
-              <button className="flex items-center gap-1 text-[14px] text-[#958ea0]">
+              <button 
+                onClick={() => setShowTxDetails(v => !v)}
+                className="flex items-center gap-1 text-[14px] text-[#958ea0] mb-6"
+              >
                 点击查看详情
-                <ChevronLeft className="w-4 h-4 rotate-[-90deg]" />
+                <ChevronDown className={`w-4 h-4 transition-transform ${showTxDetails ? "rotate-180" : ""}`} />
               </button>
+              
+              {/* Expandable Transaction Details */}
+              {showTxDetails && (
+                <div className="w-full bg-[#211e27] border border-[#2c2832] rounded-[16px] p-4 space-y-4">
+                  <div>
+                    <p className="text-[13px] text-[#a078ff] mb-2">发款地址 (From)</p>
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-[15px] font-medium text-[#e7e0ed] break-all leading-relaxed">0x71C7656EC7ab88b098defB751B7401B5f6d8976F</p>
+                      <button className="p-1.5 rounded-[6px] hover:bg-[#2c2832] shrink-0">
+                        <Copy className="w-4 h-4 text-[#958ea0]" />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="border-t border-[#2c2832]" />
+                  <div>
+                    <p className="text-[13px] text-[#a078ff] mb-2">收款地址 (To)</p>
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-[15px] font-medium text-[#e7e0ed] break-all leading-relaxed">0x3A12b456Eb7ab88b098defB751B7401B5f6d89123</p>
+                      <button className="p-1.5 rounded-[6px] hover:bg-[#2c2832] shrink-0">
+                        <Copy className="w-4 h-4 text-[#958ea0]" />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="border-t border-[#2c2832]" />
+                  <div className="flex items-center justify-between">
+                    <p className="text-[13px] text-[#958ea0]">交易时间</p>
+                    <p className="text-[15px] font-medium text-[#e7e0ed]">2024-05-20 14:30:45</p>
+                  </div>
+                  <div className="border-t border-[#2c2832]" />
+                  <div className="flex items-center justify-between">
+                    <p className="text-[13px] text-[#958ea0]">网络手续费</p>
+                    <p className="text-[15px] font-medium text-[#e7e0ed]">0.00042 ETH</p>
+                  </div>
+                </div>
+              )}
             </div>
             <div className="px-4 pb-8 pt-4">
               <button onClick={onClose}
