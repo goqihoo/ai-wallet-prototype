@@ -170,7 +170,7 @@ function TokenBottomSheet({
               <div className="text-right">
                 <p className="text-[11px] text-[#958ea0]">最高价</p>
                 <p className="text-[13px] font-medium text-[#e7e0ed]">{detail.high}</p>
-                <p className="text-[11px] text-[#958ea0] mt-2">最低价</p>
+                <p className="text-[11px] text-[#958ea0] mt-2">最低��</p>
                 <p className="text-[13px] font-medium text-[#e7e0ed]">{detail.low}</p>
               </div>
             </div>
@@ -318,7 +318,7 @@ function BottomTabBar() {
           { icon: Wallet,         label: "钱包", href: "#",         active: true  },
           { icon: BarChart3,      label: "行情", href: "/markets",  active: false },
           { icon: ArrowLeftRight, label: "兑换", href: "/swap",     active: false },
-          { icon: Gift,           label: "空投", href: "#",         active: false },
+          { icon: Gift,           label: "空投", href: "/airdrop",  active: false },
           { icon: Settings,       label: "设置", href: "/settings", active: false },
         ].map((item) => (
           <Link key={item.label} href={item.href}
@@ -333,47 +333,16 @@ function BottomTabBar() {
   )
 }
 
-function AirdropBanner({ compact = false }: { compact?: boolean }) {
-  if (compact) {
-    return (
-      <div className="mx-5 mb-4 p-4 rounded-[16px] bg-gradient-to-r from-[#a078ff] to-[#7c5ce0] flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-[8px] bg-white/20 flex items-center justify-center">
-            <Gift className="w-4 h-4 text-white" />
-          </div>
-          <div>
-            <p className="text-[14px] font-semibold text-white">参加空投，赚取奖励</p>
-            <p className="text-[12px] text-white/70">完成任务即有机会瓜分百万代币奖励</p>
-          </div>
-        </div>
-        <button className="px-4 py-2 rounded-[8px] bg-white text-[#7c5ce0] text-[13px] font-medium shrink-0">
-          立即参加
-        </button>
-      </div>
-    )
-  }
-  return (
-    <div className="mx-5 mb-4 p-5 rounded-[16px] bg-gradient-to-br from-[#a078ff] to-[#7c5ce0] relative overflow-hidden">
-      <div className="absolute top-2 right-2 text-white/20 text-4xl">✦</div>
-      <div className="absolute bottom-4 right-8 text-white/10 text-2xl">+</div>
-      <div className="flex items-start gap-3 mb-4">
-        <div className="w-10 h-10 rounded-[12px] bg-white/20 flex items-center justify-center shrink-0">
-          <Gift className="w-5 h-5 text-white" />
-        </div>
-        <div>
-          <h3 className="text-[16px] font-semibold text-white mb-1">新用户专属空投计划</h3>
-          <p className="text-[13px] text-white/80 leading-5">参与活动，获得奖励</p>
-          <p className="text-[13px] text-white/80 leading-5">完成指定任务或邀请朋友，赚取空投代币</p>
-        </div>
-      </div>
-      <button className="w-full py-3 rounded-[12px] bg-white text-[#7c5ce0] text-[15px] font-semibold">
-        立即参加
-      </button>
-    </div>
-  )
-}
-
-function EmptyWalletHome({ entryType }: { entryType: "new" | "exchange" }) {
+function EmptyWalletHome({ 
+  entryType, 
+  onReceiveClick, 
+  onBuyClick 
+}: { 
+  entryType: "new" | "exchange"
+  onReceiveClick: () => void
+  onBuyClick: () => void
+}) {
+  const router = useRouter()
   const isFromExchange = entryType === "exchange"
   return (
     <>
@@ -381,7 +350,27 @@ function EmptyWalletHome({ entryType }: { entryType: "new" | "exchange" }) {
         <p className="text-[14px] text-[#958ea0] mb-2 text-center">当前总资产</p>
         <p className="text-[36px] font-bold text-[#e7e0ed] text-center tracking-tight">$0.00</p>
       </div>
-      <AirdropBanner />
+      {/* Airdrop banner with click handler */}
+      <div 
+        onClick={() => router.push("/airdrop")}
+        className="mx-5 mb-4 p-5 rounded-[16px] bg-gradient-to-br from-[#a078ff] to-[#7c5ce0] relative overflow-hidden cursor-pointer active:scale-[0.98] transition-transform"
+      >
+        <div className="absolute top-2 right-2 text-white/20 text-4xl">✦</div>
+        <div className="absolute bottom-4 right-8 text-white/10 text-2xl">+</div>
+        <div className="flex items-start gap-3 mb-4">
+          <div className="w-10 h-10 rounded-[12px] bg-white/20 flex items-center justify-center shrink-0">
+            <Gift className="w-5 h-5 text-white" />
+          </div>
+          <div>
+            <h3 className="text-[16px] font-semibold text-white mb-1">新用户专属空投计划</h3>
+            <p className="text-[13px] text-white/80 leading-5">参与活动，获得奖励</p>
+            <p className="text-[13px] text-white/80 leading-5">完成指定任务或邀请朋友，赚取空投代币</p>
+          </div>
+        </div>
+        <button className="w-full py-3 rounded-[12px] bg-white text-[#7c5ce0] text-[15px] font-semibold">
+          立即参加
+        </button>
+      </div>
       <div className="mx-5 mb-4 p-5 rounded-[16px] bg-[#211e27] border border-[#2c2832]">
         <h3 className="text-[16px] font-semibold text-[#e7e0ed] mb-2">
           {isFromExchange ? "从交易所转账" : "接收钱包转帐"}
@@ -391,20 +380,29 @@ function EmptyWalletHome({ entryType }: { entryType: "new" | "exchange" }) {
             ? "去 Binance/OKX 等交易所转账到当前钱包。完成后，你的资产就会出现在这里。"
             : "通过应用分享链接或二维码，朋友可直接转账给你"}
         </p>
-        <button className="inline-flex items-center gap-1 px-5 py-3 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-[14px] font-semibold">
+        <button 
+          onClick={onReceiveClick}
+          className="inline-flex items-center gap-1 px-5 py-3 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-[14px] font-semibold"
+        >
           {isFromExchange ? "开始转帐" : "接收转帐"}
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
       <div className="mx-5 space-y-3 mb-24">
-        <button className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]">
+        <button 
+          onClick={onBuyClick}
+          className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]"
+        >
           <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
             <DollarSign className="w-5 h-5 text-[#a078ff]" />
           </div>
           <span className="flex-1 text-left text-[15px] text-[#e7e0ed]">现金买币</span>
           <ChevronRight className="w-5 h-5 text-[#958ea0]" />
         </button>
-        <button className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]">
+        <button 
+          onClick={onReceiveClick}
+          className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]"
+        >
           <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
             {isFromExchange
               ? <QrCode className="w-5 h-5 text-[#a078ff]" />
@@ -542,7 +540,17 @@ export default function HomePage() {
   const [showSendFlow, setShowSendFlow] = useState(false)
   const [showReceive, setShowReceive] = useState(false)
   const [showBuyFlow, setShowBuyFlow] = useState(false)
-  const { setOnboardingMethod } = useWallet()
+  const { setOnboardingMethod, currentChain, currentAccount } = useWallet()
+
+  // Chain icon mapping
+  const chainIcons: Record<string, { icon: string; color: string; name: string }> = {
+    base: { icon: "B", color: "#0052FF", name: "Base" },
+    ethereum: { icon: "E", color: "#627eea", name: "Ethereum" },
+    arbitrum: { icon: "A", color: "#28A0F0", name: "Arbitrum" },
+    optimism: { icon: "O", color: "#FF0420", name: "Optimism" },
+    polygon: { icon: "P", color: "#8247E5", name: "Polygon" },
+  }
+  const chain = chainIcons[currentChain] || chainIcons.base
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -569,10 +577,10 @@ export default function HomePage() {
             <Wallet className="w-5 h-5 text-[#a078ff]" />
           </div>
           <div>
-            <p className="text-[16px] font-semibold text-[#e7e0ed]">帐户1</p>
+            <p className="text-[16px] font-semibold text-[#e7e0ed]">{currentAccount.name}</p>
             {hasBalance && (
               <div className="flex items-center gap-1">
-                <span className="text-[13px] text-[#958ea0]">0xA76c...B897</span>
+                <span className="text-[13px] text-[#958ea0]">{currentAccount.shortAddress}</span>
                 <button className="p-0.5">
                   <Copy className="w-3.5 h-3.5 text-[#958ea0]" />
                 </button>
@@ -580,15 +588,24 @@ export default function HomePage() {
             )}
           </div>
         </div>
-        <button className="w-10 h-10 rounded-full bg-[#2c2832] border border-[#494454] flex items-center justify-center">
-          <Scan className="w-5 h-5 text-[#a078ff]" />
+        {/* Chain selector - shows current blockchain */}
+        <button 
+          className="w-10 h-10 rounded-full flex items-center justify-center text-white text-[14px] font-bold"
+          style={{ backgroundColor: chain.color }}
+          title={chain.name}
+        >
+          {chain.icon}
         </button>
       </header>
 
       {hasBalance ? (
         <ImportedWalletHome onTokenClick={setActiveToken} onSendClick={() => setShowSendFlow(true)} onReceiveClick={() => setShowReceive(true)} onBuyClick={() => setShowBuyFlow(true)} />
       ) : (
-        <EmptyWalletHome entryType={entryType as "new" | "exchange"} />
+        <EmptyWalletHome 
+          entryType={entryType as "new" | "exchange"} 
+          onReceiveClick={() => setShowReceive(true)}
+          onBuyClick={() => setShowBuyFlow(true)}
+        />
       )}
 
       <BottomTabBar />

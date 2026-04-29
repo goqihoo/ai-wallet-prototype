@@ -1,0 +1,113 @@
+"use client"
+
+import Link from "next/link"
+import { ChevronLeft, Gift, CheckCircle2, Circle, Users, Twitter, MessageCircle, Share2 } from "lucide-react"
+
+const tasks = [
+  { id: 1, title: "创建钱包", description: "完成钱包创建流程", reward: "10 积分", completed: true, icon: CheckCircle2 },
+  { id: 2, title: "备份助记词", description: "安全备份你的助记词", reward: "20 积分", completed: false, icon: Circle },
+  { id: 3, title: "首次充值", description: "向钱包转入任意数量的代币", reward: "50 积分", completed: false, icon: Circle },
+  { id: 4, title: "完成首笔交易", description: "发送或兑换任意代币", reward: "30 积分", completed: false, icon: Circle },
+  { id: 5, title: "邀请好友", description: "邀请 1 位好友使用钱包", reward: "100 积分", completed: false, icon: Users },
+]
+
+const socialTasks = [
+  { id: "twitter", title: "关注官方 Twitter", icon: Twitter, reward: "15 积分" },
+  { id: "telegram", title: "加入 Telegram 社群", icon: MessageCircle, reward: "15 积分" },
+  { id: "share", title: "分享到社交媒体", icon: Share2, reward: "10 积分" },
+]
+
+export default function AirdropPage() {
+  const completedCount = tasks.filter(t => t.completed).length
+  const totalPoints = 250
+  const earnedPoints = 10
+
+  return (
+    <div className="min-h-screen bg-[#15121b]">
+      {/* Header */}
+      <header className="flex items-center gap-3 px-5 pt-14 pb-4">
+        <Link href="/home?from=new" className="p-1">
+          <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
+        </Link>
+        <h1 className="text-[17px] font-semibold text-[#e7e0ed]">空投计划</h1>
+      </header>
+
+      {/* Hero Banner */}
+      <div className="mx-5 mb-6 p-6 rounded-[20px] bg-gradient-to-br from-[#a078ff] to-[#7c5ce0] relative overflow-hidden">
+        <div className="absolute top-4 right-4 text-white/20 text-5xl">✦</div>
+        <div className="absolute bottom-6 right-10 text-white/10 text-3xl">+</div>
+        <div className="flex items-center gap-4 mb-4">
+          <div className="w-14 h-14 rounded-[16px] bg-white/20 flex items-center justify-center">
+            <Gift className="w-7 h-7 text-white" />
+          </div>
+          <div>
+            <h2 className="text-[20px] font-bold text-white">新用户空投</h2>
+            <p className="text-[14px] text-white/80">完成任务赢取奖励</p>
+          </div>
+        </div>
+        <div className="flex items-baseline gap-2 mb-2">
+          <span className="text-[36px] font-bold text-white">{earnedPoints}</span>
+          <span className="text-[16px] text-white/70">/ {totalPoints} 积分</span>
+        </div>
+        <div className="w-full h-2 bg-white/20 rounded-full overflow-hidden">
+          <div 
+            className="h-full bg-white rounded-full transition-all"
+            style={{ width: `${(earnedPoints / totalPoints) * 100}%` }}
+          />
+        </div>
+        <p className="text-[13px] text-white/70 mt-2">{completedCount}/{tasks.length} 任务已完成</p>
+      </div>
+
+      {/* Main Tasks */}
+      <div className="px-5 mb-6">
+        <h3 className="text-[15px] font-semibold text-[#e7e0ed] mb-3">主线任务</h3>
+        <div className="bg-[#211e27] border border-[#2c2832] rounded-[16px] overflow-hidden">
+          {tasks.map((task, i) => (
+            <div 
+              key={task.id}
+              className={`flex items-center gap-4 p-4 ${i < tasks.length - 1 ? "border-b border-[#2c2832]" : ""}`}
+            >
+              <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                task.completed ? "bg-[#22c55e]/10" : "bg-[#2c2832]"
+              }`}>
+                {task.completed ? (
+                  <CheckCircle2 className="w-5 h-5 text-[#22c55e]" />
+                ) : (
+                  <Circle className="w-5 h-5 text-[#958ea0]" />
+                )}
+              </div>
+              <div className="flex-1">
+                <p className={`text-[15px] font-medium ${task.completed ? "text-[#958ea0] line-through" : "text-[#e7e0ed]"}`}>
+                  {task.title}
+                </p>
+                <p className="text-[13px] text-[#958ea0]">{task.description}</p>
+              </div>
+              <span className={`text-[13px] font-medium ${task.completed ? "text-[#22c55e]" : "text-[#a078ff]"}`}>
+                {task.completed ? "已完成" : task.reward}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Social Tasks */}
+      <div className="px-5 pb-10">
+        <h3 className="text-[15px] font-semibold text-[#e7e0ed] mb-3">社交任务</h3>
+        <div className="grid grid-cols-3 gap-3">
+          {socialTasks.map((task) => (
+            <button 
+              key={task.id}
+              className="flex flex-col items-center gap-2 p-4 bg-[#211e27] border border-[#2c2832] rounded-[16px] hover:border-[#494454] transition-colors"
+            >
+              <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
+                <task.icon className="w-5 h-5 text-[#a078ff]" />
+              </div>
+              <p className="text-[12px] text-[#e7e0ed] text-center leading-tight">{task.title}</p>
+              <span className="text-[11px] text-[#a078ff]">{task.reward}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
