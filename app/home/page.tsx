@@ -345,7 +345,7 @@ function EmptyWalletHome({
           <div>
             <h3 className="text-[16px] font-semibold text-white mb-1">新用户专属空投计划</h3>
             <p className="text-[13px] text-white/80 leading-5">参与活动，获得奖励</p>
-            <p className="text-[13px] text-white/80 leading-5">完成指定任务或邀请朋友，赚取空投代币</p>
+            <p className="text-[13px] text-white/80 leading-5">完成指定任务或邀请朋友���赚取空投代币</p>
           </div>
         </div>
         <button className="w-full py-3 rounded-[12px] bg-white text-[#7c5ce0] text-[15px] font-semibold">
@@ -575,7 +575,7 @@ export default function HomePage() {
   const [showReceive, setShowReceive] = useState(false)
   const [showBuyFlow, setShowBuyFlow] = useState(false)
   const [showExchangeWithdraw, setShowExchangeWithdraw] = useState(false)
-  const { setOnboardingMethod, setIsBackedUp, hasBalance: contextHasBalance } = useWallet()
+  const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance } = useWallet()
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -583,15 +583,20 @@ export default function HomePage() {
     if (type === "exchange") {
       setEntryType("exchange")
       setOnboardingMethod("exchange")
+      // Only set initial userType if coming from a different source (first visit)
+      if (onboardingMethod !== "exchange") setUserType("beginner")
     } else if (type === "new") {
       setEntryType("new")
       setOnboardingMethod("new")
+      if (onboardingMethod !== "new") setUserType("beginner")
     } else {
       setEntryType("import")
       setOnboardingMethod("import")
-      setIsBackedUp(true) // Import users already have backup (they used mnemonic to import)
+      setIsBackedUp(true)
+      // Import users can switch accounts and networks by default
+      if (onboardingMethod !== "import") setUserType("normal")
     }
-  }, [setOnboardingMethod, setIsBackedUp])
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const hasAssets = entryType === "import" || contextHasBalance
 
