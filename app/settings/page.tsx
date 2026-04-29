@@ -8,6 +8,8 @@ import {
   Shield, Users, Globe, DollarSign, Moon, BadgeCheck, ScanFace, Trash2, LayoutGrid, Code2, FileText, Lock, Info, LogOut, X, Check, Wallet
 } from 'lucide-react'
 import { useWallet, UserType } from '@/lib/wallet-context'
+import { useTranslation } from '@/lib/language-context'
+import { Language } from '@/lib/translations'
 import { WalletHeader } from '@/components/wallet-header'
 import { BottomNav } from '@/components/bottom-nav'
 
@@ -58,6 +60,7 @@ const userTypeLabelMap: Record<UserType, string> = {
 export default function SettingsPage() {
   const router = useRouter()
   const { userType, setUserType, onboardingMethod, setOnboardingMethod } = useWallet()
+  const { language, setLanguage, t, languageNames } = useTranslation()
 
   const onboardingLabelMap: Record<string, string> = {
     exchange: "交易所用户",
@@ -68,7 +71,6 @@ export default function SettingsPage() {
   const [darkMode, setDarkMode] = useState(true)
   const [aiDetection, setAiDetection] = useState(true)
   const [activityConfig, setActivityConfig] = useState(false)
-  const [currentLanguage, setCurrentLanguage] = useState("Chinese")
   const [showUserLevelSheet, setShowUserLevelSheet] = useState(false)
   const [showHomeSwitchSheet, setShowHomeSwitchSheet] = useState(false)
   const [showLanguageSheet, setShowLanguageSheet] = useState(false)
@@ -87,9 +89,9 @@ export default function SettingsPage() {
 
           {/* Group 1: Wallet management */}
           <div className="bg-[#1e1b24] rounded-[16px] overflow-hidden border border-[#2c2832]">
-            <SettingRow icon={Wallet} label="备份钱包" sub="防止丢失手机后资产无法找回" right={chevron} />
+            <SettingRow icon={Wallet} label={t("settings.backupWallet")} sub={t("settings.backupDesc")} right={chevron} />
             <Link href="/contacts">
-              <SettingRow icon={Users} label="常用联系人" sub="快速转账给信任的联系人" right={chevron} divider={false} />
+              <SettingRow icon={Users} label={t("settings.contacts")} sub={t("settings.contactsDesc")} right={chevron} divider={false} />
             </Link>
           </div>
 
@@ -98,18 +100,18 @@ export default function SettingsPage() {
             <button onClick={() => setShowLanguageSheet(true)} className="w-full text-left">
               <SettingRow
                 icon={Globe}
-                label="显示语言"
-                right={<span className="flex items-center gap-1 text-[13px] text-[#cbc3d7]">{currentLanguage} {chevron}</span>}
+                label={t("settings.language")}
+                right={<span className="flex items-center gap-1 text-[13px] text-[#cbc3d7]">{languageNames[language]} {chevron}</span>}
               />
             </button>
             <SettingRow
               icon={DollarSign}
-              label="现金偏好"
+              label={t("settings.currency")}
               right={<span className="flex items-center gap-1 text-[13px] text-[#cbc3d7]">CNY (¥) {chevron}</span>}
             />
             <SettingRow
               icon={Moon}
-              label="深色模式"
+              label={t("settings.darkMode")}
               right={<Toggle value={darkMode} onChange={() => setDarkMode(v => !v)} />}
               divider={false}
             />
@@ -120,7 +122,7 @@ export default function SettingsPage() {
             <button onClick={() => setShowUserLevelSheet(true)} className="w-full text-left">
               <SettingRow
                 icon={BadgeCheck}
-                label="专业级别"
+                label={t("settings.userLevel")}
                 right={<span className="flex items-center gap-1 text-[13px] text-[#cbc3d7]">{userTypeLabelMap[userType]} {chevron}</span>}
               />
             </button>
@@ -133,7 +135,7 @@ export default function SettingsPage() {
             </button>
             <SettingRow
               icon={ScanFace}
-              label="开启 AI 检测"
+              label={t("settings.aiDetection")}
               right={<Toggle value={aiDetection} onChange={() => setAiDetection(v => !v)} />}
             />
             <SettingRow
@@ -308,6 +310,75 @@ export default function SettingsPage() {
 
                   {/* Arrow */}
                   <ChevronRight className="w-5 h-5 text-[#958ea0]" />
+                </button>
+              ))}
+            </div>
+
+            {/* Bottom padding */}
+            <div className="h-8" />
+          </div>
+        </div>
+      )}
+
+      {/* Language Sheet */}
+      {showLanguageSheet && (
+        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={() => setShowLanguageSheet(false)}
+          />
+
+          {/* Sheet */}
+          <div className="relative bg-[#15121b] rounded-t-[24px] w-full overflow-hidden">
+            {/* Drag handle */}
+            <div className="flex justify-center pt-3 pb-1">
+              <div className="w-10 h-1 rounded-full bg-[#3d3847]" />
+            </div>
+
+            {/* Header */}
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#2c2832]">
+              <div className="w-8" />
+              <h2 className="text-[17px] font-semibold text-[#e7e0ed]">{t("settings.language")}</h2>
+              <button onClick={() => setShowLanguageSheet(false)} className="p-1">
+                <X className="w-6 h-6 text-[#e7e0ed]" />
+              </button>
+            </div>
+
+            {/* Options */}
+            <div className="px-4 py-4 space-y-2 max-h-[60vh] overflow-y-auto">
+              {(Object.keys(languageNames) as Language[]).map((lang) => (
+                <button
+                  key={lang}
+                  onClick={() => {
+                    setLanguage(lang)
+                    setShowLanguageSheet(false)
+                  }}
+                  className={`w-full flex items-center gap-3 p-4 rounded-[16px] transition-all ${
+                    language === lang
+                      ? "bg-[#a078ff]/10 border-2 border-[#a078ff]"
+                      : "bg-[#211e27] border border-[#2c2832]"
+                  }`}
+                >
+                  {/* Icon */}
+                  <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
+                    <Globe className="w-5 h-5 text-[#a078ff]" />
+                  </div>
+
+                  {/* Info */}
+                  <div className="flex-1 text-left">
+                    <p className="text-[15px] font-medium text-[#e7e0ed]">{languageNames[lang]}</p>
+                    <p className="text-[12px] text-[#958ea0] mt-0.5">{lang}</p>
+                  </div>
+
+                  {/* Selection indicator */}
+                  {language === lang ? (
+                    <div className="w-6 h-6 rounded-full bg-[#a078ff] flex items-center justify-center">
+                      <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
+                    </div>
+                  ) : (
+                    <div className="w-6 h-6 rounded-full border-2 border-[#494454]" />
+                  )}
                 </button>
               ))}
             </div>

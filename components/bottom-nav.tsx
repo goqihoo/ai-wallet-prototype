@@ -3,25 +3,27 @@
 import Link from "next/link"
 import { Wallet, BarChart3, ArrowLeftRight, Gift, Settings } from "lucide-react"
 import { useWallet } from "@/lib/wallet-context"
+import { useTranslation } from "@/lib/language-context"
 
 type NavTab = "wallet" | "markets" | "swap" | "airdrop" | "settings"
 
 export function BottomNav({ active }: { active: NavTab }) {
   const { onboardingMethod } = useWallet()
+  const { t } = useTranslation()
   const walletHref = `/home?from=${onboardingMethod ?? "import"}`
 
   const tabs = [
-    { id: "wallet"   as NavTab, icon: Wallet,         label: "钱包", href: walletHref     },
-    { id: "markets"  as NavTab, icon: BarChart3,      label: "行情", href: "/markets"     },
-    { id: "swap"     as NavTab, icon: ArrowLeftRight, label: "兑换", href: "/swap"        },
-    { id: "airdrop"  as NavTab, icon: Gift,           label: "空投", href: "/airdrop"     },
-    { id: "settings" as NavTab, icon: Settings,       label: "设置", href: "/settings"    },
+    { id: "wallet"   as NavTab, icon: Wallet,         labelKey: "nav.home",     href: walletHref     },
+    { id: "markets"  as NavTab, icon: BarChart3,      labelKey: "nav.markets",  href: "/markets"     },
+    { id: "swap"     as NavTab, icon: ArrowLeftRight, labelKey: "nav.swap",     href: "/swap"        },
+    { id: "airdrop"  as NavTab, icon: Gift,           labelKey: "nav.home",     href: "/airdrop"     },
+    { id: "settings" as NavTab, icon: Settings,       labelKey: "nav.settings", href: "/settings"    },
   ]
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 bg-[#15121b] border-t border-[#2c2832] px-2 pb-6 pt-2">
       <div className="flex items-center justify-around max-w-md mx-auto">
-        {tabs.map(({ id, icon: Icon, label, href }) => {
+        {tabs.map(({ id, icon: Icon, labelKey, href }) => {
           const isActive = id === active
           return (
             <Link
@@ -34,7 +36,7 @@ export function BottomNav({ active }: { active: NavTab }) {
                 strokeWidth={isActive ? 2 : 1.5}
               />
               <span className={`text-[11px] ${isActive ? "text-[#a078ff]" : "text-[#6b6478]"}`}>
-                {label}
+                {t(labelKey)}
               </span>
             </Link>
           )

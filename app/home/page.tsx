@@ -25,6 +25,7 @@ import { ExchangeWithdrawFlow } from "@/components/exchange-withdraw-flow"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useWallet } from "@/lib/wallet-context"
+import { useTranslation } from "@/lib/language-context"
 
 type WalletEntryType = "new" | "exchange" | "import"
 
@@ -129,6 +130,7 @@ function EmptyWalletHome({
 }
 
 function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, balance = "$4,852.35", hasAssets = true, entryType = "import" }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType }) {
+  const { t } = useTranslation()
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(false)
 
@@ -136,7 +138,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
     <>
       <div className="mx-5 mb-4 p-5 rounded-[20px] bg-[#211e27] border border-[#2c2832]">
         <div className="flex items-center justify-center gap-2 mb-2">
-          <p className="text-[14px] text-[#958ea0]">预估总资产</p>
+          <p className="text-[14px] text-[#958ea0]">{t("home.totalAssets")}</p>
           <button onClick={() => setShowBalance(!showBalance)}>
             {showBalance ? <Eye className="w-4 h-4 text-[#958ea0]" /> : <EyeOff className="w-4 h-4 text-[#958ea0]" />}
           </button>
@@ -202,27 +204,27 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
 
       {hasAssets && <div className="mx-5 mb-4 flex gap-3">
         {[
-          { icon: Send, label: "发送", onClick: onSendClick },
-          { icon: QrCode, label: "收款", onClick: onReceiveClick },
-          { icon: DollarSign, label: "现金购买", onClick: onBuyClick },
-          { icon: ArrowLeftRight, label: "兑换", onClick: () => router.push("/swap") },
+          { icon: Send, labelKey: "home.send", onClick: onSendClick },
+          { icon: QrCode, labelKey: "home.receive", onClick: onReceiveClick },
+          { icon: DollarSign, labelKey: "home.buy", onClick: onBuyClick },
+          { icon: ArrowLeftRight, labelKey: "nav.swap", onClick: () => {} },
         ].map((action) => (
           <button
-            key={action.label}
+            key={action.labelKey}
             onClick={action.onClick}
             className="flex-1 flex flex-col items-center gap-2 py-3 active:scale-95 transition-transform"
           >
             <div className="w-12 h-12 rounded-[16px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center">
               <action.icon className="w-5 h-5 text-[#a078ff]" />
             </div>
-            <span className="text-[12px] text-[#cbc3d7]">{action.label}</span>
+            <span className="text-[12px] text-[#cbc3d7]">{t(action.labelKey)}</span>
           </button>
         ))}
       </div>}
 
       {hasAssets && <div className="mx-5 mb-4">
         <div className="flex items-center gap-2 mb-4">
-          <h3 className="text-[16px] font-semibold text-[#e7e0ed]">我的代币</h3>
+          <h3 className="text-[16px] font-semibold text-[#e7e0ed]">{t("home.myAssets")}</h3>
           <HelpCircle className="w-4 h-4 text-[#958ea0]" />
         </div>
         <div className="space-y-1">

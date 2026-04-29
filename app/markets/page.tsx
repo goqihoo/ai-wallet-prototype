@@ -6,6 +6,7 @@ import Link from "next/link"
 
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
+import { useTranslation } from "@/lib/language-context"
 
 const tokens = [
   { rank: 1,  symbol: "ETH",   name: "Ethereum",     volume: "$619.62M", price: "$2,084.77", change: +0.13,  verified: true },
@@ -56,6 +57,7 @@ function TokenIcon({ symbol }: { symbol: string }) {
 const DEFAULT_STARRED = ["ETH", "SOL"]
 
 export default function MarketsPage() {
+  const { t } = useTranslation()
   const [search, setSearch] = useState("")
   const [starred, setStarred] = useState<string[]>(DEFAULT_STARRED)
 
@@ -96,7 +98,7 @@ export default function MarketsPage() {
                 : "text-[#958ea0]"
             }`}
           >
-            {tab === "hot" ? "热门" : "收藏"}
+            {tab === "hot" ? t("markets.hot") : t("markets.favorites")}
             {tab === "favorites" && starred.length > 0 && (
               <span className={`ml-1.5 text-[12px] ${activeTab === "favorites" ? "text-[#a078ff]" : "text-[#494454]"}`}>
                 {starred.length}
@@ -112,7 +114,7 @@ export default function MarketsPage() {
           <Search className="w-4 h-4 text-[#958ea0] shrink-0" />
           <input
             type="text"
-            placeholder="搜索代币名称"
+            placeholder={t("markets.searchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="flex-1 bg-transparent text-[14px] text-[#e7e0ed] placeholder-[#494454] outline-none"
@@ -124,8 +126,8 @@ export default function MarketsPage() {
       <div className="px-5 pb-2 shrink-0">
         <div className="flex items-center gap-3">
           <div className="w-8 shrink-0" />
-          <span className="flex-1 text-[12px] text-[#494454]">名称 / 24H成交额</span>
-          <span className="text-right text-[12px] text-[#494454]">价格 / 涨跌幅</span>
+          <span className="flex-1 text-[12px] text-[#494454]">{t("markets.name")} / {t("markets.volume")}</span>
+          <span className="text-right text-[12px] text-[#494454]">{t("markets.price")} / {t("markets.change")}</span>
         </div>
       </div>
 
@@ -135,7 +137,7 @@ export default function MarketsPage() {
           <div className="flex flex-col items-center justify-center pt-16 gap-3">
             <Star className="w-10 h-10 text-[#2c2832]" />
             <p className="text-[14px] text-[#494454]">
-              {activeTab === "favorites" ? "暂无收藏，点击代币旁的星标收藏" : "未找到相关代币"}
+              {activeTab === "favorites" ? t("markets.noFavorites") : t("markets.noResults")}
             </p>
           </div>
         ) : (

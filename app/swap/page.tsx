@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react"
 import { ChevronDown, ArrowUpDown, ShieldCheck, HelpCircle, Check, CheckCircle2, Copy, ChevronUp } from "lucide-react"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
+import { useTranslation } from "@/lib/language-context"
 
 const RECEIVE_TOKENS = [
   { symbol: "ETH",  name: "Ethereum",       color: "bg-[#627EEA]", rate: 0.000373 },
@@ -24,6 +25,7 @@ function TokenIcon({ symbol, color, size = "w-6 h-6" }: { symbol: string; color:
 }
 
 export default function SwapPage() {
+  const { t } = useTranslation()
   const [payAmount, setPayAmount] = useState("1208.43")
   const [selectedToken, setSelectedToken] = useState(RECEIVE_TOKENS[0])
   const [showTokenPicker, setShowTokenPicker] = useState(false)
@@ -65,7 +67,7 @@ export default function SwapPage() {
 
           {/* Pay Card — USDT fixed */}
           <div className="bg-[#211e27] rounded-[16px] border border-[#494454] p-4 mb-2">
-            <p className="text-[14px] text-[#958ea0] mb-2">支付</p>
+            <p className="text-[14px] text-[#958ea0] mb-2">{t("swap.from")}</p>
             <div className="flex items-center justify-between mb-3">
               <input
                 type="number"
@@ -82,7 +84,7 @@ export default function SwapPage() {
             </div>
             <div className="flex items-center justify-between">
               <p className="text-[14px] text-[#958ea0]">≈ {receiveAmount} {selectedToken.symbol}</p>
-              <p className="text-[14px] text-[#958ea0]">可用: 2000 USDT</p>
+              <p className="text-[14px] text-[#958ea0]">{t("swap.balance")}: 2000 USDT</p>
             </div>
           </div>
 
@@ -95,7 +97,7 @@ export default function SwapPage() {
 
           {/* Receive Card — token selectable */}
           <div className="bg-[#211e27] rounded-[16px] border border-[#494454] p-4">
-            <p className="text-[14px] text-[#958ea0] mb-2">接收</p>
+            <p className="text-[14px] text-[#958ea0] mb-2">{t("swap.to")}</p>
             <div className="flex items-center justify-between mb-3">
               <p className="text-[36px] font-semibold text-[#e7e0ed]">{receiveAmount}</p>
 

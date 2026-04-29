@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import { useTranslation } from "@/lib/language-context"
 import {
   ChevronLeft,
   Minus,
@@ -400,7 +401,7 @@ function EditContactSheet({
                 : "bg-[#a078ff]/30 text-[#a078ff]/50"
             }`}
           >
-            保存修改
+            保��修改
           </button>
         </div>
       </div>
@@ -412,6 +413,7 @@ function EditContactSheet({
 
 export default function ContactsPage() {
   const router = useRouter()
+  const { t } = useTranslation()
   const [contacts, setContacts] = useState<Contact[]>(INITIAL_CONTACTS)
   const [search, setSearch] = useState("")
   const [copied, setCopied] = useState<string | null>(null)
@@ -476,7 +478,7 @@ export default function ContactsPage() {
           <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" strokeWidth={2} />
         </button>
 
-        <h1 className="text-[17px] font-semibold text-[#e7e0ed]">常用联系人</h1>
+        <h1 className="text-[17px] font-semibold text-[#e7e0ed]">{t("contacts.title")}</h1>
 
         <button
           onClick={() => setDeleteMode((v) => !v)}
@@ -497,7 +499,7 @@ export default function ContactsPage() {
           <Search className="w-4 h-4 text-[#494454] shrink-0" strokeWidth={1.8} />
           <input
             type="text"
-            placeholder="搜索姓名/昵称/钱包地址"
+            placeholder={t("contacts.searchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="flex-1 bg-transparent text-[13px] text-[#e7e0ed] placeholder-[#494454] outline-none"
@@ -517,7 +519,7 @@ export default function ContactsPage() {
           className="w-full h-11 rounded-[12px] border border-dashed border-[#a078ff]/40 flex items-center justify-center gap-2 hover:bg-[#a078ff]/5 active:scale-[0.98] transition-all"
         >
           <Plus className="w-4 h-4 text-[#a078ff]" strokeWidth={2} />
-          <span className="text-[14px] font-medium text-[#a078ff]">添加联系人</span>
+          <span className="text-[14px] font-medium text-[#a078ff]">{t("contacts.addContact")}</span>
         </button>
       </div>
 
@@ -533,7 +535,7 @@ export default function ContactsPage() {
             {/* Safe contacts */}
             {filteredSafe.length > 0 && (
               <div>
-                <p className="text-[12px] font-medium text-[#494454] mb-2 px-1">已存地址</p>
+                <p className="text-[12px] font-medium text-[#494454] mb-2 px-1">{t("contacts.savedAddresses")}</p>
                 <div className="bg-[#1e1b24] rounded-[16px] overflow-hidden border border-[#2c2832]">
                   {filteredSafe.map((contact) => (
                     <div key={contact.id} className="flex items-center">
@@ -564,7 +566,7 @@ export default function ContactsPage() {
             {/* Risky contacts */}
             {filteredRisky.length > 0 && (
               <div>
-                <p className="text-[12px] font-medium text-[#494454] mb-2 px-1">异常地址</p>
+                <p className="text-[12px] font-medium text-[#494454] mb-2 px-1">{t("contacts.riskyAddresses")}</p>
                 <div className="bg-[#1e1b24] rounded-[16px] overflow-hidden border border-[rgba(239,68,68,0.2)]">
                   {filteredRisky.map((contact) => (
                     <div key={contact.id} className="flex items-center">
