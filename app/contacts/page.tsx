@@ -14,6 +14,7 @@ import {
   ShieldAlert,
   QrCode,
   ClipboardPaste,
+  Trash2,
 } from "lucide-react"
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -55,6 +56,65 @@ const INITIAL_CONTACTS: Contact[] = [
 function truncateAddress(addr: string, head = 10, tail = 6) {
   if (addr.length <= head + tail) return addr
   return `${addr.slice(0, head)}...${addr.slice(-tail)}`
+}
+
+// Validates EVM (0x + 40 hex chars) or Solana (base58, 32-44 chars) addresses
+function validateAddress(addr: string): string | null {
+  const trimmed = addr.trim()
+  if (!trimmed) return "请输入地址"
+  const isEVM = /^0x[0-9a-fA-F]{40}$/.test(trimmed)
+  const isSolana = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(trimmed)
+  if (!isEVM && !isSolana) return "地址格式不正确，请检查后重试"
+  return null
+}
+
+// ─── Delete Confirm Dialog ────────────────────────────────────────────────────
+
+function DeleteConfirmDialog({
+  contact,
+  onCancel,
+  onConfirm,
+}: {
+  contact: Contact
+  onCancel: () => void
+  onConfirm: () => void
+}) {
+  return (
+    <div className="fixed inset-0 z-[60] flex items-center justify-center px-6">
+      <div className="absolute inset-0 bg-black/70" onClick={onCancel} />
+      <div className="relative bg-[#1e1b24] rounded-[20px] w-full max-w-sm border border-[#2c2832] overflow-hidden">
+        {/* Icon */}
+        <div className="flex flex-col items-center pt-7 pb-5 px-6">
+          <div className="w-14 h-14 rounded-full bg-[#ef4444]/12 flex items-center justify-center mb-4">
+            <Trash2 className="w-7 h-7 text-[#ef4444]" strokeWidth={1.8} />
+          </div>
+          <h3 className="text-[17px] font-semibold text-[#e7e0ed] mb-1.5">删除联系人</h3>
+          <p className="text-[13px] text-[#958ea0] text-center leading-relaxed">
+            确定要删除 <span className="text-[#e7e0ed] font-medium">{contact.name}</span> 吗？
+          </p>
+          <p className="text-[12px] text-[#494454] text-center mt-1 font-mono leading-relaxed">
+            {truncateAddress(contact.address)}
+          </p>
+        </div>
+
+        {/* Buttons */}
+        <div className="flex border-t border-[#2c2832]">
+          <button
+            onClick={onCancel}
+            className="flex-1 h-13 py-4 text-[15px] font-medium text-[#958ea0] border-r border-[#2c2832] active:bg-[#211e27] transition-colors"
+          >
+            取消
+          </button>
+          <button
+            onClick={onConfirm}
+            className="flex-1 h-13 py-4 text-[15px] font-semibold text-[#ef4444] active:bg-[#ef4444]/10 transition-colors"
+          >
+            删除
+          </button>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
@@ -128,8 +188,19 @@ function AddContactSheet({
   const [step, setStep] = useState<1 | 2>(1)
   const [address, setAddress] = useState("")
   const [name, setName] = useState("")
-  const addressValid = address.trim().length > 10
+  const [addressError, setAddressError] = useState<string | null>(null)
+  const addressValid = validateAddress(address) === null
   const canSave = addressValid && name.trim().length > 0
+
+  function handleNextStep() {
+    const error = validateAddress(address)
+    if (error) {
+      setAddressError(error)
+      return
+    }
+    setAddressError(null)
+    setStep(2)
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end">
@@ -170,24 +241,37 @@ function AddContactSheet({
               </div>
               <div>
                 <label className="text-[13px] font-medium text-[#958ea0] mb-2 block">地址</label>
-                <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-[#211e27] border border-[#2c2832]">
+                <div className={`flex items-center gap-3 px-4 h-12 rounded-[12px] bg-[#211e27] border transition-colors ${addressError ? "border-[#ef4444]" : "border-[#2c2832] focus-within:border-[#494454]"}`}>
                   <input
                     type="text"
                     placeholder="输入或长按粘贴地址"
                     value={address}
-                    onChange={(e) => setAddress(e.target.value)}
+                    onChange={(e) => { setAddress(e.target.value); setAddressError(null) }}
                     className="flex-1 bg-transparent text-[14px] text-[#e7e0ed] placeholder-[#494454] outline-none"
                   />
                   <button className="shrink-0">
                     <QrCode className="w-5 h-5 text-[#a078ff]" strokeWidth={1.8} />
                   </button>
                 </div>
-                <div className="flex justify-end mt-2">
-                  <button className="flex items-center gap-1.5 text-[13px] text-[#a078ff]">
-                    <ClipboardPaste className="w-3.5 h-3.5" strokeWidth={1.8} />
-                    粘贴
-                  </button>
-                </div>
+                {addressError ? (
+                  <p className="text-[12px] text-[#ef4444] mt-1.5">{addressError}</p>
+                ) : (
+                  <div className="flex justify-end mt-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.readText().then((text) => {
+                          setAddress(text)
+                          setAddressError(null)
+                        }).catch(() => {})
+                      }}
+                      className="flex items-center gap-1.5 text-[13px] text-[#a078ff]"
+                    >
+                      <ClipboardPaste className="w-3.5 h-3.5" strokeWidth={1.8} />
+                      粘贴
+                    </button>
+                  </div>
+                )}
               </div>
             </>
           ) : (
@@ -219,18 +303,18 @@ function AddContactSheet({
         {/* Footer */}
         <div className="px-5 pb-10 pt-2">
           <button
-            disabled={step === 1 ? !addressValid : !canSave}
+            disabled={step === 2 && !canSave}
             onClick={() => {
-              if (step === 1 && addressValid) {
-                setStep(2)
+              if (step === 1) {
+                handleNextStep()
               } else if (step === 2 && canSave) {
                 onSave(name.trim(), address.trim())
               }
             }}
             className={`w-full h-14 rounded-[14px] text-[16px] font-semibold transition-all active:scale-[0.98] ${
-              (step === 1 ? addressValid : canSave)
-                ? "bg-[#a078ff] text-[#1a1425]"
-                : "bg-[#a078ff]/30 text-[#a078ff]/50"
+              step === 2 && !canSave
+                ? "bg-[#a078ff]/30 text-[#a078ff]/50"
+                : "bg-[#a078ff] text-[#1a1425]"
             }`}
           >
             {step === 1 ? "添加联系人" : "保存联系人"}
@@ -334,6 +418,7 @@ export default function ContactsPage() {
   const [showAdd, setShowAdd] = useState(false)
   const [editTarget, setEditTarget] = useState<Contact | null>(null)
   const [deleteMode, setDeleteMode] = useState(false)
+  const [deleteTarget, setDeleteTarget] = useState<Contact | null>(null)
 
   const safeContacts = contacts.filter((c) => c.status === "safe")
   const riskyContacts = contacts.filter((c) => c.status === "risky")
@@ -454,7 +539,7 @@ export default function ContactsPage() {
                     <div key={contact.id} className="flex items-center">
                       {deleteMode && (
                         <button
-                          onClick={() => handleDelete(contact.id)}
+                          onClick={() => setDeleteTarget(contact)}
                           className="pl-4 shrink-0"
                         >
                           <div className="w-6 h-6 rounded-full bg-[#ef4444] flex items-center justify-center">
@@ -485,7 +570,7 @@ export default function ContactsPage() {
                     <div key={contact.id} className="flex items-center">
                       {deleteMode && (
                         <button
-                          onClick={() => handleDelete(contact.id)}
+                          onClick={() => setDeleteTarget(contact)}
                           className="pl-4 shrink-0"
                         >
                           <div className="w-6 h-6 rounded-full bg-[#ef4444] flex items-center justify-center">
@@ -524,6 +609,18 @@ export default function ContactsPage() {
           contact={editTarget}
           onClose={() => setEditTarget(null)}
           onSave={handleSaveEdit}
+        />
+      )}
+
+      {/* Delete confirm dialog */}
+      {deleteTarget && (
+        <DeleteConfirmDialog
+          contact={deleteTarget}
+          onCancel={() => setDeleteTarget(null)}
+          onConfirm={() => {
+            handleDelete(deleteTarget.id)
+            setDeleteTarget(null)
+          }}
         />
       )}
     </div>
