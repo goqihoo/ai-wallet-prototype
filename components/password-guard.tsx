@@ -11,7 +11,7 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
 
-  const CORRECT_PASSWORD = 'omniporta2024' // 修改这里设置你的密码
+  const CORRECT_PASSWORD = 'Omniporta2026' // 修改这里设置你的密码
 
   useEffect(() => {
     // 检查 localStorage 是否已保存认证状态
