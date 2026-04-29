@@ -71,18 +71,20 @@ function HeroCanvas() {
 
     function initWaves() {
       waves.length = 0
+      // 波浪集中在空白区域，上下范围约 ±60px
+      const waveSpread = 80
       for (let i = 0; i < WAVE_COUNT; i++) {
         const layer = i / WAVE_COUNT
         waves.push({
-          baseY: (layer - 0.5) * h * 0.3, // 围绕中心分布
-          amplitude: 15 + Math.random() * 25,
-          frequency: 0.003 + Math.random() * 0.004,
-          speed: (0.2 + Math.random() * 0.3) * (i % 2 === 0 ? 1 : -1),
+          baseY: (layer - 0.5) * waveSpread, // 围绕中心紧凑分布
+          amplitude: 12 + Math.random() * 18,
+          frequency: 0.004 + Math.random() * 0.003,
+          speed: (0.15 + Math.random() * 0.25) * (i % 2 === 0 ? 1 : -1),
           phase: Math.random() * Math.PI * 2,
-          thickness: 30 + Math.random() * 50,
-          opacity: 0.06 + Math.random() * 0.1,
-          hue: 240 + Math.random() * 40, // 蓝紫色系
-          saturation: 60 + Math.random() * 20,
+          thickness: 25 + Math.random() * 40,
+          opacity: 0.08 + Math.random() * 0.12, // 提高可见度
+          hue: 240 + Math.random() * 40,
+          saturation: 65 + Math.random() * 20,
         })
       }
     }
@@ -91,7 +93,9 @@ function HeroCanvas() {
       w = canvas.offsetWidth
       h = canvas.offsetHeight
       cx = w / 2
-      cy = h * 0.42 // 中心偏上
+      // 动画中心位于空白区域中央（header ~80px，底部内容区 ~55%屏幕高度）
+      // 空白区域大约在 80px 到 45% 屏幕高度之间
+      cy = 80 + (h * 0.45 - 80) * 0.5 // 空白区域的垂直中心
       canvas.width = w * devicePixelRatio
       canvas.height = h * devicePixelRatio
       ctx.scale(devicePixelRatio, devicePixelRatio)
@@ -170,45 +174,22 @@ function HeroCanvas() {
         ctx.stroke()
       }
 
-      // ── 中心球体光晕
+      // ── 中心光晕（为 CSS 球体提供背景辉光）
       const breathe = Math.sin(time * 0.8) * 0.1 + 1
-      const sphereR = Math.min(w, h) * 0.09
+      const glowR = Math.min(w, h) * 0.15
       
-      // 外层辉光
-      for (let i = 4; i >= 0; i--) {
-        const r = sphereR * (1.5 + i * 0.5) * breathe
-        const alpha = (0.08 - i * 0.015) * breathe
-        const grad = ctx.createRadialGradient(cx, cy, sphereR * 0.5, cx, cy, r)
-        grad.addColorStop(0, `rgba(180, 150, 255, ${alpha})`)
-        grad.addColorStop(0.5, `rgba(140, 110, 240, ${alpha * 0.6})`)
+      for (let i = 3; i >= 0; i--) {
+        const r = glowR * (1 + i * 0.4) * breathe
+        const alpha = (0.06 - i * 0.012) * breathe
+        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r)
+        grad.addColorStop(0, `rgba(180, 150, 255, ${alpha * 1.5})`)
+        grad.addColorStop(0.5, `rgba(140, 110, 240, ${alpha})`)
         grad.addColorStop(1, "rgba(120, 90, 220, 0)")
         ctx.fillStyle = grad
         ctx.beginPath()
         ctx.arc(cx, cy, r, 0, Math.PI * 2)
         ctx.fill()
       }
-
-      // 球体本身
-      const sphereGrad = ctx.createRadialGradient(
-        cx - sphereR * 0.3, cy - sphereR * 0.3, 0,
-        cx, cy, sphereR
-      )
-      sphereGrad.addColorStop(0, "rgba(240, 230, 255, 0.95)")
-      sphereGrad.addColorStop(0.3, "rgba(200, 180, 255, 0.85)")
-      sphereGrad.addColorStop(0.6, "rgba(160, 130, 240, 0.7)")
-      sphereGrad.addColorStop(0.85, "rgba(130, 100, 220, 0.5)")
-      sphereGrad.addColorStop(1, "rgba(100, 70, 200, 0.3)")
-      ctx.fillStyle = sphereGrad
-      ctx.beginPath()
-      ctx.arc(cx, cy, sphereR, 0, Math.PI * 2)
-      ctx.fill()
-
-      // 球体边缘高光
-      ctx.beginPath()
-      ctx.arc(cx, cy, sphereR, 0, Math.PI * 2)
-      ctx.strokeStyle = "rgba(220, 200, 255, 0.4)"
-      ctx.lineWidth = 2
-      ctx.stroke()
 
       animFrame = requestAnimationFrame(tick)
     }
@@ -234,16 +215,20 @@ function HeroCanvas() {
   )
 }
 
-// ── 中心 Logo 球体（叠加在 Canvas 之上）
+// ── 中心 Logo 球体（叠加在 Canvas 之上，定位在空白区域中央）
 function CenterOrb() {
   return (
-    <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ top: "-16%" }}>
+    <div 
+      className="absolute left-1/2 -translate-x-1/2 pointer-events-none"
+      style={{ top: "calc(80px + (45vh - 80px) * 0.5 - 44px)" }} // 匹配 canvas cy 计算，减去球体半径
+    >
       <div className="relative">
         {/* 外层辉光 */}
-        <div className="absolute inset-0 -m-8 rounded-full bg-gradient-to-b from-purple-500/20 to-purple-600/10 blur-2xl animate-pulse" />
+        <div className="absolute inset-0 -m-10 rounded-full bg-gradient-to-b from-purple-400/30 to-purple-600/15 blur-2xl" />
+        <div className="absolute inset-0 -m-6 rounded-full bg-purple-500/20 blur-xl animate-pulse" />
         {/* 球体 */}
-        <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-white/90 via-purple-200/80 to-purple-400/60 shadow-[0_0_60px_rgba(160,120,255,0.4)] flex items-center justify-center">
-          <Logo className="w-10 h-10" />
+        <div className="relative w-[88px] h-[88px] rounded-full bg-gradient-to-br from-white/95 via-purple-100/90 to-purple-300/70 shadow-[0_0_80px_rgba(160,120,255,0.5),0_0_40px_rgba(180,150,255,0.3)] flex items-center justify-center border border-white/30">
+          <Logo className="w-11 h-11" />
         </div>
       </div>
     </div>
