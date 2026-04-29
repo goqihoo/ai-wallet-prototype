@@ -10,9 +10,8 @@ import { Language, languageNames } from "@/lib/translations"
 
 const LANGUAGES = Object.keys(languageNames) as Language[]
 
-// ─── Guardian Flow Canvas ─────────────────────────────────────────────────────
-// 稳定的中心光球 + 有机流动光流 + 漂近被吸收的粒子
-// 传达：平静、安全、AI 静默守护
+// ─── Flowing Waves Canvas ─────────────────────────────────────────────────────
+// 参考图风格：深蓝紫背景 + 水平流动丝绸光带 + 星点粒子 + 中心发光球体
 
 function HeroCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -29,235 +28,187 @@ function HeroCanvas() {
     let cx = 0
     let cy = 0
 
-    // ── 流动光带（用贝塞尔曲线模拟有机流场）
-    interface Stream {
-      // 控制点，随时间缓慢漂移
-      p0x: number; p0y: number
-      p1x: number; p1y: number
-      p2x: number; p2y: number
-      p3x: number; p3y: number
-      // 漂移速度（非常缓慢）
-      v0x: number; v0y: number
-      v1x: number; v1y: number
-      v2x: number; v2y: number
-      v3x: number; v3y: number
-      hue: number
-      opacity: number
-      width: number
-      phase: number // 动画相位，用于 t 的时间偏移
-    }
-
-    // ── 漂移粒子（从外围漂向中心，在护场边缘被吸收）
-    interface Mote {
+    // ── 星点粒子
+    interface Star {
       x: number
       y: number
-      angle: number   // 整体运动方向（朝向中心偏转）
-      speed: number
       size: number
       opacity: number
-      life: number    // 0→1，接近 1 时淡出
-      hue: number
+      twinkleSpeed: number
+      twinklePhase: number
     }
+    const stars: Star[] = []
+    const STAR_COUNT = 45
 
-    const streams: Stream[] = []
-    const motes: Mote[] = []
-    const STREAM_COUNT = 7
-    const MOTE_MAX = 18
-
-    function randV(scale: number) {
-      return (Math.random() - 0.5) * scale
+    // ── 流动光带（水平波浪形，多层叠加）
+    interface Wave {
+      baseY: number        // 基础 Y 位置（相对于中心）
+      amplitude: number    // 振幅
+      frequency: number    // 频率
+      speed: number        // 流动速度
+      phase: number        // 相位
+      thickness: number    // 厚度
+      opacity: number      // 透明度
+      hue: number          // 色相
+      saturation: number   // 饱和度
     }
+    const waves: Wave[] = []
+    const WAVE_COUNT = 8
 
-    function initStreams() {
-      streams.length = 0
-      const R = Math.min(w, h) * 0.55
-      for (let i = 0; i < STREAM_COUNT; i++) {
-        // 控制点分散在以中心为圆心的椭圆周围
-        const a0 = Math.random() * Math.PI * 2
-        const a3 = a0 + (Math.random() * 1.2 + 0.4) * (Math.random() > 0.5 ? 1 : -1)
-        const r0 = R * (0.5 + Math.random() * 0.5)
-        const r3 = R * (0.5 + Math.random() * 0.5)
-        const r1 = R * (0.3 + Math.random() * 0.4)
-        const r2 = R * (0.3 + Math.random() * 0.4)
-        const a1 = a0 + (a3 - a0) * 0.33 + randV(0.6)
-        const a2 = a0 + (a3 - a0) * 0.66 + randV(0.6)
-        streams.push({
-          p0x: cx + Math.cos(a0) * r0, p0y: cy + Math.sin(a0) * r0,
-          p1x: cx + Math.cos(a1) * r1, p1y: cy + Math.sin(a1) * r1,
-          p2x: cx + Math.cos(a2) * r2, p2y: cy + Math.sin(a2) * r2,
-          p3x: cx + Math.cos(a3) * r3, p3y: cy + Math.sin(a3) * r3,
-          v0x: randV(0.06), v0y: randV(0.06),
-          v1x: randV(0.08), v1y: randV(0.08),
-          v2x: randV(0.08), v2y: randV(0.08),
-          v3x: randV(0.06), v3y: randV(0.06),
-          hue: 240 + Math.random() * 50,
-          opacity: 0.04 + Math.random() * 0.07,
-          width: 18 + Math.random() * 28,
-          phase: Math.random() * Math.PI * 2,
+    function initStars() {
+      stars.length = 0
+      for (let i = 0; i < STAR_COUNT; i++) {
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h * 0.8, // 主要分布在上方
+          size: 0.5 + Math.random() * 1.5,
+          opacity: 0.3 + Math.random() * 0.5,
+          twinkleSpeed: 0.5 + Math.random() * 1.5,
+          twinklePhase: Math.random() * Math.PI * 2,
         })
       }
     }
 
-    function spawnMote() {
-      if (motes.length >= MOTE_MAX) return
-      const angle = Math.random() * Math.PI * 2
-      const dist = Math.min(w, h) * (0.38 + Math.random() * 0.18)
-      motes.push({
-        x: cx + Math.cos(angle) * dist,
-        y: cy + Math.sin(angle) * dist,
-        angle: angle + Math.PI + randV(0.6), // 大体朝向中心
-        speed: 0.12 + Math.random() * 0.18,
-        size: 1 + Math.random() * 1.5,
-        opacity: 0.3 + Math.random() * 0.4,
-        life: 0,
-        hue: 250 + Math.random() * 40,
-      })
-    }
-
-    // 三次贝塞尔插值
-    function bezier(t: number, p0: number, p1: number, p2: number, p3: number) {
-      const u = 1 - t
-      return u*u*u*p0 + 3*u*u*t*p1 + 3*u*t*t*p2 + t*t*t*p3
+    function initWaves() {
+      waves.length = 0
+      for (let i = 0; i < WAVE_COUNT; i++) {
+        const layer = i / WAVE_COUNT
+        waves.push({
+          baseY: (layer - 0.5) * h * 0.3, // 围绕中心分布
+          amplitude: 15 + Math.random() * 25,
+          frequency: 0.003 + Math.random() * 0.004,
+          speed: (0.2 + Math.random() * 0.3) * (i % 2 === 0 ? 1 : -1),
+          phase: Math.random() * Math.PI * 2,
+          thickness: 30 + Math.random() * 50,
+          opacity: 0.06 + Math.random() * 0.1,
+          hue: 240 + Math.random() * 40, // 蓝紫色系
+          saturation: 60 + Math.random() * 20,
+        })
+      }
     }
 
     function resize() {
       w = canvas.offsetWidth
       h = canvas.offsetHeight
       cx = w / 2
-      cy = h * 0.46
+      cy = h * 0.42 // 中心偏上
       canvas.width = w * devicePixelRatio
       canvas.height = h * devicePixelRatio
       ctx.scale(devicePixelRatio, devicePixelRatio)
-      initStreams()
+      initStars()
+      initWaves()
     }
-
-    let lastMoteSpawn = 0
 
     function tick(ts: number) {
       const time = ts * 0.001
       ctx.clearRect(0, 0, w, h)
 
-      // ── 背景深色渐变（深蓝偏紫）
-      const bg = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * 0.9)
-      bg.addColorStop(0,   "rgba(28, 22, 48, 0.85)")
-      bg.addColorStop(0.5, "rgba(20, 17, 35, 0.5)")
-      bg.addColorStop(1,   "rgba(21, 18, 27, 0)")
-      ctx.fillStyle = bg
+      // ── 背景渐变（深蓝紫，上深下浅）
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, h)
+      bgGrad.addColorStop(0, "#0d0a1a")    // 深蓝黑
+      bgGrad.addColorStop(0.4, "#1a1432")  // 深紫蓝
+      bgGrad.addColorStop(0.7, "#2a1f4a")  // 紫色
+      bgGrad.addColorStop(1, "#15121b")    // 回到页面背景色
+      ctx.fillStyle = bgGrad
       ctx.fillRect(0, 0, w, h)
 
-      // ── 流动光带：每帧让控制点缓慢漂移，重绘贝塞尔路径
-      for (const s of streams) {
-        // 缓慢漂移控制点，在一定范围内来回
-        s.p0x += s.v0x; s.p0y += s.v0y
-        s.p1x += s.v1x; s.p1y += s.v1y
-        s.p2x += s.v2x; s.p2y += s.v2y
-        s.p3x += s.v3x; s.p3y += s.v3y
+      // ── 中心光晕（大范围柔和光）
+      const glowGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(w, h) * 0.6)
+      glowGrad.addColorStop(0, "rgba(120, 80, 200, 0.15)")
+      glowGrad.addColorStop(0.3, "rgba(100, 60, 180, 0.08)")
+      glowGrad.addColorStop(0.6, "rgba(80, 50, 160, 0.03)")
+      glowGrad.addColorStop(1, "rgba(60, 40, 140, 0)")
+      ctx.fillStyle = glowGrad
+      ctx.fillRect(0, 0, w, h)
 
-        // 边界弹回（保持在画布内加一些余量）
-        const margin = 60
-        if (s.p0x < -margin || s.p0x > w + margin) s.v0x *= -1
-        if (s.p0y < -margin || s.p0y > h + margin) s.v0y *= -1
-        if (s.p1x < -margin || s.p1x > w + margin) s.v1x *= -1
-        if (s.p1y < -margin || s.p1y > h + margin) s.v1y *= -1
-        if (s.p2x < -margin || s.p2x > w + margin) s.v2x *= -1
-        if (s.p2y < -margin || s.p2y > h + margin) s.v2y *= -1
-        if (s.p3x < -margin || s.p3x > w + margin) s.v3x *= -1
-        if (s.p3y < -margin || s.p3y > h + margin) s.v3y *= -1
-
-        // 用多段采样模拟有宽度的渐变光带
-        const STEPS = 40
-        for (let step = 0; step <= STEPS; step++) {
-          const t = step / STEPS
-          const px = bezier(t, s.p0x, s.p1x, s.p2x, s.p3x)
-          const py = bezier(t, s.p0y, s.p1y, s.p2y, s.p3y)
-
-          // 沿曲线的动态亮度（用 sin 制造流动感）
-          const flow = Math.sin(t * Math.PI * 3 - time * 0.6 + s.phase) * 0.5 + 0.5
-          const alpha = s.opacity * flow
-
-          const grd = ctx.createRadialGradient(px, py, 0, px, py, s.width * 0.5)
-          grd.addColorStop(0, `hsla(${s.hue}, 65%, 72%, ${alpha})`)
-          grd.addColorStop(1, `hsla(${s.hue}, 65%, 72%, 0)`)
-          ctx.fillStyle = grd
-          ctx.beginPath()
-          ctx.arc(px, py, s.width * 0.5, 0, Math.PI * 2)
-          ctx.fill()
-        }
+      // ── 绘制星点
+      for (const star of stars) {
+        const twinkle = Math.sin(time * star.twinkleSpeed + star.twinklePhase) * 0.3 + 0.7
+        const alpha = star.opacity * twinkle
+        
+        ctx.beginPath()
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(200, 180, 255, ${alpha})`
+        ctx.fill()
       }
 
-      // ── 护场光晕（中心向外扩散，非常柔和）
-      const breathe = Math.sin(time * 0.9) * 0.08 + 1
-      const shieldR = Math.min(w, h) * 0.22 * breathe
-      for (let i = 5; i >= 0; i--) {
-        const r = shieldR * (1 + i * 0.35)
-        const alpha = (0.055 - i * 0.008) * breathe
-        const g = ctx.createRadialGradient(cx, cy, shieldR * 0.3, cx, cy, r)
-        g.addColorStop(0, `rgba(160, 120, 255, ${alpha * 1.4})`)
-        g.addColorStop(0.5, `rgba(110, 80, 220, ${alpha})`)
-        g.addColorStop(1, `rgba(80, 60, 180, 0)`)
-        ctx.fillStyle = g
+      // ── 绘制流动光带（从左到右的波浪）
+      for (const wave of waves) {
+        wave.phase += wave.speed * 0.016 // 基于时间流动
+        
+        ctx.beginPath()
+        
+        // 绘制波浪路径
+        for (let x = -50; x <= w + 50; x += 3) {
+          const waveY = cy + wave.baseY + 
+            Math.sin(x * wave.frequency + wave.phase) * wave.amplitude +
+            Math.sin(x * wave.frequency * 0.5 + wave.phase * 0.7) * wave.amplitude * 0.5
+          
+          if (x === -50) {
+            ctx.moveTo(x, waveY)
+          } else {
+            ctx.lineTo(x, waveY)
+          }
+        }
+        
+        // 创建渐变描边
+        const gradient = ctx.createLinearGradient(0, cy + wave.baseY - wave.thickness, 0, cy + wave.baseY + wave.thickness)
+        gradient.addColorStop(0, `hsla(${wave.hue}, ${wave.saturation}%, 75%, 0)`)
+        gradient.addColorStop(0.3, `hsla(${wave.hue}, ${wave.saturation}%, 75%, ${wave.opacity})`)
+        gradient.addColorStop(0.5, `hsla(${wave.hue}, ${wave.saturation}%, 85%, ${wave.opacity * 1.5})`)
+        gradient.addColorStop(0.7, `hsla(${wave.hue}, ${wave.saturation}%, 75%, ${wave.opacity})`)
+        gradient.addColorStop(1, `hsla(${wave.hue}, ${wave.saturation}%, 75%, 0)`)
+        
+        ctx.strokeStyle = gradient
+        ctx.lineWidth = wave.thickness
+        ctx.lineCap = "round"
+        ctx.stroke()
+
+        // 添加光晕效果
+        ctx.strokeStyle = `hsla(${wave.hue}, ${wave.saturation}%, 90%, ${wave.opacity * 0.3})`
+        ctx.lineWidth = wave.thickness * 1.8
+        ctx.stroke()
+      }
+
+      // ── 中心球体光晕
+      const breathe = Math.sin(time * 0.8) * 0.1 + 1
+      const sphereR = Math.min(w, h) * 0.09
+      
+      // 外层辉光
+      for (let i = 4; i >= 0; i--) {
+        const r = sphereR * (1.5 + i * 0.5) * breathe
+        const alpha = (0.08 - i * 0.015) * breathe
+        const grad = ctx.createRadialGradient(cx, cy, sphereR * 0.5, cx, cy, r)
+        grad.addColorStop(0, `rgba(180, 150, 255, ${alpha})`)
+        grad.addColorStop(0.5, `rgba(140, 110, 240, ${alpha * 0.6})`)
+        grad.addColorStop(1, "rgba(120, 90, 220, 0)")
+        ctx.fillStyle = grad
         ctx.beginPath()
         ctx.arc(cx, cy, r, 0, Math.PI * 2)
         ctx.fill()
       }
 
-      // ── 漂移粒子：生成 + 更新 + 绘制
-      if (ts - lastMoteSpawn > 900 + Math.random() * 600) {
-        spawnMote()
-        lastMoteSpawn = ts
-      }
-
-      const absorbRadius = Math.min(w, h) * 0.11
-      for (let i = motes.length - 1; i >= 0; i--) {
-        const m = motes[i]
-        // 朝中心方向偏转（模拟护场引力）
-        const toCx = cx - m.x
-        const toCy = cy - m.y
-        const toDist = Math.sqrt(toCx * toCx + toCy * toCy)
-        const pull = Math.max(0, 1 - toDist / (Math.min(w, h) * 0.4)) * 0.018
-        m.angle += pull * (Math.atan2(toCy, toCx) - m.angle) * 0.1
-        m.x += Math.cos(m.angle) * m.speed
-        m.y += Math.sin(m.angle) * m.speed
-        m.life += 0.004
-
-        // 接近中心时淡出（被吸收）
-        const fadeByDist = Math.min(1, toDist / absorbRadius)
-        const fadeByLife = m.life > 0.8 ? 1 - (m.life - 0.8) / 0.2 : 1
-        const alpha = m.opacity * fadeByDist * fadeByLife
-
-        if (alpha < 0.01 || m.life >= 1 || toDist < absorbRadius * 0.4) {
-          motes.splice(i, 1)
-          continue
-        }
-
-        const mg = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.size * 5)
-        mg.addColorStop(0, `hsla(${m.hue}, 70%, 85%, ${alpha * 0.5})`)
-        mg.addColorStop(1, `hsla(${m.hue}, 70%, 85%, 0)`)
-        ctx.fillStyle = mg
-        ctx.beginPath()
-        ctx.arc(m.x, m.y, m.size * 5, 0, Math.PI * 2)
-        ctx.fill()
-
-        ctx.beginPath()
-        ctx.arc(m.x, m.y, m.size, 0, Math.PI * 2)
-        ctx.fillStyle = `hsla(${m.hue}, 60%, 88%, ${alpha})`
-        ctx.fill()
-      }
-
-      // ── 中心稳定光球
-      const sphereR = Math.min(w, h) * 0.055
+      // 球体本身
       const sphereGrad = ctx.createRadialGradient(
-        cx - sphereR * 0.25, cy - sphereR * 0.25, 0,
+        cx - sphereR * 0.3, cy - sphereR * 0.3, 0,
         cx, cy, sphereR
       )
-      sphereGrad.addColorStop(0, `rgba(230, 215, 255, ${0.88 * breathe})`)
-      sphereGrad.addColorStop(0.4, `rgba(170, 130, 255, ${0.6 * breathe})`)
-      sphereGrad.addColorStop(0.8, `rgba(120, 90, 220, ${0.35 * breathe})`)
-      sphereGrad.addColorStop(1,   "rgba(100, 70, 200, 0)")
+      sphereGrad.addColorStop(0, "rgba(240, 230, 255, 0.95)")
+      sphereGrad.addColorStop(0.3, "rgba(200, 180, 255, 0.85)")
+      sphereGrad.addColorStop(0.6, "rgba(160, 130, 240, 0.7)")
+      sphereGrad.addColorStop(0.85, "rgba(130, 100, 220, 0.5)")
+      sphereGrad.addColorStop(1, "rgba(100, 70, 200, 0.3)")
       ctx.fillStyle = sphereGrad
       ctx.beginPath()
       ctx.arc(cx, cy, sphereR, 0, Math.PI * 2)
       ctx.fill()
+
+      // 球体边缘高光
+      ctx.beginPath()
+      ctx.arc(cx, cy, sphereR, 0, Math.PI * 2)
+      ctx.strokeStyle = "rgba(220, 200, 255, 0.4)"
+      ctx.lineWidth = 2
+      ctx.stroke()
 
       animFrame = requestAnimationFrame(tick)
     }
@@ -280,6 +231,22 @@ function HeroCanvas() {
       className="absolute inset-0 w-full h-full"
       aria-hidden="true"
     />
+  )
+}
+
+// ── 中心 Logo 球体（叠加在 Canvas 之上）
+function CenterOrb() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ top: "-16%" }}>
+      <div className="relative">
+        {/* 外层辉光 */}
+        <div className="absolute inset-0 -m-8 rounded-full bg-gradient-to-b from-purple-500/20 to-purple-600/10 blur-2xl animate-pulse" />
+        {/* 球体 */}
+        <div className="relative w-20 h-20 rounded-full bg-gradient-to-br from-white/90 via-purple-200/80 to-purple-400/60 shadow-[0_0_60px_rgba(160,120,255,0.4)] flex items-center justify-center">
+          <Logo className="w-10 h-10" />
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -408,6 +375,7 @@ export default function OnboardingPage() {
       {/* ── Full-height animation canvas ── */}
       <div className="absolute inset-0 z-0">
         <HeroCanvas />
+        <CenterOrb />
       </div>
 
       {/* ── Header floating above canvas ── */}
