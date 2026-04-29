@@ -83,7 +83,6 @@ export default function SwapPage() {
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <p className="text-[14px] text-[#958ea0]">≈ {receiveAmount} {selectedToken.symbol}</p>
               <p className="text-[14px] text-[#958ea0]">{t("swap.balance")}: 2000 USDT</p>
             </div>
           </div>
@@ -136,7 +135,6 @@ export default function SwapPage() {
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <p className="text-[14px] text-[#a078ff]">≈ {payAmount || "0"} USDT</p>
               <p className="text-[14px] text-[#958ea0]">1 {selectedToken.symbol} ≈ {(1 / selectedToken.rate).toFixed(2)} USDT</p>
             </div>
           </div>
