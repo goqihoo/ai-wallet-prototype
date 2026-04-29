@@ -11,9 +11,17 @@ import { Language, languageNames } from "@/lib/translations"
 
 const LANGUAGES = Object.keys(languageNames) as Language[]
 
-// ─── Star Particle for CSS overlay ───────────────────────────────────────────
+// ─── Animated particles and cubes ─────────────────────────────────────────────
 
 interface StarDot {
+  left: string
+  top: string
+  size: number
+  duration: number
+  delay: number
+}
+
+interface FloatingCube {
   left: string
   top: string
   size: number
@@ -25,7 +33,7 @@ function useStars(count: number): StarDot[] {
   const [stars] = useState<StarDot[]>(() =>
     Array.from({ length: count }, () => ({
       left: `${Math.random() * 100}%`,
-      top: `${Math.random() * 65}%`,   // 上半区，对应图片星点分布
+      top: `${Math.random() * 70}%`,
       size: 1 + Math.random() * 2,
       duration: 2 + Math.random() * 3,
       delay: Math.random() * 4,
@@ -34,46 +42,103 @@ function useStars(count: number): StarDot[] {
   return stars
 }
 
-// ─── Hero background with subtle CSS animations ───────────────────────────────
+function useCubes(count: number): FloatingCube[] {
+  const [cubes] = useState<FloatingCube[]>(() =>
+    Array.from({ length: count }, () => ({
+      left: `${10 + Math.random() * 80}%`,
+      top: `${15 + Math.random() * 50}%`,
+      size: 8 + Math.random() * 12,
+      duration: 4 + Math.random() * 4,
+      delay: Math.random() * 3,
+    }))
+  )
+  return cubes
+}
+
+// ─── Hero background with animations ──────────────────────────────────────────
 
 function HeroBg() {
-  const stars = useStars(28)
+  const stars = useStars(35)
+  const cubes = useCubes(6)
 
   return (
     <div className="absolute inset-0" aria-hidden="true">
       {/* 背景图 */}
       <Image
-        src="/onboarding-bg.jpg"
+        src="/onboarding-bg.png"
         alt=""
         fill
         className="object-cover"
-        style={{ objectPosition: "center 15%" }}
+        style={{ objectPosition: "center 20%" }}
         priority
       />
 
-      {/* 球体呼吸光晕 —— 叠在图片的球体位置上 */}
+      {/* 球体呼吸光晕 */}
       <div
-        className="absolute left-1/2 -translate-x-1/2 rounded-full animate-orb-pulse pointer-events-none"
+        className="absolute left-1/2 rounded-full animate-orb-pulse pointer-events-none"
         style={{
-          top: "26%",
-          width: 120,
-          height: 120,
-          marginLeft: -60,
-          marginTop: -60,
-          background: "radial-gradient(circle, rgba(160,140,255,0.28) 0%, rgba(120,100,240,0.12) 50%, transparent 75%)",
+          top: "22%",
+          width: 160,
+          height: 160,
+          transform: "translateX(-50%)",
+          background: "radial-gradient(circle, rgba(120,80,255,0.25) 0%, rgba(100,60,240,0.1) 45%, transparent 70%)",
         }}
       />
+
+      {/* 涟漪扩散效果 */}
+      <div
+        className="absolute left-1/2 rounded-full animate-ripple-1 pointer-events-none"
+        style={{
+          top: "32%",
+          width: 200,
+          height: 40,
+          transform: "translateX(-50%)",
+          border: "1px solid rgba(120,100,255,0.3)",
+          borderRadius: "50%",
+        }}
+      />
+      <div
+        className="absolute left-1/2 rounded-full animate-ripple-2 pointer-events-none"
+        style={{
+          top: "32%",
+          width: 260,
+          height: 52,
+          transform: "translateX(-50%)",
+          border: "1px solid rgba(100,80,240,0.2)",
+          borderRadius: "50%",
+        }}
+      />
+
+      {/* 浮动方块 */}
+      {cubes.map((c, i) => (
+        <div
+          key={`cube-${i}`}
+          className="absolute animate-float-cube pointer-events-none"
+          style={{
+            left: c.left,
+            top: c.top,
+            width: c.size,
+            height: c.size,
+            ["--float-duration" as string]: `${c.duration}s`,
+            animationDelay: `${c.delay}s`,
+            border: "1px solid rgba(100,120,255,0.4)",
+            background: "rgba(80,100,200,0.1)",
+            transform: "rotate(45deg)",
+          }}
+        />
+      ))}
 
       {/* 闪烁星点 */}
       {stars.map((s, i) => (
         <span
           key={i}
-          className="absolute rounded-full bg-white animate-star-twinkle pointer-events-none"
+          className="absolute rounded-full animate-star-twinkle pointer-events-none"
           style={{
             left: s.left,
             top: s.top,
             width: s.size,
             height: s.size,
+            background: i % 3 === 0 ? "rgba(150,180,255,0.9)" : "rgba(255,255,255,0.85)",
             ["--duration" as string]: `${s.duration}s`,
             animationDelay: `${s.delay}s`,
             opacity: 0,
@@ -81,8 +146,8 @@ function HeroBg() {
         />
       ))}
 
-      {/* 底部渐变遮罩，让背景图和下方内容自然融合 */}
-      <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#0a0c1e] via-[#0a0c1e]/90 to-transparent pointer-events-none" />
+      {/* 底部渐变遮罩 */}
+      <div className="absolute inset-x-0 bottom-0 h-[50%] bg-gradient-to-t from-[#080810] via-[#080810]/95 to-transparent pointer-events-none" />
     </div>
   )
 }
