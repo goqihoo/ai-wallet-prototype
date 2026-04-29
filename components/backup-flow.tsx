@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { ChevronLeft, ChevronRight, Check, Shield } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Shield, KeyRound } from "lucide-react"
 import { useWallet } from "@/lib/wallet-context"
 
 interface BackupFlowProps {
