@@ -421,7 +421,7 @@ function EmptyWalletHome({
   )
 }
 
-function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyClick, balance = "$4,852.35" }: { onTokenClick: (t: typeof tokens[0]) => void; onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; balance?: string }) {
+function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, balance = "$4,852.35", hasAssets = true, entryType = "import" }: { onTokenClick: (t: typeof tokens[0]) => void; onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType }) {
   const router = useRouter()
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(false)
@@ -438,13 +438,63 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
         <p className="text-[36px] font-bold text-[#e7e0ed] text-center tracking-tight mb-1">
           {showBalance ? balance : "••••••"}
         </p>
-        <p className="text-[14px] text-center">
-          <span className="text-[#958ea0]">今日盈亏 </span>
-          <span className="text-[#e5484d]">-$20 (-2.78%)</span>
-        </p>
+        {hasAssets && (
+          <p className="text-[14px] text-center">
+            <span className="text-[#958ea0]">今日盈亏 </span>
+            <span className="text-[#e5484d]">-$20 (-2.78%)</span>
+          </p>
+        )}
       </div>
 
-      <div className="mx-5 mb-4 flex gap-3">
+      {!hasAssets && (
+        <>
+          {/* Main guidance card */}
+          <div className="mx-5 mb-4 p-5 rounded-[16px] bg-[#211e27] border border-[#2c2832]">
+            <h3 className="text-[16px] font-semibold text-[#e7e0ed] mb-2">
+              {entryType === "exchange" ? "从交易所转账" : "接收钱包转帐"}
+            </h3>
+            <p className="text-[14px] text-[#958ea0] leading-6 mb-4">
+              {entryType === "exchange"
+                ? "去 Binance/OKX 等交易所转账到当前钱包。完成后，你的资产就会出现在这里。"
+                : "通过应用分享链接或二维码，朋友可直接转账给你"}
+            </p>
+            <button
+              onClick={entryType === "exchange" ? onExchangeWithdrawClick : onReceiveClick}
+              className="inline-flex items-center gap-1 px-5 py-3 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-[14px] font-semibold"
+            >
+              {entryType === "exchange" ? "开始转帐" : "接收转帐"}
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+          {/* Secondary entries */}
+          <div className="mx-5 space-y-3 mb-4">
+            <button
+              onClick={onBuyClick}
+              className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]"
+            >
+              <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
+                <DollarSign className="w-5 h-5 text-[#a078ff]" />
+              </div>
+              <span className="flex-1 text-left text-[15px] text-[#e7e0ed]">现金买币</span>
+              <ChevronRight className="w-5 h-5 text-[#958ea0]" />
+            </button>
+            {entryType === "exchange" && (
+              <button
+                onClick={onReceiveClick}
+                className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]"
+              >
+                <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
+                  <QrCode className="w-5 h-5 text-[#a078ff]" />
+                </div>
+                <span className="flex-1 text-left text-[15px] text-[#e7e0ed]">收款码收款</span>
+                <ChevronRight className="w-5 h-5 text-[#958ea0]" />
+              </button>
+            )}
+          </div>
+        </>
+      )}
+
+      {hasAssets && <div className="mx-5 mb-4 flex gap-3">
         {[
           { icon: Send, label: "发送", onClick: onSendClick },
           { icon: QrCode, label: "收款", onClick: onReceiveClick },
@@ -462,9 +512,9 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
             <span className="text-[12px] text-[#cbc3d7]">{action.label}</span>
           </button>
         ))}
-      </div>
+      </div>}
 
-      <div className="mx-5 mb-4">
+      {hasAssets && <div className="mx-5 mb-4">
         <div className="flex items-center gap-2 mb-4">
           <h3 className="text-[16px] font-semibold text-[#e7e0ed]">我的代币</h3>
           <HelpCircle className="w-4 h-4 text-[#958ea0]" />
@@ -533,7 +583,7 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
           </div>
         )}
         </div>
-      </div>
+      </div>}
 
       <div className="h-24" />
     </>
@@ -567,29 +617,22 @@ export default function HomePage() {
     }
   }, [setOnboardingMethod, setUserType])
 
-  // import users always have balance; exchange/new users get balance once funds arrive
-  const hasBalance = entryType === "import" || contextHasBalance
+  const hasAssets = entryType === "import" || contextHasBalance
 
   return (
     <div className="min-h-screen bg-[#15121b] pb-20">
-      <WalletHeader showAddress={hasBalance} />
+      <WalletHeader showAddress={hasAssets} />
 
-      {hasBalance ? (
-        <ImportedWalletHome
-          onTokenClick={setActiveToken}
-          onSendClick={() => setShowSendFlow(true)}
-          onReceiveClick={() => setShowReceive(true)}
-          onBuyClick={() => setShowBuyFlow(true)}
-          balance={entryType === "import" ? "$4,852.35" : "$0.00"}
-        />
-      ) : (
-        <EmptyWalletHome 
-          entryType={entryType as "new" | "exchange"} 
-          onReceiveClick={() => setShowReceive(true)}
-          onBuyClick={() => setShowBuyFlow(true)}
-          onExchangeWithdrawClick={() => setShowExchangeWithdraw(true)}
-        />
-      )}
+      <ImportedWalletHome
+        onTokenClick={setActiveToken}
+        onSendClick={() => setShowSendFlow(true)}
+        onReceiveClick={() => setShowReceive(true)}
+        onBuyClick={() => setShowBuyFlow(true)}
+        onExchangeWithdrawClick={() => setShowExchangeWithdraw(true)}
+        balance={entryType === "import" ? "$4,852.35" : "$0.00"}
+        hasAssets={entryType === "import" || contextHasBalance}
+        entryType={entryType}
+      />
 
       <BottomTabBar />
 
