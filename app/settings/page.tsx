@@ -60,6 +60,7 @@ export default function SettingsPage() {
   const [aiDetection, setAiDetection] = useState(true)
   const [activityConfig, setActivityConfig] = useState(false)
   const [showUserLevelSheet, setShowUserLevelSheet] = useState(false)
+  const [showHomeSwitchSheet, setShowHomeSwitchSheet] = useState(false)
 
   const chevron = <ChevronRight className="w-5 h-5 text-[#494454] shrink-0" strokeWidth={1.5} />
   const extLink = <ExternalLink className="w-4 h-4 text-[#494454] shrink-0" strokeWidth={1.5} />
@@ -116,6 +117,13 @@ export default function SettingsPage() {
                 icon={BadgeCheck}
                 label="专业级别"
                 right={<span className="flex items-center gap-1 text-[13px] text-[#cbc3d7]">{userTypeLabelMap[userType]} {chevron}</span>}
+              />
+            </button>
+            <button onClick={() => setShowHomeSwitchSheet(true)} className="w-full text-left">
+              <SettingRow
+                icon={LayoutGrid}
+                label="主界面切换"
+                right={<span className="flex items-center gap-1 text-[13px] text-[#cbc3d7]">测试 {chevron}</span>}
               />
             </button>
             <SettingRow
@@ -251,6 +259,69 @@ export default function SettingsPage() {
                   ) : (
                     <div className="w-6 h-6 rounded-full border-2 border-[#494454]" />
                   )}
+                </button>
+              ))}
+            </div>
+
+            {/* Bottom padding */}
+            <div className="h-8" />
+          </div>
+        </div>
+      )}
+
+      {/* Home Switch Sheet */}
+      {showHomeSwitchSheet && (
+        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={() => setShowHomeSwitchSheet(false)}
+          />
+
+          {/* Sheet */}
+          <div className="relative bg-[#15121b] rounded-t-[24px] w-full overflow-hidden">
+            {/* Drag handle */}
+            <div className="flex justify-center pt-3 pb-1">
+              <div className="w-10 h-1 rounded-full bg-[#3d3847]" />
+            </div>
+
+            {/* Header */}
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#2c2832]">
+              <div className="w-8" />
+              <h2 className="text-[17px] font-semibold text-[#e7e0ed]">主界面切换</h2>
+              <button onClick={() => setShowHomeSwitchSheet(false)} className="p-1">
+                <X className="w-6 h-6 text-[#e7e0ed]" />
+              </button>
+            </div>
+
+            {/* Options */}
+            <div className="px-4 py-4 space-y-2">
+              {([
+                { id: "exchange", name: "交易所用户", desc: "从交易所转帐进入", url: "/home?from=exchange" },
+                { id: "new", name: "新建钱包用户", desc: "新创建钱包进入", url: "/home?from=new" },
+                { id: "import", name: "导入钱包用户", desc: "已有钱包导入进入", url: "/home?from=import" },
+              ]).map((entry) => (
+                <button
+                  key={entry.id}
+                  onClick={() => {
+                    setShowHomeSwitchSheet(false)
+                    router.push(entry.url)
+                  }}
+                  className="w-full flex items-center gap-3 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] transition-all"
+                >
+                  {/* Icon */}
+                  <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
+                    <Wallet className="w-5 h-5 text-[#a078ff]" />
+                  </div>
+
+                  {/* Info */}
+                  <div className="flex-1 text-left">
+                    <p className="text-[15px] font-medium text-[#e7e0ed]">{entry.name}</p>
+                    <p className="text-[12px] text-[#958ea0] mt-0.5">{entry.desc}</p>
+                  </div>
+
+                  {/* Arrow */}
+                  <ChevronRight className="w-5 h-5 text-[#958ea0]" />
                 </button>
               ))}
             </div>
