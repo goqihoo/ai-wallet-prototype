@@ -148,7 +148,6 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         </p>
         {hasAssets && (
           <p className="text-[14px] text-center">
-            <span className="text-[#958ea0]">今日盈亏 </span>
             <span className="text-[#e5484d]">-$20 (-2.78%)</span>
           </p>
         )}
@@ -164,7 +163,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             <p className="text-[14px] text-[#958ea0] leading-6 mb-4">
               {entryType === "exchange"
                 ? "去 Binance/OKX 等交易所转账到当前钱包。完成后，你的资产就会出现在这��。"
-                : "通过应用分享链接或二维码，朋友可直接转账给你"}
+                : "��过应用分享链接或二维码，朋友可直接转账给你"}
             </p>
             <button
               onClick={entryType === "exchange" ? onExchangeWithdrawClick : onReceiveClick}
