@@ -68,8 +68,10 @@ export default function SettingsPage() {
   const [darkMode, setDarkMode] = useState(true)
   const [aiDetection, setAiDetection] = useState(true)
   const [activityConfig, setActivityConfig] = useState(false)
+  const [currentLanguage, setCurrentLanguage] = useState("Chinese")
   const [showUserLevelSheet, setShowUserLevelSheet] = useState(false)
   const [showHomeSwitchSheet, setShowHomeSwitchSheet] = useState(false)
+  const [showLanguageSheet, setShowLanguageSheet] = useState(false)
 
   const chevron = <ChevronRight className="w-5 h-5 text-[#494454] shrink-0" strokeWidth={1.5} />
   const extLink = <ExternalLink className="w-4 h-4 text-[#494454] shrink-0" strokeWidth={1.5} />
@@ -93,11 +95,13 @@ export default function SettingsPage() {
 
           {/* Group 2: Display preferences */}
           <div className="bg-[#1e1b24] rounded-[16px] overflow-hidden border border-[#2c2832]">
-            <SettingRow
-              icon={Globe}
-              label="显示语言"
-              right={<span className="flex items-center gap-1 text-[13px] text-[#cbc3d7]">简体中文 {chevron}</span>}
-            />
+            <button onClick={() => setShowLanguageSheet(true)} className="w-full text-left">
+              <SettingRow
+                icon={Globe}
+                label="显示语言"
+                right={<span className="flex items-center gap-1 text-[13px] text-[#cbc3d7]">{currentLanguage} {chevron}</span>}
+              />
+            </button>
             <SettingRow
               icon={DollarSign}
               label="现金偏好"
