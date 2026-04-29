@@ -3,6 +3,7 @@ import { Inter, Manrope } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { WalletProvider } from '@/lib/wallet-context'
 import { LanguageProvider } from '@/lib/language-context'
+import { PasswordGuard } from '@/components/password-guard'
 import './globals.css'
 
 const inter = Inter({ 
@@ -55,9 +56,11 @@ export default function RootLayout({
     <html lang="zh-CN" className={`${inter.variable} ${manrope.variable} bg-[#15121b]`}>
       <body className="font-sans antialiased min-h-screen bg-[#15121b]">
         <LanguageProvider>
-          <WalletProvider>
-            {children}
-          </WalletProvider>
+          <PasswordGuard>
+            <WalletProvider>
+              {children}
+            </WalletProvider>
+          </PasswordGuard>
         </LanguageProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
