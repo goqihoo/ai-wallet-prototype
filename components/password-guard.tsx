@@ -16,11 +16,11 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
   const CORRECT_PASSWORD = 'Omniporta2026' // 修改这里设置你的密码
 
   useEffect(() => {
-    // 检查 localStorage 是否已保存认证状态
-    const saved = localStorage.getItem('app_authenticated')
-    if (saved === 'true') {
-      setIsAuthenticated(true)
-    }
+    // 临时禁用自动登录，用于预览密码页
+    // const saved = localStorage.getItem('app_authenticated')
+    // if (saved === 'true') {
+    //   setIsAuthenticated(true)
+    // }
     setIsLoading(false)
   }, [])
 
