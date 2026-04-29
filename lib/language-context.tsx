@@ -33,18 +33,24 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const setLanguage = useCallback((lang: Language) => {
+    console.log("[v0] setLanguage called with:", lang)
     setLanguageState(lang)
     localStorage.setItem(STORAGE_KEY, lang)
+    console.log("[v0] Language set to:", lang, "localStorage:", localStorage.getItem(STORAGE_KEY))
   }, [])
 
   const t = useCallback((key: string, params?: Record<string, string | number>): string => {
-    let text = translations[language][key] || translations["en"][key] || key
+    const text = translations[language]?.[key] || translations["en"]?.[key] || key
+    if (key === "onboarding.heroTitle") {
+      console.log("[v0] t() called with key:", key, "language:", language, "result:", text)
+    }
+    let result = text
     if (params) {
       Object.entries(params).forEach(([k, v]) => {
-        text = text.replace(`{${k}}`, String(v))
+        result = result.replace(`{${k}}`, String(v))
       })
     }
-    return text
+    return result
   }, [language])
 
   // Prevent hydration mismatch by rendering children only after mount
