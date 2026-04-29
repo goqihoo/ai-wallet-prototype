@@ -14,12 +14,8 @@ export const chainConfig: Record<string, { icon: string; color: string; name: st
   polygon:  { icon: "P", color: "#8247E5", name: "Polygon" },
 }
 
-interface WalletHeaderProps {
-  showAddress?: boolean
-}
-
-export function WalletHeader({ showAddress = false }: WalletHeaderProps) {
-  const { userType, currentChain, currentAccount, onboardingMethod } = useWallet()
+export function WalletHeader() {
+  const { userType, currentChain, currentAccount, onboardingMethod, isBackedUp } = useWallet()
   const [showAccountSheet, setShowAccountSheet] = useState(false)
   const [showNetworkSheet, setShowNetworkSheet] = useState(false)
 
@@ -47,7 +43,7 @@ export function WalletHeader({ showAddress = false }: WalletHeaderProps) {
           </div>
           <div className="text-left">
             <p className="text-[16px] font-semibold text-[#e7e0ed]">{displayAccountName}</p>
-            {showAddress && (
+            {isBackedUp && (
               <div className="flex items-center gap-1">
                 <span className="text-[13px] text-[#958ea0]">{currentAccount.shortAddress}</span>
                 <Copy className="w-3.5 h-3.5 text-[#958ea0]" />

@@ -621,7 +621,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#15121b] pb-20">
-      <WalletHeader showAddress={hasAssets} />
+      <WalletHeader />
 
       <ImportedWalletHome
         onTokenClick={setActiveToken}
