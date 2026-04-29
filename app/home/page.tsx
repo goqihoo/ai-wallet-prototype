@@ -298,7 +298,6 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
 }
 
 export default function HomePage() {
-  const router = useRouter()
   const [entryType, setEntryType] = useState<WalletEntryType>("import")
   const [showSendFlow, setShowSendFlow] = useState(false)
   const [showReceive, setShowReceive] = useState(false)
