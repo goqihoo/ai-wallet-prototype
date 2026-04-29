@@ -225,9 +225,9 @@ function TokenBottomSheet({
             ].map((a) => (
               <button
                 key={a.label}
-                className="flex flex-col items-center gap-2"
+                className="flex flex-col items-center gap-2 active:scale-95 transition-transform"
               >
-                <div className="w-14 h-14 rounded-[16px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center active:scale-95 transition-transform">
+                <div className="w-14 h-14 rounded-[20px] bg-[#a078ff]/10 flex items-center justify-center">
                   <a.icon className="w-6 h-6 text-[#a078ff]" strokeWidth={1.5} />
                 </div>
                 <span className="text-[12px] text-[#cbc3d7] text-center">{a.label}</span>
