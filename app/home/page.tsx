@@ -224,8 +224,9 @@ function ImportedWalletHome() {
 
         <div className="space-y-1">
           {tokens.map((token) => (
-            <div
+            <Link
               key={token.symbol}
+              href={`/token/${token.symbol}`}
               className="flex items-center gap-3 p-3 rounded-[12px] hover:bg-[#211e27] transition-colors"
             >
               <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center text-lg">
@@ -246,7 +247,7 @@ function ImportedWalletHome() {
                 <p className="text-[15px] font-medium text-[#e7e0ed]">{token.amount}</p>
                 <p className="text-[13px] text-[#958ea0]">{token.value}</p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
