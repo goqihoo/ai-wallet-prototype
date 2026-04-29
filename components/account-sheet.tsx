@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { X, Copy, Pencil, Plus, DollarSign } from "lucide-react"
+import { X, Copy, Pencil, Plus, DollarSign, Check } from "lucide-react"
 import { useWallet, Account } from "@/lib/wallet-context"
 
 interface AccountSheetProps {
@@ -18,6 +18,7 @@ const mockAccounts: (Account & { balance: string })[] = [
 export function AccountSheet({ open, onClose }: AccountSheetProps) {
   const { currentAccount, setCurrentAccount, onboardingMethod } = useWallet()
   const [selectedAddress, setSelectedAddress] = useState(currentAccount.address)
+  const [copiedAddress, setCopiedAddress] = useState<string | null>(null)
 
   const onboardingLabelMap: Record<string, string> = {
     exchange: "交易所帐户",
@@ -40,7 +41,9 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
   }
 
   const handleCopy = (address: string) => {
-    navigator.clipboard.writeText(address)
+    navigator.clipboard.writeText(address).catch(() => {})
+    setCopiedAddress(address)
+    setTimeout(() => setCopiedAddress(null), 1500)
   }
 
   if (!open) return null
@@ -101,9 +104,12 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
                   <span className="text-[13px] text-[#958ea0]">{account.shortAddress}</span>
                   <button 
                     onClick={(e) => { e.stopPropagation(); handleCopy(account.address) }}
-                    className="p-0.5"
+                    className="p-0.5 rounded active:opacity-60 transition-opacity"
                   >
-                    <Copy className="w-3 h-3 text-[#958ea0]" />
+                    {copiedAddress === account.address
+                      ? <Check className="w-3.5 h-3.5 text-[#30a46c]" strokeWidth={2.5} />
+                      : <Copy className="w-3.5 h-3.5 text-[#958ea0]" />
+                    }
                   </button>
                 </div>
               </div>
