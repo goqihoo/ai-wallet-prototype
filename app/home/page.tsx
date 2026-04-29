@@ -496,7 +496,7 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
 
       {hasAssets && <div className="mx-5 mb-4 flex gap-3">
         {[
-          { icon: Send, label: "发送", onClick: onSendClick },
+          { icon: Send, label: "发���", onClick: onSendClick },
           { icon: QrCode, label: "收款", onClick: onReceiveClick },
           { icon: DollarSign, label: "现金购买", onClick: onBuyClick },
           { icon: ArrowLeftRight, label: "兑换", onClick: () => router.push("/swap") },
@@ -504,9 +504,9 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
           <button
             key={action.label}
             onClick={action.onClick}
-            className="flex-1 flex flex-col items-center gap-2 py-4 rounded-[16px] bg-[#211e27] border border-[#2c2832] active:scale-95 transition-transform"
+            className="flex-1 flex flex-col items-center gap-2 py-3 active:scale-95 transition-transform"
           >
-            <div className="w-12 h-12 rounded-[12px] bg-[#2c2832] flex items-center justify-center">
+            <div className="w-12 h-12 rounded-[16px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center">
               <action.icon className="w-5 h-5 text-[#a078ff]" />
             </div>
             <span className="text-[12px] text-[#cbc3d7]">{action.label}</span>
