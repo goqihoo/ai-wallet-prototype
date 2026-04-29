@@ -60,7 +60,7 @@ const userTypeLabelMap: Record<UserType, string> = {
 export default function SettingsPage() {
   const router = useRouter()
   const { userType, setUserType, onboardingMethod, setOnboardingMethod } = useWallet()
-  const { language, setLanguage, t, languageNames } = useTranslation()
+  const { language, setLanguage, t, languageNames, languageFlags } = useTranslation()
 
   const onboardingLabelMap: Record<string, string> = {
     exchange: "交易所用户",
@@ -360,15 +360,14 @@ export default function SettingsPage() {
                       : "bg-[#211e27] border border-[#2c2832]"
                   }`}
                 >
-                  {/* Icon */}
-                  <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
-                    <Globe className="w-5 h-5 text-[#a078ff]" />
+                  {/* Icon - Country flag */}
+                  <div className="text-4xl">
+                    {languageFlags[lang]}
                   </div>
 
                   {/* Info */}
                   <div className="flex-1 text-left">
                     <p className="text-[15px] font-medium text-[#e7e0ed]">{languageNames[lang]}</p>
-                    <p className="text-[12px] text-[#958ea0] mt-0.5">{lang}</p>
                   </div>
 
                   {/* Selection indicator */}

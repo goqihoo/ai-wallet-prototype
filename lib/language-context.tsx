@@ -1,13 +1,14 @@
 "use client"
 
 import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from "react"
-import { Language, translations, languageNames } from "./translations"
+import { Language, translations, languageNames, languageFlags } from "./translations"
 
 interface LanguageContextType {
   language: Language
   setLanguage: (lang: Language) => void
   t: (key: string, params?: Record<string, string | number>) => string
   languageNames: typeof languageNames
+  languageFlags: typeof languageFlags
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
@@ -44,14 +45,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // Prevent hydration mismatch by rendering children only after mount
   if (!mounted) {
     return (
-      <LanguageContext.Provider value={{ language: "zh-CN", setLanguage, t, languageNames }}>
+      <LanguageContext.Provider value={{ language: "zh-CN", setLanguage, t, languageNames, languageFlags }}>
         {children}
       </LanguageContext.Provider>
     )
   }
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t, languageNames }}>
+    <LanguageContext.Provider value={{ language, setLanguage, t, languageNames, languageFlags }}>
       {children}
     </LanguageContext.Provider>
   )

@@ -10,6 +10,16 @@ export const languageNames: Record<Language, string> = {
   "zh-TW": "繁體中文",
 }
 
+export const languageFlags: Record<Language, string> = {
+  "en": "🇺🇸",
+  "th": "🇹🇭",
+  "vi": "🇻🇳",
+  "id": "🇮🇩",
+  "ms": "🇲🇾",
+  "zh-CN": "🇨🇳",
+  "zh-TW": "🇹🇼",
+}
+
 export const translations: Record<Language, Record<string, string>> = {
   "en": {
     // Bottom Nav
@@ -350,7 +360,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "settings.activityMonitor": "ตรวจสอบกิจกรรม",
     "settings.activityDesc": "ติดตามกิจกรรมกระเป๋า",
     "settings.about": "เกี่ยวกับ",
-    "settings.userLevel": "ระดับผู้ใช้",
+    "settings.userLevel": "ระ���ับผู้ใช้",
     "settings.homeSwitch": "รูปแบบหน้าหลัก",
     "settings.version": "เวอร์ชัน",
 
