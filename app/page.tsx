@@ -128,7 +128,7 @@ export default function OnboardingPage() {
       {/* Header */}
       <header className="flex items-center justify-between gap-3 pt-12 pb-8 px-5">
         <div className="flex items-center gap-3">
-          <Logo className="w-10 h-10" />
+          <Logo className="w-8 h-8" />
           <span
             className="text-[20px] font-semibold text-[#e7e0ed] tracking-tight"
             style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
