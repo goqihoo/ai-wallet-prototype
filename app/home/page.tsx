@@ -421,7 +421,7 @@ function EmptyWalletHome({
   )
 }
 
-function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyClick }: { onTokenClick: (t: typeof tokens[0]) => void; onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void }) {
+function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyClick, balance = "$4,852.35" }: { onTokenClick: (t: typeof tokens[0]) => void; onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; balance?: string }) {
   const router = useRouter()
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(false)
@@ -436,7 +436,7 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
           </button>
         </div>
         <p className="text-[36px] font-bold text-[#e7e0ed] text-center tracking-tight mb-1">
-          {showBalance ? "$4,852.35" : "••••••"}
+          {showBalance ? balance : "••••••"}
         </p>
         <p className="text-[14px] text-center">
           <span className="text-[#958ea0]">今日盈亏 </span>
@@ -580,6 +580,7 @@ export default function HomePage() {
           onSendClick={() => setShowSendFlow(true)}
           onReceiveClick={() => setShowReceive(true)}
           onBuyClick={() => setShowBuyFlow(true)}
+          balance={entryType === "import" ? "$4,852.35" : "$0.00"}
         />
       ) : (
         <EmptyWalletHome 
