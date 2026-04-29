@@ -7,6 +7,7 @@ import { Sheet, SheetContent } from "@/components/ui/sheet"
 interface SendFlowProps {
   open: boolean
   onClose: () => void
+  preselectedToken?: string // Skip token selection if provided
 }
 
 type RiskLevel = "safe" | "risky" | "dangerous"
@@ -27,9 +28,13 @@ const contacts = [
   { name: "危险交易（测试）",   address: "0x1234...abcD3C", shortAddr: "0x1234...abcD3C", risk: "safe"      as RiskLevel, txRisk: "dangerous" as RiskLevel },
 ]
 
-export function SendFlow({ open, onClose }: SendFlowProps) {
-  const [step, setStep] = useState(1)
-  const [selectedToken, setSelectedToken] = useState<typeof tokens[0] | null>(null)
+export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
+  // If preselectedToken provided, skip step 1 (token selection)
+  const initialToken = preselectedToken ? tokens.find(t => t.symbol === preselectedToken) || null : null
+  const initialStep = preselectedToken && initialToken ? 2 : 1
+  
+  const [step, setStep] = useState(initialStep)
+  const [selectedToken, setSelectedToken] = useState<typeof tokens[0] | null>(initialToken)
   const [address, setAddress] = useState("")
   const [addressRisk, setAddressRisk] = useState<RiskLevel>("safe")
   const [transactionRisk, setTransactionRisk] = useState<RiskLevel>("safe")

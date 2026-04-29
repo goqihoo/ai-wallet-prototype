@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { ChevronLeft, Star, Send, QrCode, DollarSign, ScrollText, HelpCircle, ShieldCheck, X, ChevronRight, Copy, Check, CheckCircle2 } from "lucide-react"
+import { ChevronLeft, Star, Send, QrCode, DollarSign, ScrollText, HelpCircle, ShieldCheck, X, ChevronRight, Copy, Check, CheckCircle2, ArrowDownLeft } from "lucide-react"
 import { AreaChart, Area, XAxis, ResponsiveContainer, Tooltip } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
@@ -601,61 +601,59 @@ export default function TokenDetailPage() {
             <div className="absolute top-3 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[#2c2832]" />
             
             {/* Content */}
-            <div className="flex-1 overflow-y-auto px-5 pt-8 pb-6">
+            <div className="flex-1 overflow-y-auto px-5 pt-10 pb-6">
               {/* Success icon */}
-              <div className="flex flex-col items-center pt-6 pb-8">
+              <div className="flex flex-col items-center mb-8">
                 <div className="w-20 h-20 rounded-full bg-[#22c55e]/15 flex items-center justify-center mb-4">
                   <CheckCircle2 className="w-10 h-10 text-[#22c55e]" />
                 </div>
-                <p className="text-[24px] font-bold text-[#e7e0ed]">交易成功</p>
-                <p className="text-[14px] text-[#958ea0] mt-2">{txTime}</p>
+                <h2 className="text-[22px] font-bold text-[#e7e0ed]">交易成功</h2>
+                <p className="text-[14px] text-[#958ea0] mt-1">{txTime}</p>
               </div>
 
               {/* Summary */}
-              <div className="mb-4">
-                <p className="text-[14px] text-[#958ea0] mb-3">交易摘要</p>
-                <div className="bg-[#211e27] border border-[#2c2832] rounded-[18px] overflow-hidden">
-                  <div className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832]">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-[#a078ff]/10 flex items-center justify-center">
-                        <Send className="w-4 h-4 text-[#a078ff] rotate-180" />
-                      </div>
-                      <span className="text-[14px] text-[#958ea0]">发送金额</span>
+              <p className="text-[14px] text-[#958ea0] mb-3">交易摘要</p>
+              <div className="bg-[#211e27] border border-[#2c2832] rounded-[18px] overflow-hidden mb-6">
+                <div className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832]">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-full bg-[#a078ff]/10 flex items-center justify-center">
+                      <Send className="w-4 h-4 text-[#a078ff] rotate-180" />
                     </div>
-                    <div className="text-right">
-                      <p className="text-[15px] font-semibold text-[#e7e0ed]">
-                        {tradeType === "buy" ? `${buyUsdtAmount.toLocaleString()}.00 USDT` : `${sellTokenAmount} ${token.symbol}`}
-                      </p>
-                      <p className="text-[12px] text-[#958ea0]">
-                        ≈ ¥{tradeType === "buy" ? (buyUsdtAmount * 7.2).toLocaleString() : (parseFloat(sellUsdtAmount) * 7.2).toFixed(2)}
-                      </p>
-                    </div>
+                    <span className="text-[14px] text-[#958ea0]">发送金额</span>
                   </div>
+                  <div className="text-right">
+                    <p className="text-[15px] font-semibold text-[#e7e0ed]">
+                      {tradeType === "buy" ? `${buyUsdtAmount} USDT` : `${sellTokenAmount} ${token.symbol}`}
+                    </p>
+                    <p className="text-[12px] text-[#958ea0]">
+                      ≈ ¥{tradeType === "buy" ? (buyUsdtAmount * 7.2).toLocaleString() : (parseFloat(sellUsdtAmount) * 7.2).toLocaleString()}
+                    </p>
+                  </div>
+                </div>
 
-                  <div className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832]">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-[#22c55e]/10 flex items-center justify-center">
-                        <Send className="w-4 h-4 text-[#22c55e]" />
-                      </div>
-                      <span className="text-[14px] text-[#958ea0]">实际收到</span>
+                <div className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832]">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-full bg-[#22c55e]/10 flex items-center justify-center">
+                      <ArrowDownLeft className="w-4 h-4 text-[#22c55e]" />
                     </div>
-                    <div className="text-right">
-                      <p className="text-[15px] font-semibold text-[#a078ff]">
-                        {tradeType === "buy" ? `${buyTokenAmount} ${token.symbol}` : `${sellUsdtAmount} USDT`}
-                      </p>
-                      <p className="text-[12px] text-[#958ea0]">汇率: 1 {token.symbol} = {token.usdtRate.toLocaleString()} USDT</p>
-                    </div>
+                    <span className="text-[14px] text-[#958ea0]">实际收到</span>
                   </div>
+                  <div className="text-right">
+                    <p className="text-[15px] font-semibold text-[#a078ff]">
+                      {tradeType === "buy" ? `${buyTokenAmount} ${token.symbol}` : `${sellUsdtAmount} USDT`}
+                    </p>
+                    <p className="text-[12px] text-[#958ea0]">汇率: 1 {token.symbol} = {token.usdtRate.toLocaleString()} USDT</p>
+                  </div>
+                </div>
 
-                  <div className="flex items-center justify-between px-4 py-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-[#958ea0]/10 flex items-center justify-center">
-                        <HelpCircle className="w-4 h-4 text-[#958ea0]" />
-                      </div>
-                      <span className="text-[14px] text-[#958ea0]">网络手续费</span>
+                <div className="flex items-center justify-between px-4 py-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-full bg-[#958ea0]/10 flex items-center justify-center">
+                      <HelpCircle className="w-4 h-4 text-[#958ea0]" />
                     </div>
-                    <p className="text-[14px] text-[#e7e0ed]">0.0005 USDT</p>
+                    <span className="text-[14px] text-[#958ea0]">网络手续费</span>
                   </div>
+                  <p className="text-[14px] text-[#e7e0ed]">0.0005 USDT</p>
                 </div>
               </div>
 
@@ -684,6 +682,30 @@ export default function TokenDetailPage() {
           </div>
         </div>
       )}
+
+      {/* Flow Components */}
+      <SendFlow
+        open={showSendFlow}
+        onClose={() => setShowSendFlow(false)}
+        preselectedToken={token.symbol}
+      />
+
+      <ReceiveSheet
+        open={showReceiveSheet}
+        onClose={() => setShowReceiveSheet(false)}
+      />
+
+      <BuyFlow
+        open={showBuyFlow}
+        onClose={() => setShowBuyFlow(false)}
+        preselectedToken={token.symbol}
+      />
+
+      <TransactionHistorySheet
+        isOpen={showTxHistory}
+        onClose={() => setShowTxHistory(false)}
+        tokenSymbol={token.symbol}
+      />
     </div>
   )
 }
