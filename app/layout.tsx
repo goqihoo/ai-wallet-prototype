@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Inter, Manrope } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const geist = Geist({ 
+const inter = Inter({ 
   subsets: ["latin"],
-  variable: '--font-geist-sans',
+  variable: '--font-inter',
 })
-const geistMono = Geist_Mono({ 
+
+const manrope = Manrope({ 
   subsets: ["latin"],
-  variable: '--font-geist-mono',
+  variable: '--font-manrope',
 })
 
 export const metadata: Metadata = {
@@ -40,7 +41,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: '#0f0a1a',
+  themeColor: '#15121b',
 }
 
 export default function RootLayout({
@@ -49,8 +50,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="zh-CN" className={`${geist.variable} ${geistMono.variable} bg-background`}>
-      <body className="font-sans antialiased min-h-screen">
+    <html lang="zh-CN" className={`${inter.variable} ${manrope.variable} bg-[#15121b]`}>
+      <body className="font-sans antialiased min-h-screen bg-[#15121b]">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

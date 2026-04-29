@@ -8,21 +8,45 @@ export function Logo({ className = "w-10 h-10" }: { className?: string }) {
     >
       <defs>
         <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#a855f7" />
-          <stop offset="50%" stopColor="#8b5cf6" />
-          <stop offset="100%" stopColor="#6366f1" />
+          <stop offset="0%" stopColor="#d0bcff" />
+          <stop offset="50%" stopColor="#a078ff" />
+          <stop offset="100%" stopColor="#6d3bd7" />
         </linearGradient>
-        <linearGradient id="innerGradient" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#c084fc" />
-          <stop offset="100%" stopColor="#a855f7" />
+        <linearGradient id="innerGlow" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stopColor="#d0bcff" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="#a078ff" stopOpacity="0.1" />
         </linearGradient>
       </defs>
-      <circle cx="20" cy="20" r="18" fill="url(#logoGradient)" />
-      <circle cx="20" cy="20" r="12" fill="url(#innerGradient)" opacity="0.6" />
-      <path
-        d="M20 8C13.373 8 8 13.373 8 20s5.373 12 12 12 12-5.373 12-12S26.627 8 20 8zm0 21c-4.971 0-9-4.029-9-9s4.029-9 9-9 9 4.029 9 9-4.029 9-9 9z"
-        fill="white"
-        opacity="0.3"
+      {/* Outer ring */}
+      <circle 
+        cx="20" 
+        cy="20" 
+        r="18" 
+        stroke="url(#logoGradient)" 
+        strokeWidth="2.5"
+        fill="none"
+      />
+      {/* Inner filled circle with gradient */}
+      <circle 
+        cx="20" 
+        cy="20" 
+        r="12" 
+        fill="url(#logoGradient)"
+      />
+      {/* Inner glow overlay */}
+      <circle 
+        cx="20" 
+        cy="20" 
+        r="12" 
+        fill="url(#innerGlow)"
+      />
+      {/* Center highlight */}
+      <circle 
+        cx="20" 
+        cy="20" 
+        r="4" 
+        fill="#15121b"
+        opacity="0.6"
       />
     </svg>
   )
