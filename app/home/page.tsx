@@ -25,6 +25,7 @@ import {
   ShieldCheck,
 } from "lucide-react"
 import { AreaChart, Area, XAxis, ResponsiveContainer, Tooltip } from "recharts"
+import { SendFlow } from "@/components/send-flow"
 
 type WalletEntryType = "new" | "exchange" | "import"
 
@@ -415,7 +416,7 @@ function EmptyWalletHome({ entryType }: { entryType: "new" | "exchange" }) {
   )
 }
 
-function ImportedWalletHome({ onTokenClick }: { onTokenClick: (t: typeof tokens[0]) => void }) {
+function ImportedWalletHome({ onTokenClick, onSendClick }: { onTokenClick: (t: typeof tokens[0]) => void; onSendClick: () => void }) {
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(true)
 
@@ -439,12 +440,16 @@ function ImportedWalletHome({ onTokenClick }: { onTokenClick: (t: typeof tokens[
 
       <div className="mx-5 mb-4 flex gap-3">
         {[
-          { icon: Send, label: "发送" },
-          { icon: QrCode, label: "收款" },
-          { icon: DollarSign, label: "现金购买" },
-          { icon: ArrowLeftRight, label: "兑换" },
+          { icon: Send, label: "发送", onClick: onSendClick },
+          { icon: QrCode, label: "收款", onClick: () => {} },
+          { icon: DollarSign, label: "现金购买", onClick: () => {} },
+          { icon: ArrowLeftRight, label: "兑换", onClick: () => {} },
         ].map((action) => (
-          <button key={action.label} className="flex-1 flex flex-col items-center gap-2 py-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]">
+          <button
+            key={action.label}
+            onClick={action.onClick}
+            className="flex-1 flex flex-col items-center gap-2 py-4 rounded-[16px] bg-[#211e27] border border-[#2c2832] active:scale-95 transition-transform"
+          >
             <div className="w-12 h-12 rounded-[12px] bg-[#2c2832] flex items-center justify-center">
               <action.icon className="w-5 h-5 text-[#a078ff]" />
             </div>
@@ -529,6 +534,7 @@ function ImportedWalletHome({ onTokenClick }: { onTokenClick: (t: typeof tokens[
 export default function HomePage() {
   const [entryType, setEntryType] = useState<WalletEntryType>("import")
   const [activeToken, setActiveToken] = useState<typeof tokens[0] | null>(null)
+  const [showSendFlow, setShowSendFlow] = useState(false)
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -565,7 +571,7 @@ export default function HomePage() {
       </header>
 
       {hasBalance ? (
-        <ImportedWalletHome onTokenClick={setActiveToken} />
+        <ImportedWalletHome onTokenClick={setActiveToken} onSendClick={() => setShowSendFlow(true)} />
       ) : (
         <EmptyWalletHome entryType={entryType as "new" | "exchange"} />
       )}
@@ -580,6 +586,8 @@ export default function HomePage() {
           onClose={() => setActiveToken(null)}
         />
       )}
+
+      <SendFlow open={showSendFlow} onClose={() => setShowSendFlow(false)} />
     </div>
   )
 }
