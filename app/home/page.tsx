@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import {
   ChevronRight,
   DollarSign,
@@ -129,8 +128,7 @@ function EmptyWalletHome({
   )
 }
 
-function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, balance = "$4,852.35", hasAssets = true, entryType = "import" }: { onTokenClick: (t: typeof tokens[0]) => void; onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType }) {
-  const router = useRouter()
+function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, balance = "$4,852.35", hasAssets = true, entryType = "import" }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType }) {
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(false)
 
@@ -163,7 +161,7 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
             </h3>
             <p className="text-[14px] text-[#958ea0] leading-6 mb-4">
               {entryType === "exchange"
-                ? "去 Binance/OKX 等交易所转账到当前钱包。完成后，你的资产就会出现在这里。"
+                ? "去 Binance/OKX 等交易所转账到当前钱包。完成后，你的资产就会出现在这��。"
                 : "通过应用分享链接或二维码，朋友可直接转账给你"}
             </p>
             <button
@@ -229,9 +227,10 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
         </div>
         <div className="space-y-1">
           {tokens.map((token) => (
-            <button
+            <Link
               key={token.symbol}
-              onClick={() => onTokenClick(token)}
+              href={`/token/${token.symbol}`}
+              prefetch={true}
               className="w-full flex items-center gap-3 p-3 rounded-[12px] hover:bg-[#211e27] transition-colors"
             >
               <div
@@ -253,7 +252,7 @@ function ImportedWalletHome({ onTokenClick, onSendClick, onReceiveClick, onBuyCl
                 <p className="text-[15px] font-medium text-[#e7e0ed]">{token.amount}</p>
                 <p className="text-[13px] text-[#958ea0]">{token.value}</p>
               </div>
-            </button>
+            </Link>
           ))}
         </div>
 
@@ -335,7 +334,6 @@ export default function HomePage() {
       <WalletHeader />
 
       <ImportedWalletHome
-        onTokenClick={(t) => router.push(`/token/${t.symbol}`)}
         onSendClick={() => setShowSendFlow(true)}
         onReceiveClick={() => setShowReceive(true)}
         onBuyClick={() => setShowBuyFlow(true)}

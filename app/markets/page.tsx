@@ -2,10 +2,10 @@
 
 import { useState } from "react"
 import { Search, TrendingUp, TrendingDown, ShieldCheck, Star } from "lucide-react"
+import Link from "next/link"
 
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
-import { useRouter } from "next/navigation"
 
 const tokens = [
   { rank: 1,  symbol: "ETH",   name: "Ethereum",     volume: "$619.62M", price: "$2,084.77", change: +0.13,  verified: true },
@@ -56,7 +56,6 @@ function TokenIcon({ symbol }: { symbol: string }) {
 const DEFAULT_STARRED = ["ETH", "SOL"]
 
 export default function MarketsPage() {
-  const router = useRouter()
   const [search, setSearch] = useState("")
   const [starred, setStarred] = useState<string[]>(DEFAULT_STARRED)
 
@@ -162,8 +161,9 @@ export default function MarketsPage() {
                   </button>
 
                   {/* Row (tappable) */}
-                  <button
-                    onClick={() => router.push(`/token/${token.symbol}`)}
+                  <Link
+                    href={`/token/${token.symbol}`}
+                    prefetch={true}
                     className="flex-1 flex items-center gap-3 active:opacity-70 transition-opacity"
                   >
                     <TokenIcon symbol={token.symbol} />
@@ -192,7 +192,7 @@ export default function MarketsPage() {
                         </span>
                       </div>
                     </div>
-                  </button>
+                  </Link>
                 </div>
               )
             })}
