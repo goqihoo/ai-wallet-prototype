@@ -138,7 +138,7 @@ function ImportSuccessContent() {
             className="flex items-center justify-center gap-2 w-full h-12 rounded-lg bg-transparent border border-outline-variant text-on-surface-variant text-sm font-medium hover:border-outline hover:text-foreground transition-all"
           >
             <Key className="w-4 h-4" strokeWidth={1.8} />
-            {t("success.backupMnemonic")}
+            备份钱包
           </button>
         )}
       </footer>
