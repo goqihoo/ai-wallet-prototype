@@ -74,7 +74,7 @@ function HeroBg() {
       />
 
       {/* 背景渐变遮罩 - 上面透明，下面深色，让文字更清晰 */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/10 to-black/40 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/80 pointer-events-none" />
 
       {/* 球体呼吸光晕 —— 更强烈的紫色光晕 */}
       <div
