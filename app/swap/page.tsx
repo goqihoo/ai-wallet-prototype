@@ -5,6 +5,7 @@ import { ChevronDown, ArrowUpDown, ShieldCheck, HelpCircle, Check, CheckCircle2,
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import Image from "next/image"
 
@@ -26,6 +27,8 @@ function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: s
 
 export default function SwapPage() {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const [payAmount, setPayAmount] = useState("1208.43")
   const [selectedToken, setSelectedToken] = useState(RECEIVE_TOKENS.find(t => t.symbol === "ETH") || RECEIVE_TOKENS[0])
   const [showTokenPicker, setShowTokenPicker] = useState(false)
@@ -59,7 +62,7 @@ export default function SwapPage() {
   }, [showTokenPicker])
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
+    <div className={`h-screen overflow-hidden flex flex-col ${isLightMode ? "bg-background" : "bg-surface-container"}`}>
       <WalletHeader />
 
       <main className="flex-1 flex flex-col px-5 min-h-0 overflow-y-auto pb-28">
