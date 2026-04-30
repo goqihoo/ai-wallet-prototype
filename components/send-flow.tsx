@@ -282,10 +282,11 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                           : <Wallet className="w-5 h-5 text-primary-container" />
                         }
                       </div>
-                      <div className="flex-1 min-w-0">
+                      <div className="flex-1 min-w-0 text-left">
                         <p className="text-sm font-medium text-foreground truncate">{contact.name}</p>
                         <p className="text-xs text-on-surface-variant truncate">{contact.shortAddr}</p>
                       </div>
+                      <ChevronLeft className="w-5 h-5 text-on-surface-variant rotate-180 shrink-0" />
                     </button>
                   ))}
                 </div>
