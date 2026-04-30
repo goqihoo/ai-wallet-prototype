@@ -1,9 +1,11 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle, Copy, ChevronDown } from "lucide-react"
+import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, ShieldCheck } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
+import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
+import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 interface SendFlowProps {
   open: boolean
@@ -13,14 +15,24 @@ interface SendFlowProps {
 
 type RiskLevel = "safe" | "risky" | "dangerous"
 
-const tokens = [
-  { symbol: "ETH",  name: "Ethereum",     balance: "2.45",     value: "$5,820.40", price: 2375.67, color: "#627eea" },
-  { symbol: "USDT", name: "Tether",        balance: "1,250.00", value: "$1,250.00", price: 1,       color: "#26a17b" },
-  { symbol: "USDC", name: "USD Coin",      balance: "420.50",   value: "$420.50",   price: 1,       color: "#2775ca" },
-  { symbol: "BNB",  name: "Binance Coin",  balance: "12.80",    value: "$3,840.00", price: 300,     color: "#f3ba2f" },
-  { symbol: "SOL",  name: "Solana",        balance: "85.20",    value: "$9,200.00", price: 108,     color: "#9945ff" },
-  { symbol: "ADA",  name: "Cardano",       balance: "1,500.00", value: "$675.00",   price: 0.45,    color: "#0033ad" },
-]
+// Holdings for display in send token list
+const holdingsMap: Record<string, { balance: string; value: string }> = {
+  ETH:     { balance: "0.00",    value: "$0.00" },
+  USDC:    { balance: "542.00",  value: "$542.00" },
+  WETH:    { balance: "2.14",    value: "$4,461.41" },
+  cbBTC:   { balance: "0.024",   value: "$1,707.07" },
+  AERO:    { balance: "98.00",   value: "$85.46" },
+  VIRTUAL: { balance: "31.00",   value: "$56.73" },
+}
+
+const tokens = WHITELIST_TOKENS.map((t) => ({
+  symbol:  t.symbol,
+  name:    t.name,
+  logo:    t.logo,
+  price:   t.priceNum,
+  balance: holdingsMap[t.symbol]?.balance ?? "0.00",
+  value:   holdingsMap[t.symbol]?.value   ?? "$0.00",
+}))
 
 const contacts = [
   { name: "王小明 (Binance)",   address: "0x742d...f44e1A", shortAddr: "0x742d...f44e1A", risk: "safe"      as RiskLevel, txRisk: "safe"      as RiskLevel },
@@ -204,11 +216,14 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               {filteredTokens.map((token, i) => (
                 <button key={token.symbol} onClick={() => handleSelectToken(token)}
                   className={`w-full flex items-center gap-3 p-4 rounded-[16px] mb-2 transition-all ${i === 0 ? "bg-[#211e27] border-2 border-[#a078ff]" : "hover:bg-[#211e27] border-2 border-transparent"}`}>
-                  <div className="w-12 h-12 rounded-full flex items-center justify-center text-white text-[14px] font-bold" style={{ backgroundColor: token.color }}>
-                    {token.symbol.slice(0, 1)}
+                  <div className="w-12 h-12 rounded-full overflow-hidden bg-[#211e27] shrink-0">
+                    <Image src={token.logo} alt={token.name} width={48} height={48} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 text-left">
-                    <p className="text-[16px] font-medium text-[#e7e0ed]">{token.name}</p>
+                    <div className="flex items-center gap-1.5">
+                      <p className="text-[16px] font-medium text-[#e7e0ed]">{token.name}</p>
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#a078ff] shrink-0" strokeWidth={2} />
+                    </div>
                     <p className="text-[14px] text-[#958ea0]">{token.symbol}</p>
                   </div>
                   <div className="text-right">
@@ -279,8 +294,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   <Shield className="w-5 h-5 text-[#a078ff]" />
                 </div>
                 <div>
-                  <p className="text-[14px] font-medium text-[#e7e0ed] mb-1">安全支付提示</p>
-                  <p className="text-[13px] text-[#cbc3d7] leading-relaxed">转账前请务必仔细核对收款地址。Omniporta AI 会���下一步自��为您检查交易安全性。</p>
+                  <p className="text-[14px] font-medium text-[#e7e0ed] mb-1">{t("send.securityTipTitle")}</p>
+                  <p className="text-[13px] text-[#cbc3d7] leading-relaxed">{t("send.securityTipDesc")}</p>
                 </div>
               </div>
             </div>
@@ -310,35 +325,33 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   @keyframes scanLine { 0% { top: 0%; } 100% { top: 100%; } }
                   .scan-line { animation: scanLine 1s linear infinite; }
                 `}</style>
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className={`w-10 h-10 rounded-[12px] shrink-0 flex items-center justify-center ${addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-[#a078ff]/20"}`}>
-                      <Wallet className={`w-5 h-5 ${addressRisk === "dangerous" ? "text-[#ef4444]" : addressRisk === "risky" ? "text-[#f59e0b]" : "text-[#a078ff]"}`} />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[12px] text-[#958ea0] mb-0.5">收款方地址</p>
-                      <p className="text-[15px] font-medium text-[#e7e0ed] truncate">{address}</p>
-                    </div>
+                <div className="flex items-start gap-4 flex-1">
+                  <div className={`w-14 h-14 rounded-[14px] shrink-0 flex items-center justify-center ${addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-[#a078ff]/20"}`}>
+                    <Wallet className={`w-7 h-7 ${addressRisk === "dangerous" ? "text-[#ef4444]" : addressRisk === "risky" ? "text-[#f59e0b]" : "text-[#a078ff]"}`} />
                   </div>
-                  <div className="shrink-0">
+                  <div className="flex-1 min-w-0 py-1">
+                    <p className="text-[13px] text-[#958ea0] mb-1">收款方地址</p>
+                    <p className="text-[17px] font-semibold text-[#e7e0ed] break-all leading-relaxed">{address}</p>
+                  </div>
+                  <div className="shrink-0 text-center">
                     {addressChecking ? (
-                      <div className="flex items-center gap-1 text-[#a078ff]">
-                        <Loader2 className="w-4 h-4 animate-spin" />
+                      <div className="flex flex-col items-center gap-1 text-[#a078ff]">
+                        <Loader2 className="w-5 h-5 animate-spin" />
                         <span className="text-[12px]">检测中</span>
                       </div>
                     ) : addressChecked && addressRisk === "safe" ? (
-                      <div className="flex items-center gap-1 text-[#22c55e]">
-                        <Shield className="w-4 h-4" />
+                      <div className="flex flex-col items-center gap-1 text-[#22c55e]">
+                        <Shield className="w-5 h-5" />
                         <span className="text-[12px]">未发现风险</span>
                       </div>
                     ) : addressChecked && addressRisk === "risky" ? (
-                      <div className="flex items-center gap-1 text-[#f59e0b]">
-                        <AlertTriangle className="w-4 h-4" />
+                      <div className="flex flex-col items-center gap-1 text-[#f59e0b]">
+                        <AlertTriangle className="w-5 h-5" />
                         <span className="text-[12px]">存在风险</span>
                       </div>
                     ) : addressChecked && addressRisk === "dangerous" ? (
-                      <div className="flex items-center gap-1 text-[#ef4444]">
-                        <XCircle className="w-4 h-4" />
+                      <div className="flex flex-col items-center gap-1 text-[#ef4444]">
+                        <XCircle className="w-5 h-5" />
                         <span className="text-[12px]">危险地址</span>
                       </div>
                     ) : null}
@@ -372,22 +385,24 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </div>
                 </div>
               ) : (
-                /* Amount input — vertically and horizontally centered */
-                <div className="flex flex-col items-center justify-center flex-1 py-4">
-                  <div className="flex items-center gap-3">
-                    <p className={`text-[56px] font-semibold leading-none tabular-nums ${!amount ? "text-[#2e2a38]" : "text-[#e7e0ed]"}`}>
+                <>
+                  {/* Amount title */}
+                  <p className="text-[13px] text-[#958ea0] mt-6 mb-2">发送数量</p>
+                  {/* Amount input card */}
+                  <div className="bg-[#1a1720] border border-[#2c2832] rounded-[20px] p-5 mb-4 flex flex-col items-center justify-center">
+                  <div className="flex items-center gap-3 w-full">
+                    <p className={`flex-1 min-w-0 text-[56px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-[#2e2a38]" : "text-[#e7e0ed]"}`}>
                       {getDisplayAmount()}
                     </p>
-                    <div className="flex flex-col items-start gap-1.5">
-                      <span className="text-[16px] font-medium text-[#958ea0]">{getUnitLabel()}</span>
-                      <button onClick={() => setShowInUSD(v => !v)}
-                        className="p-1.5 rounded-[8px] bg-[#211e27] border border-[#2c2832] active:scale-95 transition-all">
-                        <ArrowUpDown className="w-4 h-4 text-[#958ea0]" />
-                      </button>
-                    </div>
+                    <button onClick={() => setShowInUSD(v => !v)}
+                      className="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#211e27] border border-[#2c2832] active:scale-95 transition-all">
+                      <span className="text-[15px] font-semibold text-[#e7e0ed]">{getUnitLabel()}</span>
+                      <ArrowUpDown className="w-4 h-4 text-[#958ea0]" />
+                    </button>
                   </div>
-                  <p className="text-[15px] text-[#958ea0] mt-3">{getSecondaryAmount()}</p>
+                  <p className="text-[15px] text-[#958ea0] mt-3 self-start">{getSecondaryAmount()}</p>
                 </div>
+                </>
               )}
             </div>
 

@@ -189,7 +189,7 @@ export default function SettingsPage() {
 
       {/* User Level Sheet */}
       {showUserLevelSheet && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
           {/* Backdrop */}
           <div
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
@@ -197,7 +197,7 @@ export default function SettingsPage() {
           />
 
           {/* Sheet */}
-          <div className="relative bg-[#15121b] rounded-t-[24px] w-full overflow-hidden">
+          <div className="relative bg-[#15121b] rounded-t-[24px] w-full max-w-[430px] overflow-hidden">
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
               <div className="w-10 h-1 rounded-full bg-[#3d3847]" />
@@ -262,7 +262,7 @@ export default function SettingsPage() {
 
       {/* Home Switch Sheet */}
       {showHomeSwitchSheet && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
           {/* Backdrop */}
           <div
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
@@ -270,7 +270,7 @@ export default function SettingsPage() {
           />
 
           {/* Sheet */}
-          <div className="relative bg-[#15121b] rounded-t-[24px] w-full overflow-hidden">
+          <div className="relative bg-[#15121b] rounded-t-[24px] w-full max-w-[430px] overflow-hidden">
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
               <div className="w-10 h-1 rounded-full bg-[#3d3847]" />
@@ -326,7 +326,7 @@ export default function SettingsPage() {
 
       {/* Language Sheet */}
       {showLanguageSheet && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
           {/* Backdrop */}
           <div
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
@@ -334,7 +334,7 @@ export default function SettingsPage() {
           />
 
           {/* Sheet */}
-          <div className="relative bg-[#15121b] rounded-t-[24px] w-full overflow-hidden">
+          <div className="relative bg-[#15121b] rounded-t-[24px] w-full max-w-[430px] overflow-hidden">
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
               <div className="w-10 h-1 rounded-full bg-[#3d3847]" />

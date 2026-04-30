@@ -208,9 +208,9 @@ function AddContactSheet({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end">
+    <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative bg-[#15121b] rounded-t-[28px] w-full flex flex-col">
+      <div className="relative bg-[#15121b] rounded-t-[28px] w-full max-w-[430px] flex flex-col">
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1 shrink-0">
           <div className="w-10 h-1 rounded-full bg-[#2c2832]" />
@@ -347,9 +347,9 @@ function EditContactSheet({
   const canSave = name.trim().length > 0 && name.trim() !== contact.name
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end">
+    <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative bg-[#15121b] rounded-t-[28px] w-full flex flex-col">
+      <div className="relative bg-[#15121b] rounded-t-[28px] w-full max-w-[430px] flex flex-col">
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1 shrink-0">
           <div className="w-10 h-1 rounded-full bg-[#2c2832]" />

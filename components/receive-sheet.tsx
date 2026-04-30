@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { X, Copy, Share2, Eye, Maximize2, Info } from "lucide-react"
+import { X, Copy, Share2, Eye, Info } from "lucide-react"
 import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
@@ -33,7 +33,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
   if (needsBackup) {
     return (
       <>
-        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
           {/* Backdrop */}
           <div
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
@@ -41,7 +41,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           />
 
           {/* Backup prompt sheet */}
-          <div className="relative bg-[#1a1721] rounded-t-[24px] w-full overflow-hidden">
+          <div className="relative bg-[#1a1721] rounded-t-[24px] w-full max-w-[430px] overflow-hidden">
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
               <div className="w-10 h-1 rounded-full bg-[#3d3847]" />
@@ -82,7 +82,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end">
+    <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
@@ -90,7 +90,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
       />
 
       {/* Sheet */}
-      <div className="relative bg-[#1a1721] rounded-t-[24px] w-full overflow-hidden">
+      <div className="relative bg-[#1a1721] rounded-t-[24px] w-full max-w-[430px] overflow-hidden h-[92vh]">
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1">
           <div className="w-10 h-1 rounded-full bg-[#3d3847]" />
@@ -104,26 +104,21 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           >
             接收代币
           </h2>
-          <div className="flex items-center gap-3">
-            <button className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#2c2832] transition-colors">
-              <Maximize2 className="w-5 h-5 text-[#cbc3d7]" strokeWidth={1.5} />
-            </button>
-            <button
-              onClick={onClose}
-              className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#2c2832] transition-colors"
-            >
-              <X className="w-5 h-5 text-[#cbc3d7]" strokeWidth={1.5} />
-            </button>
-          </div>
+          <button
+            onClick={onClose}
+            className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#2c2832] transition-colors"
+          >
+            <X className="w-5 h-5 text-[#cbc3d7]" strokeWidth={1.5} />
+          </button>
         </div>
 
-        {/* QR Card */}
-        <div className="mx-5 mb-4 bg-[#211e27] border border-[#2c2832] rounded-[20px] p-5 flex flex-col items-center gap-4">
+        {/* Content */}
+        <div className="px-5 pb-6 flex flex-col items-center gap-4">
           {/* Network label */}
           <p className="text-[13px] text-[#958ea0]">Base 链地址</p>
 
-          {/* QR Code */}
-          <div className="relative p-2 bg-white rounded-[16px]">
+          {/* QR Card */}
+          <div className="w-full bg-[#211e27] border border-[#2c2832] rounded-[20px] p-5 flex flex-col items-center gap-4 relative">
             <svg
               width="180"
               height="180"
@@ -192,16 +187,16 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           {copied && (
             <p className="text-[12px] text-[#a078ff] -mt-2">已复制</p>
           )}
-        </div>
 
-        {/* Network warning */}
-        <div className="mx-5 mb-5 flex items-center gap-3 px-4 py-3 rounded-[12px] bg-[#f5a83620] border border-[#f5a836]/20">
-          <Info className="w-4 h-4 text-[#f5a836] shrink-0" strokeWidth={1.5} />
-          <p className="text-[13px] text-[#f5a836]">此地址只支持 Base 网络</p>
+          {/* Network warning */}
+          <div className="w-full flex items-center gap-3 px-4 py-3 rounded-[12px] bg-[#f5a83620] border border-[#f5a836]/20">
+            <Info className="w-4 h-4 text-[#f5a836] shrink-0" strokeWidth={1.5} />
+            <p className="text-[13px] text-[#f5a836]">此地址只支持 Base 网络</p>
+          </div>
         </div>
 
         {/* Action buttons */}
-        <div className="mx-5 mb-8 grid grid-cols-3 gap-3">
+        <div className="px-5 pb-6 grid grid-cols-3 gap-3">
           {[
             { icon: Copy,    labelKey: "receive.copyAddress",   onClick: handleCopy },
             { icon: Share2,  labelKey: "receive.shareQR", onClick: () => {} },

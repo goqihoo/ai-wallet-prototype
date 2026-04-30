@@ -74,12 +74,12 @@ export function TransactionHistorySheet({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end">
+    <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
       {/* Backdrop */}
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
 
       {/* Sheet */}
-      <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[90vh]">
+      <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[90vh] w-full max-w-[430px]">
         {/* Handle */}
         <div className="absolute top-3 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[#2c2832]" />
 

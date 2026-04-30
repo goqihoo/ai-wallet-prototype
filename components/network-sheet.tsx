@@ -2,20 +2,14 @@
 
 import { useState } from "react"
 import { X, Check } from "lucide-react"
+import Image from "next/image"
 import { useWallet, ChainType } from "@/lib/wallet-context"
+import { NETWORKS } from "@/lib/networks"
 
 interface NetworkSheetProps {
   open: boolean
   onClose: () => void
 }
-
-const networks: { id: ChainType; name: string; icon: string; color: string }[] = [
-  { id: "ethereum", name: "Ethereum", icon: "◇", color: "#627eea" },
-  { id: "base", name: "Base", icon: "⊖", color: "#0052FF" },
-  { id: "arbitrum", name: "Arbitrum", icon: "△", color: "#28A0F0" },
-  { id: "optimism", name: "Optimism", icon: "◎", color: "#FF0420" },
-  { id: "polygon", name: "Polygon", icon: "⬡", color: "#8247E5" },
-]
 
 export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
   const { currentChain, setCurrentChain } = useWallet()
@@ -29,7 +23,7 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end">
+    <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
@@ -37,7 +31,7 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
       />
 
       {/* Sheet */}
-      <div className="relative bg-[#15121b] rounded-t-[24px] w-full overflow-hidden">
+      <div className="relative bg-[#15121b] rounded-t-[24px] w-full max-w-[430px] overflow-hidden">
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1">
           <div className="w-10 h-1 rounded-full bg-[#3d3847]" />
@@ -54,10 +48,10 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
 
         {/* Network list */}
         <div className="px-4 py-4 space-y-2">
-          {networks.map((network) => (
+          {NETWORKS.map((network) => (
             <button
               key={network.id}
-              onClick={() => setSelectedNetwork(network.id)}
+              onClick={() => setSelectedNetwork(network.id as ChainType)}
               className={`w-full flex items-center gap-3 p-4 rounded-[16px] transition-all ${
                 selectedNetwork === network.id
                   ? "bg-[#a078ff]/10 border-2 border-[#a078ff]"
@@ -65,11 +59,8 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
               }`}
             >
               {/* Icon */}
-              <div 
-                className="w-10 h-10 rounded-full flex items-center justify-center text-white text-[18px]"
-                style={{ backgroundColor: network.color }}
-              >
-                {network.icon}
+              <div className="w-10 h-10 rounded-full overflow-hidden bg-[#211e27] shrink-0">
+                <Image src={network.logo} alt={network.name} width={40} height={40} className="w-full h-full object-cover" />
               </div>
 
               {/* Name */}

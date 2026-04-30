@@ -1,9 +1,9 @@
 "use client"
 
-import { ChevronLeft, Lock } from "lucide-react"
+import { ChevronLeft } from "lucide-react"
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
-import { Suspense } from "react"
+import { useSearchParams, useRouter } from "next/navigation"
+import { Suspense, useState, useEffect } from "react"
 import { useTranslation } from "@/lib/language-context"
 
 function FaceIdIcon({ className }: { className?: string }) {
@@ -33,11 +33,71 @@ function FaceIdIcon({ className }: { className?: string }) {
   )
 }
 
+// Face ID 图标组件 - 支持静态/动画两种状态
+function FaceIdScanner({ isAnimating }: { isAnimating: boolean }) {
+  return (
+    <div className="relative flex items-center justify-center" style={{ perspective: "400px" }}>
+      {/* 外层发光 - 动画时绿色，静态时紫色 */}
+      <div
+        className="absolute w-36 h-36 rounded-full transition-all duration-500"
+        style={{ 
+          background: isAnimating 
+            ? "radial-gradient(circle, rgba(48,209,88,0.2) 0%, transparent 70%)" 
+            : "radial-gradient(circle, rgba(160,120,255,0.1) 0%, transparent 70%)" 
+        }}
+      />
+      {/* 人脸图标 - 点击后才有翻转动画 */}
+      <div
+        className="relative w-28 h-28 flex items-center justify-center transition-all duration-300"
+        style={{ 
+          animation: isAnimating ? "faceFlip 3s ease-in-out infinite" : "none",
+          transform: isAnimating ? undefined : "rotateY(0deg)",
+        }}
+      >
+        <FaceIdIcon className={`w-28 h-28 transition-colors duration-500 ${isAnimating ? "text-[#30D158]" : "text-[#a078ff]"}`} />
+      </div>
+      <style>{`
+        @keyframes faceFlip {
+          0%   { transform: rotateY(0deg); }
+          40%  { transform: rotateY(0deg); }
+          50%  { transform: rotateY(90deg); }
+          60%  { transform: rotateY(180deg); }
+          100% { transform: rotateY(180deg); }
+        }
+      `}</style>
+    </div>
+  )
+}
+
 function BiometricSetupContent() {
   const searchParams = useSearchParams()
+  const router = useRouter()
   const { t } = useTranslation()
   const fromExchange = searchParams.get("from") === "exchange"
   const successUrl = fromExchange ? "/create/success?from=exchange" : "/create/success"
+  
+  const [isScanning, setIsScanning] = useState(false)
+  const [scanComplete, setScanComplete] = useState(false)
+
+  // 页面挂载时立即预加载成功页
+  useEffect(() => {
+    router.prefetch(successUrl)
+  }, [router, successUrl])
+
+  const handleEnableFaceId = () => {
+    if (isScanning) return
+    setIsScanning(true)
+    setTimeout(() => {
+      setScanComplete(true)
+    }, 3000)
+  }
+
+  // 扫描完成后跳转
+  useEffect(() => {
+    if (scanComplete) {
+      router.push(successUrl)
+    }
+  }, [scanComplete, successUrl, router])
 
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
@@ -52,79 +112,38 @@ function BiometricSetupContent() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col px-5 min-h-0">
-        {/* Icon with lock badge */}
-        <div className="flex justify-center mt-4 mb-6 shrink-0">
-          <div className="relative">
-            <div className="flex items-center justify-center w-20 h-20 rounded-[20px] bg-[rgba(208,188,255,0.08)] border border-[#494454]">
-              <FaceIdIcon className="w-10 h-10 text-[#d0bcff]" />
-            </div>
-            {/* Lock badge */}
-            <div className="absolute -top-2 -right-2 flex items-center justify-center w-8 h-8 rounded-full bg-[#211e27] border border-[#494454]">
-              <Lock className="w-4 h-4 text-[#d0bcff]" />
-            </div>
-          </div>
+      <main className="flex-1 flex flex-col items-center px-5 min-h-0">
+
+        {/* Face ID 图标 - 顶部 */}
+        <div className="flex flex-col items-center pt-10 shrink-0">
+          <FaceIdScanner isAnimating={isScanning} />
         </div>
 
-        {/* Title and description */}
-        <div className="text-center mb-6 shrink-0">
+        {/* 标题和描述 - 动画下方，有较大间距 */}
+        <div className="flex flex-col items-center text-center mt-16">
           <h1
-            className="text-[28px] font-semibold text-[#e7e0ed] mb-3 leading-9 tracking-[-0.01em]"
+            className="text-[28px] font-semibold text-[#e7e0ed] mb-4 leading-9 tracking-[-0.01em]"
             style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}
           >
             {t("biometric.title")}
           </h1>
-          <p className="text-[16px] text-[#cbc3d7] leading-6 px-4">
+          <p className="text-[16px] text-[#cbc3d7] leading-7 px-6">
             {t("biometric.description")}
           </p>
         </div>
 
-        {/* Phone mockup illustration */}
-        <div className="flex-1 flex items-center justify-center min-h-0">
-          <div className="relative w-[200px] h-[260px]">
-            {/* Phone frame */}
-            <div className="absolute inset-0 rounded-[28px] bg-gradient-to-b from-[#2c2832] to-[#211e27] border border-[#494454] shadow-2xl overflow-hidden">
-              {/* Screen content */}
-              <div className="flex flex-col items-center justify-center h-full px-6">
-                {/* Face ID scanning area */}
-                <div className="relative mb-5">
-                  <div className="relative w-20 h-20">
-                    {/* Corner brackets */}
-                    <svg className="absolute inset-0 w-full h-full text-[#a078ff]" viewBox="0 0 96 96" fill="none">
-                      <path d="M8 24V12a4 4 0 0 1 4-4h12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                      <path d="M72 8h12a4 4 0 0 1 4 4v12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                      <path d="M8 72v12a4 4 0 0 0 4 4h12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                      <path d="M88 72v12a4 4 0 0 1-4 4H72" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                    </svg>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-12 h-12 rounded-[10px] bg-[#37333d] flex items-center justify-center">
-                        <FaceIdIcon className="w-7 h-7 text-[#e7e0ed]" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Scanning dots indicator */}
-                <div className="flex items-center gap-1.5">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#958ea0] animate-pulse" />
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#958ea0] animate-pulse" style={{ animationDelay: '0.2s' }} />
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#958ea0] animate-pulse" style={{ animationDelay: '0.4s' }} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </main>
 
       {/* Bottom CTA */}
       <footer className="px-5 pb-10 pt-4 shrink-0">
-        <Link
-          href={successUrl}
-          className="flex items-center justify-center w-full h-14 rounded-[8px] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] text-[16px] font-semibold transition-all active:scale-[0.98]"
+        <button
+          onClick={handleEnableFaceId}
+          disabled={isScanning}
+          className="flex items-center justify-center w-full h-14 rounded-[8px] text-[16px] font-semibold transition-all active:scale-[0.98] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] disabled:opacity-80"
           style={{ boxShadow: '0 0 20px rgba(160,120,255,0.30)' }}
         >
           {t("biometric.enable")}
-        </Link>
+        </button>
       </footer>
     </div>
   )

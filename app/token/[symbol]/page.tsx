@@ -3,121 +3,77 @@
 import { useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ChevronLeft, Star, Send, QrCode, DollarSign, ScrollText, HelpCircle, ShieldCheck, X, ChevronRight, Copy, Check, CheckCircle2, ArrowDownLeft, ArrowDownUp, Info } from "lucide-react"
-import { AreaChart, Area, XAxis, ResponsiveContainer, Tooltip } from "recharts"
+import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
 import { TransactionHistorySheet } from "@/components/transaction-history-sheet"
 import { useTranslation } from "@/lib/language-context"
+import { WHITELIST_TOKENS, isWhitelisted } from "@/lib/whitelist-tokens"
+import Image from "next/image"
 
-const tokenData: Record<string, {
-  name: string
-  symbol: string
-  price: string
-  priceNum: number
-  usdtRate: number
-  change: string
-  changePositive: boolean
-  high: string
-  low: string
-  holding: string
-  holdingNum: number
-  holdingValue: string
-  marketCap: string
-  totalSupply: string
-  circulation: string
-  description: string
-  color: string
-}> = {
-  ETH: {
-    name: "Ethereum",
-    symbol: "ETH",
-    price: "$2,685.42",
-    priceNum: 2685.42,
-    usdtRate: 2618.52,
-    change: "+4.25%",
-    changePositive: true,
-    high: "$2,745.00",
-    low: "$2,550.00",
-    holding: "2.45 ETH",
-    holdingNum: 2.45,
-    holdingValue: "$2,685.42 USDT",
-    marketCap: "$325,482,192,405",
-    totalSupply: "120,123,456 ETH",
-    circulation: "120,123,456 ETH",
-    description: `以太坊（Ethereum）是一个开源的有智能合约功能的公共区块链平台。它通过其专用加密货币以太币（Ether，简称 ETH）提供去中心化的以太虚拟机（Ethereum Virtual Machine）来处理点对点合约。以太坊的概念首次在2013至2014年间由维塔利克·布特林受比特币启发后提出，大意为"下一代加密货币与去中心化应用平台"。`,
-    color: "#627eea",
-  },
-  USDC: {
-    name: "USD Coin",
-    symbol: "USDC",
-    price: "$1.00",
-    priceNum: 1.00,
-    usdtRate: 1.00,
-    change: "-0.01%",
-    changePositive: false,
-    high: "$1.001",
-    low: "$0.999",
-    holding: "542.00 USDC",
-    holdingNum: 542.00,
-    holdingValue: "$542.00 USDT",
-    marketCap: "$43,200,000,000",
-    totalSupply: "43,200,000,000 USDC",
-    circulation: "43,200,000,000 USDC",
-    description: `USD Coin（USDC）是一种与美元1:1挂钩的稳定币，由Circle和Coinbase联合发行。USDC建立在以太坊区块链上，每一枚USDC均有对应的美元储备支撑，提供透明、可信赖的数字美元。`,
-    color: "#2775ca",
-  },
-  DAI: {
-    name: "Dai",
-    symbol: "DAI",
-    price: "$1.00",
-    priceNum: 1.00,
-    usdtRate: 1.00,
-    change: "-0.01%",
-    changePositive: false,
-    high: "$1.002",
-    low: "$0.998",
-    holding: "120.50 DAI",
-    holdingNum: 120.50,
-    holdingValue: "$120.45 USDT",
-    marketCap: "$5,300,000,000",
-    totalSupply: "5,300,000,000 DAI",
-    circulation: "5,300,000,000 DAI",
-    description: `Dai是MakerDAO协议发行的去中心化稳定币，与美元软锚定。与中心化稳定币不同，Dai通过超额抵押加密资产（如ETH）在链上生成，无需信任任何中心化机构。`,
-    color: "#f5ac37",
-  },
-  UNI: {
-    name: "Uniswap",
-    symbol: "UNI",
-    price: "$6.77",
-    priceNum: 6.77,
-    usdtRate: 6.77,
-    change: "-1.32%",
-    changePositive: false,
-    high: "$7.10",
-    low: "$6.55",
-    holding: "0 UNI",
-    holdingNum: 0,
-    holdingValue: "$0 USDT",
-    marketCap: "$4,060,000,000",
-    totalSupply: "1,000,000,000 UNI",
-    circulation: "600,000,000 UNI",
-    description: `Uniswap是建立在以太坊上的去中心化交易协议，允许用户无需中介即可交换ERC-20代币。其自动做市商（AMM）机制通过流动性池实现代币互换，UNI是其治理代币。`,
-    color: "#ff007a",
-  },
+// Build a lookup map from the whitelist
+const tokenData = Object.fromEntries(
+  WHITELIST_TOKENS.map((t) => [
+    t.symbol,
+    {
+      name: t.name,
+      symbol: t.symbol,
+      logo: t.logo,
+      price: t.price,
+      priceNum: t.priceNum,
+      usdtRate: t.priceNum,
+      change: `${t.change > 0 ? "+" : ""}${t.change}%`,
+      changePositive: t.change >= 0,
+      high: t.high,
+      low: t.low,
+      holding: "0",
+      holdingNum: 0,
+      holdingValue: "$0 USDT",
+      marketCap: t.marketCap,
+      totalSupply: t.totalSupply,
+      circulation: t.circulation,
+      description: t.description,
+    },
+  ])
+)
+
+// Merge hard-coded holdings for tokens the user holds
+const holdings: Record<string, { holding: string; holdingNum: number; holdingValue: string }> = {
+  USDC:    { holding: "542.00 USDC",   holdingNum: 542.00,  holdingValue: "$542.00 USDT" },
+  WETH:    { holding: "2.14 WETH",     holdingNum: 2.14,    holdingValue: "$4,461.41 USDT" },
+  cbBTC:   { holding: "0.024 cbBTC",   holdingNum: 0.024,   holdingValue: "$1,707.07 USDT" },
+  AERO:    { holding: "98.00 AERO",    holdingNum: 98.00,   holdingValue: "$85.46 USDT" },
+  VIRTUAL: { holding: "31.00 VIRTUAL", holdingNum: 31.00,   holdingValue: "$56.73 USDT" },
 }
+Object.entries(holdings).forEach(([sym, h]) => {
+  if (tokenData[sym]) Object.assign(tokenData[sym], h)
+})
 
-function generateChartData(basePrice: number, period: string) {
-  const points = period === "1H" ? 12 : period === "1D" ? 24 : period === "1W" ? 28 : 30
-  const labels1D = ["04:00", "08:00", "12:00", "16:00", "20:00", "23:59"]
+function generateCandlestickData(basePrice: number, period: string) {
+  const points = period === "1H" ? 12 : period === "1D" ? 24 : period === "1W" ? 14 : 20
   const data = []
-  let price = basePrice * 0.95
+  let price = basePrice * 0.97
   for (let i = 0; i < points; i++) {
-    price = price + (Math.random() - 0.45) * basePrice * 0.015
+    const open = price
+    const change = (Math.random() - 0.48) * basePrice * 0.03
+    const close = Math.max(price + change, basePrice * 0.85)
+    const high = Math.max(open, close) + Math.random() * basePrice * 0.01
+    const low = Math.min(open, close) - Math.random() * basePrice * 0.01
+    const isUp = close >= open
     data.push({
-      time: period === "1D" ? labels1D[Math.floor(i / (points / labels1D.length))] || "" : `${i}`,
-      price: Math.max(price, basePrice * 0.85),
+      time: `${i}`,
+      open,
+      high,
+      low,
+      close,
+      // For stacked bar chart: bottom wick, body, top wick
+      bottomWick: low,
+      body: [Math.min(open, close), Math.max(open, close)],
+      topWick: high,
+      isUp,
     })
+    price = close
   }
   return data
 }
@@ -129,7 +85,7 @@ export default function TokenDetailPage() {
   const router = useRouter()
   const { t } = useTranslation()
   const symbol = (params.symbol as string).toUpperCase()
-  const token = tokenData[symbol] || tokenData["ETH"]
+  const token = tokenData[symbol] || tokenData["USDC"]
   
   const [activePeriod, setActivePeriod] = useState("1D")
   const [isStarred, setIsStarred] = useState(false)
@@ -155,8 +111,7 @@ export default function TokenDetailPage() {
   const availableUsdt = 2000.00
   const availableToken = 1.5000
 
-  const chartData = generateChartData(token.priceNum, activePeriod)
-  const xLabels = ["04:00", "08:00", "12:00", "16:00", "20:00", "23:59"]
+  const chartData = generateCandlestickData(token.priceNum, activePeriod)
 
   // Mock trade values (buy side - legacy refs for success sheet)
   const buyUsdtAmount = parseFloat(buyAmount) || 0
@@ -235,14 +190,11 @@ export default function TokenDetailPage() {
         </button>
 
         <div className="flex items-center gap-2">
-          <div
-            className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[13px] font-bold"
-            style={{ backgroundColor: token.color }}
-          >
-            {symbol[0]}
+          <div className="w-7 h-7 rounded-full overflow-hidden bg-[#211e27] shrink-0">
+            <Image src={token.logo} alt={token.name} width={28} height={28} className="w-full h-full object-cover" />
           </div>
           <span className="text-[17px] font-semibold text-[#e7e0ed]">{token.name}</span>
-          <ShieldCheck className="w-4 h-4 text-[#30a46c]" />
+          {isWhitelisted(symbol) && <ShieldCheck className="w-4 h-4 text-[#a078ff]" />}
         </div>
 
         <button
@@ -284,40 +236,53 @@ export default function TokenDetailPage() {
           </div>
         </div>
 
-        {/* Chart */}
+        {/* Chart - Candlestick */}
         <div className="mx-5 mb-3 p-4 rounded-[16px] bg-[#1a1720] border border-[#2c2832]">
-          <div className="h-[160px] w-full">
+          <div className="h-[180px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={chartData} margin={{ top: 4, right: 0, bottom: 0, left: 0 }}>
-                <defs>
-                  <linearGradient id="priceGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#a078ff" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#a078ff" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
+              <ComposedChart data={chartData} margin={{ top: 10, right: 10, bottom: 0, left: 10 }}>
                 <XAxis
                   dataKey="time"
-                  ticks={xLabels}
-                  tick={{ fill: "#958ea0", fontSize: 11 }}
+                  tick={{ fill: "#958ea0", fontSize: 10 }}
                   axisLine={false}
                   tickLine={false}
-                  interval="preserveStartEnd"
+                  interval="preserveEnd"
+                />
+                <YAxis
+                  domain={["auto", "auto"]}
+                  tick={{ fill: "#958ea0", fontSize: 10 }}
+                  axisLine={false}
+                  tickLine={false}
+                  width={50}
+                  tickFormatter={(v) => `$${v.toFixed(0)}`}
                 />
                 <Tooltip
                   contentStyle={{ background: "#2c2832", border: "1px solid #494454", borderRadius: 8 }}
                   labelStyle={{ color: "#958ea0", fontSize: 12 }}
-                  itemStyle={{ color: "#e7e0ed", fontSize: 13 }}
-                  formatter={(v: number) => [`$${v.toFixed(2)}`, "价格"]}
+                  formatter={(value: number | number[], name: string) => {
+                    if (Array.isArray(value)) return [`$${value[0].toFixed(2)} - $${value[1].toFixed(2)}`, "区间"]
+                    return [`$${value.toFixed(2)}`, name === "high" ? "最高" : name === "low" ? "最低" : "价格"]
+                  }}
                 />
-                <Area
-                  type="monotone"
-                  dataKey="price"
-                  stroke="#a078ff"
-                  strokeWidth={2}
-                  fill="url(#priceGradient)"
-                  dot={false}
-                />
-              </AreaChart>
+                {/* Wick lines */}
+                {chartData.map((entry, index) => (
+                  <ReferenceLine
+                    key={`wick-${index}`}
+                    segment={[
+                      { x: entry.time, y: entry.low },
+                      { x: entry.time, y: entry.high }
+                    ]}
+                    stroke={entry.isUp ? "#30a46c" : "#e5484d"}
+                    strokeWidth={1}
+                  />
+                ))}
+                {/* Candle bodies */}
+                <Bar dataKey="body" barSize={8}>
+                  {chartData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.isUp ? "#30a46c" : "#e5484d"} />
+                  ))}
+                </Bar>
+              </ComposedChart>
             </ResponsiveContainer>
           </div>
 
@@ -340,17 +305,17 @@ export default function TokenDetailPage() {
         </div>
 
         {/* Action Buttons */}
-        <div className="mx-5 mb-5 grid grid-cols-4 gap-3">
+        <div className="mx-5 mb-6 grid grid-cols-4 gap-4">
           {actionButtons.map((action) => (
             <button
               key={action.labelKey}
               onClick={action.onClick}
               className="flex flex-col items-center gap-3 py-4 rounded-[20px] active:scale-95 transition-transform"
             >
-              <div className="w-14 h-14 rounded-[16px] bg-[#2c2832] flex items-center justify-center">
-                <action.icon className="w-6 h-6 text-[#a078ff]" strokeWidth={1.5} />
+              <div className="w-16 h-16 rounded-[20px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center">
+                <action.icon className="w-7 h-7 text-[#a078ff]" strokeWidth={1.5} />
               </div>
-              <span className="text-[12px] text-[#cbc3d7] leading-tight text-center">{t(action.labelKey)}</span>
+              <span className="text-[14px] font-medium text-[#cbc3d7] leading-tight text-center">{t(action.labelKey)}</span>
             </button>
           ))}
         </div>
@@ -411,7 +376,7 @@ export default function TokenDetailPage() {
       </div>
 
       {/* Sticky bottom buttons */}
-      <div className="fixed bottom-0 left-0 right-0 px-5 pb-10 pt-4 bg-[#15121b] border-t border-[#2c2832] flex gap-4">
+      <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-5 pb-10 pt-4 bg-[#15121b] border-t border-[#2c2832] flex gap-4">
         <button
           onClick={handleBuyClick}
           className="flex-1 h-14 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-[16px] font-semibold transition-all active:scale-[0.98]"
@@ -455,9 +420,9 @@ export default function TokenDetailPage() {
 
       {/* Buy Flow Sheet - Two Steps: Input -> Confirm */}
       {showBuyConfirm && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
           <div className="absolute inset-0 bg-black/60" onClick={() => setShowBuyConfirm(false)} />
-          <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[85vh]">
+          <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[85vh] w-full max-w-[430px]">
             {/* Drag handle */}
             <div className="absolute top-3 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[#2c2832]" />
             
@@ -472,7 +437,7 @@ export default function TokenDetailPage() {
                   {/* Amount Input Card */}
                   <div className="bg-[#1a1720] border border-[#2c2832] rounded-[20px] p-5 mb-4">
                     {/* Amount Display */}
-                    <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-3 mb-2">
                       <input
                         type="text"
                         inputMode="decimal"
@@ -484,10 +449,10 @@ export default function TokenDetailPage() {
                           }
                         }}
                         placeholder="0"
-                        className="flex-1 text-[42px] font-bold text-[#e7e0ed] bg-transparent outline-none placeholder:text-[#494454]"
+                        className="flex-1 min-w-0 text-[42px] font-bold text-[#e7e0ed] bg-transparent outline-none placeholder:text-[#494454] leading-none"
                         style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
                       />
-                      <button className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#211e27] border border-[#2c2832]">
+                      <button className="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#211e27] border border-[#2c2832]">
                         <span className="text-[15px] font-semibold text-[#e7e0ed]">{token.symbol}</span>
                         <ArrowDownUp className="w-4 h-4 text-[#958ea0]" />
                       </button>
@@ -549,7 +514,7 @@ export default function TokenDetailPage() {
                 </div>
               </div>
             ) : (
-              /* ── Step 2: Confirm ── */
+              /* ── Step 2: Confirm ─�� */
               <div className="flex flex-col h-full">
                 {/* Header */}
                 <div className="flex items-center justify-between px-5 pt-8 pb-4">
@@ -636,9 +601,9 @@ export default function TokenDetailPage() {
       {/* Sell Confirmation Sheet */}
       {/* Sell Flow Sheet - Two Steps: Input -> Confirm */}
       {showSellConfirm && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
           <div className="absolute inset-0 bg-black/60" onClick={() => setShowSellConfirm(false)} />
-          <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[85vh]">
+          <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[85vh] w-full max-w-[430px]">
             {/* Drag handle */}
             <div className="absolute top-3 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[#2c2832]" />
 
@@ -651,7 +616,7 @@ export default function TokenDetailPage() {
 
                   {/* Amount Input Card */}
                   <div className="bg-[#1a1720] border border-[#2c2832] rounded-[20px] p-5 mb-4">
-                    <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-3 mb-2">
                       <input
                         type="text"
                         inputMode="decimal"
@@ -661,10 +626,10 @@ export default function TokenDetailPage() {
                           if (val === "" || /^\d*\.?\d*$/.test(val)) setSellAmount(val)
                         }}
                         placeholder="0.00"
-                        className="flex-1 text-[42px] font-bold text-[#e7e0ed] bg-transparent outline-none placeholder:text-[#494454]"
+                        className="flex-1 min-w-0 text-[42px] font-bold text-[#e7e0ed] bg-transparent outline-none placeholder:text-[#494454] leading-none"
                         style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
                       />
-                      <button className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#211e27] border border-[#2c2832]">
+                      <button className="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#211e27] border border-[#2c2832]">
                         <span className="text-[15px] font-semibold text-[#e7e0ed]">{token.symbol}</span>
                         <ArrowDownUp className="w-4 h-4 text-[#958ea0]" />
                       </button>
@@ -811,9 +776,9 @@ export default function TokenDetailPage() {
 
       {/* Trade Success Sheet */}
       {showTradeSuccess && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
           <div className="absolute inset-0 bg-black/60" onClick={() => setShowTradeSuccess(false)} />
-          <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[90vh]">
+          <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[90vh] w-full max-w-[430px]">
             <div className="absolute top-3 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[#2c2832]" />
             
             {/* Content */}

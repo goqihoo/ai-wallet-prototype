@@ -2,18 +2,12 @@
 
 import { useState } from "react"
 import { Wallet, Copy, Check } from "lucide-react"
+import Image from "next/image"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 import { AccountSheet } from "@/components/account-sheet"
 import { NetworkSheet } from "@/components/network-sheet"
-
-export const chainConfig: Record<string, { icon: string; color: string; name: string }> = {
-  base:     { icon: "B", color: "#0052FF", name: "Base" },
-  ethereum: { icon: "E", color: "#627eea", name: "Ethereum" },
-  arbitrum: { icon: "A", color: "#28A0F0", name: "Arbitrum" },
-  optimism: { icon: "O", color: "#FF0420", name: "Optimism" },
-  polygon:  { icon: "P", color: "#8247E5", name: "Polygon" },
-}
+import { NETWORKS, getNetworkById } from "@/lib/networks"
 
 export function WalletHeader() {
   const { userType, currentChain, currentAccount, onboardingMethod, isBackedUp } = useWallet()
@@ -30,7 +24,7 @@ export function WalletHeader() {
   const displayAccountName = onboardingMethod ? onboardingLabelMap[onboardingMethod] : currentAccount.name
   const [copied, setCopied] = useState(false)
   const canSwitch = userType === "normal" || userType === "professional"
-  const chain = chainConfig[currentChain] || chainConfig.base
+  const chain = getNetworkById(currentChain) || getNetworkById("base")!
 
   function handleCopy(e: React.MouseEvent) {
     e.stopPropagation()
@@ -74,11 +68,10 @@ export function WalletHeader() {
         <button
           onClick={() => canSwitch && setShowNetworkSheet(true)}
           disabled={!canSwitch}
-          className={`w-10 h-10 rounded-full flex items-center justify-center text-white text-[14px] font-bold transition-opacity ${canSwitch ? "active:opacity-70" : "cursor-default opacity-80"}`}
-          style={{ backgroundColor: chain.color }}
+          className={`w-10 h-10 rounded-full overflow-hidden transition-opacity ${canSwitch ? "active:opacity-70" : "cursor-default opacity-80"}`}
           title={chain.name}
         >
-          {chain.icon}
+          <Image src={chain.logo} alt={chain.name} width={40} height={40} className="w-full h-full object-cover" />
         </button>
       </header>
 

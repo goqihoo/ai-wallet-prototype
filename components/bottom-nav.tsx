@@ -21,8 +21,8 @@ export function BottomNav({ active }: { active: NavTab }) {
   ]
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-[#15121b] border-t border-[#2c2832] px-2 pb-6 pt-2">
-      <div className="flex items-center justify-around max-w-md mx-auto">
+    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-[#15121b] border-t border-[#2c2832] px-2 pb-6 pt-2">
+      <div className="flex items-center justify-around">
         {tabs.map(({ id, icon: Icon, labelKey, href }) => {
           const isActive = id === active
           return (

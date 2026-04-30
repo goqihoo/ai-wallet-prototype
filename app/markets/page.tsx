@@ -3,58 +3,37 @@
 import { useState } from "react"
 import { Search, TrendingUp, TrendingDown, ShieldCheck, Star } from "lucide-react"
 import Link from "next/link"
+import Image from "next/image"
 
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
+import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
-const tokens = [
-  { rank: 1,  symbol: "ETH",   name: "Ethereum",     volume: "$619.62M", price: "$2,084.77", change: +0.13,  verified: true },
-  { rank: 2,  symbol: "UNI",   name: "Uniswap",      volume: "$558.57M", price: "$6.77",     change: -1.32,  verified: true },
-  { rank: 3,  symbol: "USDC",  name: "USD Coin",      volume: "$468.82M", price: "$1.00",     change: -0.01,  verified: true },
-  { rank: 4,  symbol: "WBTC",  name: "Wrapped BTC",  volume: "$149.40M", price: "$70,909.00",change: -1.65,  verified: false },
-  { rank: 5,  symbol: "USDE",  name: "USD Ethena",   volume: "$31.77M",  price: "$0.999",    change: -0.01,  verified: false },
-  { rank: 6,  symbol: "CBTC",  name: "Coinbase BTC", volume: "$21.63M",  price: "$71,128.00",change: -1.80,  verified: false },
-  { rank: 7,  symbol: "XAUT",  name: "Tether Gold",  volume: "$15.41M",  price: "$5,102.05", change: -0.94,  verified: false },
-  { rank: 8,  symbol: "LINK",  name: "Chainlink",    volume: "$14.11M",  price: "$9.25",     change: +0.05,  verified: false },
-  { rank: 9,  symbol: "DAI",   name: "Dai",          volume: "$11.23M",  price: "$1.00",     change: -0.01,  verified: false },
-  { rank: 10, symbol: "PAXG",  name: "PAX Gold",     volume: "$9.41M",   price: "$5,141.68", change: -1.03,  verified: false },
-  { rank: 11, symbol: "SOL",   name: "Solana",       volume: "$822.15M", price: "$145.22",   change: +4.52,  verified: false },
-  { rank: 12, symbol: "ADA",   name: "Cardano",      volume: "$201.44M", price: "$0.45",     change: -2.11,  verified: false },
-]
+// Hot tab only shows whitelist tokens (all verified)
+const tokens = WHITELIST_TOKENS.map((t, i) => ({
+  rank: i + 1,
+  symbol: t.symbol,
+  name: t.name,
+  volume: t.volume,
+  price: t.price,
+  change: t.change,
+  logo: t.logo,
+  verified: true,
+}))
 
-// Token icon colors per symbol
-const iconColors: Record<string, { bg: string; text: string }> = {
-  ETH:  { bg: "#2c2a4a", text: "#7b7fd4" },
-  UNI:  { bg: "#2e1f3a", text: "#ff007a" },
-  USDC: { bg: "#1a2e3a", text: "#2775ca" },
-  WBTC: { bg: "#3a2a1a", text: "#f7931a" },
-  USDE: { bg: "#1f2e2e", text: "#4ecdc4" },
-  CBTC: { bg: "#1a1f3a", text: "#0052ff" },
-  XAUT: { bg: "#2e2a1a", text: "#e8c700" },
-  LINK: { bg: "#1a2a3a", text: "#2a5ada" },
-  DAI:  { bg: "#2e2a1a", text: "#f5ac37" },
-  PAXG: { bg: "#1f2a1f", text: "#70b43e" },
-  SOL:  { bg: "#1a2a2e", text: "#9945ff" },
-  ADA:  { bg: "#1a2a3e", text: "#0d1e4c" },
-}
-
-function TokenIcon({ symbol }: { symbol: string }) {
-  const colors = iconColors[symbol] ?? { bg: "#2c2832", text: "#a078ff" }
+function TokenIcon({ symbol, logo }: { symbol: string; logo: string }) {
   return (
-    <div
-      className="w-10 h-10 rounded-full flex items-center justify-center text-[13px] font-bold shrink-0"
-      style={{ backgroundColor: colors.bg, color: colors.text }}
-    >
-      {symbol.slice(0, 2)}
+    <div className="w-10 h-10 rounded-full overflow-hidden bg-[#211e27] shrink-0">
+      <Image src={logo} alt={symbol} width={40} height={40} className="w-full h-full object-cover" />
     </div>
   )
 }
 
 
 
-// Preset a few starred tokens for demo purposes
-const DEFAULT_STARRED = ["ETH", "SOL"]
+// No preset starred tokens - start empty
+const DEFAULT_STARRED: string[] = []
 
 export default function MarketsPage() {
   const { t } = useTranslation()
@@ -168,7 +147,7 @@ export default function MarketsPage() {
                     prefetch={true}
                     className="flex-1 flex items-center gap-3 active:opacity-70 transition-opacity"
                   >
-                    <TokenIcon symbol={token.symbol} />
+                    <TokenIcon symbol={token.symbol} logo={token.logo} />
 
                     {/* Name + volume */}
                     <div className="flex-1 text-left">

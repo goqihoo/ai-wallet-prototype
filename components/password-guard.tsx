@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Lock, Eye, EyeOff, Download } from 'lucide-react'
+import { Lock, Eye, EyeOff } from 'lucide-react'
 import { Logo } from './logo'
 
 export function PasswordGuard({ children }: { children: React.ReactNode }) {
@@ -10,63 +10,16 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null)
-  const [canInstall, setCanInstall] = useState(false)
-
-  const CORRECT_PASSWORD = 'Omniporta2026' // 修改这里设置你的密码
+  const CORRECT_PASSWORD = 'Omniporta2026'
 
   useEffect(() => {
-    // 临时禁用自动登录，用于预览密码页
-    // const saved = localStorage.getItem('app_authenticated')
-    // if (saved === 'true') {
-    //   setIsAuthenticated(true)
-    // }
+    // 检查 localStorage 是否已保存认证状态
+    const saved = localStorage.getItem('app_authenticated')
+    if (saved === 'true') {
+      setIsAuthenticated(true)
+    }
     setIsLoading(false)
   }, [])
-
-  useEffect(() => {
-    // 处理 PWA 安装提示
-    const handleBeforeInstallPrompt = (e: any) => {
-      e.preventDefault()
-      setDeferredPrompt(e)
-      setCanInstall(true)
-    }
-
-    // 注册 service worker
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {
-        // Service worker 注册失败时忽略
-      })
-    }
-
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
-    
-    // 检查是否已安装
-    if (window.matchMedia('(display-mode: standalone)').matches) {
-      setCanInstall(false)
-    } else {
-      // 即使没有触发 beforeinstallprompt，也在移动设备上显示按钮
-      const isMobile = /Android|iPhone|iPad|iPod|Opera Mini/i.test(navigator.userAgent)
-      if (isMobile) {
-        setCanInstall(true)
-      }
-    }
-
-    return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
-    }
-  }, [])
-
-  const handleInstall = async () => {
-    if (!deferredPrompt) return
-    
-    deferredPrompt.prompt()
-    const { outcome } = await deferredPrompt.userChoice
-    if (outcome === 'accepted') {
-      setDeferredPrompt(null)
-      setCanInstall(false)
-    }
-  }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -150,17 +103,6 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
               进入应用
             </button>
           </form>
-
-          {/* Install to Home Screen Button - 仅在手机上显示 */}
-          {canInstall && (
-            <button
-              onClick={handleInstall}
-              className="mt-4 w-full h-12 rounded-[12px] bg-[#211e27] border border-[#2c2832] text-[#a078ff] text-[15px] font-semibold transition-all flex items-center justify-center gap-2 hover:border-[#a078ff]/30"
-            >
-              <Download className="w-4 h-4" />
-              添加到主屏幕
-            </button>
-          )}
 
           {/* Footer */}
           <p className="text-center text-[12px] text-[#494454] mt-8">
