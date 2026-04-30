@@ -274,12 +274,9 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         </div>
 
         <div className="mt-4 pt-4 border-t border-outline-variant">
-          <button onClick={() => setShowHidden(!showHidden)} className="flex items-center justify-between w-full py-2 text-sm text-on-surface-variant hover:text-foreground transition-colors">
+          <button onClick={() => setShowHidden(!showHidden)} className="flex items-center justify-center gap-1.5 w-full py-2 text-xs text-on-surface-variant/60 hover:text-on-surface-variant transition-colors">
             <span>{t("home.hiddenTokens")}</span>
-            {showHidden
-              ? <ChevronLeft className="w-4 h-4 -rotate-90" />
-              : <ChevronLeft className="w-4 h-4 rotate-90" />
-            }
+            <ChevronLeft className={`w-3.5 h-3.5 transition-transform ${showHidden ? '-rotate-90' : 'rotate-90'}`} />
           </button>
         {showHidden && (
           <div>
