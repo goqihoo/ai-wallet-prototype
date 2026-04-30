@@ -1,8 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { X, ChevronDown, Search, ArrowDownLeft, ArrowUpRight, RefreshCw, CheckCircle2 } from "lucide-react"
+import { ChevronDown, Search, ArrowDownLeft, ArrowUpRight, RefreshCw, CheckCircle2, X } from "lucide-react"
 import { useTranslation } from "@/lib/language-context"
+import { Sheet, SheetContent } from "@/components/ui/sheet"
 
 interface Transaction {
   id: string
@@ -74,22 +75,11 @@ export function TransactionHistorySheet({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-
-      {/* Sheet */}
-      <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col h-[92vh] w-full max-w-[430px]">
-        {/* Handle */}
-        <div className="absolute top-3 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[#2c2832]" />
-
+    <Sheet open={isOpen} onOpenChange={(o) => !o && onClose()}>
+      <SheetContent side="bottom" className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 pt-8 pb-4 shrink-0">
-          <div className="w-6" />
+        <div className="flex items-center justify-center px-5 pt-8 pb-4 shrink-0">
           <h2 className="text-[17px] font-semibold text-[#e7e0ed]">交易记录</h2>
-          <button onClick={onClose} className="w-6 h-6 flex items-center justify-center rounded-full hover:bg-[rgba(255,255,255,0.1)] transition-colors">
-            <X className="w-5 h-5 text-white opacity-70" />
-          </button>
         </div>
 
         {/* Filter + Search */}
@@ -194,7 +184,7 @@ export function TransactionHistorySheet({
             </div>
           )}
         </div>
-      </div>
-    </div>
+      </SheetContent>
+    </Sheet>
   )
 }
