@@ -72,6 +72,21 @@ body {
   /* Primary gradient endpoints for special elements */
   --primary-gradient-start: #a78bfa;
   --primary-gradient-end: #7C3AED;
+
+  /* ═══════════════════════════════════════════════════════════════
+     ONBOARDING EFFECTS — Customizable glow for each theme
+  ═══════════════════════════════════════════════════════════════ */
+  --onboarding-glow-light: rgba(160, 120, 255, 0.35);
+  --onboarding-glow-dark: rgba(100, 80, 220, 0.18);
+  --onboarding-glow-bright: rgba(200, 160, 255, 0.45);
+  --onboarding-ripple-1: rgba(160, 120, 255, 0.5);
+  --onboarding-ripple-2: rgba(120, 90, 255, 0.35);
+  --onboarding-ripple-3: rgba(140, 100, 255, 0.3);
+  --onboarding-cube-border: rgba(160, 140, 255, 0.6);
+  --onboarding-cube-bg: rgba(120, 100, 220, 0.2);
+  --onboarding-cube-shadow: rgba(160, 120, 255, 0.3);
+  --onboarding-star-shadow: rgba(160, 140, 255, 0.6);
+  --onboarding-bottom-gradient: #15121b;
   
   /* ═══════════════════════════════════════════════════════════════
      SECONDARY — Cool slate for calm UI
@@ -120,35 +135,19 @@ body {
   --border: var(--outline-variant);
   --input: var(--surface-container-lowest);
   --ring: var(--primary-container);
-  
-  /* ═══════════════════════════════════════════════════════════════
-     BORDER RADIUS — Consistent scale
-  ═══════════════════════════════════════════════════════════════ */
-  --radius: 0.75rem;
-  --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-2xl: 28px;
-  --radius-full: 9999px;
-  
-  /* Sidebar */
-  --sidebar: var(--surface-container-low);
-  --sidebar-foreground: var(--on-surface);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--on-primary);
-  --sidebar-accent: var(--surface-container);
-  --sidebar-accent-foreground: var(--on-surface);
-  --sidebar-border: var(--outline-variant);
-  --sidebar-ring: var(--primary-container);
-  
-  /* Chart colors */
-  --chart-1: var(--primary-container);
-  --chart-2: var(--color-positive);
-  --chart-3: var(--color-warning);
-  --chart-4: var(--secondary);
-  --chart-5: var(--color-negative);
+
+  /* Onboarding effects - Light theme */
+  --onboarding-glow-light: rgba(109, 40, 217, 0.25);
+  --onboarding-glow-dark: rgba(80, 20, 160, 0.10);
+  --onboarding-glow-bright: rgba(140, 80, 240, 0.35);
+  --onboarding-ripple-1: rgba(109, 40, 217, 0.4);
+  --onboarding-ripple-2: rgba(90, 30, 180, 0.25);
+  --onboarding-ripple-3: rgba(110, 50, 200, 0.2);
+  --onboarding-cube-border: rgba(140, 80, 230, 0.5);
+  --onboarding-cube-bg: rgba(110, 60, 200, 0.1);
+  --onboarding-cube-shadow: rgba(109, 40, 217, 0.2);
+  --onboarding-star-shadow: rgba(150, 100, 250, 0.4);
+  --onboarding-bottom-gradient: rgba(109, 40, 217, 0.08);
 }
 
 @theme inline {
@@ -268,6 +267,19 @@ body {
   --primary-gradient-end: #A78BFA;
   --icon-container-bg: #1A2230;
 
+  /* Onboarding effects */
+  --onboarding-glow-light: rgba(167, 139, 250, 0.35);
+  --onboarding-glow-dark: rgba(130, 100, 220, 0.18);
+  --onboarding-glow-bright: rgba(200, 170, 255, 0.45);
+  --onboarding-ripple-1: rgba(167, 139, 250, 0.5);
+  --onboarding-ripple-2: rgba(140, 110, 255, 0.35);
+  --onboarding-ripple-3: rgba(150, 120, 255, 0.3);
+  --onboarding-cube-border: rgba(180, 150, 255, 0.6);
+  --onboarding-cube-bg: rgba(150, 120, 220, 0.2);
+  --onboarding-cube-shadow: rgba(167, 139, 250, 0.3);
+  --onboarding-star-shadow: rgba(180, 160, 255, 0.6);
+  --onboarding-bottom-gradient: #15121b;
+
   --secondary: #6a7a90;
   --on-secondary: #0d2830;
   --secondary-container: #1a2a3a;
@@ -337,6 +349,19 @@ body {
   --surface-tint: #93c5fd;
   --primary-gradient-start: #60a5fa;
   --primary-gradient-end: #3b82f6;
+
+  /* Onboarding effects */
+  --onboarding-glow-light: rgba(96, 165, 250, 0.35);
+  --onboarding-glow-dark: rgba(60, 120, 200, 0.18);
+  --onboarding-glow-bright: rgba(120, 180, 255, 0.45);
+  --onboarding-ripple-1: rgba(96, 165, 250, 0.5);
+  --onboarding-ripple-2: rgba(80, 140, 255, 0.35);
+  --onboarding-ripple-3: rgba(100, 160, 255, 0.3);
+  --onboarding-cube-border: rgba(120, 170, 255, 0.6);
+  --onboarding-cube-bg: rgba(90, 140, 220, 0.2);
+  --onboarding-cube-shadow: rgba(96, 165, 250, 0.3);
+  --onboarding-star-shadow: rgba(120, 160, 255, 0.6);
+  --onboarding-bottom-gradient: #15121b;
 
   --primary: #93c5fd;
   --on-primary: #0c2e5c;
@@ -419,7 +444,18 @@ body {
   --primary-gradient-start: #22d3ee;
   --primary-gradient-end: #06b6d4;
 
-  --secondary: #64748b;
+  /* Onboarding effects */
+  --onboarding-glow-light: rgba(56, 189, 248, 0.35);
+  --onboarding-glow-dark: rgba(30, 140, 200, 0.18);
+  --onboarding-glow-bright: rgba(100, 210, 255, 0.45);
+  --onboarding-ripple-1: rgba(56, 189, 248, 0.5);
+  --onboarding-ripple-2: rgba(40, 160, 220, 0.35);
+  --onboarding-ripple-3: rgba(60, 180, 240, 0.3);
+  --onboarding-cube-border: rgba(80, 200, 255, 0.6);
+  --onboarding-cube-bg: rgba(50, 160, 220, 0.2);
+  --onboarding-cube-shadow: rgba(56, 189, 248, 0.3);
+  --onboarding-star-shadow: rgba(100, 200, 255, 0.6);
+  --onboarding-bottom-gradient: #15121b;
   --on-secondary: #0f172a;
   --secondary-container: #1e293b;
   --on-secondary-container: #cbd5e1;
@@ -540,6 +576,19 @@ body {
   --border: var(--outline-variant);
   --input: var(--surface-container-lowest);
   --ring: var(--primary-container);
+
+  /* Onboarding effects - Light theme */
+  --onboarding-glow-light: rgba(28, 96, 212, 0.25);
+  --onboarding-glow-dark: rgba(0, 50, 150, 0.10);
+  --onboarding-glow-bright: rgba(70, 130, 220, 0.35);
+  --onboarding-ripple-1: rgba(28, 96, 212, 0.4);
+  --onboarding-ripple-2: rgba(10, 70, 180, 0.25);
+  --onboarding-ripple-3: rgba(30, 100, 200, 0.2);
+  --onboarding-cube-border: rgba(60, 130, 220, 0.5);
+  --onboarding-cube-bg: rgba(30, 100, 180, 0.1);
+  --onboarding-cube-shadow: rgba(28, 96, 212, 0.2);
+  --onboarding-star-shadow: rgba(70, 140, 240, 0.4);
+  --onboarding-bottom-gradient: rgba(28, 96, 212, 0.08);
 }
 
 /* THEME: Sage (Emerald × Warm White)

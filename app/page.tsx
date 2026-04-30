@@ -84,7 +84,7 @@ function HeroBg() {
           width: 320,
           height: 320,
           transform: "translateX(-50%)",
-          background: "radial-gradient(circle, rgba(160,120,255,0.35) 0%, rgba(100,80,220,0.18) 40%, transparent 70%)",
+          background: `radial-gradient(circle, var(--onboarding-glow-light) 0%, var(--onboarding-glow-dark) 40%, transparent 70%)`,
         }}
       />
       {/* 内层更亮的核心光晕 */}
@@ -96,7 +96,7 @@ function HeroBg() {
           height: 140,
           transform: "translateX(-50%)",
           animationDelay: "0.4s",
-          background: "radial-gradient(circle, rgba(200,160,255,0.45) 0%, rgba(140,100,255,0.2) 50%, transparent 75%)",
+          background: `radial-gradient(circle, var(--onboarding-glow-bright) 0%, rgba(140,100,255,0.2) 50%, transparent 75%)`,
         }}
       />
 
@@ -108,7 +108,7 @@ function HeroBg() {
           width: 220,
           height: 44,
           transform: "translateX(-50%)",
-          border: "1.5px solid rgba(160,120,255,0.5)",
+          border: "1.5px solid var(--onboarding-ripple-1)",
           borderRadius: "50%",
         }}
       />
@@ -119,7 +119,7 @@ function HeroBg() {
           width: 300,
           height: 60,
           transform: "translateX(-50%)",
-          border: "1px solid rgba(120,90,255,0.35)",
+          border: "1px solid var(--onboarding-ripple-2)",
           borderRadius: "50%",
         }}
       />
@@ -130,7 +130,7 @@ function HeroBg() {
           width: 380,
           height: 76,
           transform: "translateX(-50%)",
-          border: "1px solid rgba(140,100,255,0.3)",
+          border: "1px solid var(--onboarding-ripple-3)",
           borderRadius: "50%",
         }}
       />
@@ -147,10 +147,10 @@ function HeroBg() {
             height: c.size,
             ["--float-duration" as string]: `${c.duration}s`,
             animationDelay: `${c.delay}s`,
-            border: "1.5px solid rgba(160,140,255,0.6)",
-            background: "rgba(120,100,220,0.2)",
+            border: "1.5px solid var(--onboarding-cube-border)",
+            background: "var(--onboarding-cube-bg)",
             transform: "rotate(45deg)",
-            boxShadow: "0 0 6px rgba(160,120,255,0.3)",
+            boxShadow: "0 0 6px var(--onboarding-cube-shadow)",
           }}
         />
       ))}
@@ -169,13 +169,13 @@ function HeroBg() {
             ["--duration" as string]: `${s.duration}s`,
             animationDelay: `${s.delay}s`,
             opacity: 0,
-            boxShadow: i % 4 === 0 ? "0 0 4px 1px rgba(160,140,255,0.6)" : "none",
+            boxShadow: i % 4 === 0 ? `0 0 4px 1px var(--onboarding-star-shadow)` : "none",
           }}
         />
       ))}
 
       {/* 底部渐变遮罩 */}
-      <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-[#15121b] via-[#15121b]/80 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t pointer-events-none" style={{ backgroundImage: `linear-gradient(to top, var(--onboarding-bottom-gradient), var(--onboarding-bottom-gradient) 0%, rgba(21, 18, 27, 0.8) 30%, transparent)` }} />
     </div>
   )
 }
@@ -203,22 +203,22 @@ function LanguagePicker() {
         aria-label="Select language"
       >
         <span className="text-[18px] leading-none">{flags[language]}</span>
-        <span className="text-xs text-[#cbc3d7] font-medium">{names[language]}</span>
+        <span className="text-xs text-on-surface-variant font-medium">{names[language]}</span>
         <ChevronDown className={`w-3.5 h-3.5 text-on-surface-variant transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={2} />
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-1.5 w-44 bg-[#1e1b24] border border-outline-variant rounded-[14px] overflow-hidden shadow-xl z-50">
+        <div className="absolute right-0 top-full mt-1.5 w-44 bg-surface-container border border-outline-variant rounded-[14px] overflow-hidden shadow-xl z-50">
           {LANGUAGES.map(lang => (
             <button
               key={lang}
               onClick={() => { setLanguage(lang); setOpen(false) }}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 text-left transition-colors ${
-                lang === language ? "bg-[#a078ff]/10" : "hover:bg-surface-container-highest"
+                lang === language ? "bg-primary-weak" : "hover:bg-surface-container-highest"
               }`}
             >
               <span className="text-base leading-none">{flags[lang]}</span>
-              <span className={`text-xs ${lang === language ? "text-primary-container font-medium" : "text-[#cbc3d7]"}`}>
+              <span className={`text-xs ${lang === language ? "text-primary-container font-medium" : "text-on-surface-variant"}`}>
                 {names[lang]}
               </span>
             </button>
