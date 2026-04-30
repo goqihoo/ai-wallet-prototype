@@ -616,7 +616,7 @@ export default function TokenDetailPage() {
 
                   {/* Amount Input Card */}
                   <div className="bg-[#1a1720] border border-[#2c2832] rounded-[20px] p-5 mb-4">
-                    <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-3 mb-2">
                       <input
                         type="text"
                         inputMode="decimal"
@@ -626,10 +626,10 @@ export default function TokenDetailPage() {
                           if (val === "" || /^\d*\.?\d*$/.test(val)) setSellAmount(val)
                         }}
                         placeholder="0.00"
-                        className="flex-1 text-[42px] font-bold text-[#e7e0ed] bg-transparent outline-none placeholder:text-[#494454]"
+                        className="flex-1 min-w-0 text-[42px] font-bold text-[#e7e0ed] bg-transparent outline-none placeholder:text-[#494454] leading-none"
                         style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
                       />
-                      <button className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#211e27] border border-[#2c2832]">
+                      <button className="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#211e27] border border-[#2c2832]">
                         <span className="text-[15px] font-semibold text-[#e7e0ed]">{token.symbol}</span>
                         <ArrowDownUp className="w-4 h-4 text-[#958ea0]" />
                       </button>
