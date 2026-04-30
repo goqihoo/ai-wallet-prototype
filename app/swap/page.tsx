@@ -152,7 +152,7 @@ export default function SwapPage() {
         {/* Swap Button */}
         <button
           onClick={() => setShowSuccess(true)}
-          className="mt-8 w-full h-14 rounded-lg bg-[#a078ff] text-[#340080] text-base font-semibold transition-all active:scale-[0.98]"
+          className="mt-8 w-full h-14 rounded-lg bg-primary-container text-on-primary-container text-base font-semibold transition-all active:scale-[0.98] btn-elevated glow-primary"
           
         >
           {t("swap.swap")}

@@ -435,7 +435,7 @@ body {
    Inspired by Revolut — #0075EB on white. Clean, institutional.
    "Coinbase-style: bgPrimary white, Blue70 primary, Slate neutrals." */
 .theme-frost {
-  --background: #f8fafc;
+  --background: #ffffff;
   --surface-container-lowest: #ffffff;
   --surface-container-low: #f1f5f9;
   --surface-container: #e8eef5;
@@ -504,7 +504,7 @@ body {
    "Secure Greens" trend 2026 — Robinhood/Wise/Chime aesthetic.
    Deep Sage + Champagne. "Growth and prosperity over cold authority." */
 .theme-sage {
-  --background: #f4faf7;
+  --background: #ffffff;
   --surface-container-lowest: #ffffff;
   --surface-container-low: #edf7f2;
   --surface-container: #e0f0e8;
@@ -573,7 +573,7 @@ body {
    Classic financial trust. Revolut Light (#f4f4f4) + Brand Blue.
    Navy on off-white: the "pinstriped suit" that never fails. */
 .theme-pearl {
-  --background: #f5f5f7;
+  --background: #ffffff;
   --surface-container-lowest: #ffffff;
   --surface-container-low: #ededf0;
   --surface-container: #e4e4e9;
@@ -642,7 +642,7 @@ body {
    Light mode AI-native. Modern fintechs going "purple" for innovation.
    "Purple signals a blend of security and forward-thinking technology." */
 .theme-dusk {
-  --background: #f8f7ff;
+  --background: #ffffff;
   --surface-container-lowest: #ffffff;
   --surface-container-low: #f0eefe;
   --surface-container: #e8e4fd;

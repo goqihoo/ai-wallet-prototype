@@ -4,6 +4,7 @@ import { Gift, CheckCircle2, Circle, Users, Twitter, MessageCircle, Share2 } fro
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 
 const tasksConfig = [
   { id: 1, titleKey: "airdrop.createWallet", descKey: "airdrop.createWalletDesc", reward: "10", completed: true, icon: CheckCircle2 },
@@ -21,6 +22,8 @@ const socialTasksConfig = [
 
 export default function AirdropPage() {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const completedCount = tasksConfig.filter(t => t.completed).length
   const totalPoints = 250
   const earnedPoints = 10
@@ -39,36 +42,44 @@ export default function AirdropPage() {
   }))
 
   return (
-    <div className="h-full overflow-y-auto bg-surface-container">
+    <div className={`h-full overflow-y-auto ${isLightMode ? "bg-background" : "bg-surface-container"}`}>
       <WalletHeader />
       <div className="px-5 pb-3">
         <h1 className="text-[22px] font-bold text-foreground">{t("nav.airdrop")}</h1>
       </div>
 
       {/* Hero Banner */}
-      <div className="mx-5 mb-6 p-6 rounded-2xl bg-gradient-to-br from-[#a078ff] to-[#7c5ce0] relative overflow-hidden">
-        <div className="absolute top-4 right-4 text-white/20 text-5xl">✦</div>
-        <div className="absolute bottom-6 right-10 text-white/10 text-3xl">+</div>
+      <div className={`mx-5 mb-6 p-6 rounded-2xl relative overflow-hidden ${
+        isLightMode
+          ? "bg-surface-container border border-outline-variant"
+          : "bg-gradient-to-br from-primary-container to-[color-mix(in_srgb,var(--primary-container)_70%,black)]"
+      }`}>
+        {!isLightMode && <>
+          <div className="absolute top-4 right-4 text-white/20 text-5xl">✦</div>
+          <div className="absolute bottom-6 right-10 text-white/10 text-3xl">+</div>
+        </>}
         <div className="flex items-center gap-4 mb-4">
-          <div className="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center">
-            <Gift className="w-7 h-7 text-white" />
+          <div className={`w-14 h-14 rounded-xl flex items-center justify-center ${
+            isLightMode ? "bg-primary-container/10" : "bg-white/20"
+          }`}>
+            <Gift className={`w-7 h-7 ${isLightMode ? "text-primary-container" : "text-white"}`} />
           </div>
           <div>
-            <h2 className="text-[20px] font-bold text-white">{t("nav.airdrop")}</h2>
-            <p className="text-sm text-white/80">{t("airdrop.completed")} {t("airdrop.reward")}</p>
+            <h2 className={`text-[20px] font-bold ${isLightMode ? "text-foreground" : "text-white"}`}>{t("nav.airdrop")}</h2>
+            <p className={`text-sm ${isLightMode ? "text-on-surface-variant" : "text-white/80"}`}>{t("airdrop.completed")} {t("airdrop.reward")}</p>
           </div>
         </div>
         <div className="flex items-baseline gap-2 mb-2">
-          <span className="text-[36px] font-bold text-white">{earnedPoints}</span>
-          <span className="text-base text-white/70">/ {totalPoints} {t("airdrop.points")}</span>
+          <span className={`text-[36px] font-bold ${isLightMode ? "text-foreground" : "text-white"}`}>{earnedPoints}</span>
+          <span className={`text-base ${isLightMode ? "text-on-surface-variant" : "text-white/70"}`}>/ {totalPoints} {t("airdrop.points")}</span>
         </div>
-        <div className="w-full h-2 bg-white/20 rounded-full overflow-hidden">
+        <div className={`w-full h-2 rounded-full overflow-hidden ${isLightMode ? "bg-outline-variant" : "bg-white/20"}`}>
           <div 
-            className="h-full bg-white rounded-full transition-all"
+            className={`h-full rounded-full transition-all ${isLightMode ? "bg-primary-container" : "bg-white"}`}
             style={{ width: `${(earnedPoints / totalPoints) * 100}%` }}
           />
         </div>
-        <p className="text-xs text-white/70 mt-2">{completedCount}/{tasks.length} {t("airdrop.completed")}</p>
+        <p className={`text-xs mt-2 ${isLightMode ? "text-on-surface-variant" : "text-white/70"}`}>{completedCount}/{tasks.length} {t("airdrop.completed")}</p>
       </div>
 
       {/* Main Tasks */}
