@@ -388,20 +388,18 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 </div>
               ) : (
                 /* Amount input — vertically and horizontally centered */
-                <div className="flex flex-col items-center justify-center flex-1 py-4">
-                  <div className="flex items-center gap-3">
-                    <p className={`text-[56px] font-semibold leading-none tabular-nums ${!amount ? "text-[#2e2a38]" : "text-[#e7e0ed]"}`}>
+                <div className="flex flex-col items-center justify-center flex-1 py-4 px-4">
+                  <div className="flex items-center gap-3 w-full">
+                    <p className={`flex-1 min-w-0 text-[56px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-[#2e2a38]" : "text-[#e7e0ed]"}`}>
                       {getDisplayAmount()}
                     </p>
-                    <div className="flex flex-col items-start gap-1.5">
-                      <span className="text-[16px] font-medium text-[#958ea0]">{getUnitLabel()}</span>
-                      <button onClick={() => setShowInUSD(v => !v)}
-                        className="p-1.5 rounded-[8px] bg-[#211e27] border border-[#2c2832] active:scale-95 transition-all">
-                        <ArrowUpDown className="w-4 h-4 text-[#958ea0]" />
-                      </button>
-                    </div>
+                    <button onClick={() => setShowInUSD(v => !v)}
+                      className="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#211e27] border border-[#2c2832] active:scale-95 transition-all">
+                      <span className="text-[15px] font-semibold text-[#e7e0ed]">{getUnitLabel()}</span>
+                      <ArrowUpDown className="w-4 h-4 text-[#958ea0]" />
+                    </button>
                   </div>
-                  <p className="text-[15px] text-[#958ea0] mt-3">{getSecondaryAmount()}</p>
+                  <p className="text-[15px] text-[#958ea0] mt-3 self-start">{getSecondaryAmount()}</p>
                 </div>
               )}
             </div>
