@@ -17,6 +17,7 @@ import {
   Gift,
   Settings,
   ChevronLeft,
+  ShieldCheck,
 } from "lucide-react"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
@@ -28,19 +29,25 @@ import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
+import { isWhitelisted } from "@/lib/whitelist-tokens"
+import Image from "next/image"
 
 type WalletEntryType = "new" | "exchange" | "import"
 
+// Whitelisted tokens shown in the main asset list
 const tokens = [
-  { symbol: "ETH",  name: "Ethereum", amount: "6.37",   value: "$22,340.18", color: "#627eea" },
-  { symbol: "USDC", name: "USD Coin", amount: "542.00", value: "$542.00",    color: "#2775ca" },
-  { symbol: "DAI",  name: "Dai",      amount: "120.50", value: "$120.45",    color: "#f5ac37" },
-  { symbol: "UNI",  name: "Uniswap",  amount: "0",      value: "$0",         color: "#ff007a" },
+  { symbol: "USDC",    name: "USD Coin",             amount: "542.00", value: "$542.00",    logo: "/tokens/usdc.png" },
+  { symbol: "WETH",    name: "Wrapped Ether",         amount: "2.14",   value: "$4,461.41",  logo: "/tokens/weth.png" },
+  { symbol: "cbBTC",   name: "Coinbase Wrapped BTC",  amount: "0.024",  value: "$1,707.07",  logo: "/tokens/cbbtc.png" },
+  { symbol: "AERO",    name: "Aerodrome Finance",     amount: "98.00",  value: "$85.46",     logo: "/tokens/aero.png" },
+  { symbol: "VIRTUAL", name: "Virtuals Protocol",     amount: "31.00",  value: "$56.73",     logo: "/tokens/virtual.png" },
 ]
 
+// Non-whitelisted tokens shown in the hidden section
 const hiddenTokens = [
-  { symbol: "O3",      name: "Ethereum", amount: "6.37",   color: "#627eea" },
-  { symbol: "ChatGPT", name: "USD Coin", amount: "542.00", color: "#2775ca" },
+  { symbol: "O3",      name: "O3 Swap",      amount: "120.00", logo: null },
+  { symbol: "XSGD",   name: "XSGD Token",   amount: "45.00",  logo: null },
+  { symbol: "PEPE2",  name: "Pepe 2.0",     amount: "88000",  logo: null },
 ]
 
 
@@ -300,18 +307,15 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               prefetch={true}
               className="w-full flex items-center gap-3 p-3 rounded-[12px] hover:bg-[#211e27] transition-colors"
             >
-              <div
-                className="w-10 h-10 rounded-full flex items-center justify-center text-white text-[13px] font-bold shrink-0"
-                style={{ backgroundColor: token.color }}
-              >
-                {token.symbol[0]}
+              <div className="w-10 h-10 rounded-full overflow-hidden bg-[#211e27] shrink-0">
+                <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
               </div>
               <div className="flex-1 text-left">
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1.5">
                   <span className="text-[15px] font-medium text-[#e7e0ed]">{token.symbol}</span>
-                  <span className="w-4 h-4 rounded-full bg-[#30a46c] flex items-center justify-center">
-                    <span className="text-[10px] text-white">✓</span>
-                  </span>
+                  {isWhitelisted(token.symbol) && (
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#a078ff]" strokeWidth={2} />
+                  )}
                 </div>
                 <span className="text-[13px] text-[#958ea0]">{token.name}</span>
               </div>
@@ -340,10 +344,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             <div className="mt-3 space-y-1">
               {hiddenTokens.map((token) => (
                 <div key={token.symbol} className="flex items-center gap-3 p-3 rounded-[12px] opacity-60">
-                  <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-white text-[13px] font-bold shrink-0"
-                    style={{ backgroundColor: token.color }}
-                  >
+                  <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center text-white text-[13px] font-bold shrink-0">
                     {token.symbol[0]}
                   </div>
                   <div className="flex-1">
