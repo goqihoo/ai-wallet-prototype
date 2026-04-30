@@ -3,7 +3,7 @@
 import { ChevronLeft, Lock } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
-import { Suspense } from "react"
+import { Suspense, useState, useEffect } from "react"
 import { useTranslation } from "@/lib/language-context"
 
 function FaceIdIcon({ className }: { className?: string }) {
@@ -30,6 +30,153 @@ function FaceIdIcon({ className }: { className?: string }) {
       {/* Smile */}
       <path d="M9 15c.83 1 1.94 1.5 3 1.5s2.17-.5 3-1.5" />
     </svg>
+  )
+}
+
+// Face ID 扫描动效组件
+function FaceIdScanner() {
+  const [scanPhase, setScanPhase] = useState(0) // 0-3 四个阶段
+  
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setScanPhase(prev => (prev + 1) % 4)
+    }, 800)
+    return () => clearInterval(interval)
+  }, [])
+
+  return (
+    <div className="relative w-28 h-28">
+      {/* 外层发光效果 */}
+      <div 
+        className="absolute inset-[-8px] rounded-[24px] transition-opacity duration-500"
+        style={{
+          background: 'radial-gradient(circle, rgba(160,120,255,0.15) 0%, transparent 70%)',
+          opacity: scanPhase === 3 ? 1 : 0.3,
+        }}
+      />
+      
+      {/* 角框 SVG - 带发光动效 */}
+      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 112 112" fill="none">
+        <defs>
+          <linearGradient id="cornerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#a078ff" />
+            <stop offset="100%" stopColor="#d0bcff" />
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        
+        {/* 四个角框 - 依次高亮 */}
+        <path 
+          d="M12 32V16a4 4 0 0 1 4-4h16" 
+          stroke={scanPhase >= 0 ? "url(#cornerGradient)" : "#494454"} 
+          strokeWidth="3" 
+          strokeLinecap="round"
+          filter={scanPhase >= 0 ? "url(#glow)" : "none"}
+          className="transition-all duration-300"
+        />
+        <path 
+          d="M80 12h16a4 4 0 0 1 4 4v16" 
+          stroke={scanPhase >= 1 ? "url(#cornerGradient)" : "#494454"} 
+          strokeWidth="3" 
+          strokeLinecap="round"
+          filter={scanPhase >= 1 ? "url(#glow)" : "none"}
+          className="transition-all duration-300"
+        />
+        <path 
+          d="M100 80v16a4 4 0 0 1-4 4H80" 
+          stroke={scanPhase >= 2 ? "url(#cornerGradient)" : "#494454"} 
+          strokeWidth="3" 
+          strokeLinecap="round"
+          filter={scanPhase >= 2 ? "url(#glow)" : "none"}
+          className="transition-all duration-300"
+        />
+        <path 
+          d="M32 100H16a4 4 0 0 1-4-4V80" 
+          stroke={scanPhase >= 3 ? "url(#cornerGradient)" : "#494454"} 
+          strokeWidth="3" 
+          strokeLinecap="round"
+          filter={scanPhase >= 3 ? "url(#glow)" : "none"}
+          className="transition-all duration-300"
+        />
+      </svg>
+      
+      {/* 扫描线 */}
+      <div 
+        className="absolute left-3 right-3 h-[2px] bg-gradient-to-r from-transparent via-[#a078ff] to-transparent rounded-full"
+        style={{
+          top: `${15 + (scanPhase * 23)}%`,
+          boxShadow: '0 0 8px 2px rgba(160,120,255,0.6)',
+          transition: 'top 0.7s ease-in-out',
+        }}
+      />
+      
+      {/* 中心面部图标 */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div 
+          className="w-16 h-16 rounded-[14px] bg-[#211e27]/80 backdrop-blur flex items-center justify-center border transition-all duration-500"
+          style={{
+            borderColor: scanPhase === 3 ? '#a078ff' : '#37333d',
+            boxShadow: scanPhase === 3 ? '0 0 20px rgba(160,120,255,0.4)' : 'none',
+          }}
+        >
+          {/* 面部特征 SVG */}
+          <svg className="w-10 h-10" viewBox="0 0 40 40" fill="none">
+            {/* 左眼 */}
+            <circle 
+              cx="14" cy="16" r="2" 
+              fill={scanPhase >= 1 ? "#a078ff" : "#958ea0"}
+              className="transition-colors duration-300"
+            />
+            {/* 右眼 */}
+            <circle 
+              cx="26" cy="16" r="2" 
+              fill={scanPhase >= 1 ? "#a078ff" : "#958ea0"}
+              className="transition-colors duration-300"
+            />
+            {/* 鼻子 */}
+            <path 
+              d="M20 18v6" 
+              stroke={scanPhase >= 2 ? "#a078ff" : "#958ea0"} 
+              strokeWidth="2" 
+              strokeLinecap="round"
+              className="transition-colors duration-300"
+            />
+            {/* 嘴巴 */}
+            <path 
+              d="M14 28c1.5 2 3.5 3 6 3s4.5-1 6-3" 
+              stroke={scanPhase >= 3 ? "#a078ff" : "#958ea0"} 
+              strokeWidth="2" 
+              strokeLinecap="round"
+              className="transition-colors duration-300"
+            />
+          </svg>
+        </div>
+      </div>
+      
+      {/* 扫描完成的粒子效果 */}
+      {scanPhase === 3 && (
+        <>
+          {[...Array(8)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute w-1 h-1 rounded-full bg-[#a078ff] animate-ping"
+              style={{
+                left: `${20 + Math.cos(i * Math.PI / 4) * 40}%`,
+                top: `${20 + Math.sin(i * Math.PI / 4) * 40}%`,
+                animationDelay: `${i * 0.1}s`,
+                animationDuration: '1s',
+              }}
+            />
+          ))}
+        </>
+      )}
+    </div>
   )
 }
 
@@ -79,40 +226,14 @@ function BiometricSetupContent() {
           </p>
         </div>
 
-        {/* Phone mockup illustration */}
-        <div className="flex-1 flex items-center justify-center min-h-0">
-          <div className="relative w-[200px] h-[260px]">
-            {/* Phone frame */}
-            <div className="absolute inset-0 rounded-[28px] bg-gradient-to-b from-[#2c2832] to-[#211e27] border border-[#494454] shadow-2xl overflow-hidden">
-              {/* Screen content */}
-              <div className="flex flex-col items-center justify-center h-full px-6">
-                {/* Face ID scanning area */}
-                <div className="relative mb-5">
-                  <div className="relative w-20 h-20">
-                    {/* Corner brackets */}
-                    <svg className="absolute inset-0 w-full h-full text-[#a078ff]" viewBox="0 0 96 96" fill="none">
-                      <path d="M8 24V12a4 4 0 0 1 4-4h12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                      <path d="M72 8h12a4 4 0 0 1 4 4v12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                      <path d="M8 72v12a4 4 0 0 0 4 4h12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                      <path d="M88 72v12a4 4 0 0 1-4 4H72" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                    </svg>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-12 h-12 rounded-[10px] bg-[#37333d] flex items-center justify-center">
-                        <FaceIdIcon className="w-7 h-7 text-[#e7e0ed]" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Scanning dots indicator */}
-                <div className="flex items-center gap-1.5">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#958ea0] animate-pulse" />
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#958ea0] animate-pulse" style={{ animationDelay: '0.2s' }} />
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#958ea0] animate-pulse" style={{ animationDelay: '0.4s' }} />
-                </div>
-              </div>
-            </div>
-          </div>
+        {/* Face ID Scanner Animation */}
+        <div className="flex-1 flex flex-col items-center justify-center min-h-0">
+          <FaceIdScanner />
+          
+          {/* 扫描状态提示 */}
+          <p className="mt-6 text-[14px] text-[#958ea0] animate-pulse">
+            {t("biometric.scanning") || "正在识别面容..."}
+          </p>
         </div>
       </main>
 
