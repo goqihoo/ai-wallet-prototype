@@ -74,7 +74,7 @@ function HeroBg() {
       />
 
       {/* 背景渐变遮罩 - 上面透明，下面深色，让文字更清晰 */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/80 pointer-events-none" />
+      <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--background) 20%, transparent) 40%, color-mix(in srgb, var(--background) 85%, transparent) 70%, var(--background) 100%)" }} />
 
       {/* 球体呼吸光晕 —— 更强烈的紫色光晕 */}
       <div
@@ -247,12 +247,12 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   if (option.isPrimary) {
     const primaryContent = (
       <div className="flex items-center gap-4">
-        <div className="flex items-center justify-center w-11 h-11 rounded-[12px] bg-primary-weak text-primary-container shrink-0">
+        <div className="flex items-center justify-center w-12 h-12 rounded-[14px] bg-primary-container text-on-primary-container shrink-0 shadow-lg" style={{ boxShadow: "0 4px 20px var(--primary-accent)" }}>
           {option.icon}
         </div>
         <div className="flex-1 text-left">
           <h3 className="text-base font-semibold text-foreground leading-6">{t(option.titleKey)}</h3>
-          <p className="text-xs text-on-surface-variant mt-0.5 leading-5">{t(option.descKey)}</p>
+          <p className="text-[13px] text-on-surface-variant mt-0.5 leading-5">{t(option.descKey)}</p>
         </div>
         <ChevronRight className="w-5 h-5 text-primary-container shrink-0" />
       </div>
@@ -260,8 +260,8 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
     return (
       <Link
         href={option.href || "/"}
-        className="w-full p-4 bg-surface-container-high border border-primary-accent rounded-[18px] transition-all duration-200 active:scale-[0.98] hover:border-primary-container block"
-        
+        className="w-full p-4 bg-surface-container/80 backdrop-blur-xl border border-outline-variant/50 rounded-[20px] transition-all duration-200 active:scale-[0.98] hover:border-primary-container/50 hover:bg-surface-container block"
+        style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.05)" }}
       >
         {primaryContent}
       </Link>
@@ -270,8 +270,8 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
 
   // 次级选项 — 紧凑垂直卡片
   const secondaryContent = (
-    <div className="flex flex-col items-center gap-2 py-3">
-      <div className="flex items-center justify-center w-10 h-10 rounded-[12px] bg-surface-container-highest/50 text-on-surface-variant">
+    <div className="flex flex-col items-center gap-2.5 py-4">
+      <div className="flex items-center justify-center w-10 h-10 rounded-[12px] bg-surface-container-highest/60 text-on-surface-variant">
         {option.icon}
       </div>
       <h3 className="text-xs font-medium text-on-surface-variant text-center leading-tight">{t(option.titleKey)}</h3>
@@ -281,7 +281,10 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   if (option.isDrawer) {
     return (
       <ImportDrawer>
-        <button className="flex-1 bg-surface-container-high/50 hover:bg-surface-container-high border border-outline-variant rounded-[14px] transition-all duration-200 active:scale-[0.98]">
+        <button 
+          className="flex-1 bg-surface-container/60 backdrop-blur-lg hover:bg-surface-container/80 border border-outline-variant/40 rounded-[16px] transition-all duration-200 active:scale-[0.98]"
+          style={{ boxShadow: "0 4px 16px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.03)" }}
+        >
           {secondaryContent}
         </button>
       </ImportDrawer>
@@ -291,7 +294,8 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   return (
     <Link
       href={option.href || "/"}
-      className="flex-1 bg-surface-container-high/50 hover:bg-surface-container-high border border-outline-variant rounded-[14px] transition-all duration-200 active:scale-[0.98] block"
+      className="flex-1 bg-surface-container/60 backdrop-blur-lg hover:bg-surface-container/80 border border-outline-variant/40 rounded-[16px] transition-all duration-200 active:scale-[0.98] block"
+      style={{ boxShadow: "0 4px 16px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.03)" }}
     >
       {secondaryContent}
     </Link>
@@ -366,7 +370,7 @@ export default function OnboardingPage() {
       {/* ── Bottom content zone - options and footer ── */}
       <div className="relative z-10">
         {/* 文字区域背景渐变 - 让文字更易读 */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background pointer-events-none" />
+        <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent 0%, var(--background) 30%)" }} />
         <div className="relative pb-28">
           <div className="flex flex-col px-5 pt-4 max-w-sm mx-auto w-full">
 
@@ -385,14 +389,14 @@ export default function OnboardingPage() {
         </div>
 
         {/* Footer - fixed at bottom */}
-        <footer className="absolute bottom-0 left-0 right-0 px-5 pb-8 pt-4 bg-gradient-to-t from-[#15121b] via-[#15121b] to-transparent">
+        <footer className="absolute bottom-0 left-0 right-0 px-5 pb-8 pt-6">
           <div className="text-center">
-            <p className="text-xs text-on-surface-variant mb-2 leading-4">{t("onboarding.agreeText")}</p>
-            <p className="text-[11px] text-[#6b6478] leading-4">
+            <p className="text-xs text-on-surface-variant/70 mb-2 leading-4">{t("onboarding.agreeText")}</p>
+            <p className="text-[11px] text-on-surface-variant/50 leading-4">
               {t("onboarding.termsPrefix")}
-              <button className="text-on-surface-variant hover:underline">{t("onboarding.termsLink")}</button>
+              <button className="text-on-surface-variant/70 hover:underline">{t("onboarding.termsLink")}</button>
               {t("onboarding.termsAnd")}
-              <button className="text-on-surface-variant hover:underline">{t("onboarding.privacyLink")}</button>
+              <button className="text-on-surface-variant/70 hover:underline">{t("onboarding.privacyLink")}</button>
             </p>
           </div>
         </footer>
