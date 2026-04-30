@@ -5,6 +5,7 @@ import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Che
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 interface SendFlowProps {
@@ -43,6 +44,8 @@ const contacts = [
 
 export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   // If preselectedToken provided, skip step 1 (token selection)
   const initialToken = preselectedToken ? tokens.find(t => t.symbol === preselectedToken) || null : null
   const initialStep = preselectedToken && initialToken ? 2 : 1
@@ -212,10 +215,14 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 />
               </div>
             </div>
-            <div className="flex-1 overflow-auto px-4 space-y-2 py-2">
+            <div className={isLightMode ? "flex-1 overflow-auto px-4 space-y-0 py-2" : "flex-1 overflow-auto px-4 space-y-2 py-2"}>
               {filteredTokens.map((token) => (
                 <button key={token.symbol} onClick={() => handleSelectToken(token)}
-                  className="w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container-high border border-outline-variant hover:border-outline transition-colors">
+                  className={
+                    isLightMode
+                      ? "w-full flex items-center gap-3 px-1 py-3.5 border-b border-outline-variant/30 last:border-b-0 transition-colors hover:bg-surface-container/40"
+                      : "w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container-high border border-outline-variant hover:border-outline transition-colors"
+                  }>
                   <div className="w-10 h-10 rounded-lg overflow-hidden bg-surface-container-highest shrink-0">
                     <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
                   </div>

@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet, Search, ShieldC
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 interface BuyFlowProps {
@@ -42,6 +43,8 @@ const keypadKeys = [
 
 export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const allTokens = [...recommendedTokens, ...popularTokens]
   
   // If preselectedToken provided, skip step 1 (token selection)
@@ -188,12 +191,16 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               {/* Popular */}
               <div>
                 <p className="text-xs text-on-surface-variant mb-3">热门</p>
-                <div className="space-y-2">
+                <div className={isLightMode ? "space-y-0" : "space-y-2"}>
                   {filteredPopular.map((token) => (
                     <button
                       key={token.symbol}
                       onClick={() => handleSelectToken(token)}
-                      className="w-full flex items-center gap-3 p-4 bg-surface-container-high border border-outline-variant rounded-xl hover:border-outline transition-colors text-left"
+                      className={
+                        isLightMode
+                          ? "w-full flex items-center gap-3 px-1 py-3.5 border-b border-outline-variant/30 last:border-b-0 transition-colors text-left hover:bg-surface-container/40"
+                          : "w-full flex items-center gap-3 p-4 bg-surface-container-high border border-outline-variant rounded-xl hover:border-outline transition-colors text-left"
+                      }
                     >
                       <div className="w-10 h-10 rounded-lg overflow-hidden bg-surface-container-highest shrink-0">
                         <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />

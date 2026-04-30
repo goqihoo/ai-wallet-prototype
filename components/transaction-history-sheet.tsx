@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { ChevronDown, Search, ArrowDownLeft, ArrowUpRight, RefreshCw, CheckCircle2, X } from "lucide-react"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 
 interface Transaction {
@@ -38,6 +39,8 @@ export function TransactionHistorySheet({
   tokenSymbol?: string
 }) {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const [filter, setFilter] = useState(tokenSymbol || "ALL")
   const [showFilterDropdown, setShowFilterDropdown] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
@@ -128,11 +131,15 @@ export function TransactionHistorySheet({
           {Object.entries(groupedTx).map(([group, txs]) => (
             <div key={group} className="mb-6">
               <p className="text-sm font-medium text-on-surface-variant mb-3">{group}</p>
-              <div className="flex flex-col gap-3">
+              <div className={isLightMode ? "flex flex-col gap-0" : "flex flex-col gap-3"}>
                 {txs.map((tx) => (
                   <div
                     key={tx.id}
-                    className="flex items-center justify-between p-5 bg-surface-container-high border border-outline-variant rounded-2xl"
+                    className={
+                      isLightMode
+                        ? "flex items-center justify-between px-1 py-4 border-b border-outline-variant/30 last:border-b-0"
+                        : "flex items-center justify-between p-5 bg-surface-container-high border border-outline-variant rounded-2xl"
+                    }
                   >
                     <div className="flex items-center gap-4">
                       {/* Icon */}

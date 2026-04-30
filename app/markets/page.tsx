@@ -8,6 +8,7 @@ import Image from "next/image"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 // Hot tab only shows whitelist tokens (all verified)
@@ -37,6 +38,8 @@ const DEFAULT_STARRED: string[] = []
 
 export default function MarketsPage() {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const [search, setSearch] = useState("")
   const [starred, setStarred] = useState<string[]>(DEFAULT_STARRED)
 
@@ -120,14 +123,18 @@ export default function MarketsPage() {
             </p>
           </div>
         ) : (
-          <div className="space-y-2">
+          <div className={isLightMode ? "space-y-0" : "space-y-2"}>
             {filtered.map((token) => {
               const isUp = token.change >= 0
               const isStarred = starred.includes(token.symbol)
               return (
                 <div
                   key={token.symbol}
-                  className="flex items-center gap-3 p-4 bg-surface-container-high border border-outline-variant rounded-xl hover:border-outline transition-colors"
+                  className={
+                    isLightMode
+                      ? "flex items-center gap-3 px-1 py-3.5 border-b border-outline-variant/30 last:border-b-0 transition-colors hover:bg-surface-container/40"
+                      : "flex items-center gap-3 p-4 bg-surface-container-high border border-outline-variant rounded-xl hover:border-outline transition-colors"
+                  }
                 >
                   {/* Star */}
                   <button
