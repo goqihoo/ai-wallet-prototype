@@ -73,43 +73,67 @@ function HeroBg() {
         priority
       />
 
-      {/* 球体呼吸光晕 —— 叠加在中央logo周围 */}
+      {/* 球体呼吸光晕 —— 更强烈的紫色光晕 */}
       <div
         className="absolute left-1/2 rounded-full animate-orb-pulse pointer-events-none"
         style={{
-          top: "18%",
-          width: 200,
-          height: 200,
+          top: "10%",
+          width: 320,
+          height: 320,
           transform: "translateX(-50%)",
-          background: "radial-gradient(circle, rgba(160,120,255,0.15) 0%, rgba(100,80,220,0.08) 40%, transparent 65%)",
+          background: "radial-gradient(circle, rgba(160,120,255,0.35) 0%, rgba(100,80,220,0.18) 40%, transparent 70%)",
+        }}
+      />
+      {/* 内层更亮的核心光晕 */}
+      <div
+        className="absolute left-1/2 rounded-full animate-orb-pulse pointer-events-none"
+        style={{
+          top: "16%",
+          width: 140,
+          height: 140,
+          transform: "translateX(-50%)",
+          animationDelay: "0.4s",
+          background: "radial-gradient(circle, rgba(200,160,255,0.45) 0%, rgba(140,100,255,0.2) 50%, transparent 75%)",
         }}
       />
 
-      {/* 涟漪扩散效果 */}
+      {/* 涟漪扩散效果 - 三层更明显 */}
       <div
-        className="absolute left-1/2 rounded-full animate-ripple-1 pointer-events-none"
+        className="absolute left-1/2 animate-ripple-1 pointer-events-none"
         style={{
-          top: "32%",
-          width: 200,
-          height: 40,
+          top: "30%",
+          width: 220,
+          height: 44,
           transform: "translateX(-50%)",
-          border: "1px solid rgba(120,100,255,0.3)",
+          border: "1.5px solid rgba(160,120,255,0.5)",
           borderRadius: "50%",
         }}
       />
       <div
-        className="absolute left-1/2 rounded-full animate-ripple-2 pointer-events-none"
+        className="absolute left-1/2 animate-ripple-2 pointer-events-none"
         style={{
-          top: "32%",
-          width: 260,
-          height: 52,
+          top: "30%",
+          width: 300,
+          height: 60,
           transform: "translateX(-50%)",
-          border: "1px solid rgba(100,80,240,0.2)",
+          border: "1px solid rgba(120,90,255,0.35)",
+          borderRadius: "50%",
+        }}
+      />
+      <div
+        className="absolute left-1/2 animate-ripple-1 pointer-events-none"
+        style={{
+          top: "30%",
+          width: 380,
+          height: 76,
+          transform: "translateX(-50%)",
+          animationDelay: "1s",
+          border: "1px solid rgba(100,70,240,0.2)",
           borderRadius: "50%",
         }}
       />
 
-      {/* 浮动方块 */}
+      {/* 浮动方块 - 更高对比度 */}
       {cubes.map((c, i) => (
         <div
           key={`cube-${i}`}
@@ -121,14 +145,15 @@ function HeroBg() {
             height: c.size,
             ["--float-duration" as string]: `${c.duration}s`,
             animationDelay: `${c.delay}s`,
-            border: "1px solid rgba(100,120,255,0.4)",
-            background: "rgba(80,100,200,0.1)",
+            border: "1.5px solid rgba(160,140,255,0.6)",
+            background: "rgba(120,100,220,0.2)",
             transform: "rotate(45deg)",
+            boxShadow: "0 0 6px rgba(160,120,255,0.3)",
           }}
         />
       ))}
 
-      {/* 闪烁星点 */}
+      {/* 闪烁星点 - 更亮 */}
       {stars.map((s, i) => (
         <span
           key={i}
@@ -136,12 +161,13 @@ function HeroBg() {
           style={{
             left: s.left,
             top: s.top,
-            width: s.size,
-            height: s.size,
-            background: i % 3 === 0 ? "rgba(150,180,255,0.9)" : "rgba(255,255,255,0.85)",
+            width: s.size + 0.5,
+            height: s.size + 0.5,
+            background: i % 3 === 0 ? "rgba(180,200,255,1)" : "rgba(255,255,255,0.95)",
             ["--duration" as string]: `${s.duration}s`,
             animationDelay: `${s.delay}s`,
             opacity: 0,
+            boxShadow: i % 4 === 0 ? "0 0 4px 1px rgba(160,140,255,0.6)" : "none",
           }}
         />
       ))}
@@ -171,11 +197,12 @@ function LanguagePicker() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen(v => !v)}
-        className="flex items-center gap-1 px-2.5 py-1.5 rounded-[10px] bg-[#211e27]/70 hover:bg-[#2c2832] border border-[#2c2832] hover:border-[#494454] transition-all"
+        className="flex items-center gap-1.5 px-3 py-2 rounded-[12px] bg-[#211e27]/70 hover:bg-[#2c2832] border border-[#2c2832] hover:border-[#494454] transition-all"
         aria-label="Select language"
       >
-        <span className="text-[15px] leading-none">{flags[language]}</span>
-        <ChevronDown className={`w-3 h-3 text-[#958ea0] transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={2} />
+        <span className="text-[18px] leading-none">{flags[language]}</span>
+        <span className="text-[13px] text-[#cbc3d7] font-medium">{names[language]}</span>
+        <ChevronDown className={`w-3.5 h-3.5 text-[#958ea0] transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={2} />
       </button>
 
       {open && (
@@ -281,10 +308,10 @@ export default function OnboardingPage() {
 
       {/* ── Header floating above canvas ── */}
       <header className="relative z-10 flex items-center justify-between px-5 pt-12 pb-4">
-        <div className="flex items-center gap-3">
-          <Logo className="w-8 h-8" />
+        <div className="flex items-center gap-2">
+          <Logo className="w-6 h-6" />
           <span
-            className="text-[20px] font-semibold text-[#e7e0ed] tracking-tight"
+            className="text-[16px] font-semibold text-[#e7e0ed] tracking-tight"
             style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
           >
             Omniporta
