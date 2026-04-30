@@ -234,28 +234,55 @@ interface OnboardingOption {
   descKey: string
   href?: string
   isDrawer?: boolean
+  isPrimary?: boolean
 }
 
 function OnboardingCard({ option }: { option: OnboardingOption }) {
   const { t } = useTranslation()
-  const content = (
-    <>
-      <div className="flex items-center justify-center w-12 h-12 rounded-[12px] bg-[rgba(208,188,255,0.08)] text-[#d0bcff]">
+
+  // 主选项 — 大突出按钮
+  if (option.isPrimary) {
+    const primaryContent = (
+      <div className="flex items-center gap-4">
+        <div className="flex items-center justify-center w-11 h-11 rounded-[12px] bg-[#a078ff]/20 text-[#a078ff] shrink-0">
+          {option.icon}
+        </div>
+        <div className="flex-1 text-left">
+          <h3 className="text-[17px] font-semibold text-[#e7e0ed] leading-6">{t(option.titleKey)}</h3>
+          <p className="text-[13px] text-[#958ea0] mt-0.5 leading-5">{t(option.descKey)}</p>
+        </div>
+        <ChevronRight className="w-5 h-5 text-[#a078ff] shrink-0" />
+      </div>
+    )
+    return (
+      <Link
+        href={option.href || "/"}
+        className="w-full p-4 bg-[#211e27] border border-[#a078ff]/40 rounded-[18px] transition-all duration-200 active:scale-[0.98] hover:border-[#a078ff]/70 block"
+        style={{ boxShadow: "0 0 20px rgba(160,120,255,0.08)" }}
+      >
+        {primaryContent}
+      </Link>
+    )
+  }
+
+  // 次级选项 — 轻量行内风格
+  const secondaryContent = (
+    <div className="flex items-center gap-3">
+      <div className="flex items-center justify-center w-9 h-9 rounded-[10px] bg-[#211e27] border border-[#2c2832] text-[#958ea0] shrink-0">
         {option.icon}
       </div>
       <div className="flex-1 text-left">
-        <h3 className="text-[16px] font-medium text-[#e7e0ed] leading-6">{t(option.titleKey)}</h3>
-        <p className="text-[14px] text-[#cbc3d7] mt-0.5 leading-5">{t(option.descKey)}</p>
+        <h3 className="text-[15px] font-medium text-[#cbc3d7]">{t(option.titleKey)}</h3>
       </div>
-      <ChevronRight className="w-5 h-5 text-[#958ea0] group-hover:text-[#e7e0ed] transition-colors" />
-    </>
+      <ChevronRight className="w-4 h-4 text-[#494454] shrink-0" />
+    </div>
   )
 
   if (option.isDrawer) {
     return (
       <ImportDrawer>
-        <button className="w-full flex items-center gap-4 p-4 bg-[#211e27] hover:bg-[#2c2832] border border-[#494454] rounded-[16px] transition-all duration-200 active:scale-[0.98] group">
-          {content}
+        <button className="w-full px-3 py-3 hover:bg-[#211e27] rounded-[14px] transition-all duration-200 active:scale-[0.98]">
+          {secondaryContent}
         </button>
       </ImportDrawer>
     )
@@ -264,9 +291,9 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   return (
     <Link
       href={option.href || "/"}
-      className="w-full flex items-center gap-4 p-4 bg-[#211e27] hover:bg-[#2c2832] border border-[#494454] rounded-[16px] transition-all duration-200 active:scale-[0.98] group"
+      className="w-full px-3 py-3 hover:bg-[#211e27] rounded-[14px] transition-all duration-200 active:scale-[0.98] block"
     >
-      {content}
+      {secondaryContent}
     </Link>
   )
 }
@@ -282,6 +309,7 @@ export default function OnboardingPage() {
       titleKey: "onboarding.fromExchange",
       descKey: "onboarding.fromExchangeDesc",
       href: "/create/biometric?from=exchange",
+      isPrimary: true,
     },
     {
       icon: <Download className="w-6 h-6" strokeWidth={1.5} />,
@@ -331,21 +359,30 @@ export default function OnboardingPage() {
           <div className="flex flex-col px-5 pb-4 max-w-sm mx-auto w-full">
 
             {/* Hero text */}
-            <div className="text-center mb-6 pt-2">
+            <div className="text-center mb-5 pt-2">
               <h1
-                className="text-[28px] font-semibold text-[#e7e0ed] mb-2 leading-[1.25] tracking-[-0.01em]"
+                className="text-[26px] font-semibold text-[#e7e0ed] leading-[1.25] tracking-[-0.01em]"
                 style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
               >
                 {t("onboarding.heroTitle")}
               </h1>
-              <p className="text-[14px] text-[#958ea0] leading-6">
-                {t("onboarding.heroSubtitle")}
-              </p>
             </div>
 
-            {/* Option cards */}
-            <div className="flex flex-col gap-3">
-              {options.map((option, index) => (
+            {/* Primary option */}
+            <div className="mb-3">
+              <OnboardingCard option={options[0]} />
+            </div>
+
+            {/* Divider */}
+            <div className="flex items-center gap-3 mb-3">
+              <div className="flex-1 h-px bg-[#2c2832]" />
+              <span className="text-[12px] text-[#494454]">{t("onboarding.orOther") || "或其他方式"}</span>
+              <div className="flex-1 h-px bg-[#2c2832]" />
+            </div>
+
+            {/* Secondary options */}
+            <div className="flex flex-col">
+              {options.slice(1).map((option, index) => (
                 <OnboardingCard key={index} option={option} />
               ))}
             </div>
