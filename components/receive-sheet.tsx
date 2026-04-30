@@ -5,6 +5,7 @@ import { X, Copy, Share2, Eye, Info } from "lucide-react"
 import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from \"@/lib/theme-context\"
 
 interface ReceiveSheetProps {
   open: boolean
@@ -13,6 +14,8 @@ interface ReceiveSheetProps {
 
 export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const [copied, setCopied] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const { isBackedUp, onboardingMethod } = useWallet()
@@ -41,7 +44,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           />
 
           {/* Backup prompt sheet */}
-          <div className="relative bg-[#1a1721] rounded-t-[24px] w-full max-w-[430px] overflow-hidden">
+          <div className="relative ${isLightMode ? "bg-background" : "bg-[#1a1721]"} rounded-t-[24px] w-full max-w-[430px] overflow-hidden">
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
               <div className="w-10 h-1 rounded-lg bg-surface-container-high" />
@@ -90,7 +93,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
       />
 
       {/* Sheet */}
-      <div className="relative bg-[#1a1721] rounded-t-[24px] w-full max-w-[430px] overflow-hidden h-[92vh]">
+      <div className="relative ${isLightMode ? "bg-background" : "bg-[#1a1721]"} rounded-t-[24px] w-full max-w-[430px] overflow-hidden h-[92vh]">
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1">
           <div className="w-10 h-1 rounded-lg bg-surface-container-high" />

@@ -189,7 +189,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className="h-[92vh] bg-surface-container rounded-t-[24px] p-0 border-0 outline-none">
+      <SheetContent side="bottom" className="h-[92vh] {isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none">
         {/* Header */}
         <header className="flex items-center gap-3 px-4 py-4 border-b border-outline-variant">
           {step > 1 && step < 5 ? (

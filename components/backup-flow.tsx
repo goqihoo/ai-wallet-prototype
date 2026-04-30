@@ -5,6 +5,7 @@ import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { ChevronLeft, ChevronRight, Check, Shield, KeyRound, KeySquare, EyeOff, ShieldAlert } from "lucide-react"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 
 interface BackupFlowProps {
   open: boolean
@@ -43,6 +44,8 @@ function getQuizOptions(correctWord: string, allWords: string[]) {
 export function BackupFlow({ open, onClose, onComplete, showWarning = false }: BackupFlowProps) {
   const { setIsBackedUp } = useWallet()
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   // step 0 = security warning (optional), step 1 = show mnemonic, step 2 = quiz, step 3 = success
   const [step, setStep] = useState(showWarning ? 0 : 1)
   const [understood, setUnderstood] = useState(false)
@@ -96,7 +99,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className="h-[92vh] bg-surface-container rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
+      <SheetContent side="bottom" className={`h-[92vh] ${isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none flex flex-col`}>
         
         {/* Header — hidden on success step */}
         {step < 3 && (

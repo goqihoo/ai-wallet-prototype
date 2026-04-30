@@ -79,7 +79,7 @@ export function TransactionHistorySheet({
 
   return (
     <Sheet open={isOpen} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className="h-[92vh] bg-surface-container rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
+      <SheetContent side="bottom" className="h-[92vh] {isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-center px-5 pt-8 pb-4 shrink-0">
           <h2 className="text-base font-semibold text-foreground">交易记录</h2>

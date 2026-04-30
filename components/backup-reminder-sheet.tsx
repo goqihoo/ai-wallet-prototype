@@ -3,6 +3,7 @@
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { Info, ChevronRight } from "lucide-react"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from \"@/lib/theme-context\"
 
 interface BackupReminderSheetProps {
   open: boolean
@@ -12,12 +13,14 @@ interface BackupReminderSheetProps {
 
 export function BackupReminderSheet({ open, onClose, onBackupClick }: BackupReminderSheetProps) {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent 
         side="bottom" 
-        className="h-auto bg-surface-container rounded-t-[24px] p-0 border-0 outline-none"
+        className="h-auto {isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none"
       >
         <div className="flex flex-col px-5 py-6">
           {/* Icon */}
