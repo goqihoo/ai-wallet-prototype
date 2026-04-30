@@ -347,13 +347,10 @@ export default function OnboardingPage() {
       {/* ── Spacer for animation area ── */}
       <div className="flex-1 min-h-[28vh] relative z-0" />
 
-      {/* ── Bottom content zone with subtle background ── */}
+      {/* ── Bottom content zone - transparent ── */}
       <div className="relative z-10">
-        {/* Gradient fade from transparent to solid */}
-        <div className="absolute -top-20 left-0 right-0 h-20 bg-gradient-to-b from-transparent to-[#15121b]/95 pointer-events-none" />
-        
-        <div className="bg-[#15121b]/95 backdrop-blur-sm pb-28 rounded-t-[28px]" style={{ marginTop: "-32px" }}>
-          <div className="flex flex-col px-5 pt-6 max-w-sm mx-auto w-full">
+        <div className="pb-28">
+          <div className="flex flex-col px-5 pt-4 max-w-sm mx-auto w-full">
 
             {/* Hero text */}
             <div className="text-center mb-6">
