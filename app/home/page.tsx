@@ -69,13 +69,13 @@ function EmptyWalletHome({
   const isFromExchange = entryType === "exchange"
   return (
     <>
-      <div className="mx-5 mb-4 p-5 rounded-xl bg-surface-container border border-outline-variant">
+      <div className="mx-5 mb-4 p-5 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 transition-shadow">
         <p className="text-sm text-on-surface-variant mb-2 text-center">{t("home.totalAssets")}</p>
         <p className="text-4xl font-bold text-foreground text-center tracking-tight">$0.00</p>
       </div>
       {/* Airdrop banner - click disabled as component not used */}
       <div 
-        className="mx-5 mb-4 p-5 rounded-xl bg-gradient-to-br from-primary-container to-[#7c3aed] relative overflow-hidden cursor-pointer active:scale-[0.98] transition-transform glow-primary"
+        className="mx-5 mb-4 p-5 rounded-xl bg-gradient-to-br from-primary-container to-[#7c3aed] relative overflow-hidden cursor-pointer active:scale-[0.98] transition-all shadow-elevation-3 hover:shadow-elevation-4"
       >
         <div className="absolute top-2 right-2 text-white/15 text-4xl">&#10022;</div>
         <div className="absolute bottom-4 right-8 text-white/10 text-2xl">+</div>
@@ -93,7 +93,7 @@ function EmptyWalletHome({
           {t("home.joinNow")}
         </button>
       </div>
-      <div className="mx-5 mb-4 p-5 rounded-xl bg-surface-container border border-outline-variant">
+      <div className="mx-5 mb-4 p-5 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 transition-shadow">
         <h3 className="text-base font-semibold text-foreground mb-2">
           {isFromExchange ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
         </h3>
@@ -113,7 +113,7 @@ function EmptyWalletHome({
       <div className="mx-5 space-y-3 mb-24">
         <button 
           onClick={onBuyClick}
-          className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container border border-outline-variant hover:border-outline hover:bg-surface-container-high active:scale-[0.98] transition-all"
+          className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-[0.98] transition-all"
         >
           <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
             <DollarSign className="w-5 h-5 text-primary-container" />
@@ -123,7 +123,7 @@ function EmptyWalletHome({
         </button>
         <button 
           onClick={onReceiveClick}
-          className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container border border-outline-variant hover:border-outline hover:bg-surface-container-high active:scale-[0.98] transition-all"
+          className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-[0.98] transition-all"
         >
           <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
             {isFromExchange
@@ -225,7 +225,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             <Link
               key={action.labelKey}
               href={action.href}
-              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-xl bg-surface-container border border-outline-variant hover:border-outline hover:bg-surface-container-high active:scale-95 transition-all"
+              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-95 transition-all"
             >
               <action.icon className="w-6 h-6 text-primary-container" />
               <span className="text-xs font-medium text-on-surface-variant">{t(action.labelKey)}</span>
@@ -234,7 +234,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             <button
               key={action.labelKey}
               onClick={action.onClick}
-              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-xl bg-surface-container border border-outline-variant hover:border-outline hover:bg-surface-container-high active:scale-95 transition-all"
+              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-95 transition-all"
             >
               <action.icon className="w-6 h-6 text-primary-container" />
               <span className="text-xs font-medium text-on-surface-variant">{t(action.labelKey)}</span>
