@@ -85,11 +85,11 @@ export function TransactionHistorySheet({
 
         {/* Header */}
         <div className="flex items-center justify-between px-5 pt-8 pb-4 shrink-0">
-          <button onClick={onClose} className="w-9 h-9 flex items-center justify-center">
+          <div className="w-9" />
+          <h2 className="text-[17px] font-semibold text-[#e7e0ed]">交易记录</h2>
+          <button onClick={onClose} className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#2c2832] transition-colors">
             <X className="w-5 h-5 text-[#958ea0]" />
           </button>
-          <h2 className="text-[17px] font-semibold text-[#e7e0ed]">交易记录</h2>
-          <div className="w-9" />
         </div>
 
         {/* Filter + Search */}
