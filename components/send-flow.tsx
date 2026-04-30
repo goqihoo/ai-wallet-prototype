@@ -387,8 +387,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </div>
                 </div>
               ) : (
-                /* Amount input — vertically and horizontally centered */
-                <div className="flex flex-col items-center justify-center flex-1 py-4 px-4">
+                /* Amount input card */
+                <div className="bg-[#1a1720] border border-[#2c2832] rounded-[20px] p-5 mb-4 flex flex-col items-center justify-center">
                   <div className="flex items-center gap-3 w-full">
                     <p className={`flex-1 min-w-0 text-[56px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-[#2e2a38]" : "text-[#e7e0ed]"}`}>
                       {getDisplayAmount()}
