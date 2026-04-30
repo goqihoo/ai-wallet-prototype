@@ -5,21 +5,21 @@ import { ChevronDown, ArrowUpDown, ShieldCheck, HelpCircle, Check, CheckCircle2,
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
+import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
+import Image from "next/image"
 
-const RECEIVE_TOKENS = [
-  { symbol: "ETH",  name: "Ethereum",       color: "bg-[#627EEA]", rate: 0.000373 },
-  { symbol: "BTC",  name: "Bitcoin",         color: "bg-[#F7931A]", rate: 0.0000156 },
-  { symbol: "BNB",  name: "BNB",             color: "bg-[#F3BA2F]", rate: 0.00174 },
-  { symbol: "SOL",  name: "Solana",          color: "bg-[#9945FF]", rate: 0.00624 },
-  { symbol: "MATIC",name: "Polygon",         color: "bg-[#8247E5]", rate: 0.891  },
-  { symbol: "AVAX", name: "Avalanche",       color: "bg-[#E84142]", rate: 0.0411  },
-]
+// Build receive tokens from whitelist, compute a mock rate relative to $1208 USDT
+const RECEIVE_TOKENS = WHITELIST_TOKENS.map((t) => ({
+  symbol: t.symbol,
+  name: t.name,
+  logo: t.logo,
+  rate: 1 / t.priceNum,
+}))
 
-function TokenIcon({ symbol, color, size = "w-6 h-6" }: { symbol: string; color: string; size?: string }) {
+function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: string; size?: string }) {
   return (
-    <div className={`${size} ${color} rounded-full flex items-center justify-center text-white font-bold`}
-      style={{ fontSize: size === "w-5 h-5" ? 9 : 10 }}>
-      {symbol.charAt(0)}
+    <div className={`${size} rounded-full overflow-hidden bg-[#211e27] shrink-0`}>
+      <Image src={logo} alt={symbol} width={24} height={24} className="w-full h-full object-cover" />
     </div>
   )
 }
@@ -106,7 +106,7 @@ export default function SwapPage() {
                   onClick={() => setShowTokenPicker(v => !v)}
                   className="flex items-center gap-2 px-3 py-2 bg-[#15121b] rounded-full border border-[#494454] active:scale-95 transition-transform"
                 >
-                  <TokenIcon symbol={selectedToken.symbol} color={selectedToken.color} size="w-5 h-5" />
+                  <TokenIcon symbol={selectedToken.symbol} logo={selectedToken.logo} size="w-5 h-5" />
                   <span className="text-[15px] font-medium text-[#e7e0ed]">{selectedToken.symbol}</span>
                   <ChevronDown className={`w-4 h-4 text-[#958ea0] transition-transform ${showTokenPicker ? "rotate-180" : ""}`} />
                 </button>
@@ -120,7 +120,7 @@ export default function SwapPage() {
                         onClick={() => { setSelectedToken(token); setShowTokenPicker(false) }}
                         className="w-full flex items-center gap-3 px-4 py-3 hover:bg-[#2c2832] transition-colors"
                       >
-                        <TokenIcon symbol={token.symbol} color={token.color} size="w-7 h-7" />
+                        <TokenIcon symbol={token.symbol} logo={token.logo} size="w-7 h-7" />
                         <div className="flex-1 text-left">
                           <p className="text-[14px] font-medium text-[#e7e0ed]">{token.symbol}</p>
                           <p className="text-[12px] text-[#958ea0]">{token.name}</p>
