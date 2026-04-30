@@ -322,7 +322,7 @@ export default function OnboardingPage() {
     <div className="h-screen flex flex-col bg-surface-container relative overflow-hidden">
 
       {/* ── Full-height background with animations ── */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0" style={{ transform: 'translateY(30px)' }}>
         <HeroBg />
       </div>
 
