@@ -352,8 +352,8 @@ export default function OnboardingPage() {
         {/* Gradient fade from transparent to solid */}
         <div className="absolute -top-20 left-0 right-0 h-20 bg-gradient-to-b from-transparent to-[#15121b]/95 pointer-events-none" />
         
-        <div className="bg-[#15121b]/95 backdrop-blur-sm">
-          <div className="flex flex-col px-5 pb-4 max-w-sm mx-auto w-full">
+        <div className="bg-[#15121b]/95 backdrop-blur-sm pb-28">
+          <div className="flex flex-col px-5 pt-2 max-w-sm mx-auto w-full">
 
             {/* Hero text */}
             <div className="text-center mb-5 pt-2">
