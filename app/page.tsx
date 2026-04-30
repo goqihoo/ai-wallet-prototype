@@ -231,7 +231,7 @@ interface OnboardingOption {
   isPrimary?: boolean
 }
 
-function OnboardingCard({ option }: { option: OnboardingOption }) {
+function OnboardingCard({ option, container }: { option: OnboardingOption; container?: HTMLElement | null }) {
   const { t } = useTranslation()
 
   // 主选项 — 大突出按钮
@@ -271,7 +271,7 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
 
   if (option.isDrawer) {
     return (
-      <ImportDrawer>
+      <ImportDrawer container={container}>
         <button 
           className="flex-1 bg-surface-container/60 backdrop-blur-lg hover:bg-surface-container/80 border border-outline-variant/40 rounded-[20px] transition-all duration-200 active:scale-[0.98]"
           style={{ boxShadow: "0 4px 16px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.03)" }}
@@ -297,6 +297,7 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
 
 export default function OnboardingPage() {
   const { t } = useTranslation()
+  const containerRef = useRef<HTMLDivElement>(null)
 
   const options: OnboardingOption[] = [
     {
@@ -321,7 +322,7 @@ export default function OnboardingPage() {
   ]
 
   return (
-    <div className="h-screen flex flex-col bg-surface-container relative overflow-hidden">
+    <div ref={containerRef} className="h-screen flex flex-col bg-surface-container relative overflow-hidden">
 
       {/* ── Full-height background with animations ── */}
       <div className="absolute inset-0 z-0">
@@ -367,13 +368,13 @@ export default function OnboardingPage() {
 
             {/* Primary option */}
             <div className="mb-3">
-              <OnboardingCard option={options[0]} />
+              <OnboardingCard option={options[0]} container={containerRef.current} />
             </div>
 
             {/* Secondary options - horizontal row */}
             <div className="flex gap-2 mt-1">
               {options.slice(1).map((option, index) => (
-                <OnboardingCard key={index} option={option} />
+                <OnboardingCard key={index} option={option} container={containerRef.current} />
               ))}
             </div>
           </div>
