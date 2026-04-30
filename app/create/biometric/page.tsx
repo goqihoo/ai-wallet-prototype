@@ -33,21 +33,28 @@ function FaceIdIcon({ className }: { className?: string }) {
   )
 }
 
-// Face ID 翻转动效组件
-function FaceIdScanner() {
+// Face ID 图标组件 - 支持静态/动画两种状态
+function FaceIdScanner({ isAnimating }: { isAnimating: boolean }) {
   return (
     <div className="relative flex items-center justify-center" style={{ perspective: "400px" }}>
-      {/* 外层绿色发光 */}
+      {/* 外层发光 - 动画时绿色，静态时紫色 */}
       <div
-        className="absolute w-36 h-36 rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(48,209,88,0.15) 0%, transparent 70%)" }}
+        className="absolute w-36 h-36 rounded-full transition-all duration-500"
+        style={{ 
+          background: isAnimating 
+            ? "radial-gradient(circle, rgba(48,209,88,0.2) 0%, transparent 70%)" 
+            : "radial-gradient(circle, rgba(160,120,255,0.1) 0%, transparent 70%)" 
+        }}
       />
-      {/* 翻转的人脸图标 */}
+      {/* 人脸图标 - 点击后才有翻转动画 */}
       <div
-        className="relative w-28 h-28 flex items-center justify-center"
-        style={{ animation: "faceFlip 3s ease-in-out infinite" }}
+        className="relative w-28 h-28 flex items-center justify-center transition-all duration-300"
+        style={{ 
+          animation: isAnimating ? "faceFlip 3s ease-in-out infinite" : "none",
+          transform: isAnimating ? undefined : "rotateY(0deg)",
+        }}
       >
-        <FaceIdIcon className="w-28 h-28 text-[#30D158]" />
+        <FaceIdIcon className={`w-28 h-28 transition-colors duration-500 ${isAnimating ? "text-[#30D158]" : "text-[#a078ff]"}`} />
       </div>
       <style>{`
         @keyframes faceFlip {
@@ -67,6 +74,28 @@ function BiometricSetupContent() {
   const { t } = useTranslation()
   const fromExchange = searchParams.get("from") === "exchange"
   const successUrl = fromExchange ? "/create/success?from=exchange" : "/create/success"
+  
+  const [isScanning, setIsScanning] = useState(false)
+  const [scanComplete, setScanComplete] = useState(false)
+
+  const handleEnableFaceId = () => {
+    if (isScanning) return
+    setIsScanning(true)
+    // 模拟扫描完成
+    setTimeout(() => {
+      setScanComplete(true)
+    }, 3000)
+  }
+
+  // 扫描完成后跳转
+  useEffect(() => {
+    if (scanComplete) {
+      const timer = setTimeout(() => {
+        window.location.href = successUrl
+      }, 500)
+      return () => clearTimeout(timer)
+    }
+  }, [scanComplete, successUrl])
 
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
@@ -83,23 +112,25 @@ function BiometricSetupContent() {
       {/* Main Content */}
       <main className="flex-1 flex flex-col items-center px-5 min-h-0">
 
-        {/* Face ID 翻转动效 - 顶部 */}
-        <div className="flex flex-col items-center pt-8 pb-6 shrink-0">
-          <FaceIdScanner />
-          <p className="mt-5 text-[14px] text-[#30D158] animate-pulse tracking-wide">
-            {t("biometric.scanning") || "正在识别面容..."}
-          </p>
+        {/* Face ID 图标 - 顶部 */}
+        <div className="flex flex-col items-center pt-10 shrink-0">
+          <FaceIdScanner isAnimating={isScanning} />
+          {isScanning && (
+            <p className="mt-6 text-[14px] text-[#30D158] animate-pulse tracking-wide">
+              {t("biometric.scanning") || "正在识别面容..."}
+            </p>
+          )}
         </div>
 
-        {/* 标题和描述 - 垂直居中 */}
-        <div className="flex-1 flex flex-col items-center justify-center text-center pb-6">
+        {/* 标题和描述 - 动画下方，有较大间距 */}
+        <div className="flex flex-col items-center text-center mt-16">
           <h1
-            className="text-[28px] font-semibold text-[#e7e0ed] mb-3 leading-9 tracking-[-0.01em]"
+            className="text-[28px] font-semibold text-[#e7e0ed] mb-4 leading-9 tracking-[-0.01em]"
             style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}
           >
             {t("biometric.title")}
           </h1>
-          <p className="text-[16px] text-[#cbc3d7] leading-6 px-4">
+          <p className="text-[16px] text-[#cbc3d7] leading-7 px-6">
             {t("biometric.description")}
           </p>
         </div>
@@ -108,13 +139,18 @@ function BiometricSetupContent() {
 
       {/* Bottom CTA */}
       <footer className="px-5 pb-10 pt-4 shrink-0">
-        <Link
-          href={successUrl}
-          className="flex items-center justify-center w-full h-14 rounded-[8px] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] text-[16px] font-semibold transition-all active:scale-[0.98]"
-          style={{ boxShadow: '0 0 20px rgba(160,120,255,0.30)' }}
+        <button
+          onClick={handleEnableFaceId}
+          disabled={isScanning}
+          className={`flex items-center justify-center w-full h-14 rounded-[8px] text-[16px] font-semibold transition-all active:scale-[0.98] ${
+            isScanning 
+              ? "bg-[#30D158] text-white" 
+              : "bg-[#a078ff] hover:bg-[#b090ff] text-[#340080]"
+          }`}
+          style={{ boxShadow: isScanning ? '0 0 20px rgba(48,209,88,0.30)' : '0 0 20px rgba(160,120,255,0.30)' }}
         >
-          {t("biometric.enable")}
-        </Link>
+          {isScanning ? (t("biometric.scanning") || "正在识别...") : t("biometric.enable")}
+        </button>
       </footer>
     </div>
   )
