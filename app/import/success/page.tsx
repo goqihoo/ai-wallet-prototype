@@ -1,10 +1,9 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Check, Sparkles, Key } from "lucide-react"
+import { Check, Sparkles } from "lucide-react"
 import Link from "next/link"
 import { Suspense } from "react"
-import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 
@@ -130,21 +129,7 @@ function ImportSuccessContent() {
         >
           进入钱包
         </Link>
-
-        {/* Backup entry */}
-        {!isBackedUp && (
-          <button
-            onClick={() => setShowBackupFlow(true)}
-            className="flex items-center justify-center gap-2 w-full h-12 rounded-lg bg-transparent border border-outline-variant text-on-surface-variant text-sm font-medium hover:border-outline hover:text-foreground transition-all"
-          >
-            <Key className="w-4 h-4" strokeWidth={1.8} />
-            备份钱包
-          </button>
-        )}
       </footer>
-
-      {/* Backup Flow */}
-      <BackupFlow open={showBackupFlow} onClose={() => setShowBackupFlow(false)} />
     </div>
   )
 }
