@@ -22,7 +22,7 @@ function Confetti() {
   }>>([])
 
   useEffect(() => {
-    const colors = ["var(--primary-accent)", "var(--primary-container)", "var(--tertiary)", "var(--secondary)"]
+    const colors = ["#a78bfa", "#34d399", "#60a5fa", "#f472b6", "#fbbf24", "#f87171", "#4ade80", "#fb923c"]
     const newParticles = Array.from({ length: 50 }, (_, i) => ({
       id: i,
       left: Math.random() * 100,
