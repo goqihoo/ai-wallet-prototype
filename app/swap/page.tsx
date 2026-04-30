@@ -98,7 +98,7 @@ export default function SwapPage() {
           </div>
 
           {/* Receive Card — token selectable */}
-          <div className="phantom-card">
+          <div className="phantom-card mt-20">
             <p className="text-sm text-on-surface-variant mb-2">{t("swap.to")}</p>
             <div className="flex items-center justify-between mb-3">
               <p className="text-[36px] font-semibold text-foreground">{receiveAmount}</p>
