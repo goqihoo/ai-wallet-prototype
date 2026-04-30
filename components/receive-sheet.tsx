@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { X, Copy, Share2, Eye, Maximize2, Info } from "lucide-react"
+import { X, Copy, Share2, Eye, Info } from "lucide-react"
 import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
@@ -90,7 +90,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
       />
 
       {/* Sheet */}
-      <div className="relative bg-[#1a1721] rounded-t-[24px] w-full max-w-[430px] overflow-hidden">
+      <div className="relative bg-[#1a1721] rounded-t-[24px] w-full max-w-[430px] overflow-hidden max-h-[85vh] flex flex-col">
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1">
           <div className="w-10 h-1 rounded-full bg-[#3d3847]" />
@@ -104,17 +104,12 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           >
             接收代币
           </h2>
-          <div className="flex items-center gap-3">
-            <button className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#2c2832] transition-colors">
-              <Maximize2 className="w-5 h-5 text-[#cbc3d7]" strokeWidth={1.5} />
-            </button>
-            <button
-              onClick={onClose}
-              className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#2c2832] transition-colors"
-            >
-              <X className="w-5 h-5 text-[#cbc3d7]" strokeWidth={1.5} />
-            </button>
-          </div>
+          <button
+            onClick={onClose}
+            className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#2c2832] transition-colors"
+          >
+            <X className="w-5 h-5 text-[#cbc3d7]" strokeWidth={1.5} />
+          </button>
         </div>
 
         {/* QR Card */}
