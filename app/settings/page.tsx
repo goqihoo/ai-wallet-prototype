@@ -41,7 +41,7 @@ function SettingRow({
 }) {
   return (
     <div className={`flex items-center gap-3 px-4 py-3.5 ${divider ? 'border-b border-outline-variant/30' : ''}`}>
-      <div className="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+      <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0">
         <Icon className="w-[18px] h-[18px] text-primary-container" strokeWidth={1.8} />
       </div>
       <div className="flex-1 min-w-0">
@@ -265,7 +265,7 @@ export default function SettingsPage() {
                   }`}
                 >
                   {/* Icon */}
-                  <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center">
                     <BadgeCheck className="w-5 h-5 text-primary-container" />
                   </div>
 
@@ -335,7 +335,7 @@ export default function SettingsPage() {
                   className="w-full flex items-center gap-3 p-4 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest transition-all"
                 >
                   {/* Icon */}
-                  <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center">
                     <Wallet className="w-5 h-5 text-primary-container" />
                   </div>
 

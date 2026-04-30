@@ -85,7 +85,7 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
               }`}
             >
               {/* Icon */}
-              <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0">
                 <DollarSign className="w-5 h-5 text-primary-container" />
               </div>
 

@@ -201,7 +201,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               onClick={onBuyClick}
               className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container-high border border-outline-variant"
             >
-              <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full flex items-center justify-center">
                 <DollarSign className="w-5 h-5 text-primary-container" />
               </div>
               <span className="flex-1 text-left text-sm text-foreground">{t("home.cashBuy")}</span>
@@ -212,7 +212,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
                 onClick={onReceiveClick}
                 className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container-high border border-outline-variant"
               >
-                <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full flex items-center justify-center">
                   <QrCode className="w-5 h-5 text-primary-container" />
                 </div>
                 <span className="flex-1 text-left text-sm text-foreground">{t("home.receiveQR")}</span>
