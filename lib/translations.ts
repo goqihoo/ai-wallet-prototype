@@ -72,6 +72,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "biometric.title": "Protect Your Wallet",
     // buy
     "buy.buySuccess": "Purchase Successful",
+    "buy.buySuccessDesc": "You have successfully purchased {symbol}, the assets have been deposited to your wallet",
     "buy.confirmBuy": "Confirm Buy",
     "buy.enterAmount": "Enter Amount",
     "buy.paymentMethod": "Payment Method",
@@ -1746,6 +1747,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "biometric.title": "保护您的钱包",
     // buy
     "buy.buySuccess": "购买成功",
+    "buy.buySuccessDesc": "您已成功购买 {symbol}，资产已存入您的钱包",
     "buy.confirmBuy": "确认购买",
     "buy.enterAmount": "输入金额",
     "buy.paymentMethod": "支付方式",
