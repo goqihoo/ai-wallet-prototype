@@ -234,7 +234,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             <Link
               key={action.labelKey}
               href={action.href}
-              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-95 transition-all"
+              className={`flex-1 ${isLightMode ? "flex flex-col items-center gap-2.5 py-4 px-2 rounded-2xl bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high active:scale-95 transition-all" : "phantom-action-btn"}`}
             >
               <action.icon className="w-6 h-6 text-primary-container" />
               <span className="text-xs font-medium text-on-surface-variant">{t(action.labelKey)}</span>
@@ -243,7 +243,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             <button
               key={action.labelKey}
               onClick={action.onClick}
-              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-95 transition-all"
+              className={`flex-1 ${isLightMode ? "flex flex-col items-center gap-2.5 py-4 px-2 rounded-2xl bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high active:scale-95 transition-all" : "phantom-action-btn"}`}
             >
               <action.icon className="w-6 h-6 text-primary-container" />
               <span className="text-xs font-medium text-on-surface-variant">{t(action.labelKey)}</span>
@@ -266,11 +266,11 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               className={
                 isLightMode
                   ? "w-full flex items-center gap-3 px-1 py-3.5 border-b border-outline-variant/30 last:border-b-0 transition-colors hover:bg-surface-container/40"
-                  : "w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container-high/40 border border-outline-variant/40 card-elevated"
+                  : "phantom-row w-full flex items-center gap-3"
               }
             >
               <div className="icon-container bg-surface-container-high flex items-center justify-center">
-                <Image src={token.logo} alt={token.name} width={32} height={32} className="w-full h-full object-cover rounded-md" />
+                <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
               </div>
               <div className="flex-1 text-left">
                 <div className="flex items-center gap-1.5">

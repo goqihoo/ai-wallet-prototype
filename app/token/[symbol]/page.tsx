@@ -190,8 +190,8 @@ export default function TokenDetailPage() {
         </button>
 
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-full overflow-hidden bg-surface-container-high shrink-0">
-            <Image src={token.logo} alt={token.name} width={28} height={28} className="w-full h-full object-cover" />
+          <div className="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high shrink-0">
+            <Image src={token.logo} alt={token.name} width={32} height={32} className="w-full h-full object-cover" />
           </div>
           <span className="text-base font-semibold text-foreground">{token.name}</span>
           {isWhitelisted(symbol) && <ShieldCheck className="w-4 h-4 text-primary-container" />}
@@ -297,10 +297,10 @@ export default function TokenDetailPage() {
             <button
               key={action.labelKey}
               onClick={action.onClick}
-              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-xl bg-surface-container-high border border-outline-variant hover:border-outline active:scale-95 transition-all"
+              className="phantom-action-btn flex-1"
             >
               <action.icon className="w-6 h-6 text-primary-container" strokeWidth={1.5} />
-              <span className="text-xs font-medium text-[#cbc3d7] leading-tight text-center">{t(action.labelKey)}</span>
+              <span className="text-xs font-medium text-on-surface-variant leading-tight text-center">{t(action.labelKey)}</span>
             </button>
           ))}
         </div>
@@ -309,13 +309,13 @@ export default function TokenDetailPage() {
         <div className="mx-5 mb-5">
           <h2 className="text-base font-semibold text-foreground mb-3">持仓情况</h2>
           <div className="grid grid-cols-2 gap-3">
-            <div className="p-4 rounded-xl bg-surface-container-high border border-outline-variant">
+            <div className="phantom-card">
               <p className="text-xs text-on-surface-variant mb-1.5">持仓数量</p>
               <p className="text-base font-semibold text-foreground">{token.holding}</p>
             </div>
-            <div className="p-4 rounded-xl bg-surface-container-high border border-outline-variant">
+            <div className="phantom-card">
               <p className="text-xs text-on-surface-variant mb-1.5">持仓价值</p>
-              <p className="text-base font-semibold  text-foreground">{token.holdingValue}</p>
+              <p className="text-base font-semibold text-foreground">{token.holdingValue}</p>
             </div>
           </div>
         </div>
@@ -329,7 +329,7 @@ export default function TokenDetailPage() {
             </div>
             <span className="text-xs text-on-surface-variant">数据由 CoinGecko 提供</span>
           </div>
-          <div className="rounded-xl bg-surface-container-high border border-outline-variant overflow-hidden">
+          <div className="rounded-2xl bg-surface-container-high overflow-hidden">
             {[
               { labelKey: "tokenInfo.name", value: token.name },
               { labelKey: "tokenInfo.symbol", value: token.symbol },
@@ -340,7 +340,7 @@ export default function TokenDetailPage() {
               <div
                 key={row.labelKey}
                 className={`flex items-center justify-between px-4 py-3.5 ${
-                  i < arr.length - 1 ? "border-b border-outline-variant" : ""
+                  i < arr.length - 1 ? "border-b border-outline-variant/30" : ""
                 }`}
               >
                 <span className="text-sm text-on-surface-variant">{t(row.labelKey)}</span>

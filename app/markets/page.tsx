@@ -92,7 +92,7 @@ export default function MarketsPage() {
 
       {/* Search */}
       <div className="px-5 pb-3 shrink-0">
-        <div className="flex items-center gap-3 px-4 h-11 rounded-[12px] bg-surface-container-high border border-outline-variant">
+        <div className={`flex items-center gap-3 px-4 h-11 rounded-2xl ${isLightMode ? "bg-surface-container-high border border-outline-variant" : "bg-surface-container-high"}`}>
           <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
           <input
             type="text"
@@ -133,7 +133,7 @@ export default function MarketsPage() {
                   className={
                     isLightMode
                       ? "flex items-center gap-3 px-1 py-3.5 border-b border-outline-variant/30 last:border-b-0 transition-colors hover:bg-surface-container/40"
-                      : "flex items-center gap-3 p-4 bg-surface-container-high border border-outline-variant rounded-xl hover:border-outline transition-colors"
+                      : "phantom-row flex items-center gap-3"
                   }
                 >
                   {/* Star */}
