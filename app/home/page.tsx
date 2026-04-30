@@ -276,21 +276,34 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
 
       {hasAssets && <div className="mx-5 mb-4 flex gap-3">
         {[
-          { icon: Send, labelKey: "home.send", onClick: onSendClick },
-          { icon: QrCode, labelKey: "home.receive", onClick: onReceiveClick },
-          { icon: DollarSign, labelKey: "home.buy", onClick: onBuyClick },
-          { icon: ArrowLeftRight, labelKey: "nav.swap", onClick: () => {} },
+          { icon: Send, labelKey: "home.send", onClick: onSendClick, href: null },
+          { icon: QrCode, labelKey: "home.receive", onClick: onReceiveClick, href: null },
+          { icon: DollarSign, labelKey: "home.buy", onClick: onBuyClick, href: null },
+          { icon: ArrowLeftRight, labelKey: "nav.swap", onClick: null, href: "/swap" },
         ].map((action) => (
-          <button
-            key={action.labelKey}
-            onClick={action.onClick}
-            className="flex-1 flex flex-col items-center gap-2 py-3 active:scale-95 transition-transform"
-          >
-            <div className="w-12 h-12 rounded-[16px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center">
-              <action.icon className="w-5 h-5 text-[#a078ff]" />
-            </div>
-            <span className="text-[12px] text-[#cbc3d7]">{t(action.labelKey)}</span>
-          </button>
+          action.href ? (
+            <Link
+              key={action.labelKey}
+              href={action.href}
+              className="flex-1 flex flex-col items-center gap-2 py-3 active:scale-95 transition-transform"
+            >
+              <div className="w-12 h-12 rounded-[16px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center">
+                <action.icon className="w-5 h-5 text-[#a078ff]" />
+              </div>
+              <span className="text-[12px] text-[#cbc3d7]">{t(action.labelKey)}</span>
+            </Link>
+          ) : (
+            <button
+              key={action.labelKey}
+              onClick={action.onClick}
+              className="flex-1 flex flex-col items-center gap-2 py-3 active:scale-95 transition-transform"
+            >
+              <div className="w-12 h-12 rounded-[16px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center">
+                <action.icon className="w-5 h-5 text-[#a078ff]" />
+              </div>
+              <span className="text-[12px] text-[#cbc3d7]">{t(action.labelKey)}</span>
+            </button>
+          )
         ))}
       </div>}
 
