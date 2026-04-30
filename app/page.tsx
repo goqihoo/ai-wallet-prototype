@@ -340,11 +340,8 @@ export default function OnboardingPage() {
         <LanguagePicker />
       </header>
 
-      {/* ── Spacer for animation area ── */}
-      <div className="flex-1 min-h-[32vh] relative z-0" />
-
-      {/* ── Hero text - independent, centered ── */}
-      <div className="relative z-10 py-4 px-5 text-center max-w-sm mx-auto mb-20">
+      {/* ── Hero text - overlaid on animation diffusion zone ── */}
+      <div className="absolute z-10 left-0 right-0 text-center px-5" style={{ top: "22%" }}>
         <h1
           className="text-[28px] font-semibold text-foreground leading-[1.25] tracking-[-0.01em] mb-2"
           style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
@@ -355,6 +352,9 @@ export default function OnboardingPage() {
           {t("onboarding.heroSubtitle")}
         </p>
       </div>
+
+      {/* ── Spacer for animation area ── */}
+      <div className="flex-1 relative z-0" />
 
       {/* ── Bottom content zone - options and footer ── */}
       <div className="relative z-10">
