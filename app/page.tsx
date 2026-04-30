@@ -236,11 +236,10 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   const cardContent = (
     <div className="flex items-center gap-4">
       <div
-        className={`flex items-center justify-center w-12 h-12 rounded-full shrink-0 ${
-          option.isPrimary
-            ? "bg-primary-container text-white"
-            : "bg-primary-container/15 text-primary-container"
-        }`}
+        className={`flex items-center justify-center w-12 h-12 rounded-full shrink-0 ${option.isPrimary
+          ? "bg-primary-container text-white"
+          : "bg-primary-container/15 text-primary-container"
+          }`}
       >
         {option.icon}
       </div>
@@ -275,9 +274,10 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
     <Link
       href={option.href || "/"}
       className={option.isPrimary ? primaryClass : secondaryClass}
-      style={{ boxShadow: option.isPrimary
-        ? "0 8px 24px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.06)"
-        : "0 4px 16px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.04)"
+      style={{
+        boxShadow: option.isPrimary
+          ? "0 8px 24px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.06)"
+          : "0 4px 16px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.04)"
       }}
     >
       {cardContent}
@@ -335,7 +335,7 @@ export default function OnboardingPage() {
       </header>
 
       {/* ── Hero text - overlaid on animation diffusion zone ── */}
-      <div className="absolute z-10 left-0 right-0 text-center px-5" style={{ top: "calc(34% + 20px)" }}>
+      <div className="absolute z-10 left-0 right-0 text-center px-5" style={{ top: "calc(34% + 35px)" }}>
         <h1
           className="text-[28px] font-semibold text-foreground leading-[1.25] tracking-[-0.01em] mb-2"
           style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
