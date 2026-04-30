@@ -29,15 +29,23 @@ export function BottomNav({ active }: { active: NavTab }) {
             <Link
               key={id}
               href={href}
-              className={`flex flex-col items-center gap-1 py-2 px-3 rounded-lg transition-all ${isActive ? "bg-primary-weak" : "hover:bg-surface-container/40"}`}
+              className="flex flex-col items-center gap-1 py-2 px-3 transition-all relative"
             >
-              <Icon
-                className={`w-6 h-6 transition-colors ${isActive ? "text-primary-strong" : "text-outline"}`}
-                strokeWidth={isActive ? 2.5 : 1.5}
-              />
-              <span className={`text-[10px] font-medium transition-colors ${isActive ? "text-primary-strong" : "text-outline"}`}>
-                {t(labelKey)}
-              </span>
+              {/* Rounded rect active background */}
+              {isActive && (
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-14 rounded-2xl bg-primary-weak pointer-events-none" />
+              )}
+
+              {/* Content */}
+              <div className="relative z-10 flex flex-col items-center gap-1">
+                <Icon
+                  className={`w-6 h-6 transition-colors ${isActive ? "text-primary-strong" : "text-outline"}`}
+                  strokeWidth={isActive ? 2.5 : 1.5}
+                />
+                <span className={`text-[10px] font-medium transition-colors ${isActive ? "text-primary-strong" : "text-outline"}`}>
+                  {t(labelKey)}
+                </span>
+              </div>
             </Link>
           )
         })}
