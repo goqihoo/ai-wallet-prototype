@@ -67,8 +67,8 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#2c2832]">
           <div className="w-8" />
           <h2 className="text-[17px] font-semibold text-[#e7e0ed]">你的帐户</h2>
-          <button onClick={onClose} className="p-1">
-            <X className="w-6 h-6 text-[#e7e0ed]" />
+          <button onClick={onClose} className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#2c2832] transition-colors">
+            <X className="w-5 h-5 text-[#958ea0]" />
           </button>
         </div>
 
