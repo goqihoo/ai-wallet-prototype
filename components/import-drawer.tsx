@@ -13,10 +13,8 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
   const [open, setOpen] = useState(false)
 
   return (
-    <>
-      <div onClick={() => setOpen(true)} className="w-full h-full cursor-pointer">
-        {children}
-      </div>
+    <div onClick={() => setOpen(true)} className="w-full h-full cursor-pointer">
+      {children}
       
       <BottomSheet open={open} onOpenChange={setOpen} title="选择导入方式">
         <div className="text-sm text-on-surface-variant mb-4">
@@ -57,6 +55,6 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
           </Link>
         </div>
       </BottomSheet>
-    </>
+    </div>
   )
 }
