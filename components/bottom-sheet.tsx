@@ -24,12 +24,9 @@ export function BottomSheet({ open, onOpenChange, children, title }: BottomSheet
 
       {/* Bottom Sheet */}
       <div
-        className="fixed z-50 bg-background rounded-t-2xl border-t border-outline transition-transform duration-300 ease-out"
+        className="fixed bottom-0 inset-x-0 z-50 bg-background rounded-t-2xl border-t border-outline transition-transform duration-300 ease-out max-w-[480px] mx-auto"
         style={{
-          bottom: 0,
-          left: "50%",
-          width: "min(100vw, 480px)",
-          transform: `translateX(-50%) ${open ? "translateY(0)" : "translateY(100%)"}`,
+          transform: open ? "translateY(0)" : "translateY(100%)",
         }}
       >
         {/* Handle bar */}

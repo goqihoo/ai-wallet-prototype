@@ -13,9 +13,11 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
   const [open, setOpen] = useState(false)
 
   return (
-    <div onClick={() => setOpen(true)} className="flex-1 cursor-pointer">
-      {children}
-      
+    <>
+      <div onClick={() => setOpen(true)} className="flex-1 cursor-pointer">
+        {children}
+      </div>
+
       <BottomSheet open={open} onOpenChange={setOpen} title="选择导入方式">
         <div className="text-sm text-on-surface-variant mb-4">
           选择助记词或私钥导入已有钱包
@@ -55,6 +57,6 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
           </Link>
         </div>
       </BottomSheet>
-    </div>
+    </>
   )
 }
