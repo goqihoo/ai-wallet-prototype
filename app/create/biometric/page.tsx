@@ -115,11 +115,6 @@ function BiometricSetupContent() {
         {/* Face ID 图标 - 顶部 */}
         <div className="flex flex-col items-center pt-10 shrink-0">
           <FaceIdScanner isAnimating={isScanning} />
-          {isScanning && (
-            <p className="mt-6 text-[14px] text-[#30D158] animate-pulse tracking-wide">
-              {t("biometric.scanning") || "正在识别面容..."}
-            </p>
-          )}
         </div>
 
         {/* 标题和描述 - 动画下方，有较大间距 */}
@@ -142,14 +137,10 @@ function BiometricSetupContent() {
         <button
           onClick={handleEnableFaceId}
           disabled={isScanning}
-          className={`flex items-center justify-center w-full h-14 rounded-[8px] text-[16px] font-semibold transition-all active:scale-[0.98] ${
-            isScanning 
-              ? "bg-[#30D158] text-white" 
-              : "bg-[#a078ff] hover:bg-[#b090ff] text-[#340080]"
-          }`}
-          style={{ boxShadow: isScanning ? '0 0 20px rgba(48,209,88,0.30)' : '0 0 20px rgba(160,120,255,0.30)' }}
+          className="flex items-center justify-center w-full h-14 rounded-[8px] text-[16px] font-semibold transition-all active:scale-[0.98] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] disabled:opacity-80"
+          style={{ boxShadow: '0 0 20px rgba(160,120,255,0.30)' }}
         >
-          {isScanning ? (t("biometric.scanning") || "正在识别...") : t("biometric.enable")}
+          {t("biometric.enable")}
         </button>
       </footer>
     </div>
