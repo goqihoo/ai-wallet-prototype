@@ -168,14 +168,14 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                     <button
                       key={token.symbol}
                       onClick={() => handleSelectToken(token)}
-                      className="flex items-center gap-3 p-3 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] transition-colors"
+                      className="flex flex-col items-center gap-3 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] transition-colors"
                     >
-                      <div className="w-10 h-10 rounded-full overflow-hidden bg-[#2c2832] shrink-0">
-                        <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
+                      <div className="w-12 h-12 rounded-full overflow-hidden bg-[#2c2832] shrink-0">
+                        <Image src={token.logo} alt={token.name} width={48} height={48} className="w-full h-full object-cover" />
                       </div>
-                      <div className="text-left">
-                        <div className="flex items-center gap-1">
-                          <p className="text-[15px] font-medium text-[#e7e0ed]">{token.name}</p>
+                      <div className="text-center">
+                        <div className="flex items-center gap-1 justify-center mb-0.5">
+                          <p className="text-[15px] font-semibold text-[#e7e0ed]">{token.name}</p>
                           <ShieldCheck className="w-3.5 h-3.5 text-[#a078ff] shrink-0" strokeWidth={2} />
                         </div>
                         <p className="text-[13px] text-[#958ea0]">{token.symbol}</p>
