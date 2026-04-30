@@ -70,7 +70,7 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
 
               {/* Selection indicator */}
               {selectedNetwork === network.id ? (
-                <div className="w-6 h-6 rounded-lg bg-primary-container flex items-center justify-center">
+                <div className="w-6 h-6 rounded-lg bg-primary-container glow-primary flex items-center justify-center">
                   <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
                 </div>
               ) : (
@@ -84,7 +84,7 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
         <div className="px-4 pb-8 pt-2">
           <button
             onClick={handleConfirm}
-            className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080]"
+            className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080]"
             style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
           >
             切换到此网络

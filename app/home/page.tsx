@@ -103,7 +103,7 @@ function EmptyWalletHome({
         </p>
         <button 
           onClick={isFromExchange ? onExchangeWithdrawClick : onReceiveClick}
-          className="inline-flex items-center gap-1 px-5 py-3 rounded-lg bg-primary-container text-primary-foreground text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all"
+          className="inline-flex items-center gap-1 px-5 py-3 rounded-lg bg-primary-container glow-primary text-primary-foreground text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all"
         >
           {isFromExchange ? t("home.startTransfer") : t("home.receiveTransfer")}
           <ChevronRight className="w-4 h-4" />
@@ -251,7 +251,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               key={token.symbol}
               href={`/token/${token.symbol}`}
               prefetch={true}
-              className="w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container border border-outline-variant hover:border-outline hover:bg-surface-container-high transition-all"
+              className="w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container border border-outline-variant card-elevated"
             >
               <div className="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high shrink-0">
                 <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />

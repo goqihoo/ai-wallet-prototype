@@ -289,8 +289,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               </div>
 
               {/* Security Tip */}
-              <div className="flex gap-3 p-4 bg-primary-container/8 border border-primary-container/20 rounded-xl">
-                <div className="w-9 h-9 rounded-lg bg-primary-container/20 flex items-center justify-center shrink-0">
+              <div className="flex gap-3 p-4 bg-primary-container glow-primary/8 border border-primary-container/20 rounded-xl">
+                <div className="w-9 h-9 rounded-lg bg-primary-container glow-primary/20 flex items-center justify-center shrink-0">
                   <Shield className="w-5 h-5 text-primary-container" />
                 </div>
                 <div>
@@ -460,7 +460,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               <div className="flex flex-col items-center">
                 {aiResult === "checking" && (
                   <>
-                    <div className="w-20 h-20 rounded-lg bg-primary-container/10 flex items-center justify-center mb-3">
+                    <div className="w-20 h-20 rounded-lg bg-primary-container glow-primary/10 flex items-center justify-center mb-3">
                       <Loader2 className="w-10 h-10 text-primary-container animate-spin" />
                     </div>
                     <p className="text-[18px] font-semibold text-primary-container">AI 检测中...</p>
@@ -468,7 +468,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 )}
                 {aiResult === "safe" && (
                   <>
-                    <div className="w-20 h-20 rounded-lg bg-primary-container/10 flex items-center justify-center mb-3">
+                    <div className="w-20 h-20 rounded-lg bg-primary-container glow-primary/10 flex items-center justify-center mb-3">
                       <div className="w-14 h-14 rounded-lg border-2 border-primary-container flex items-center justify-center">
                         <Shield className="w-7 h-7 text-primary-container" />
                       </div>
@@ -554,7 +554,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               {aiResult === "dangerous" ? (
                 <button
                   onClick={handleBack}
-                  className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080]"
+                  className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080]"
                   style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}>
                   返回修改
                 </button>
@@ -631,7 +631,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             </div>
             <div className="px-4 pb-8 pt-4">
               <button onClick={onClose}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080]"
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080]"
                 style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}>
                 完成
               </button>

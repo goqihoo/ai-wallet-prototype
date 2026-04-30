@@ -232,12 +232,12 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                 <p className="text-xs text-on-surface-variant mb-2">支付渠道</p>
                 <button className="w-full flex items-center justify-between p-3 bg-surface-container-high border border-outline-variant rounded-[14px]">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-[9px] bg-primary-container/20 flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-[9px] bg-primary-container glow-primary/20 flex items-center justify-center">
                       <Wallet className="w-4 h-4 text-primary-container" />
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium text-foreground">MoonPay</span>
-                      <span className="text-[11px] text-primary-container bg-primary-container/10 px-2 py-0.5 rounded-lg">最佳汇率</span>
+                      <span className="text-[11px] text-primary-container bg-primary-container glow-primary/10 px-2 py-0.5 rounded-lg">最佳汇率</span>
                     </div>
                   </div>
                   <ChevronRight className="w-5 h-5 text-[#494454]" />
@@ -313,7 +313,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
               {/* MoonPay branding */}
               <div className="flex items-center gap-2 mb-5">
-                <div className="w-8 h-8 rounded-lg bg-primary-container/20 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-primary-container glow-primary/20 flex items-center justify-center">
                   <Wallet className="w-4 h-4 text-primary-container" />
                 </div>
                 <span className="text-sm font-semibold text-foreground">MoonPay</span>
@@ -372,7 +372,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               </div>
 
               {/* Security note */}
-              <div className="flex items-center gap-2 px-3 py-2.5 bg-primary-container/8 border border-primary-container/20 rounded-[10px]">
+              <div className="flex items-center gap-2 px-3 py-2.5 bg-primary-container glow-primary/8 border border-primary-container/20 rounded-[10px]">
                 <Wallet className="w-4 h-4 text-primary-container shrink-0" />
                 <p className="text-xs text-primary-container/80 leading-relaxed">您的支付信息通过 256 位 SSL 加密保护，MoonPay 持有合���金融牌照</p>
               </div>
@@ -382,7 +382,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             <div className="px-4 pb-8 pt-3 shrink-0">
               <button
                 onClick={handleContinue}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080]"
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080]"
                 style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
               >
                 确认支付 ${amount}.00
@@ -443,7 +443,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             <div className="px-4 pb-8 pt-4">
               <button
                 onClick={onClose}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080]"
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080]"
                 style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
               >
                 完成

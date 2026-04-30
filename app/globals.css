@@ -405,7 +405,7 @@ body {
 
 /* ═══════════════════════════════════════════════════════════════
    LIGHT THEMES
-════════���══════════════════════════════════════════════════════ */
+════════���══════════════════════════════════════════════���═══════ */
 
 /* THEME: Frost (Blue × White)
    Inspired by Revolut — #0075EB on white. Clean, institutional.
@@ -1019,6 +1019,105 @@ body {
 .font-semibold { font-weight: 600; }
 .font-bold { font-weight: 700; }
 .font-extrabold { font-weight: 800; }
+
+/* ═══════════════════════════════════════════════════════════════
+   ELEVATION SYSTEM — Professional 4-level shadow hierarchy
+═══════════════════════════════════════════════════════════════ */
+
+/* Level 1: Subtle — Resting cards, list items */
+.shadow-elevation-1 {
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Level 2: Raised — Hovered cards, active items */
+.shadow-elevation-2 {
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Level 3: Floating — Dropdowns, tooltips, popovers */
+.shadow-elevation-3 {
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.08),
+    0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Level 4: Modal — Bottom sheets, modals, overlays */
+.shadow-elevation-4 {
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.10),
+    0 24px 48px rgba(0, 0, 0, 0.16);
+}
+
+/* Glow effects — For accent highlights on primary actions */
+.glow-primary {
+  box-shadow: 
+    0 0 20px var(--primary-container-alpha, rgba(139, 92, 246, 0.25)),
+    0 8px 24px var(--primary-container-alpha, rgba(139, 92, 246, 0.15));
+}
+
+.glow-safe {
+  box-shadow: 
+    0 0 16px rgba(52, 211, 153, 0.20),
+    0 4px 12px rgba(52, 211, 153, 0.12);
+}
+
+/* Interactive elevation transitions */
+.elevation-interactive {
+  transition: box-shadow 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.elevation-interactive:hover {
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.elevation-interactive:active {
+  transform: translateY(1px);
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Card with hover lift effect */
+.card-elevated {
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.card-elevated:hover {
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.08),
+    0 12px 24px rgba(0, 0, 0, 0.10);
+  transform: translateY(-2px);
+}
+
+/* Button with subtle depth */
+.btn-elevated {
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.15s ease-out, transform 0.15s ease-out;
+}
+
+.btn-elevated:hover {
+  box-shadow: 
+    0 2px 6px rgba(0, 0, 0, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.btn-elevated:active {
+  transform: translateY(1px);
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
 
 @keyframes check-draw {
   0% { stroke-dashoffset: 30; }
