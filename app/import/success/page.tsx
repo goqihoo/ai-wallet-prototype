@@ -93,7 +93,7 @@ function ImportSuccessContent() {
           <div className="absolute inset-0 w-32 h-32 -m-2 rounded-full bg-primary-accent opacity-25 blur-3xl animate-glow-pulse" style={{ boxShadow: '0 0 60px var(--primary-accent)' }} />
 
           {/* Main icon container */}
-          <div className="relative flex items-center justify-center w-28 h-28 rounded-full border-2 animate-scale-in" style={{ backgroundColor: 'rgba(160, 120, 255, 0.12)', borderColor: 'rgba(160, 120, 255, 0.35)', boxShadow: '0 0 60px var(--primary-accent)' }}>
+          <div className="relative flex items-center justify-center w-28 h-28 rounded-full border-2 animate-scale-in" style={{ backgroundColor: 'var(--primary-weak)', borderColor: 'var(--primary-accent)', boxShadow: '0 0 60px var(--primary-accent)' }}>
             <div className="flex items-center justify-center w-16 h-16 rounded-full shadow-lg" style={{ backgroundColor: 'var(--primary-container)' }}>
               <Check className="w-8 h-8 text-white animate-check-draw" strokeWidth={3} />
             </div>
