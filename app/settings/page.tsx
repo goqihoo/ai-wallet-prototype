@@ -439,33 +439,30 @@ export default function SettingsPage() {
                     <button
                       key={def.id}
                       onClick={() => { setTheme(def.id); setShowThemeSheet(false) }}
-                      className="w-full flex items-center gap-3.5 p-3.5 rounded-xl transition-all active:scale-[0.98]"
-                      style={{
-                        background: isActive ? `${def.swatches[1]}22` : def.swatches[0],
-                        border: isActive ? `2px solid ${def.swatches[1]}` : `1px solid ${def.swatches[1]}35`,
-                      }}
+                      className={`w-full flex items-center gap-3.5 p-3.5 rounded-xl transition-all active:scale-[0.98] ${
+                        isActive
+                          ? 'bg-primary-subtle border-2 border-primary-container'
+                          : 'bg-surface-container border border-outline-variant hover:border-outline'
+                      }`}
                     >
-                      <div
-                        className="w-10 h-10 rounded-lg shrink-0 flex items-center justify-center gap-1"
-                        style={{ background: `${def.swatches[0]}`, border: `1.5px solid ${def.swatches[1]}55` }}
-                      >
-                        <span className="w-2 h-2 rounded-full" style={{ background: def.swatches[1] }} />
-                        <span className="w-2 h-2 rounded-full" style={{ background: def.swatches[2] }} />
+                      {/* Color swatch icon — the only theme-specific visual */}
+                      <div className="w-10 h-10 rounded-lg shrink-0 overflow-hidden flex flex-col">
+                        <div className="flex-1" style={{ background: def.swatches[0] }} />
+                        <div className="h-3 flex">
+                          <div className="flex-1" style={{ background: def.swatches[1] }} />
+                          <div className="flex-1" style={{ background: def.swatches[2] }} />
+                        </div>
                       </div>
                       <div className="flex-1 text-left">
-                        <p className="text-sm font-semibold" style={{ color: '#f0ecfa' }}>
-                          {t(def.nameKey)}
-                        </p>
-                        <p className="text-[11px] mt-0.5 leading-4" style={{ color: `${def.swatches[2]}bb` }}>
-                          {t(def.descKey)}
-                        </p>
+                        <p className="text-sm font-semibold text-foreground">{t(def.nameKey)}</p>
+                        <p className="text-xs text-on-surface-variant mt-0.5">{t(def.descKey)}</p>
                       </div>
                       {isActive ? (
-                        <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ background: def.swatches[1] }}>
+                        <div className="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center shrink-0">
                           <Check className="w-3 h-3 text-white" strokeWidth={3} />
                         </div>
                       ) : (
-                        <div className="w-5 h-5 rounded-full shrink-0" style={{ border: `1.5px solid ${def.swatches[1]}60` }} />
+                        <div className="w-5 h-5 rounded-full border-2 border-outline shrink-0" />
                       )}
                     </button>
                   )
@@ -483,33 +480,30 @@ export default function SettingsPage() {
                     <button
                       key={def.id}
                       onClick={() => { setTheme(def.id); setShowThemeSheet(false) }}
-                      className="w-full flex items-center gap-3.5 p-3.5 rounded-xl transition-all active:scale-[0.98]"
-                      style={{
-                        background: isActive ? `${def.swatches[1]}14` : def.swatches[0],
-                        border: isActive ? `2px solid ${def.swatches[1]}` : `1px solid ${def.swatches[1]}45`,
-                      }}
+                      className={`w-full flex items-center gap-3.5 p-3.5 rounded-xl transition-all active:scale-[0.98] ${
+                        isActive
+                          ? 'bg-primary-subtle border-2 border-primary-container'
+                          : 'bg-surface-container border border-outline-variant hover:border-outline'
+                      }`}
                     >
-                      <div
-                        className="w-10 h-10 rounded-lg shrink-0 flex items-center justify-center gap-1"
-                        style={{ background: def.swatches[0], border: `1.5px solid ${def.swatches[1]}55` }}
-                      >
-                        <span className="w-2 h-2 rounded-full" style={{ background: def.swatches[1] }} />
-                        <span className="w-2 h-2 rounded-full" style={{ background: def.swatches[2] }} />
+                      {/* Color swatch icon */}
+                      <div className="w-10 h-10 rounded-lg shrink-0 overflow-hidden flex flex-col border border-outline-variant">
+                        <div className="flex-1" style={{ background: def.swatches[0] }} />
+                        <div className="h-3 flex">
+                          <div className="flex-1" style={{ background: def.swatches[1] }} />
+                          <div className="flex-1" style={{ background: def.swatches[2] }} />
+                        </div>
                       </div>
                       <div className="flex-1 text-left">
-                        <p className="text-sm font-semibold" style={{ color: def.swatches[1] }}>
-                          {t(def.nameKey)}
-                        </p>
-                        <p className="text-[11px] mt-0.5 leading-4" style={{ color: '#64748b' }}>
-                          {t(def.descKey)}
-                        </p>
+                        <p className="text-sm font-semibold text-foreground">{t(def.nameKey)}</p>
+                        <p className="text-xs text-on-surface-variant mt-0.5">{t(def.descKey)}</p>
                       </div>
                       {isActive ? (
-                        <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ background: def.swatches[1] }}>
+                        <div className="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center shrink-0">
                           <Check className="w-3 h-3 text-white" strokeWidth={3} />
                         </div>
                       ) : (
-                        <div className="w-5 h-5 rounded-full shrink-0" style={{ border: `1.5px solid ${def.swatches[1]}80` }} />
+                        <div className="w-5 h-5 rounded-full border-2 border-outline shrink-0" />
                       )}
                     </button>
                   )
