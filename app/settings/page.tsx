@@ -455,7 +455,6 @@ export default function SettingsPage() {
                       </div>
                       <div className="flex-1 text-left">
                         <p className="text-sm font-semibold text-foreground">{t(def.nameKey)}</p>
-                        <p className="text-xs text-on-surface-variant mt-0.5">{t(def.descKey)}</p>
                       </div>
                       {isActive ? (
                         <div className="w-5 h-5 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
@@ -496,7 +495,6 @@ export default function SettingsPage() {
                       </div>
                       <div className="flex-1 text-left">
                         <p className="text-sm font-semibold text-foreground">{t(def.nameKey)}</p>
-                        <p className="text-xs text-on-surface-variant mt-0.5">{t(def.descKey)}</p>
                       </div>
                       {isActive ? (
                         <div className="w-5 h-5 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
