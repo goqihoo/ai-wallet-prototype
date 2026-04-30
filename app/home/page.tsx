@@ -266,8 +266,8 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
                 <span className="text-xs text-on-surface-variant">{token.name}</span>
               </div>
               <div className="text-right">
-                <p className="text-mono font-medium text-foreground">{token.amount}</p>
-                <p className="text-mono-sm text-on-surface-variant">{token.value}</p>
+                <p className="text-sm font-medium text-foreground">{token.amount}</p>
+                <p className="text-xs text-on-surface-variant">{token.value}</p>
               </div>
             </Link>
           ))}

@@ -68,7 +68,7 @@ export default function ImportPrivateKeyPage() {
             value={privateKey}
             onChange={(e) => setPrivateKey(e.target.value)}
             placeholder="在此输入或粘贴你的私钥..."
-            className="w-full h-[140px] px-4 py-4 pr-20 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant resize-none focus:outline-none leading-6 font-mono"
+            className="w-full h-[140px] px-4 py-4 pr-20 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant resize-none focus:outline-none leading-6 "
           />
           {/* Paste button */}
           <button

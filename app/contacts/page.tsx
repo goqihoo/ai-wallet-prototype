@@ -95,7 +95,7 @@ function DeleteConfirmDialog({
           <p className="text-xs text-on-surface-variant text-center leading-relaxed">
             {t("contacts.deleteConfirm")} <span className="text-foreground font-medium">{contact.name}</span>?
           </p>
-          <p className="text-xs text-[#494454] text-center mt-1 font-mono leading-relaxed">
+          <p className="text-xs text-[#494454] text-center mt-1  leading-relaxed">
             {truncateAddress(contact.address)}
           </p>
         </div>

@@ -315,7 +315,7 @@ export default function TokenDetailPage() {
             </div>
             <div className="p-4 rounded-xl bg-surface-container-high border border-outline-variant">
               <p className="text-xs text-on-surface-variant mb-1.5">持仓价值</p>
-              <p className="text-base font-semibold font-mono text-foreground">{token.holdingValue}</p>
+              <p className="text-base font-semibold  text-foreground">{token.holdingValue}</p>
             </div>
           </div>
         </div>
@@ -470,7 +470,7 @@ export default function TokenDetailPage() {
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <span className="text-sm text-on-surface-variant">可用余额</span>
-                      <span className="text-sm font-semibold font-mono text-primary-container">{availableUsdt.toLocaleString()}.00 USDT</span>
+                      <span className="text-sm font-semibold  text-primary-container">{availableUsdt.toLocaleString()}.00 USDT</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5">
@@ -531,7 +531,7 @@ export default function TokenDetailPage() {
                         <span className="text-sm text-on-surface-variant">支付金额</span>
                       </div>
                       <div className="text-right">
-                        <p className="text-base font-semibold font-mono text-foreground">{buyAmountNum.toLocaleString()} USDT</p>
+                        <p className="text-base font-semibold  text-foreground">{buyAmountNum.toLocaleString()} USDT</p>
                         <p className="text-xs text-on-surface-variant">≈ ¥{(buyAmountNum * 7.2).toLocaleString()}</p>
                       </div>
                     </div>
@@ -691,7 +691,7 @@ export default function TokenDetailPage() {
                   {/* Expected receive */}
                   <div className="flex flex-col items-center py-6">
                     <p className="text-sm text-on-surface-variant mb-2">预计收到</p>
-                    <p className="text-[38px] font-bold font-mono text-primary-container">{sellUsdtAmount} USDT</p>
+                    <p className="text-[38px] font-bold  text-primary-container">{sellUsdtAmount} USDT</p>
                     <div className="mt-3 px-4 py-1.5 rounded-full bg-[#a078ff]/10 border border-[#a078ff]/30">
                       <span className="text-xs text-primary-container">1 {token.symbol} = {token.usdtRate.toLocaleString()} USDT</span>
                     </div>
