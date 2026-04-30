@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet, Search, ShieldCheck } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet, Search, ShieldCheck, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
