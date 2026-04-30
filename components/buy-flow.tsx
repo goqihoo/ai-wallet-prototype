@@ -131,11 +131,11 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className={`h-[92vh] ${isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none flex flex-col`} onOpenAutoFocus={(e) => e.preventDefault()}>
+      <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col" onOpenAutoFocus={(e) => e.preventDefault()}>
 
         {/* Shared header — system default close button on Sheet */}
         {step < 4 && (
-          <header className="flex items-center gap-3 px-4 py-4 border-b border-outline-variant shrink-0">
+          <header className="flex items-center gap-3 px-4 py-4 border-b border-outline-variant/30 shrink-0">
             {step > 1 ? (
               <button onClick={() => setStep(step - 1)} className="p-1">
                 <ChevronLeft className="w-6 h-6 text-foreground" />
@@ -152,7 +152,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
           <div className="flex flex-col flex-1 min-h-0">
             <div className="flex-1 overflow-auto px-4 py-4">
               {/* Search */}
-              <div className="flex items-center gap-2 px-4 py-3 bg-surface-container-high border border-outline-variant rounded-[12px] mb-5">
+              <div className="flex items-center gap-2 px-4 py-3 bg-surface-container-high rounded-2xl mb-5">
                 <Search className="w-5 h-5 text-on-surface-variant" />
                 <input
                   type="text"
@@ -171,9 +171,9 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                     <button
                       key={token.symbol}
                       onClick={() => handleSelectToken(token)}
-                      className="flex flex-col items-center gap-3 p-4 rounded-xl bg-surface-container-high border border-outline-variant hover:border-outline transition-colors"
+                      className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest transition-colors"
                     >
-                      <div className="w-12 h-12 rounded-lg overflow-hidden bg-surface-container-highest shrink-0">
+                      <div className="w-12 h-12 rounded-full overflow-hidden shrink-0">
                         <Image src={token.logo} alt={token.name} width={48} height={48} className="w-full h-full object-cover" />
                       </div>
                       <div className="text-center">
@@ -199,10 +199,10 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                       className={
                         isLightMode
                           ? "w-full flex items-center gap-3 px-1 py-3.5 border-b border-outline-variant/30 last:border-b-0 transition-colors text-left hover:bg-surface-container/40"
-                          : "w-full flex items-center gap-3 p-4 bg-surface-container-high border border-outline-variant rounded-xl hover:border-outline transition-colors text-left"
+                          : "phantom-row w-full flex items-center gap-3 text-left"
                       }
                     >
-                      <div className="w-10 h-10 rounded-lg overflow-hidden bg-surface-container-highest shrink-0">
+                      <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
                         <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
                       </div>
                       <div>
@@ -237,10 +237,10 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               {/* Payment Channel */}
               <div className="mb-4">
                 <p className="text-xs text-on-surface-variant mb-2">支付渠道</p>
-                <button className="w-full flex items-center justify-between p-3 bg-surface-container-high border border-outline-variant rounded-[14px]">
+                <button className="w-full flex items-center justify-between p-3 bg-surface-container-high hover:bg-surface-container-highest rounded-2xl transition-colors">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-[9px] bg-primary-container glow-primary/20 flex items-center justify-center">
-                      <Wallet className="w-4 h-4 text-primary-container" />
+                    <div className="w-9 h-9 rounded-full flex items-center justify-center">
+                      <Wallet className="w-5 h-5 text-primary-container" />
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium text-foreground">MoonPay</span>
@@ -263,10 +263,10 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                   <button
                     key={preset}
                     onClick={() => handlePresetClick(preset)}
-                    className={`flex-1 py-2 rounded-lg text-sm font-medium transition-all ${
+                    className={`flex-1 py-2 rounded-2xl text-sm font-medium transition-all ${
                       amount === preset.toString()
-                        ? "bg-primary-container text-[#340080]"
-                        : "bg-surface-container-high border border-outline-variant text-foreground"
+                        ? "bg-primary-container text-on-primary-container"
+                        : "bg-surface-container-high text-foreground"
                     }`}
                   >
                     ${preset}
@@ -280,7 +280,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                   <button
                     key={key}
                     onClick={() => handleKeyPress(key)}
-                    className="h-12 rounded-[12px] bg-surface-container-high border border-outline-variant flex flex-col items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
+                    className="h-12 rounded-2xl bg-surface-container-high flex flex-col items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
                   >
                     {key === "delete" ? (
                       <Delete className="w-5 h-5 text-on-surface-variant" />
@@ -299,12 +299,11 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                 <button
                   onClick={handleContinue}
                   disabled={!amount || parseFloat(amount) <= 0}
-                  className={`w-full py-4 rounded-lg text-base font-semibold transition-all ${
+                  className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
                     amount && parseFloat(amount) > 0
-                      ? "bg-primary-container text-[#340080]"
+                      ? "bg-primary-container glow-primary text-on-primary-container"
                       : "bg-surface-container-highest text-on-surface-variant"
                   }`}
-                  style={amount && parseFloat(amount) > 0 ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}
                 >
                   继续
                 </button>
@@ -320,27 +319,27 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
               {/* MoonPay branding */}
               <div className="flex items-center gap-2 mb-5">
-                <div className="w-8 h-8 rounded-lg bg-primary-container glow-primary/20 flex items-center justify-center">
-                  <Wallet className="w-4 h-4 text-primary-container" />
+                <div className="w-8 h-8 rounded-full flex items-center justify-center">
+                  <Wallet className="w-5 h-5 text-primary-container" />
                 </div>
                 <span className="text-sm font-semibold text-foreground">MoonPay</span>
                 <span className="ml-auto text-xs text-[#22c55e] bg-[#22c55e]/10 px-2 py-0.5 rounded-lg">SSL 加密</span>
               </div>
 
               {/* Order summary */}
-              <div className="bg-surface-container-high border border-outline-variant rounded-xl p-4 mb-4">
+              <div className="phantom-card mb-4">
                 <p className="text-xs text-on-surface-variant mb-3">订单摘要</p>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm text-[#cbc3d7]">购买数量</span>
+                  <span className="text-sm text-on-surface-variant">购买数量</span>
                   <span className="text-sm font-semibold text-foreground">{tokenAmount} {selectedToken?.symbol || "ETH"}</span>
                 </div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm text-[#cbc3d7]">支付金额</span>
+                  <span className="text-sm text-on-surface-variant">支付金额</span>
                   <span className="text-sm font-semibold text-foreground">${amount}.00</span>
                 </div>
-                <div className="border-t border-outline-variant my-3" />
+                <div className="border-t border-outline-variant/30 my-3" />
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-[#cbc3d7]">手续费</span>
+                  <span className="text-sm text-on-surface-variant">手续费</span>
                   <span className="text-sm text-on-surface-variant">~$2.00</span>
                 </div>
               </div>
@@ -348,7 +347,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               {/* Card input simulation */}
               <div className="mb-4">
                 <p className="text-xs text-on-surface-variant mb-2">卡号</p>
-                <div className="flex items-center gap-3 px-4 py-3 bg-surface-container-high border border-outline-variant rounded-[12px]">
+                <div className="flex items-center gap-3 px-4 py-3 bg-surface-container-high rounded-2xl">
                   <div className="flex gap-1">
                     {[0,1,2,3].map(i => (
                       <div key={i} className="flex gap-0.5">
@@ -366,22 +365,22 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               <div className="flex gap-3 mb-5">
                 <div className="flex-1">
                   <p className="text-xs text-on-surface-variant mb-2">有效期</p>
-                  <div className="px-4 py-3 bg-surface-container-high border border-outline-variant rounded-[12px]">
-                    <span className="text-sm text-[#494454]">MM / YY</span>
+                  <div className="px-4 py-3 bg-surface-container-high rounded-2xl">
+                    <span className="text-sm text-on-surface-variant">MM / YY</span>
                   </div>
                 </div>
                 <div className="flex-1">
                   <p className="text-xs text-on-surface-variant mb-2">CVV</p>
-                  <div className="px-4 py-3 bg-surface-container-high border border-outline-variant rounded-[12px]">
-                    <span className="text-sm text-[#494454]">•••</span>
+                  <div className="px-4 py-3 bg-surface-container-high rounded-2xl">
+                    <span className="text-sm text-on-surface-variant">•••</span>
                   </div>
                 </div>
               </div>
 
               {/* Security note */}
-              <div className="flex items-center gap-2 px-3 py-2.5 bg-primary-container glow-primary/8 border border-primary-container/20 rounded-[10px]">
+              <div className="flex items-center gap-2 px-3 py-2.5 bg-primary-weak rounded-2xl">
                 <Wallet className="w-4 h-4 text-primary-container shrink-0" />
-                <p className="text-xs text-primary-container/80 leading-relaxed">您的支付信息通过 256 位 SSL 加密保护，MoonPay 持有合���金融牌照</p>
+                <p className="text-xs text-on-surface-variant leading-relaxed">您的支付信息通过 256 位 SSL 加密保护，MoonPay 持有合规金融牌照</p>
               </div>
             </div>
 
@@ -389,23 +388,23 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             <div className="px-4 pb-8 pt-3 shrink-0">
               <button
                 onClick={handleContinue}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080] btn-elevated"
-                
+                className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container"
               >
                 确认支付 ${amount}.00
               </button>
             </div>
-          </div>
-        )}
+            </div>
 
+            {/* CTA */}
+            <div className="px-4 pb-8 pt-3 shrink-0">
         {/* Step 4: Success */}
         {step === 4 && (
-          <div className="flex flex-col flex-1 min-h-0 bg-surface-container">
+          <div className="flex flex-col flex-1 min-h-0 bg-background">
 
             <div className="flex-1 flex flex-col items-center px-4 py-8">
               {/* Success Icon */}
-              <div className="w-16 h-16 rounded-lg bg-[#22c55e]/20 flex items-center justify-center mb-4">
-                <div className="w-12 h-12 rounded-lg bg-[#22c55e]/30 flex items-center justify-center">
+              <div className="w-16 h-16 rounded-full bg-[#22c55e]/20 flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-full bg-[#22c55e]/30 flex items-center justify-center">
                   <Check className="w-6 h-6 text-[#22c55e]" />
                 </div>
               </div>
@@ -414,9 +413,9 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               <p className="text-sm text-on-surface-variant mb-8">您已成功购买 {selectedToken?.symbol || "ETH"}，资产已存入您的钱包</p>
 
               {/* Receipt Card */}
-              <div className="w-full bg-surface-container-high border border-outline-variant rounded-3xl p-5">
+              <div className="w-full phantom-card">
                 {/* Amount Received */}
-                <div className="text-center pb-5 border-b border-outline-variant">
+                <div className="text-center pb-5 border-b border-outline-variant/30">
                   <p className="text-xs text-on-surface-variant mb-2">获得数量</p>
                   <p className="text-[32px] font-bold text-foreground">
                     +{tokenAmount} <span className="text-[18px] font-medium text-on-surface-variant">{selectedToken?.symbol || "ETH"}</span>
@@ -433,7 +432,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                     <span className="text-sm text-on-surface-variant">订单编号</span>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium text-foreground">{orderNumber}</span>
-                      <button onClick={handleCopyOrder} className="p-1 rounded hover:bg-surface-container-highest">
+                      <button onClick={handleCopyOrder} className="p-1 rounded-full hover:bg-surface-container-highest">
                         <Copy className={`w-4 h-4 ${copied ? "text-[#22c55e]" : "text-on-surface-variant"}`} />
                       </button>
                     </div>
@@ -450,8 +449,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             <div className="px-4 pb-8 pt-4">
               <button
                 onClick={onClose}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080] btn-elevated"
-                
+                className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container"
               >
                 完成
               </button>
