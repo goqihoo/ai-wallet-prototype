@@ -240,18 +240,25 @@ body {
    Inspired by Coinbase Design System — Blue70 primary, Gray0-100 neutrals.
    "Deep blue projects authority and stability in financial contexts." */
 .theme-vault {
-  --background: #0a0e14;
-  --surface-container-lowest: #060a0f;
-  --surface-container-low: #111620;
-  --surface-container: #181f2c;
-  --surface-container-high: #1f2838;
-  --surface-container-highest: #283244;
-  --surface-bright: #303d52;
+  --background: #0B0F14;
+  --surface-container-lowest: #0B0F14;
+  --surface-container-low: #0f1419;
+  --surface-container: #121821;
+  --surface-container-high: #151D28;
+  --surface-container-highest: #1a2230;
+  --surface-bright: #1f2837;
 
-  --on-surface: #e8edf5;
-  --on-surface-variant: #8fa0bc;
-  --outline: #4a6080;
-  --outline-variant: #1a2438;
+  --on-surface: #f9fafb;
+  --on-surface-variant: #9ca3af;
+  --outline: #6b7280;
+  --outline-variant: #374151;
+  
+  /* Primary tier system */
+  --primary-strong: #004BBF;
+  --primary-weak: rgba(0, 75, 191, 0.12);
+  --primary-weak-hover: rgba(0, 75, 191, 0.08);
+  --primary-accent: rgba(147, 180, 232, 0.40);
+  --icon-container-bg: #1A2230;
 
   --primary: #93b4e8;
   --on-primary: #051530;
@@ -309,23 +316,30 @@ body {
    Crypto Wallet Dashboard UI palette from ColorsWall research.
    Ledger Navy #1c1c2e + Token Teal #26a69a. Cold precision for traders. */
 .theme-ledger {
-  --background: #0d0d1a;
-  --surface-container-lowest: #080810;
-  --surface-container-low: #131322;
-  --surface-container: #1a1a2e;
-  --surface-container-high: #22223a;
-  --surface-container-highest: #2a2a46;
-  --surface-bright: #323258;
+  --background: #0B0F14;
+  --surface-container-lowest: #0B0F14;
+  --surface-container-low: #0f1419;
+  --surface-container: #121821;
+  --surface-container-high: #151D28;
+  --surface-container-highest: #1a2230;
+  --surface-bright: #1f2837;
 
-  --on-surface: #ddf5f4;
-  --on-surface-variant: #7eccc6;
-  --outline: #3a8a84;
-  --outline-variant: #102828;
+  --on-surface: #f9fafb;
+  --on-surface-variant: #9ca3af;
+  --outline: #6b7280;
+  --outline-variant: #374151;
 
-  --primary: #A0A8B8;
+  --primary: #c8d0e0;
   --on-primary: #0d0d1a;
   --primary-container: #A0A8B8;
   --on-primary-container: #0d0d1a;
+  
+  /* Primary tier system */
+  --primary-strong: #A0A8B8;
+  --primary-weak: rgba(160, 168, 184, 0.12);
+  --primary-weak-hover: rgba(160, 168, 184, 0.08);
+  --primary-accent: rgba(200, 208, 224, 0.40);
+  --icon-container-bg: #1A2230;
   --inverse-primary: #c8cfe0;
   --surface-tint: #A0A8B8;
   --primary-gradient-start: #b8c0d0;
@@ -378,23 +392,30 @@ body {
    "Secure Greens" — the emerging trend in 2026 fintech.
    "Green bridges emotional reassurance that blue can't reach." */
 .theme-onyx {
-  --background: #060e0a;
-  --surface-container-lowest: #030804;
-  --surface-container-low: #0c1610;
-  --surface-container: #111e16;
-  --surface-container-high: #17281c;
-  --surface-container-highest: #1e3224;
-  --surface-bright: #263e2c;
+  --background: #0B0F14;
+  --surface-container-lowest: #0B0F14;
+  --surface-container-low: #0f1419;
+  --surface-container: #121821;
+  --surface-container-high: #151D28;
+  --surface-container-highest: #1a2230;
+  --surface-bright: #1f2837;
 
-  --on-surface: #e8f0ea;
-  --on-surface-variant: #8a9e90;
-  --outline: #3a5040;
-  --outline-variant: #0e2018;
+  --on-surface: #f9fafb;
+  --on-surface-variant: #9ca3af;
+  --outline: #6b7280;
+  --outline-variant: #374151;
 
   --primary: #4ade80;
   --on-primary: #00200a;
   --primary-container: #059669;
   --on-primary-container: #ffffff;
+  
+  /* Primary tier system */
+  --primary-strong: #059669;
+  --primary-weak: rgba(5, 150, 105, 0.12);
+  --primary-weak-hover: rgba(5, 150, 105, 0.08);
+  --primary-accent: rgba(74, 222, 128, 0.40);
+  --icon-container-bg: #1A2230;
   --inverse-primary: #047a56;
   --surface-tint: #4ade80;
   --primary-gradient-start: #22c55e;
@@ -472,6 +493,13 @@ body {
   --surface-tint: #dbeafe;
   --primary-gradient-start: #1c60d4;
   --primary-gradient-end: #0052cc;
+  
+  /* Primary tier system */
+  --primary-strong: #1c60d4;
+  --primary-weak: rgba(28, 96, 212, 0.08);
+  --primary-weak-hover: rgba(28, 96, 212, 0.04);
+  --primary-accent: rgba(0, 82, 204, 0.30);
+  --icon-container-bg: #f2f2f2;
 
   --secondary: #334155;
   --on-secondary: #ffffff;
@@ -541,6 +569,13 @@ body {
   --surface-tint: #d1fae5;
   --primary-gradient-start: #059669;
   --primary-gradient-end: #047857;
+  
+  /* Primary tier system */
+  --primary-strong: #059669;
+  --primary-weak: rgba(5, 150, 105, 0.08);
+  --primary-weak-hover: rgba(5, 150, 105, 0.04);
+  --primary-accent: rgba(4, 120, 87, 0.30);
+  --icon-container-bg: #f2f2f2;
 
   --secondary: #1e4032;
   --on-secondary: #ffffff;
@@ -610,6 +645,13 @@ body {
   --surface-tint: #e8e9ff;
   --primary-gradient-start: #494fdf;
   --primary-gradient-end: #191c1f;
+  
+  /* Primary tier system */
+  --primary-strong: #494fdf;
+  --primary-weak: rgba(73, 79, 223, 0.08);
+  --primary-weak-hover: rgba(73, 79, 223, 0.04);
+  --primary-accent: rgba(73, 79, 223, 0.30);
+  --icon-container-bg: #f2f2f2;
 
   --secondary: #505a63;
   --on-secondary: #ffffff;
@@ -679,6 +721,13 @@ body {
   --surface-tint: #ede9fe;
   --primary-gradient-start: #6d28d9;
   --primary-gradient-end: #4c1d95;
+  
+  /* Primary tier system */
+  --primary-strong: #6d28d9;
+  --primary-weak: rgba(109, 40, 217, 0.08);
+  --primary-weak-hover: rgba(109, 40, 217, 0.04);
+  --primary-accent: rgba(109, 40, 217, 0.30);
+  --icon-container-bg: #f2f2f2;
 
   --secondary: #374151;
   --on-secondary: #ffffff;
