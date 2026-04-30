@@ -36,7 +36,7 @@ function Confetti() {
   }, [])
 
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-50">
+    <div className="absolute inset-0 pointer-events-none overflow-hidden z-50">
       {particles.map((p) => (
         <div
           key={p.id}
@@ -85,7 +85,7 @@ function SuccessContent() {
   }, [])
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
+    <div className="h-screen overflow-hidden flex flex-col bg-[#15121b] relative">
       {/* Confetti celebration */}
       {showConfetti && <Confetti />}
 

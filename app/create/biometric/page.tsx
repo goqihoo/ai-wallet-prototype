@@ -2,7 +2,7 @@
 
 import { ChevronLeft } from "lucide-react"
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
+import { useSearchParams, useRouter } from "next/navigation"
 import { Suspense, useState, useEffect } from "react"
 import { useTranslation } from "@/lib/language-context"
 
@@ -71,6 +71,7 @@ function FaceIdScanner({ isAnimating }: { isAnimating: boolean }) {
 
 function BiometricSetupContent() {
   const searchParams = useSearchParams()
+  const router = useRouter()
   const { t } = useTranslation()
   const fromExchange = searchParams.get("from") === "exchange"
   const successUrl = fromExchange ? "/create/success?from=exchange" : "/create/success"
@@ -78,10 +79,14 @@ function BiometricSetupContent() {
   const [isScanning, setIsScanning] = useState(false)
   const [scanComplete, setScanComplete] = useState(false)
 
+  // 页面挂载时立即预加载成功页
+  useEffect(() => {
+    router.prefetch(successUrl)
+  }, [router, successUrl])
+
   const handleEnableFaceId = () => {
     if (isScanning) return
     setIsScanning(true)
-    // 模拟扫描完成
     setTimeout(() => {
       setScanComplete(true)
     }, 3000)
@@ -90,12 +95,9 @@ function BiometricSetupContent() {
   // 扫描完成后跳转
   useEffect(() => {
     if (scanComplete) {
-      const timer = setTimeout(() => {
-        window.location.href = successUrl
-      }, 500)
-      return () => clearTimeout(timer)
+      router.push(successUrl)
     }
-  }, [scanComplete, successUrl])
+  }, [scanComplete, successUrl, router])
 
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
