@@ -237,10 +237,10 @@ export default function TokenDetailPage() {
         </div>
 
         {/* Chart - Candlestick */}
-        <div className="mx-5 mb-3 p-4 rounded-[16px] bg-[#1a1720] border border-[#2c2832]">
-          <div className="h-[180px] w-full">
+        <div className="mb-3">
+          <div className="h-[200px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={chartData} margin={{ top: 10, right: 10, bottom: 0, left: 10 }}>
+              <ComposedChart data={chartData} margin={{ top: 10, right: 16, bottom: 0, left: 0 }}>
                 <XAxis
                   dataKey="time"
                   tick={{ fill: "#958ea0", fontSize: 10 }}
@@ -287,7 +287,7 @@ export default function TokenDetailPage() {
           </div>
 
           {/* Period tabs */}
-          <div className="flex items-center justify-between mt-3 px-1">
+          <div className="flex items-center justify-between mt-3 px-4">
             {periods.map((p) => (
               <button
                 key={p}
