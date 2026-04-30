@@ -169,6 +169,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // onboarding
     "onboarding.createWallet": "Create New Wallet",
     "onboarding.createWalletDesc": "Create wallet first, transfer later",
+    "onboarding.disclaimer": "By using this app, you agree to our Terms of Service and Privacy Policy",
     "onboarding.exchangeUser": "Exchange User",
     "onboarding.fromExchange": "From Exchange",
     "onboarding.fromExchangeDesc": "Transfer from Binance/OKX etc",
@@ -504,6 +505,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // onboarding
     "onboarding.createWallet": "สร้างกระเป๋าใหม่",
     "onboarding.createWalletDesc": "สร้างกระเป๋าก่อน โอนทีหลัง",
+    "onboarding.disclaimer": "การใช้แอปนี้แสดงว่าคุณตกลงกับข้อกำหนดบริการและนโยบายความเป็นส่วนตัวของเรา",
     "onboarding.exchangeUser": "Exchange User",
     "onboarding.fromExchange": "จากตลาดซื้อขาย",
     "onboarding.fromExchangeDesc": "โอนจาก Binance/OKX เป็นต้น",
@@ -825,6 +827,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // onboarding
     "onboarding.createWallet": "Tạo ví mới",
     "onboarding.createWalletDesc": "Tạo ví trước, chuyển tiền sau",
+    "onboarding.disclaimer": "Bằng cách sử dụng ứng dụng này, bạn đồng ý với Điều khoản dịch vụ và Chính sách bảo mật của chúng tôi",
     "onboarding.exchangeUser": "Exchange User",
     "onboarding.fromExchange": "Từ sàn giao dịch",
     "onboarding.fromExchangeDesc": "Chuyển từ Binance/OKX v.v.",
@@ -1158,6 +1161,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // onboarding
     "onboarding.createWallet": "Buat Dompet Baru",
     "onboarding.createWalletDesc": "Buat dompet dulu, transfer kemudian",
+    "onboarding.disclaimer": "Dengan menggunakan aplikasi ini, Anda setuju dengan Syarat Layanan dan Kebijakan Privasi kami",
     "onboarding.exchangeUser": "Exchange User",
     "onboarding.fromExchange": "Dari Bursa",
     "onboarding.fromExchangeDesc": "Transfer dari Binance/OKX dll",
@@ -1497,6 +1501,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // onboarding
     "onboarding.createWallet": "Buat Dompet Baru",
     "onboarding.createWalletDesc": "Buat dompet dahulu, pindah kemudian",
+    "onboarding.disclaimer": "Dengan menggunakan aplikasi ini, anda bersetuju dengan Terma Perkhidmatan dan Dasar Privasi kami",
     "onboarding.exchangeUser": "Exchange User",
     "onboarding.fromExchange": "Dari Bursa",
     "onboarding.fromExchangeDesc": "Pindah dari Binance/OKX dll",
@@ -1839,6 +1844,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // onboarding
     "onboarding.createWallet": "创建新钱包",
     "onboarding.createWalletDesc": "先创建钱包，稍后转币",
+    "onboarding.disclaimer": "使用即表示同意《服务条款》和《隐私政策》",
     "onboarding.exchangeUser": "交易所用户",
     "onboarding.fromExchange": "从交易所开始",
     "onboarding.agreeText": "注册即表示您同意我们的",
