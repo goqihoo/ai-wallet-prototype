@@ -92,12 +92,13 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
       {/* Sheet */}
       <div className="relative bg-[#1a1721] rounded-t-[24px] w-full max-w-[430px] overflow-hidden max-h-[90vh] flex flex-col">
         {/* Drag handle */}
-        <div className="flex justify-center pt-3 pb-1">
+        {/* Drag handle */}
+        <div className="flex justify-center pt-3 pb-1 shrink-0">
           <div className="w-10 h-1 rounded-full bg-[#3d3847]" />
         </div>
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4">
+        <div className="flex items-center justify-between px-5 py-4 shrink-0">
           <h2
             className="text-[18px] font-semibold text-[#e7e0ed]"
             style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
@@ -112,13 +113,13 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           </button>
         </div>
 
-        {/* QR Card */}
-        <div className="mx-5 mb-4 bg-[#211e27] border border-[#2c2832] rounded-[20px] p-5 flex flex-col items-center gap-4">
+        {/* Content - scrollable */}
+        <div className="flex-1 overflow-y-auto px-5 pb-6 flex flex-col items-center gap-4">
           {/* Network label */}
           <p className="text-[13px] text-[#958ea0]">Base 链地址</p>
 
-          {/* QR Code */}
-          <div className="relative p-2 bg-white rounded-[16px]">
+        {/* QR Card */}
+        <div className="w-full bg-[#211e27] border border-[#2c2832] rounded-[20px] p-5 flex flex-col items-center gap-4">
             <svg
               width="180"
               height="180"
@@ -196,7 +197,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
         </div>
 
         {/* Action buttons */}
-        <div className="mx-5 mb-8 grid grid-cols-3 gap-3">
+        <div className="w-full px-5 pb-6 grid grid-cols-3 gap-3 shrink-0">
           {[
             { icon: Copy,    labelKey: "receive.copyAddress",   onClick: handleCopy },
             { icon: Share2,  labelKey: "receive.shareQR", onClick: () => {} },
