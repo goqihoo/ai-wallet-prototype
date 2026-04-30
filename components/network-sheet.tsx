@@ -31,17 +31,17 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
       />
 
       {/* Sheet */}
-      <div className="relative bg-surface-container rounded-t-3xl w-full max-w-[430px] overflow-hidden shadow-elevation-4">
+      <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden">
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1">
-          <div className="w-10 h-1 rounded-lg bg-surface-container-high" />
+          <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
         </div>
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
           <div className="w-8" />
           <h2 className="text-base font-semibold text-foreground">选择网络</h2>
-          <button onClick={onClose} className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-surface-container-highest transition-colors">
+          <button onClick={onClose} className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
             <X className="w-5 h-5 text-on-surface-variant" />
           </button>
         </div>
@@ -52,14 +52,14 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
             <button
               key={network.id}
               onClick={() => setSelectedNetwork(network.id as ChainType)}
-              className={`w-full flex items-center gap-3 p-4 rounded-xl elevation-interactive ${
+              className={`w-full flex items-center gap-3 p-4 rounded-2xl transition-all ${
                 selectedNetwork === network.id
-                  ? "bg-primary-container/10 border-2 border-primary-container shadow-elevation-2"
-                  : "bg-surface-container-high border border-outline-variant shadow-elevation-1"
+                  ? "bg-primary-container/10 border-2 border-primary-container"
+                  : "bg-surface-container-high hover:bg-surface-container-highest"
               }`}
             >
-              {/* Icon */}
-              <div className="w-10 h-10 rounded-lg overflow-hidden bg-surface-container-high shrink-0">
+              {/* Icon — circular, no background wrapper */}
+              <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
                 <Image src={network.logo} alt={network.name} width={40} height={40} className="w-full h-full object-cover" />
               </div>
 
@@ -70,11 +70,11 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
 
               {/* Selection indicator */}
               {selectedNetwork === network.id ? (
-                <div className="w-6 h-6 rounded-lg bg-primary-container glow-primary flex items-center justify-center">
-                  <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
+                <div className="w-5 h-5 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
+                  <Check className="w-3 h-3 text-white" strokeWidth={3} />
                 </div>
               ) : (
-                <div className="w-6 h-6 rounded-lg border-2 border-outline" />
+                <div className="w-5 h-5 rounded-full border-2 border-outline-variant shrink-0" />
               )}
             </button>
           ))}
@@ -84,8 +84,7 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
         <div className="px-4 pb-8 pt-2">
           <button
             onClick={handleConfirm}
-            className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080] btn-elevated"
-            
+            className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container hover:opacity-90 active:opacity-80 transition-opacity"
           >
             切换到此网络
           </button>
