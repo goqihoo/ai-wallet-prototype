@@ -84,11 +84,11 @@ function EmptyWalletHome({
           </div>
           <div>
             <h3 className="text-base font-semibold text-white mb-1">{t("home.airdropTitle")}</h3>
-            <p className="text-[13px] text-white/85 leading-5">{t("home.airdropDesc")}</p>
-            <p className="text-[13px] text-white/85 leading-5">{t("home.airdropSubDesc")}</p>
+            <p className="text-xs text-white/85 leading-5">{t("home.airdropDesc")}</p>
+            <p className="text-xs text-white/85 leading-5">{t("home.airdropSubDesc")}</p>
           </div>
         </div>
-        <button className="w-full py-3 rounded-lg bg-white text-primary-container text-[15px] font-semibold shadow-lg hover:shadow-xl transition-shadow">
+        <button className="w-full py-3 rounded-lg bg-white text-primary-container text-sm font-semibold shadow-lg hover:shadow-xl transition-shadow">
           {t("home.joinNow")}
         </button>
       </div>
@@ -117,7 +117,7 @@ function EmptyWalletHome({
           <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
             <DollarSign className="w-5 h-5 text-primary-container" />
           </div>
-          <span className="flex-1 text-left text-[15px] text-foreground">{t("home.cashBuy")}</span>
+          <span className="flex-1 text-left text-sm text-foreground">{t("home.cashBuy")}</span>
           <ChevronRight className="w-5 h-5 text-on-surface-variant" />
         </button>
         <button 
@@ -129,7 +129,7 @@ function EmptyWalletHome({
               ? <QrCode className="w-5 h-5 text-primary-container" />
               : <Building2 className="w-5 h-5 text-primary-container" />}
           </div>
-          <span className="flex-1 text-left text-[15px] text-foreground">
+          <span className="flex-1 text-left text-sm text-foreground">
             {isFromExchange ? t("home.receiveQR") : t("home.exchangeTransferTitle")}
           </span>
           <ChevronRight className="w-5 h-5 text-on-surface-variant" />
@@ -166,18 +166,18 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
       {!hasAssets && (
         <>
           {/* Main guidance card */}
-          <div className="mx-5 mb-4 p-5 rounded-[16px] bg-[#211e27] border border-[#2c2832]">
-            <h3 className="text-[16px] font-semibold text-[#e7e0ed] mb-2">
+          <div className="mx-5 mb-4 p-5 rounded-xl bg-surface-container-high border border-outline-variant">
+            <h3 className="text-base font-semibold text-foreground mb-2">
               {entryType === "exchange" ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
             </h3>
-            <p className="text-[14px] text-[#958ea0] leading-6 mb-4">
+            <p className="text-sm text-on-surface-variant leading-6 mb-4">
               {entryType === "exchange"
                 ? t("home.exchangeTransferDesc")
                 : t("home.walletTransferDesc")}
             </p>
             <button
               onClick={entryType === "exchange" ? onExchangeWithdrawClick : onReceiveClick}
-              className="inline-flex items-center gap-1 px-5 py-3 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-[14px] font-semibold"
+              className="inline-flex items-center gap-1 px-5 py-3 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-sm font-semibold"
             >
               {entryType === "exchange" ? t("home.startTransfer") : t("home.receiveTransfer")}
               <ChevronRight className="w-4 h-4" />
@@ -187,24 +187,24 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           <div className="mx-5 space-y-3 mb-4">
             <button
               onClick={onBuyClick}
-              className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]"
+              className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container-high border border-outline-variant"
             >
-              <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
-                <DollarSign className="w-5 h-5 text-[#a078ff]" />
+              <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+                <DollarSign className="w-5 h-5 text-primary-container" />
               </div>
-              <span className="flex-1 text-left text-[15px] text-[#e7e0ed]">{t("home.cashBuy")}</span>
-              <ChevronRight className="w-5 h-5 text-[#958ea0]" />
+              <span className="flex-1 text-left text-sm text-foreground">{t("home.cashBuy")}</span>
+              <ChevronRight className="w-5 h-5 text-on-surface-variant" />
             </button>
             {entryType === "exchange" && (
               <button
                 onClick={onReceiveClick}
-                className="w-full flex items-center gap-4 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832]"
+                className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container-high border border-outline-variant"
               >
-                <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
-                  <QrCode className="w-5 h-5 text-[#a078ff]" />
+                <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+                  <QrCode className="w-5 h-5 text-primary-container" />
                 </div>
-                <span className="flex-1 text-left text-[15px] text-[#e7e0ed]">{t("home.receiveQR")}</span>
-                <ChevronRight className="w-5 h-5 text-[#958ea0]" />
+                <span className="flex-1 text-left text-sm text-foreground">{t("home.receiveQR")}</span>
+                <ChevronRight className="w-5 h-5 text-on-surface-variant" />
               </button>
             )}
           </div>
@@ -225,7 +225,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-xl bg-surface-container border border-outline-variant hover:border-outline hover:bg-surface-container-high active:scale-95 transition-all"
             >
               <action.icon className="w-6 h-6 text-primary-container" />
-              <span className="text-[13px] font-medium text-on-surface-variant">{t(action.labelKey)}</span>
+              <span className="text-xs font-medium text-on-surface-variant">{t(action.labelKey)}</span>
             </Link>
           ) : (
             <button
@@ -234,7 +234,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-xl bg-surface-container border border-outline-variant hover:border-outline hover:bg-surface-container-high active:scale-95 transition-all"
             >
               <action.icon className="w-6 h-6 text-primary-container" />
-              <span className="text-[13px] font-medium text-on-surface-variant">{t(action.labelKey)}</span>
+              <span className="text-xs font-medium text-on-surface-variant">{t(action.labelKey)}</span>
             </button>
           )
         ))}
@@ -258,16 +258,16 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               </div>
               <div className="flex-1 text-left">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[15px] font-medium text-foreground">{token.symbol}</span>
+                  <span className="text-sm font-medium text-foreground">{token.symbol}</span>
                   {isWhitelisted(token.symbol) && (
                     <ShieldCheck className="w-3.5 h-3.5 text-primary-container" strokeWidth={2} />
                   )}
                 </div>
-                <span className="text-[13px] text-on-surface-variant">{token.name}</span>
+                <span className="text-xs text-on-surface-variant">{token.name}</span>
               </div>
               <div className="text-right">
-                <p className="text-[15px] font-medium text-foreground">{token.amount}</p>
-                <p className="text-[13px] text-on-surface-variant">{token.value}</p>
+                <p className="text-mono font-medium text-foreground">{token.amount}</p>
+                <p className="text-mono-sm text-on-surface-variant">{token.value}</p>
               </div>
             </Link>
           ))}
@@ -285,19 +285,19 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           <div>
             <div className="flex items-center gap-2 mt-3 p-3 rounded-lg bg-surface-container">
               <HelpCircle className="w-4 h-4 text-on-surface-variant" />
-              <span className="text-[13px] text-on-surface-variant">{t("home.learnWhy")}</span>
+              <span className="text-xs text-on-surface-variant">{t("home.learnWhy")}</span>
             </div>
             <div className="mt-3 space-y-1">
               {hiddenTokens.map((token) => (
                 <div key={token.symbol} className="flex items-center gap-3 p-3 rounded-lg opacity-60">
-                  <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-foreground text-[13px] font-bold shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-foreground text-xs font-bold shrink-0">
                     {token.symbol[0]}
                   </div>
                   <div className="flex-1">
-                    <span className="text-[15px] font-medium text-foreground">{token.symbol}</span>
-                    <p className="text-[13px] text-on-surface-variant">{token.name}</p>
+                    <span className="text-sm font-medium text-foreground">{token.symbol}</span>
+                    <p className="text-xs text-on-surface-variant">{token.name}</p>
                   </div>
-                  <p className="text-[15px] font-medium text-foreground">{token.amount}</p>
+                  <p className="text-sm font-medium text-foreground">{token.amount}</p>
                 </div>
               ))}
             </div>

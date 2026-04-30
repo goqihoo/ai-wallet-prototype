@@ -24,7 +24,7 @@ const tokens = WHITELIST_TOKENS.map((t, i) => ({
 
 function TokenIcon({ symbol, logo }: { symbol: string; logo: string }) {
   return (
-    <div className="w-10 h-10 rounded-full overflow-hidden bg-[#211e27] shrink-0">
+    <div className="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high shrink-0">
       <Image src={logo} alt={symbol} width={40} height={40} className="w-full h-full object-cover" />
     </div>
   )
@@ -62,7 +62,7 @@ export default function MarketsPage() {
   }
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
+    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
       <WalletHeader />
 
       {/* Tabs */}
@@ -71,15 +71,15 @@ export default function MarketsPage() {
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-4 py-1.5 rounded-full text-[14px] font-semibold transition-all ${
+            className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
               activeTab === tab
-                ? "bg-[#a078ff]/20 text-[#a078ff]"
-                : "text-[#958ea0]"
+                ? "bg-[#a078ff]/20 text-primary-container"
+                : "text-on-surface-variant"
             }`}
           >
             {tab === "hot" ? t("markets.hot") : t("markets.favorites")}
             {tab === "favorites" && starred.length > 0 && (
-              <span className={`ml-1.5 text-[12px] ${activeTab === "favorites" ? "text-[#a078ff]" : "text-[#494454]"}`}>
+              <span className={`ml-1.5 text-xs ${activeTab === "favorites" ? "text-primary-container" : "text-[#494454]"}`}>
                 {starred.length}
               </span>
             )}
@@ -89,14 +89,14 @@ export default function MarketsPage() {
 
       {/* Search */}
       <div className="px-5 pb-3 shrink-0">
-        <div className="flex items-center gap-3 px-4 h-11 rounded-[12px] bg-[#211e27] border border-[#2c2832]">
-          <Search className="w-4 h-4 text-[#958ea0] shrink-0" />
+        <div className="flex items-center gap-3 px-4 h-11 rounded-[12px] bg-surface-container-high border border-outline-variant">
+          <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
           <input
             type="text"
             placeholder={t("markets.searchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="flex-1 bg-transparent text-[14px] text-[#e7e0ed] placeholder-[#494454] outline-none"
+            className="flex-1 bg-transparent text-sm text-foreground placeholder-[#494454] outline-none"
           />
         </div>
       </div>
@@ -105,8 +105,8 @@ export default function MarketsPage() {
       <div className="px-5 pb-2 shrink-0">
         <div className="flex items-center gap-3">
           <div className="w-8 shrink-0" />
-          <span className="flex-1 text-[12px] text-[#494454]">{t("markets.name")} / {t("markets.volume")}</span>
-          <span className="text-right text-[12px] text-[#494454]">{t("markets.price")} / {t("markets.change")}</span>
+          <span className="flex-1 text-xs text-[#494454]">{t("markets.name")} / {t("markets.volume")}</span>
+          <span className="text-right text-xs text-[#494454]">{t("markets.price")} / {t("markets.change")}</span>
         </div>
       </div>
 
@@ -115,7 +115,7 @@ export default function MarketsPage() {
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center pt-16 gap-3">
             <Star className="w-10 h-10 text-[#2c2832]" />
-            <p className="text-[14px] text-[#494454]">
+            <p className="text-sm text-[#494454]">
               {activeTab === "favorites" ? t("markets.noFavorites") : t("markets.noResults")}
             </p>
           </div>
@@ -127,7 +127,7 @@ export default function MarketsPage() {
               return (
                 <div
                   key={token.symbol}
-                  className="flex items-center gap-3 p-4 bg-[#211e27] border border-[#2c2832] rounded-[16px] hover:border-[#494454] transition-colors"
+                  className="flex items-center gap-3 p-4 bg-surface-container-high border border-outline-variant rounded-xl hover:border-outline transition-colors"
                 >
                   {/* Star */}
                   <button
@@ -152,23 +152,23 @@ export default function MarketsPage() {
                     {/* Name + volume */}
                     <div className="flex-1 text-left">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[15px] font-semibold text-[#e7e0ed]">{token.symbol}</span>
+                        <span className="text-sm font-semibold text-foreground">{token.symbol}</span>
                         {token.verified && (
-                          <ShieldCheck className="w-3.5 h-3.5 text-[#a078ff]" strokeWidth={2} />
+                          <ShieldCheck className="w-3.5 h-3.5 text-primary-container" strokeWidth={2} />
                         )}
                       </div>
-                      <span className="text-[12px] text-[#494454]">Vol {token.volume}</span>
+                      <span className="text-xs text-[#494454]">Vol {token.volume}</span>
                     </div>
 
                     {/* Price + change */}
                     <div className="text-right shrink-0">
-                      <p className="text-[15px] font-semibold text-[#e7e0ed]">{token.price}</p>
-                      <div className={`flex items-center justify-end gap-0.5 ${isUp ? "text-[#30a46c]" : "text-[#e5484d]"}`}>
+                      <p className="text-sm font-semibold text-foreground">{token.price}</p>
+                      <div className={`flex items-center justify-end gap-0.5 ${isUp ? "text-safe" : "text-[#e5484d]"}`}>
                         {isUp
                           ? <TrendingUp className="w-3 h-3" />
                           : <TrendingDown className="w-3 h-3" />
                         }
-                        <span className="text-[12px] font-medium">
+                        <span className="text-xs font-medium">
                           {isUp ? "+" : ""}{token.change.toFixed(2)}%
                         </span>
                       </div>

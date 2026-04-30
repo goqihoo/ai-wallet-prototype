@@ -51,7 +51,7 @@ export function WalletHeader() {
             <p className="text-base font-semibold text-foreground">{displayAccountName}</p>
             {isBackedUp && (
               <div className="flex items-center gap-1">
-                <span className="text-[13px] text-on-surface-variant">{currentAccount.shortAddress}</span>
+                <span className="text-xs text-on-surface-variant">{currentAccount.shortAddress}</span>
                 <button
                   onClick={handleCopy}
                   className="p-0.5 rounded active:opacity-60 transition-opacity hover:opacity-80"

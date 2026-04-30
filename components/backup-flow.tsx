@@ -123,7 +123,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
                 <div className="w-16 h-16 rounded-3xl bg-primary-container/10 border border-primary-container/20 flex items-center justify-center mb-3">
                   <ShieldAlert className="w-8 h-8 text-primary-container" strokeWidth={1.6} />
                 </div>
-                <p className="text-[12px] text-primary-container font-medium mb-1">{t("backup.securityRisk")}</p>
+                <p className="text-xs text-primary-container font-medium mb-1">{t("backup.securityRisk")}</p>
                 <h2 className="text-[22px] font-bold text-foreground text-center">
                   {t("backup.warningTitle1")}<span className="text-primary-container">{t("backup.warningTitle2")}</span>
                 </h2>

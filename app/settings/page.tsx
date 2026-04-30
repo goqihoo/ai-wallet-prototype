@@ -45,8 +45,8 @@ function SettingRow({
         <Icon className="w-[18px] h-[18px] text-primary-container" strokeWidth={1.8} />
       </div>
       <div className="flex-1 min-w-0">
-        <span className="text-[14px] font-medium text-foreground leading-5">{label}</span>
-        {sub && <p className="text-[12px] text-on-surface-variant leading-4 mt-0.5">{sub}</p>}
+        <span className="text-sm font-medium text-foreground leading-5">{label}</span>
+        {sub && <p className="text-xs text-on-surface-variant leading-4 mt-0.5">{sub}</p>}
       </div>
       {right}
     </div>
@@ -107,13 +107,13 @@ export default function SettingsPage() {
               <SettingRow
                 icon={Globe}
                 label={t("settings.language")}
-                right={<span className="flex items-center gap-1 text-[13px] text-on-surface-variant">{languageNames[language]} {chevron}</span>}
+                right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{languageNames[language]} {chevron}</span>}
               />
             </button>
             <SettingRow
               icon={DollarSign}
               label={t("settings.currency")}
-              right={<span className="flex items-center gap-1 text-[13px] text-on-surface-variant">CNY (¥) {chevron}</span>}
+              right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">CNY (¥) {chevron}</span>}
             />
             <button onClick={() => setShowThemeSheet(true)} className="w-full text-left">
               <SettingRow
@@ -144,14 +144,14 @@ export default function SettingsPage() {
               <SettingRow
                 icon={BadgeCheck}
                 label={t("settings.userLevel")}
-                right={<span className="flex items-center gap-1 text-[13px] text-on-surface-variant">{userTypeLabelMap[userType]} {chevron}</span>}
+                right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{userTypeLabelMap[userType]} {chevron}</span>}
               />
             </button>
             <button onClick={() => setShowHomeSwitchSheet(true)} className="w-full text-left">
               <SettingRow
                 icon={LayoutGrid}
                 label={t("settings.userSource")}
-                right={<span className="flex items-center gap-1 text-[13px] text-on-surface-variant">{currentOnboardingLabel} {chevron}</span>}
+                right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{currentOnboardingLabel} {chevron}</span>}
               />
             </button>
             <SettingRow
@@ -162,14 +162,14 @@ export default function SettingsPage() {
             <SettingRow
               icon={Trash2}
               label={t("settings.clearCache")}
-              right={<span className="text-[13px] font-medium text-primary-container">{t("common.done")}</span>}
+              right={<span className="text-xs font-medium text-primary-container">{t("common.done")}</span>}
             />
             <SettingRow
               icon={LayoutGrid}
               label={t("settings.activityConfig")}
               right={
                 <div className="flex items-center gap-2">
-                  <span className="text-[12px] text-[#958ea0]">{t("settings.production")}</span>
+                  <span className="text-xs text-on-surface-variant">{t("settings.production")}</span>
                   <Toggle value={activityConfig} onChange={() => setActivityConfig(v => !v)} />
                 </div>
               }
@@ -195,7 +195,7 @@ export default function SettingsPage() {
               <div className="w-9 h-9 rounded-[10px] bg-destructive/10 flex items-center justify-center shrink-0">
                 <LogOut className="w-[18px] h-[18px] text-destructive" strokeWidth={1.8} />
               </div>
-              <span className="text-[14px] font-medium text-destructive">{t("settings.logout")}</span>
+              <span className="text-sm font-medium text-destructive">{t("settings.logout")}</span>
             </button>
           </div>
 
@@ -223,7 +223,7 @@ export default function SettingsPage() {
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
               <div className="w-8" />
-              <h2 className="text-[17px] font-semibold text-foreground">{t("settings.userLevel")}</h2>
+              <h2 className="text-base font-semibold text-foreground">{t("settings.userLevel")}</h2>
               <button onClick={() => setShowUserLevelSheet(false)} className="p-1">
                 <X className="w-6 h-6 text-foreground" />
               </button>
@@ -255,8 +255,8 @@ export default function SettingsPage() {
 
                   {/* Info */}
                   <div className="flex-1 text-left">
-                    <p className="text-[15px] font-medium text-foreground">{level.name}</p>
-                    <p className="text-[12px] text-on-surface-variant mt-0.5">{level.desc}</p>
+                    <p className="text-sm font-medium text-foreground">{level.name}</p>
+                    <p className="text-xs text-on-surface-variant mt-0.5">{level.desc}</p>
                   </div>
 
                   {/* Selection indicator */}
@@ -296,7 +296,7 @@ export default function SettingsPage() {
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
               <div className="w-8" />
-              <h2 className="text-[17px] font-semibold text-foreground">{t("settings.userSource")}</h2>
+              <h2 className="text-base font-semibold text-foreground">{t("settings.userSource")}</h2>
               <button onClick={() => setShowHomeSwitchSheet(false)} className="p-1">
                 <X className="w-6 h-6 text-foreground" />
               </button>
@@ -325,8 +325,8 @@ export default function SettingsPage() {
 
                   {/* Info */}
                   <div className="flex-1 text-left">
-                    <p className="text-[15px] font-medium text-foreground">{entry.name}</p>
-                    <p className="text-[12px] text-on-surface-variant mt-0.5">{entry.desc}</p>
+                    <p className="text-sm font-medium text-foreground">{entry.name}</p>
+                    <p className="text-xs text-on-surface-variant mt-0.5">{entry.desc}</p>
                   </div>
 
                   {/* Arrow */}
@@ -360,7 +360,7 @@ export default function SettingsPage() {
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
               <div className="w-8" />
-              <h2 className="text-[17px] font-semibold text-foreground">{t("settings.language")}</h2>
+              <h2 className="text-base font-semibold text-foreground">{t("settings.language")}</h2>
               <button onClick={() => setShowLanguageSheet(false)} className="p-1">
                 <X className="w-6 h-6 text-foreground" />
               </button>
@@ -388,7 +388,7 @@ export default function SettingsPage() {
 
                   {/* Info */}
                   <div className="flex-1 text-left">
-                    <p className="text-[15px] font-medium text-foreground">{languageNames[lang]}</p>
+                    <p className="text-sm font-medium text-foreground">{languageNames[lang]}</p>
                   </div>
 
                   {/* Selection indicator */}
@@ -422,7 +422,7 @@ export default function SettingsPage() {
             </div>
             <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
               <div className="w-8" />
-              <h2 className="text-[17px] font-semibold text-foreground">{t("settings.appTheme")}</h2>
+              <h2 className="text-base font-semibold text-foreground">{t("settings.appTheme")}</h2>
               <button onClick={() => setShowThemeSheet(false)} className="p-1">
                 <X className="w-6 h-6 text-foreground" />
               </button>
@@ -453,7 +453,7 @@ export default function SettingsPage() {
                         <span className="w-2 h-2 rounded-full" style={{ background: def.swatches[2] }} />
                       </div>
                       <div className="flex-1 text-left">
-                        <p className="text-[14px] font-semibold" style={{ color: '#f0ecfa' }}>
+                        <p className="text-sm font-semibold" style={{ color: '#f0ecfa' }}>
                           {t(def.nameKey)}
                         </p>
                         <p className="text-[11px] mt-0.5 leading-4" style={{ color: `${def.swatches[2]}bb` }}>
@@ -497,7 +497,7 @@ export default function SettingsPage() {
                         <span className="w-2 h-2 rounded-full" style={{ background: def.swatches[2] }} />
                       </div>
                       <div className="flex-1 text-left">
-                        <p className="text-[14px] font-semibold" style={{ color: def.swatches[1] }}>
+                        <p className="text-sm font-semibold" style={{ color: def.swatches[1] }}>
                           {t(def.nameKey)}
                         </p>
                         <p className="text-[11px] mt-0.5 leading-4" style={{ color: '#64748b' }}>

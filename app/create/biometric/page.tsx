@@ -54,7 +54,7 @@ function FaceIdScanner({ isAnimating }: { isAnimating: boolean }) {
           transform: isAnimating ? undefined : "rotateY(0deg)",
         }}
       >
-        <FaceIdIcon className={`w-28 h-28 transition-colors duration-500 ${isAnimating ? "text-[#30D158]" : "text-[#a078ff]"}`} />
+        <FaceIdIcon className={`w-28 h-28 transition-colors duration-500 ${isAnimating ? "text-[#30D158]" : "text-primary-container"}`} />
       </div>
       <style>{`
         @keyframes faceFlip {
@@ -100,14 +100,14 @@ function BiometricSetupContent() {
   }, [scanComplete, successUrl, router])
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
+    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
       {/* Header with back button */}
       <header className="flex items-center px-4 pt-12 pb-2 shrink-0">
         <Link
           href="/"
-          className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-[#211e27] transition-colors"
+          className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors"
         >
-          <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
+          <ChevronLeft className="w-6 h-6 text-foreground" />
         </Link>
       </header>
 
@@ -122,12 +122,12 @@ function BiometricSetupContent() {
         {/* 标题和描述 - 动画下方，有较大间距 */}
         <div className="flex flex-col items-center text-center mt-16">
           <h1
-            className="text-[28px] font-semibold text-[#e7e0ed] mb-4 leading-9 tracking-[-0.01em]"
+            className="text-[28px] font-semibold text-foreground mb-4 leading-9 tracking-[-0.01em]"
             style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}
           >
             {t("biometric.title")}
           </h1>
-          <p className="text-[16px] text-[#cbc3d7] leading-7 px-6">
+          <p className="text-base text-[#cbc3d7] leading-7 px-6">
             {t("biometric.description")}
           </p>
         </div>
@@ -139,7 +139,7 @@ function BiometricSetupContent() {
         <button
           onClick={handleEnableFaceId}
           disabled={isScanning}
-          className="flex items-center justify-center w-full h-14 rounded-[8px] text-[16px] font-semibold transition-all active:scale-[0.98] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] disabled:opacity-80"
+          className="flex items-center justify-center w-full h-14 rounded-lg text-base font-semibold transition-all active:scale-[0.98] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] disabled:opacity-80"
           style={{ boxShadow: '0 0 20px rgba(160,120,255,0.30)' }}
         >
           {t("biometric.enable")}
@@ -151,7 +151,7 @@ function BiometricSetupContent() {
 
 export default function BiometricSetupPage() {
   return (
-    <Suspense fallback={<div className="h-screen bg-[#15121b]" />}>
+    <Suspense fallback={<div className="h-screen bg-surface-container" />}>
       <BiometricSetupContent />
     </Suspense>
   )

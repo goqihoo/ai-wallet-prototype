@@ -53,7 +53,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
                 <Info className="w-8 h-8 text-[#f97316]" />
               </div>
               <h2 className="text-[20px] font-semibold text-foreground mb-2 text-center">请先备份钱包</h2>
-              <p className="text-[14px] text-on-surface-variant text-center mb-6 leading-relaxed">
+              <p className="text-sm text-on-surface-variant text-center mb-6 leading-relaxed">
                 为了保护你的资产安全，请先备份助记词。<br />备份后即可查看收款地址。
               </p>
               <button
@@ -185,7 +185,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
             </button>
           </div>
           {copied && (
-            <p className="text-[12px] text-primary-container -mt-2">已复制</p>
+            <p className="text-xs text-primary-container -mt-2">已复制</p>
           )}
 
           {/* Network warning */}
@@ -208,7 +208,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
               className="flex flex-col items-center gap-2 py-3.5 rounded-xl bg-surface-container-high border border-outline-variant hover:bg-surface-container-highest active:scale-95 transition-all"
             >
               <action.icon className="w-5 h-5 text-primary-container" strokeWidth={1.5} />
-              <span className="text-[12px] text-[#cbc3d7] font-medium">{t(action.labelKey)}</span>
+              <span className="text-xs text-[#cbc3d7] font-medium">{t(action.labelKey)}</span>
             </button>
           ))}
         </div>

@@ -39,28 +39,28 @@ export default function AirdropPage() {
   }))
 
   return (
-    <div className="h-full overflow-y-auto bg-[#15121b]">
+    <div className="h-full overflow-y-auto bg-surface-container">
       <WalletHeader />
       <div className="px-5 pb-3">
-        <h1 className="text-[22px] font-bold text-[#e7e0ed]">{t("nav.airdrop")}</h1>
+        <h1 className="text-[22px] font-bold text-foreground">{t("nav.airdrop")}</h1>
       </div>
 
       {/* Hero Banner */}
-      <div className="mx-5 mb-6 p-6 rounded-[20px] bg-gradient-to-br from-[#a078ff] to-[#7c5ce0] relative overflow-hidden">
+      <div className="mx-5 mb-6 p-6 rounded-2xl bg-gradient-to-br from-[#a078ff] to-[#7c5ce0] relative overflow-hidden">
         <div className="absolute top-4 right-4 text-white/20 text-5xl">✦</div>
         <div className="absolute bottom-6 right-10 text-white/10 text-3xl">+</div>
         <div className="flex items-center gap-4 mb-4">
-          <div className="w-14 h-14 rounded-[16px] bg-white/20 flex items-center justify-center">
+          <div className="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center">
             <Gift className="w-7 h-7 text-white" />
           </div>
           <div>
             <h2 className="text-[20px] font-bold text-white">{t("nav.airdrop")}</h2>
-            <p className="text-[14px] text-white/80">{t("airdrop.completed")} {t("airdrop.reward")}</p>
+            <p className="text-sm text-white/80">{t("airdrop.completed")} {t("airdrop.reward")}</p>
           </div>
         </div>
         <div className="flex items-baseline gap-2 mb-2">
           <span className="text-[36px] font-bold text-white">{earnedPoints}</span>
-          <span className="text-[16px] text-white/70">/ {totalPoints} {t("airdrop.points")}</span>
+          <span className="text-base text-white/70">/ {totalPoints} {t("airdrop.points")}</span>
         </div>
         <div className="w-full h-2 bg-white/20 rounded-full overflow-hidden">
           <div 
@@ -68,34 +68,34 @@ export default function AirdropPage() {
             style={{ width: `${(earnedPoints / totalPoints) * 100}%` }}
           />
         </div>
-        <p className="text-[13px] text-white/70 mt-2">{completedCount}/{tasks.length} {t("airdrop.completed")}</p>
+        <p className="text-xs text-white/70 mt-2">{completedCount}/{tasks.length} {t("airdrop.completed")}</p>
       </div>
 
       {/* Main Tasks */}
       <div className="px-5 mb-6">
-        <h3 className="text-[15px] font-semibold text-[#e7e0ed] mb-3">{t("airdrop.mainTasks")}</h3>
-        <div className="bg-[#211e27] border border-[#2c2832] rounded-[16px] overflow-hidden">
+        <h3 className="text-sm font-semibold text-foreground mb-3">{t("airdrop.mainTasks")}</h3>
+        <div className="bg-surface-container-high border border-outline-variant rounded-xl overflow-hidden">
           {tasks.map((task, i) => (
             <div 
               key={task.id}
-              className={`flex items-center gap-4 p-4 ${i < tasks.length - 1 ? "border-b border-[#2c2832]" : ""}`}
+              className={`flex items-center gap-4 p-4 ${i < tasks.length - 1 ? "border-b border-outline-variant" : ""}`}
             >
               <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                task.completed ? "bg-[#22c55e]/10" : "bg-[#2c2832]"
+                task.completed ? "bg-[#22c55e]/10" : "bg-surface-container-highest"
               }`}>
                 {task.completed ? (
                   <CheckCircle2 className="w-5 h-5 text-[#22c55e]" />
                 ) : (
-                  <Circle className="w-5 h-5 text-[#958ea0]" />
+                  <Circle className="w-5 h-5 text-on-surface-variant" />
                 )}
               </div>
               <div className="flex-1">
-                <p className={`text-[15px] font-medium ${task.completed ? "text-[#958ea0] line-through" : "text-[#e7e0ed]"}`}>
+                <p className={`text-sm font-medium ${task.completed ? "text-on-surface-variant line-through" : "text-foreground"}`}>
                   {task.title}
                 </p>
-                <p className="text-[13px] text-[#958ea0]">{task.description}</p>
+                <p className="text-xs text-on-surface-variant">{task.description}</p>
               </div>
-              <span className={`text-[13px] font-medium ${task.completed ? "text-[#22c55e]" : "text-[#a078ff]"}`}>
+              <span className={`text-xs font-medium ${task.completed ? "text-[#22c55e]" : "text-primary-container"}`}>
                 {task.completed ? t("airdrop.completed") : task.rewardText}
               </span>
             </div>
@@ -105,18 +105,18 @@ export default function AirdropPage() {
 
       {/* Social Tasks */}
       <div className="px-5 pb-10">
-        <h3 className="text-[15px] font-semibold text-[#e7e0ed] mb-3">{t("airdrop.socialTasks")}</h3>
+        <h3 className="text-sm font-semibold text-foreground mb-3">{t("airdrop.socialTasks")}</h3>
         <div className="grid grid-cols-3 gap-3">
           {socialTasks.map((task) => (
             <button 
               key={task.id}
-              className="flex flex-col items-center gap-2 p-4 bg-[#211e27] border border-[#2c2832] rounded-[16px] hover:border-[#494454] transition-colors"
+              className="flex flex-col items-center gap-2 p-4 bg-surface-container-high border border-outline-variant rounded-xl hover:border-outline transition-colors"
             >
-              <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center">
-                <task.icon className="w-5 h-5 text-[#a078ff]" />
+              <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+                <task.icon className="w-5 h-5 text-primary-container" />
               </div>
-              <p className="text-[12px] text-[#e7e0ed] text-center leading-tight">{task.title}</p>
-              <span className="text-[11px] text-[#a078ff]">{task.rewardText}</span>
+              <p className="text-xs text-foreground text-center leading-tight">{task.title}</p>
+              <span className="text-[11px] text-primary-container">{task.rewardText}</span>
             </button>
           ))}
         </div>
