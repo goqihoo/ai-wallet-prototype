@@ -169,12 +169,12 @@ export default function SwapPage() {
 
       {/* Success Bottom Sheet */}
       {showSuccess && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
           {/* Backdrop */}
           <div className="absolute inset-0 bg-black/60" onClick={() => setShowSuccess(false)} />
 
           {/* Sheet */}
-          <div className="relative bg-[#1a1725] rounded-t-[28px] px-5 pt-6 pb-10 flex flex-col gap-5 max-h-[90vh] overflow-y-auto">
+          <div className="relative bg-[#1a1725] rounded-t-[28px] px-5 pt-6 pb-10 flex flex-col gap-5 max-h-[90vh] overflow-y-auto w-full max-w-[430px]">
             {/* Handle */}
             <div className="absolute top-3 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[#2c2832]" />
 

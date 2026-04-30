@@ -411,7 +411,7 @@ export default function TokenDetailPage() {
       </div>
 
       {/* Sticky bottom buttons */}
-      <div className="fixed bottom-0 left-0 right-0 px-5 pb-10 pt-4 bg-[#15121b] border-t border-[#2c2832] flex gap-4">
+      <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-5 pb-10 pt-4 bg-[#15121b] border-t border-[#2c2832] flex gap-4">
         <button
           onClick={handleBuyClick}
           className="flex-1 h-14 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-[16px] font-semibold transition-all active:scale-[0.98]"
@@ -455,9 +455,9 @@ export default function TokenDetailPage() {
 
       {/* Buy Flow Sheet - Two Steps: Input -> Confirm */}
       {showBuyConfirm && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
           <div className="absolute inset-0 bg-black/60" onClick={() => setShowBuyConfirm(false)} />
-          <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[85vh]">
+          <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[85vh] w-full max-w-[430px]">
             {/* Drag handle */}
             <div className="absolute top-3 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[#2c2832]" />
             
@@ -636,9 +636,9 @@ export default function TokenDetailPage() {
       {/* Sell Confirmation Sheet */}
       {/* Sell Flow Sheet - Two Steps: Input -> Confirm */}
       {showSellConfirm && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
           <div className="absolute inset-0 bg-black/60" onClick={() => setShowSellConfirm(false)} />
-          <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[85vh]">
+          <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[85vh] w-full max-w-[430px]">
             {/* Drag handle */}
             <div className="absolute top-3 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[#2c2832]" />
 
@@ -811,9 +811,9 @@ export default function TokenDetailPage() {
 
       {/* Trade Success Sheet */}
       {showTradeSuccess && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
           <div className="absolute inset-0 bg-black/60" onClick={() => setShowTradeSuccess(false)} />
-          <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[90vh]">
+          <div className="relative bg-[#15121b] rounded-t-[28px] flex flex-col max-h-[90vh] w-full max-w-[430px]">
             <div className="absolute top-3 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-[#2c2832]" />
             
             {/* Content */}
