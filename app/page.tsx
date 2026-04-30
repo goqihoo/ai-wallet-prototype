@@ -322,7 +322,7 @@ export default function OnboardingPage() {
     <div className="h-screen flex flex-col bg-surface-container relative overflow-hidden">
 
       {/* ── Full-height background with animations ── */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0" style={{ transform: 'translateY(30px)' }}>
         <HeroBg />
       </div>
 
@@ -379,9 +379,9 @@ export default function OnboardingPage() {
 
         {/* Footer - fixed at bottom */}
         <footer className="absolute bottom-0 left-0 right-0 px-5 pb-8 pt-6">
-          <div className="text-center">
+          <div className="text-center max-w-[70%] mx-auto">
             <p className="text-[11px] text-on-surface-variant/50 leading-4">
-              使用即表示同意《服务条款》和《隐私政策》
+              {t("onboarding.disclaimer")}
             </p>
           </div>
         </footer>
