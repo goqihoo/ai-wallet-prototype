@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, ShieldCheck } from "lucide-react"
+import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, ShieldCheck, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
@@ -510,7 +510,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                       <AlertTriangle className="w-5 h-5 text-[#f59e0b] shrink-0 mt-0.5" />
                       <div>
                         <p className="text-[14px] font-semibold text-[#f59e0b] mb-1">AI 发现该地址存在风险</p>
-                        <p className="text-[13px] text-[#f59e0b]/80 leading-relaxed">该地址近期有可疑交易记录。继续转账将由您自行承担风险。</p>
+                        <p className="text-[13px] text-[#f59e0b]/80 leading-relaxed">该地址近期���可疑交易记录。继续转账将由您自行承担风险。</p>
                       </div>
                     </div>
                     <label className="flex items-center gap-2 mt-4 cursor-pointer">
