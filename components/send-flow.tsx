@@ -212,10 +212,10 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 />
               </div>
             </div>
-            <div className="flex-1 overflow-auto px-4">
-              {filteredTokens.map((token, i) => (
+            <div className="flex-1 overflow-auto px-4 space-y-2 py-2">
+              {filteredTokens.map((token) => (
                 <button key={token.symbol} onClick={() => handleSelectToken(token)}
-                  className={`w-full flex items-center gap-3 p-4 rounded-[16px] mb-2 transition-all ${i === 0 ? "bg-[#211e27] border-2 border-[#a078ff]" : "hover:bg-[#211e27] border-2 border-transparent"}`}>
+                  className="w-full flex items-center gap-3 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] transition-colors">
                   <div className="w-12 h-12 rounded-full overflow-hidden bg-[#211e27] shrink-0">
                     <Image src={token.logo} alt={token.name} width={48} height={48} className="w-full h-full object-cover" />
                   </div>

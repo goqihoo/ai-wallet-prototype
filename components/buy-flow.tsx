@@ -164,17 +164,13 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               <div className="mb-5">
                 <p className="text-[13px] text-[#958ea0] mb-3">推荐</p>
                 <div className="grid grid-cols-2 gap-3">
-                  {recommendedTokens.map((token, i) => (
+                  {recommendedTokens.map((token) => (
                     <button
                       key={token.symbol}
                       onClick={() => handleSelectToken(token)}
-                      className={`flex items-center gap-3 p-3 rounded-[14px] transition-all ${
-                        i === 0
-                          ? "bg-[#a078ff]/15 border-2 border-[#a078ff]"
-                          : "bg-[#211e27] border border-[#2c2832] hover:border-[#494454]"
-                      }`}
+                      className="flex items-center gap-3 p-3 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] transition-colors"
                     >
-                      <div className="w-10 h-10 rounded-full overflow-hidden bg-[#211e27] shrink-0">
+                      <div className="w-10 h-10 rounded-full overflow-hidden bg-[#2c2832] shrink-0">
                         <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
                       </div>
                       <div className="text-left">
@@ -192,16 +188,14 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               {/* Popular */}
               <div>
                 <p className="text-[13px] text-[#958ea0] mb-3">热门</p>
-                <div className="bg-[#211e27] border border-[#2c2832] rounded-[16px] overflow-hidden">
-                  {filteredPopular.map((token, i) => (
+                <div className="space-y-2">
+                  {filteredPopular.map((token) => (
                     <button
                       key={token.symbol}
                       onClick={() => handleSelectToken(token)}
-                      className={`w-full flex items-center gap-3 px-4 py-3 hover:bg-[#2c2832] transition-colors text-left ${
-                        i < filteredPopular.length - 1 ? "border-b border-[#2c2832]" : ""
-                      }`}
+                      className="w-full flex items-center gap-3 px-4 py-3.5 bg-[#211e27] border border-[#2c2832] rounded-[16px] hover:border-[#494454] transition-colors text-left"
                     >
-                      <div className="w-10 h-10 rounded-full overflow-hidden bg-[#211e27] shrink-0">
+                      <div className="w-10 h-10 rounded-full overflow-hidden bg-[#2c2832] shrink-0">
                         <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
                       </div>
                       <div>

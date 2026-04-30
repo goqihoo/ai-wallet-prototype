@@ -161,7 +161,7 @@ function EmptyWalletHome({
         </h3>
         <p className="text-[14px] text-[#958ea0] leading-6 mb-4">
           {isFromExchange
-            ? "去 Binance/OKX 等交易所转账到当前钱包。完成后，你的资产就会出现在这里。"
+            ? "去 Binance/OKX 等交易所转账���当前钱包。完成后，你的资产就会出现在这里。"
             : "通过应用分享链接或二维码，朋友可直接转账给你"}
         </p>
         <button 
@@ -312,15 +312,15 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           <h3 className="text-[16px] font-semibold text-[#e7e0ed]">{t("home.myAssets")}</h3>
           <HelpCircle className="w-4 h-4 text-[#958ea0]" />
         </div>
-        <div className="space-y-1">
+        <div className="space-y-2">
           {tokens.map((token) => (
             <Link
               key={token.symbol}
               href={`/token/${token.symbol}`}
               prefetch={true}
-              className="w-full flex items-center gap-3 p-3 rounded-[12px] hover:bg-[#211e27] transition-colors"
+              className="w-full flex items-center gap-3 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] transition-colors"
             >
-              <div className="w-10 h-10 rounded-full overflow-hidden bg-[#211e27] shrink-0">
+              <div className="w-10 h-10 rounded-full overflow-hidden bg-[#2c2832] shrink-0">
                 <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
               </div>
               <div className="flex-1 text-left">
