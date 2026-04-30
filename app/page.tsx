@@ -362,7 +362,7 @@ export default function OnboardingPage() {
         {/* 文字区域背景渐变 - 让文字更易读 */}
         <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent 0%, var(--background) 30%)" }} />
         <div className="relative pb-28">
-          <div className="flex flex-col px-5 pt-2 max-w-sm mx-auto w-full">
+          <div className="flex flex-col px-5 -mt-6 max-w-sm mx-auto w-full">
 
             {/* Primary option */}
             <div className="mb-3">
