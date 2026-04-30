@@ -96,7 +96,7 @@ function HeroBg() {
           height: 140,
           transform: "translateX(-50%)",
           animationDelay: "0.4s",
-          background: `radial-gradient(circle, var(--onboarding-glow-bright) 0%, rgba(140,100,255,0.2) 50%, transparent 75%)`,
+          background: `radial-gradient(circle, var(--onboarding-glow-bright) 0%, var(--onboarding-glow-dark) 50%, transparent 75%)`,
         }}
       />
 
@@ -175,7 +175,7 @@ function HeroBg() {
       ))}
 
       {/* 底部渐变遮罩 */}
-      <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t pointer-events-none" style={{ backgroundImage: `linear-gradient(to top, var(--onboarding-bottom-gradient), var(--onboarding-bottom-gradient) 0%, rgba(21, 18, 27, 0.8) 30%, transparent)` }} />
+      <div className="absolute inset-x-0 bottom-0 h-[60%] pointer-events-none" style={{ background: "linear-gradient(to top, var(--background) 0%, color-mix(in srgb, var(--background) 80%, transparent) 40%, transparent 100%)" }} />
     </div>
   )
 }
@@ -247,7 +247,7 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   if (option.isPrimary) {
     const primaryContent = (
       <div className="flex items-center gap-4">
-        <div className="flex items-center justify-center w-11 h-11 rounded-[12px] bg-[#a078ff]/20 text-primary-container shrink-0">
+        <div className="flex items-center justify-center w-11 h-11 rounded-[12px] bg-primary-weak text-primary-container shrink-0">
           {option.icon}
         </div>
         <div className="flex-1 text-left">
@@ -260,7 +260,7 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
     return (
       <Link
         href={option.href || "/"}
-        className="w-full p-4 bg-surface-container-high border border-[#a078ff]/40 rounded-[18px] transition-all duration-200 active:scale-[0.98] hover:border-[#a078ff]/70 block"
+        className="w-full p-4 bg-surface-container-high border border-primary-accent rounded-[18px] transition-all duration-200 active:scale-[0.98] hover:border-primary-container block"
         
       >
         {primaryContent}
@@ -366,7 +366,7 @@ export default function OnboardingPage() {
       {/* ── Bottom content zone - options and footer ── */}
       <div className="relative z-10">
         {/* 文字区域背景渐变 - 让文字更易读 */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#15121b]/90 to-[#15121b] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background pointer-events-none" />
         <div className="relative pb-28">
           <div className="flex flex-col px-5 pt-4 max-w-sm mx-auto w-full">
 
