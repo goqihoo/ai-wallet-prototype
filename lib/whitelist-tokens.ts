@@ -1,6 +1,21 @@
 // Whitelist token definitions - Base chain verified tokens
 export const WHITELIST_TOKENS = [
   {
+    symbol: "ETH",
+    name: "Ethereum",
+    logo: "/tokens/eth.png",
+    price: "$2,084.77",
+    priceNum: 2084.77,
+    change: +0.13,
+    volume: "$619.62M",
+    high: "$2,145.00",
+    low: "$2,020.00",
+    marketCap: "$250,400,000,000",
+    totalSupply: "120,123,456 ETH",
+    circulation: "120,123,456 ETH",
+    description: "以太坊（Ethereum）是一个开源的有智能合约功能的公共区块链平台。它通过其专用加密货币以太币（Ether，简称 ETH）提供去中心化的以太虚拟机来处理点对点合约。ETH是Base链的原生资产，用于支付gas费和交易手续费。",
+  },
+  {
     symbol: "USDC",
     name: "USD Coin",
     logo: "/tokens/usdc.png",

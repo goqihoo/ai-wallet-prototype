@@ -27,7 +27,7 @@ function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: s
 export default function SwapPage() {
   const { t } = useTranslation()
   const [payAmount, setPayAmount] = useState("1208.43")
-  const [selectedToken, setSelectedToken] = useState(RECEIVE_TOKENS.find(t => t.symbol === "WETH") || RECEIVE_TOKENS[0])
+  const [selectedToken, setSelectedToken] = useState(RECEIVE_TOKENS.find(t => t.symbol === "ETH") || RECEIVE_TOKENS[0])
   const [showTokenPicker, setShowTokenPicker] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
   const [summaryExpanded, setSummaryExpanded] = useState(false)
