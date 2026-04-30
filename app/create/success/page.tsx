@@ -100,8 +100,8 @@ function SuccessContent() {
           <div className="absolute inset-0 w-32 h-32 -m-2 rounded-full bg-primary-accent opacity-25 blur-3xl animate-glow-pulse" style={{ boxShadow: '0 0 60px var(--primary-accent)' }} />
           
           {/* Main icon container with scale-in animation */}
-          <div className="relative flex items-center justify-center w-28 h-28 rounded-full bg-primary-accent/12 border-2 border-primary-accent/35 animate-scale-in" style={{ boxShadow: '0 0 60px var(--primary-accent)' }}>
-            <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary-accent shadow-lg">
+          <div className="relative flex items-center justify-center w-28 h-28 rounded-full border-2 animate-scale-in" style={{ backgroundColor: 'rgba(var(--primary-accent-rgb, 160 120 255), 0.12)', borderColor: 'rgba(var(--primary-accent-rgb, 160 120 255), 0.35)', boxShadow: '0 0 60px var(--primary-accent)' }}>
+            <div className="flex items-center justify-center w-16 h-16 rounded-full shadow-lg" style={{ backgroundColor: 'var(--primary-accent)' }}>
               <Check className="w-8 h-8 text-white animate-check-draw" strokeWidth={3} />
             </div>
           </div>
