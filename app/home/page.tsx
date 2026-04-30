@@ -9,6 +9,7 @@ import {
   Send,
   QrCode,
   ArrowLeftRight,
+  ArrowUpRight,
   Eye,
   EyeOff,
   X,
@@ -69,9 +70,17 @@ function EmptyWalletHome({
   const isFromExchange = entryType === "exchange"
   return (
     <>
-      <div className="mx-5 mb-4 p-5 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 transition-shadow">
-        <p className="text-sm text-on-surface-variant mb-2 text-center">{t("home.totalAssets")}</p>
-        <p className="text-4xl font-bold text-foreground text-center tracking-tight">$0.00</p>
+      <div className="mx-5 mb-4 p-6 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 transition-shadow">
+        <p className="text-xs text-on-surface-variant uppercase tracking-wider font-medium mb-3 text-center">{t("home.totalAssets")}</p>
+        <div className="mb-3">
+          <p className="text-5xl font-bold text-foreground text-center tracking-tighter">$0.00</p>
+        </div>
+        <div className="flex items-center justify-center gap-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-color-positive-bg">
+            <ArrowUpRight className="w-3.5 h-3.5 text-color-positive" strokeWidth={2.5} />
+            <span className="text-xs font-semibold text-color-positive">+0.00%</span>
+          </div>
+        </div>
       </div>
       {/* Airdrop banner - click disabled as component not used */}
       <div 
@@ -260,21 +269,21 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
                   : "w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container-high/40 border border-outline-variant/40 card-elevated"
               }
             >
-              <div className="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high shrink-0">
-                <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
+              <div className="icon-container bg-surface-container-high flex items-center justify-center">
+                <Image src={token.logo} alt={token.name} width={32} height={32} className="w-full h-full object-cover rounded-md" />
               </div>
               <div className="flex-1 text-left">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-sm font-medium text-foreground">{token.symbol}</span>
+                  <span className="text-sm font-semibold text-foreground">{token.symbol}</span>
                   {isWhitelisted(token.symbol) && (
-                    <ShieldCheck className="w-3.5 h-3.5 text-primary-container" strokeWidth={2} />
+                    <ShieldCheck className="w-3.5 h-3.5 text-primary-container flex-shrink-0" strokeWidth={2} />
                   )}
                 </div>
-                <span className="text-xs text-on-surface-variant">{token.name}</span>
+                <span className="text-xs text-on-surface-variant leading-tight mt-0.5">{token.name}</span>
               </div>
-              <div className="text-right">
-                <p className="text-sm font-medium text-foreground">{token.amount}</p>
-                <p className="text-xs text-on-surface-variant">{token.value}</p>
+              <div className="text-right shrink-0">
+                <p className="text-sm font-semibold text-foreground">{token.amount}</p>
+                <p className="text-xs text-on-surface-variant leading-tight mt-0.5">{token.value}</p>
               </div>
             </Link>
           ))}
@@ -293,15 +302,15 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             </div>
             <div className="mt-3 space-y-1">
               {hiddenTokens.map((token) => (
-                <div key={token.symbol} className="flex items-center gap-3 p-3 rounded-lg opacity-60">
-                  <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-foreground text-xs font-bold shrink-0">
+                <div key={token.symbol} className="flex items-center gap-3 p-3 rounded-lg opacity-60 hover:opacity-100 transition-opacity">
+                  <div className="icon-container-sm bg-surface-container-high flex items-center justify-center text-foreground text-xs font-bold shrink-0">
                     {token.symbol[0]}
                   </div>
                   <div className="flex-1">
-                    <span className="text-sm font-medium text-foreground">{token.symbol}</span>
-                    <p className="text-xs text-on-surface-variant">{token.name}</p>
+                    <span className="text-sm font-semibold text-foreground">{token.symbol}</span>
+                    <p className="text-xs text-on-surface-variant leading-tight mt-0.5">{token.name}</p>
                   </div>
-                  <p className="text-sm font-medium text-foreground">{token.amount}</p>
+                  <p className="text-sm font-semibold text-foreground shrink-0">{token.amount}</p>
                 </div>
               ))}
             </div>

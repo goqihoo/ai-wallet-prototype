@@ -92,10 +92,10 @@ export default function AirdropPage() {
               className={`flex items-center gap-4 p-4 ${i < tasks.length - 1 ? "border-b border-outline-variant" : ""}`}
             >
               <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                task.completed ? "bg-[#22c55e]/10" : "bg-surface-container-highest"
+                task.completed ? "bg-color-positive/10" : "bg-surface-container-highest"
               }`}>
                 {task.completed ? (
-                  <CheckCircle2 className="w-5 h-5 text-[#22c55e]" />
+                  <CheckCircle2 className="w-5 h-5 text-color-positive" />
                 ) : (
                   <Circle className="w-5 h-5 text-on-surface-variant" />
                 )}
@@ -106,7 +106,7 @@ export default function AirdropPage() {
                 </p>
                 <p className="text-xs text-on-surface-variant">{task.description}</p>
               </div>
-              <span className={`text-xs font-medium ${task.completed ? "text-[#22c55e]" : "text-primary-container"}`}>
+              <span className={`text-xs font-medium ${task.completed ? "text-color-positive" : "text-primary-container"}`}>
                 {task.completed ? t("airdrop.completed") : task.rewardText}
               </span>
             </div>
