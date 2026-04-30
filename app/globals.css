@@ -67,7 +67,7 @@ body {
   --primary-strong: #7C3AED;
   --primary-weak: rgba(124, 58, 237, 0.12);
   --primary-weak-hover: rgba(124, 58, 237, 0.08);
-  --primary-accent: rgba(167, 139, 250, 0.40);
+  --primary-accent: rgba(124, 58, 237, 0.40);
   
   /* Primary gradient endpoints for special elements */
   --primary-gradient-start: #a78bfa;
@@ -254,37 +254,48 @@ body {
   --outline-variant: #374151;
   
   /* Primary tier system */
-  --primary-strong: #004BBF;
-  --primary-weak: rgba(0, 75, 191, 0.12);
-  --primary-weak-hover: rgba(0, 75, 191, 0.08);
-  --primary-accent: rgba(147, 180, 232, 0.40);
+  --primary-strong: #60A5FA;
+  --primary-weak: rgba(96, 165, 250, 0.12);
+  --primary-weak-hover: rgba(96, 165, 250, 0.08);
+  --primary-accent: rgba(96, 165, 250, 0.40);
   --icon-container-bg: #1A2230;
+  --inverse-primary: #2563eb;
+  --surface-tint: #93c5fd;
+  --primary-gradient-start: #60a5fa;
+  --primary-gradient-end: #3b82f6;
 
-  --primary: #93b4e8;
-  --on-primary: #051530;
-  --primary-container: #004BBF;
+  --primary: #93c5fd;
+  --on-primary: #0c2e5c;
+  --primary-container: #60A5FA;
   --on-primary-container: #ffffff;
-  --inverse-primary: #1a5ac8;
-  --surface-tint: #93b4e8;
-  --primary-gradient-start: #3d8de8;
-  --primary-gradient-end: #004BBF;
+  
+  /* Primary tier system */
+  --primary-strong: #A0A8B8;
+  --primary-weak: rgba(160, 168, 184, 0.12);
+  --primary-weak-hover: rgba(160, 168, 184, 0.08);
+  --primary-accent: rgba(200, 208, 224, 0.40);
+  --icon-container-bg: #1A2230;
+  --inverse-primary: #c8cfe0;
+  --surface-tint: #A0A8B8;
+  --primary-gradient-start: #b8c0d0;
+  --primary-gradient-end: #A0A8B8;
 
-  --secondary: #94aec8;
-  --on-secondary: #0e1e2e;
-  --secondary-container: #1a3050;
-  --on-secondary-container: #c8daf0;
+  --secondary: #6a7a90;
+  --on-secondary: #0d2830;
+  --secondary-container: #1a2a3a;
+  --on-secondary-container: #c0ccd8;
 
-  --tertiary: #1fda9a;
-  --on-tertiary: #003320;
-  --tertiary-container: #00875a;
-  --on-tertiary-container: #d1fdf0;
+  --tertiary: #7a8898;
+  --on-tertiary: #0a1420;
+  --tertiary-container: #1a2434;
+  --on-tertiary-container: #c8d4e0;
 
-  --error: #ff6b6b;
-  --on-error: #5c0000;
-  --error-container: #cc0000;
-  --on-error-container: #ffeaea;
+  --error: #ff6b81;
+  --on-error: #5c0010;
+  --error-container: #cc0020;
+  --on-error-container: #ffeaee;
 
-  --safe: #1fda9a;
+  --safe: #40c4be;
   --card-highlight: rgba(255, 255, 255, 0.08);
   --card-gradient-start: rgba(255, 255, 255, 0.04);
   --card-gradient-end: rgba(255, 255, 255, 0.01);
@@ -293,8 +304,8 @@ body {
   --card-border: rgba(255, 255, 255, 0.12);
   --card-border-top: rgba(255, 255, 255, 0.16);
   --card-inset-light: rgba(255, 255, 255, 0.10);
-  --safe-subtle: rgba(31, 218, 154, 0.12);
-  --safe-border: rgba(31, 218, 154, 0.30);
+  --safe-subtle: rgba(64, 196, 190, 0.12);
+  --safe-border: rgba(64, 196, 190, 0.30);
 
   --foreground: var(--on-surface);
   --card: var(--surface-container);
@@ -312,9 +323,8 @@ body {
   --ring: var(--primary-container);
 }
 
-/* THEME: Ledger (Teal × Deep Navy)
-   Crypto Wallet Dashboard UI palette from ColorsWall research.
-   Ledger Navy #1c1c2e + Token Teal #26a69a. Cold precision for traders. */
+/* THEME: Ledger (Cool Blue × Charcoal)
+   Professional banking aesthetic */
 .theme-ledger {
   --background: #0B0F14;
   --surface-container-lowest: #0B0F14;
@@ -329,21 +339,21 @@ body {
   --outline: #6b7280;
   --outline-variant: #374151;
 
-  --primary: #c8d0e0;
-  --on-primary: #0d0d1a;
-  --primary-container: #A0A8B8;
-  --on-primary-container: #0d0d1a;
-  
   /* Primary tier system */
-  --primary-strong: #A0A8B8;
-  --primary-weak: rgba(160, 168, 184, 0.12);
-  --primary-weak-hover: rgba(160, 168, 184, 0.08);
-  --primary-accent: rgba(200, 208, 224, 0.40);
+  --primary-strong: #60A5FA;
+  --primary-weak: rgba(96, 165, 250, 0.12);
+  --primary-weak-hover: rgba(96, 165, 250, 0.08);
+  --primary-accent: rgba(96, 165, 250, 0.40);
   --icon-container-bg: #1A2230;
-  --inverse-primary: #c8cfe0;
-  --surface-tint: #A0A8B8;
-  --primary-gradient-start: #b8c0d0;
-  --primary-gradient-end: #A0A8B8;
+  --inverse-primary: #2563eb;
+  --surface-tint: #93c5fd;
+  --primary-gradient-start: #60a5fa;
+  --primary-gradient-end: #3b82f6;
+
+  --primary: #93c5fd;
+  --on-primary: #0c2e5c;
+  --primary-container: #60A5FA;
+  --on-primary-container: #ffffff;
 
   --secondary: #6a7a90;
   --on-secondary: #0d2830;
@@ -405,21 +415,21 @@ body {
   --outline: #6b7280;
   --outline-variant: #374151;
 
-  --primary: #34d399;
-  --on-primary: #00200a;
-  --primary-container: #047857;
+  --primary: #67e8f9;
+  --on-primary: #003545;
+  --primary-container: #38BDF8;
   --on-primary-container: #ffffff;
   
   /* Primary tier system */
-  --primary-strong: #047857;
-  --primary-weak: rgba(4, 120, 87, 0.12);
-  --primary-weak-hover: rgba(4, 120, 87, 0.08);
-  --primary-accent: rgba(4, 120, 87, 0.40);
+  --primary-strong: #38BDF8;
+  --primary-weak: rgba(56, 189, 248, 0.12);
+  --primary-weak-hover: rgba(56, 189, 248, 0.08);
+  --primary-accent: rgba(56, 189, 248, 0.40);
   --icon-container-bg: #1A2230;
-  --inverse-primary: #047a56;
-  --surface-tint: #4ade80;
-  --primary-gradient-start: #22c55e;
-  --primary-gradient-end: #059669;
+  --inverse-primary: #0284c7;
+  --surface-tint: #06b6d4;
+  --primary-gradient-start: #22d3ee;
+  --primary-gradient-end: #06b6d4;
 
   --secondary: #64748b;
   --on-secondary: #0f172a;
