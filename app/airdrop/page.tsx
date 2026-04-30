@@ -39,7 +39,7 @@ export default function AirdropPage() {
   }))
 
   return (
-    <div className="min-h-screen bg-[#15121b]">
+    <div className="h-full overflow-y-auto bg-[#15121b]">
       <WalletHeader />
       <div className="px-5 pb-3">
         <h1 className="text-[22px] font-bold text-[#e7e0ed]">{t("nav.airdrop")}</h1>
