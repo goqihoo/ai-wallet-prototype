@@ -345,12 +345,12 @@ export default function OnboardingPage() {
       </header>
 
       {/* ── Spacer for animation area ── */}
-      <div className="flex-1 min-h-[28vh] relative z-0" />
+      <div className="flex-1 min-h-[16vh] relative z-0" />
 
       {/* ── Bottom content zone - transparent ── */}
       <div className="relative z-10">
         {/* 文字区域背景渐变 - 让文字更易读 */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#15121b]/70 to-[#15121b]/90 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#15121b]/85 to-[#15121b] pointer-events-none" />
         <div className="relative pb-28">
           <div className="flex flex-col px-5 pt-4 max-w-sm mx-auto w-full">
 
