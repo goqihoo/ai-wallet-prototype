@@ -172,7 +172,7 @@ function HeroBg() {
       ))}
 
       {/* 底部渐变遮罩 */}
-      <div className="absolute inset-x-0 bottom-0 h-[50%] bg-gradient-to-t from-[#080810] via-[#080810]/95 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-[#15121b] via-[#15121b]/80 to-transparent pointer-events-none" />
     </div>
   )
 }
@@ -349,7 +349,9 @@ export default function OnboardingPage() {
 
       {/* ── Bottom content zone - transparent ── */}
       <div className="relative z-10">
-        <div className="pb-28">
+        {/* 文字区域背景渐变 - 让文字更易读 */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#15121b]/70 to-[#15121b]/90 pointer-events-none" />
+        <div className="relative pb-28">
           <div className="flex flex-col px-5 pt-4 max-w-sm mx-auto w-full">
 
             {/* Hero text */}
