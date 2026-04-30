@@ -72,9 +72,8 @@ function EmptyWalletHome({
         <p className="text-sm text-on-surface-variant mb-2 text-center">{t("home.totalAssets")}</p>
         <p className="text-4xl font-bold text-foreground text-center tracking-tight">$0.00</p>
       </div>
-      {/* Airdrop banner with click handler */}
+      {/* Airdrop banner - click disabled as component not used */}
       <div 
-        onClick={() => router.push("/airdrop")}
         className="mx-5 mb-4 p-5 rounded-xl bg-gradient-to-br from-primary-container to-[#7c3aed] relative overflow-hidden cursor-pointer active:scale-[0.98] transition-transform glow-primary"
       >
         <div className="absolute top-2 right-2 text-white/15 text-4xl">&#10022;</div>

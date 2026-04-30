@@ -379,20 +379,20 @@ export default function TokenDetailPage() {
 
       {/* Send Flow */}
       <SendFlow
-        isOpen={showSendFlow}
+        open={showSendFlow}
         onClose={() => setShowSendFlow(false)}
-        preselectedToken={{ symbol: token.symbol, name: token.name, balance: token.holdingNum.toString(), value: token.holdingValue, change: token.change, changePositive: token.changePositive, color: token.color }}
+        preselectedToken={token.symbol}
       />
 
       {/* Receive Sheet */}
       <ReceiveSheet
-        isOpen={showReceiveSheet}
+        open={showReceiveSheet}
         onClose={() => setShowReceiveSheet(false)}
       />
 
       {/* Buy Flow */}
       <BuyFlow
-        isOpen={showBuyFlow}
+        open={showBuyFlow}
         onClose={() => setShowBuyFlow(false)}
       />
 
@@ -806,7 +806,7 @@ export default function TokenDetailPage() {
                   </div>
                   <div className="text-right">
                     <p className="text-[15px] font-semibold text-[#a078ff]">
-                      {tradeType === "buy" ? `${buyTokenAmount} ${token.symbol}` : `${sellUsdtAmount} USDT`}
+                      {tradeType === "buy" ? `${(buyUsdtAmount / token.usdtRate).toFixed(6)} ${token.symbol}` : `${sellUsdtAmount} USDT`}
                     </p>
                     <p className="text-[12px] text-[#958ea0]">汇率: 1 {token.symbol} = {token.usdtRate.toLocaleString()} USDT</p>
                   </div>

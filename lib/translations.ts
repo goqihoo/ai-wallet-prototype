@@ -1798,7 +1798,6 @@ export const translations: Record<Language, Record<string, string>> = {
     "home.exchangeTransferTitle": "从交易所转账",
     "home.exchangeWithdraw": "交易所提币",
     "home.hiddenTokens": "已隐藏 2 个代币资产",
-    "home.history": "交易记录",
     "home.joinNow": "立��参加",
     "home.learnWhy": "了解为什么要隐藏一些代币",
     "home.myAssets": "我的资产",
