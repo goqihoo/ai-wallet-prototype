@@ -30,36 +30,36 @@ export const THEMES: ThemeDefinition[] = [
     nameKey: 'theme.obsidian',
     descKey: 'theme.obsidianDesc',
     mode: 'dark',
-    swatches: ['#0c0a12', '#8b5cf6', '#34d399'],
+    swatches: ['#0B0F14', '#4F46E5', '#0CA678'],
     className: '',
-    htmlBg: '#08060d',
+    htmlBg: '#0B0F14',
   },
   {
     id: 'vault',
     nameKey: 'theme.vault',
     descKey: 'theme.vaultDesc',
     mode: 'dark',
-    swatches: ['#0a0e14', '#0052cc', '#1fda9a'],
+    swatches: ['#0B0F14', '#A78BFA', '#0CA678'],
     className: 'theme-vault',
-    htmlBg: '#060a0f',
+    htmlBg: '#0B0F14',
   },
   {
     id: 'ledger',
     nameKey: 'theme.ledger',
     descKey: 'theme.ledgerDesc',
     mode: 'dark',
-    swatches: ['#0d0d1a', '#1a8f8a', '#ffd54f'],
+    swatches: ['#0B0F14', '#60A5FA', '#0CA678'],
     className: 'theme-ledger',
-    htmlBg: '#080810',
+    htmlBg: '#0B0F14',
   },
   {
     id: 'onyx',
     nameKey: 'theme.onyx',
     descKey: 'theme.onyxDesc',
     mode: 'dark',
-    swatches: ['#060e0a', '#059669', '#fbbf24'],
+    swatches: ['#0B0F14', '#38BDF8', '#0CA678'],
     className: 'theme-onyx',
-    htmlBg: '#030804',
+    htmlBg: '#0B0F14',
   },
   // ── Light themes ─────────────────────────────────────────────
   {
@@ -67,36 +67,36 @@ export const THEMES: ThemeDefinition[] = [
     nameKey: 'theme.frost',
     descKey: 'theme.frostDesc',
     mode: 'light',
-    swatches: ['#f8fafc', '#0052cc', '#059669'],
+    swatches: ['#ffffff', '#1C60D4', '#0CA678'],
     className: 'theme-frost',
-    htmlBg: '#e8eef5',
+    htmlBg: '#ffffff',
   },
   {
     id: 'sage',
     nameKey: 'theme.sage',
     descKey: 'theme.sageDesc',
     mode: 'light',
-    swatches: ['#f4faf7', '#059669', '#b45309'],
+    swatches: ['#ffffff', '#0D9488', '#0CA678'],
     className: 'theme-sage',
-    htmlBg: '#e0f0e8',
+    htmlBg: '#ffffff',
   },
   {
     id: 'pearl',
     nameKey: 'theme.pearl',
     descKey: 'theme.pearlDesc',
     mode: 'light',
-    swatches: ['#f5f5f7', '#494fdf', '#00a87e'],
+    swatches: ['#ffffff', '#494FDF', '#0CA678'],
     className: 'theme-pearl',
-    htmlBg: '#e4e4e9',
+    htmlBg: '#ffffff',
   },
   {
     id: 'dusk',
     nameKey: 'theme.dusk',
     descKey: 'theme.duskDesc',
     mode: 'light',
-    swatches: ['#f8f7ff', '#7c3aed', '#065f46'],
+    swatches: ['#ffffff', '#6D28D9', '#0CA678'],
     className: 'theme-dusk',
-    htmlBg: '#e8e4fd',
+    htmlBg: '#ffffff',
   },
 ]
 
@@ -114,11 +114,11 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<AppTheme>('obsidian')
 
   useEffect(() => {
+    // Apply initial theme on mount
     const stored = localStorage.getItem(STORAGE_KEY) as AppTheme | null
-    if (stored && THEMES.find(t => t.id === stored)) {
-      applyTheme(stored)
-      setThemeState(stored)
-    }
+    const themeToApply = (stored && THEMES.find(t => t.id === stored)) ? stored : 'obsidian'
+    applyTheme(themeToApply)
+    setThemeState(themeToApply)
   }, [])
 
   function applyTheme(next: AppTheme) {

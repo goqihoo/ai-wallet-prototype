@@ -8,6 +8,7 @@ import Image from "next/image"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 // Hot tab only shows whitelist tokens (all verified)
@@ -37,6 +38,8 @@ const DEFAULT_STARRED: string[] = []
 
 export default function MarketsPage() {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const [search, setSearch] = useState("")
   const [starred, setStarred] = useState<string[]>(DEFAULT_STARRED)
 
@@ -62,7 +65,7 @@ export default function MarketsPage() {
   }
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
+    <div className={`h-screen overflow-hidden flex flex-col ${isLightMode ? "bg-background" : "bg-surface-container"}`}>
       <WalletHeader />
 
       {/* Tabs */}
@@ -73,13 +76,13 @@ export default function MarketsPage() {
             onClick={() => setActiveTab(tab)}
             className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
               activeTab === tab
-                ? "bg-[#a078ff]/20 text-primary-container"
+                ? "bg-primary-container/15 text-primary-container"
                 : "text-on-surface-variant"
             }`}
           >
             {tab === "hot" ? t("markets.hot") : t("markets.favorites")}
             {tab === "favorites" && starred.length > 0 && (
-              <span className={`ml-1.5 text-xs ${activeTab === "favorites" ? "text-primary-container" : "text-[#494454]"}`}>
+              <span className={`ml-1.5 text-xs ${activeTab === "favorites" ? "text-primary-container" : "text-on-surface-variant/50"}`}>
                 {starred.length}
               </span>
             )}
@@ -96,7 +99,7 @@ export default function MarketsPage() {
             placeholder={t("markets.searchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="flex-1 bg-transparent text-sm text-foreground placeholder-[#494454] outline-none"
+            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant/50 outline-none"
           />
         </div>
       </div>
@@ -120,14 +123,18 @@ export default function MarketsPage() {
             </p>
           </div>
         ) : (
-          <div className="space-y-2">
+          <div className={isLightMode ? "space-y-0" : "space-y-2"}>
             {filtered.map((token) => {
               const isUp = token.change >= 0
               const isStarred = starred.includes(token.symbol)
               return (
                 <div
                   key={token.symbol}
-                  className="flex items-center gap-3 p-4 bg-surface-container-high border border-outline-variant rounded-xl hover:border-outline transition-colors"
+                  className={
+                    isLightMode
+                      ? "flex items-center gap-3 px-1 py-3.5 border-b border-outline-variant/30 last:border-b-0 transition-colors hover:bg-surface-container/40"
+                      : "flex items-center gap-3 p-4 bg-surface-container-high border border-outline-variant rounded-xl hover:border-outline transition-colors"
+                  }
                 >
                   {/* Star */}
                   <button
@@ -163,7 +170,7 @@ export default function MarketsPage() {
                     {/* Price + change */}
                     <div className="text-right shrink-0">
                       <p className="text-sm font-semibold text-foreground">{token.price}</p>
-                      <div className={`flex items-center justify-end gap-0.5 ${isUp ? "text-safe" : "text-[#e5484d]"}`}>
+                      <div className={`flex items-center justify-end gap-0.5 ${isUp ? "text-positive" : "text-negative"}`}>
                         {isUp
                           ? <TrendingUp className="w-3 h-3" />
                           : <TrendingDown className="w-3 h-3" />

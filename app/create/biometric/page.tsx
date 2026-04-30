@@ -37,13 +37,13 @@ function FaceIdIcon({ className }: { className?: string }) {
 function FaceIdScanner({ isAnimating }: { isAnimating: boolean }) {
   return (
     <div className="relative flex items-center justify-center" style={{ perspective: "400px" }}>
-      {/* 外层发光 - 动画时绿色，静态时紫色 */}
+      {/* 外层发光 - 动画时绿色，静态时主题色 */}
       <div
         className="absolute w-36 h-36 rounded-full transition-all duration-500"
         style={{ 
           background: isAnimating 
             ? "radial-gradient(circle, rgba(48,209,88,0.2) 0%, transparent 70%)" 
-            : "radial-gradient(circle, rgba(160,120,255,0.1) 0%, transparent 70%)" 
+            : "radial-gradient(circle, var(--primary-accent) 0%, transparent 70%)" 
         }}
       />
       {/* 人脸图标 - 点击后才有翻转动画 */}
@@ -127,7 +127,7 @@ function BiometricSetupContent() {
           >
             {t("biometric.title")}
           </h1>
-          <p className="text-base text-[#cbc3d7] leading-7 px-6">
+          <p className="text-base text-on-surface-variant leading-7 px-6">
             {t("biometric.description")}
           </p>
         </div>
@@ -139,8 +139,8 @@ function BiometricSetupContent() {
         <button
           onClick={handleEnableFaceId}
           disabled={isScanning}
-          className="flex items-center justify-center w-full h-14 rounded-lg text-base font-semibold transition-all active:scale-[0.98] bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] disabled:opacity-80"
-          style={{ boxShadow: '0 0 20px rgba(160,120,255,0.30)' }}
+          className="flex items-center justify-center w-full h-14 rounded-lg text-base font-semibold transition-all active:scale-[0.98] bg-primary-container hover:opacity-90 text-white disabled:opacity-80"
+          style={{ boxShadow: '0 0 20px var(--primary-accent)' }}
         >
           {t("biometric.enable")}
         </button>

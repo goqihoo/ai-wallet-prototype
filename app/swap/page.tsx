@@ -5,6 +5,7 @@ import { ChevronDown, ArrowUpDown, ShieldCheck, HelpCircle, Check, CheckCircle2,
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import Image from "next/image"
 
@@ -26,6 +27,8 @@ function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: s
 
 export default function SwapPage() {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const [payAmount, setPayAmount] = useState("1208.43")
   const [selectedToken, setSelectedToken] = useState(RECEIVE_TOKENS.find(t => t.symbol === "ETH") || RECEIVE_TOKENS[0])
   const [showTokenPicker, setShowTokenPicker] = useState(false)
@@ -59,7 +62,7 @@ export default function SwapPage() {
   }, [showTokenPicker])
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
+    <div className={`h-screen overflow-hidden flex flex-col ${isLightMode ? "bg-background" : "bg-surface-container"}`}>
       <WalletHeader />
 
       <main className="flex-1 flex flex-col px-5 min-h-0 overflow-y-auto pb-28">
@@ -152,8 +155,8 @@ export default function SwapPage() {
         {/* Swap Button */}
         <button
           onClick={() => setShowSuccess(true)}
-          className="mt-8 w-full h-14 rounded-lg bg-[#a078ff] text-[#340080] text-base font-semibold transition-all active:scale-[0.98]"
-          style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+          className="mt-8 w-full h-14 rounded-lg bg-primary-container text-on-primary-container text-base font-semibold transition-all active:scale-[0.98] btn-elevated glow-primary"
+          
         >
           {t("swap.swap")}
         </button>
@@ -248,7 +251,7 @@ export default function SwapPage() {
             <button
               onClick={() => setShowSuccess(false)}
               className="w-full h-14 rounded-[12px] bg-[#a078ff] text-[#340080] text-base font-semibold active:scale-[0.98] transition-transform"
-              style={{ boxShadow: "0 0 20px rgba(160,120,255,0.25)" }}
+              
             >
               {t("swap.confirm")}
             </button>

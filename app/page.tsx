@@ -3,7 +3,6 @@
 import { useState, useRef, useEffect } from "react"
 import { ChevronRight, Download, Plus, Grid2x2, ChevronDown } from "lucide-react"
 import Link from "next/link"
-import Image from "next/image"
 import { Logo } from "@/components/logo"
 import { ImportDrawer } from "@/components/import-drawer"
 import { useTranslation } from "@/lib/language-context"
@@ -63,74 +62,66 @@ function HeroBg() {
 
   return (
     <div className="absolute inset-0" aria-hidden="true">
-      {/* 背景图 */}
-      <Image
-        src="/onboarding-bg.png"
-        alt=""
-        fill
-        className="object-cover"
-        style={{ objectPosition: "center center" }}
-        priority
-      />
+      {/* 纯主题色背景 */}
+      <div className="absolute inset-0" style={{ background: "var(--background)" }} />
 
-      {/* 背景渐变遮罩 - 上面透明，下面深色，让文字更清晰 */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/80 pointer-events-none" />
-
-      {/* 球体呼吸光晕 —— 更强烈的紫色光晕 */}
+      {/* 外层大光晕 — 低透明度主题色 */}
       <div
-        className="absolute left-1/2 rounded-full animate-orb-pulse pointer-events-none"
+        className="absolute left-1/2 rounded-full pointer-events-none"
         style={{
-          top: "10%",
-          width: 320,
-          height: 320,
+          top: "-10%",
+          width: 500,
+          height: 500,
           transform: "translateX(-50%)",
-          background: "radial-gradient(circle, rgba(160,120,255,0.35) 0%, rgba(100,80,220,0.18) 40%, transparent 70%)",
-        }}
-      />
-      {/* 内层更亮的核心光晕 */}
-      <div
-        className="absolute left-1/2 rounded-full animate-orb-pulse pointer-events-none"
-        style={{
-          top: "16%",
-          width: 140,
-          height: 140,
-          transform: "translateX(-50%)",
-          animationDelay: "0.4s",
-          background: "radial-gradient(circle, rgba(200,160,255,0.45) 0%, rgba(140,100,255,0.2) 50%, transparent 75%)",
+          background: `radial-gradient(circle, var(--onboarding-glow-light) 0%, var(--onboarding-glow-dark) 45%, transparent 72%)`,
+          filter: "blur(4px)",
         }}
       />
 
-      {/* 涟漪扩散效果 - 三层更明显 */}
+      {/* 核心亮点 */}
+      <div
+        className="absolute left-1/2 rounded-full animate-orb-pulse pointer-events-none"
+        style={{
+          top: "4%",
+          width: 180,
+          height: 180,
+          transform: "translateX(-50%)",
+          background: `radial-gradient(circle, var(--onboarding-glow-bright) 0%, var(--onboarding-glow-light) 40%, transparent 75%)`,
+          filter: "blur(2px)",
+        }}
+      />
+
+      {/* 涟漪扩散效果 - 三层 */}
       <div
         className="absolute left-1/2 animate-ripple-1 pointer-events-none"
         style={{
-          top: "30%",
+          top: "28%",
           width: 220,
           height: 44,
           transform: "translateX(-50%)",
-          border: "1.5px solid rgba(160,120,255,0.5)",
+          border: "1.5px solid var(--onboarding-ripple-1)",
           borderRadius: "50%",
         }}
       />
       <div
         className="absolute left-1/2 animate-ripple-2 pointer-events-none"
         style={{
-          top: "30%",
-          width: 300,
-          height: 60,
+          top: "28%",
+          width: 310,
+          height: 62,
           transform: "translateX(-50%)",
-          border: "1px solid rgba(120,90,255,0.35)",
+          border: "1px solid var(--onboarding-ripple-2)",
           borderRadius: "50%",
         }}
       />
       <div
         className="absolute left-1/2 animate-ripple-3 pointer-events-none"
         style={{
-          top: "30%",
-          width: 380,
-          height: 76,
+          top: "28%",
+          width: 400,
+          height: 80,
           transform: "translateX(-50%)",
-          border: "1px solid rgba(140,100,255,0.3)",
+          border: "1px solid var(--onboarding-ripple-3)",
           borderRadius: "50%",
         }}
       />
@@ -147,10 +138,10 @@ function HeroBg() {
             height: c.size,
             ["--float-duration" as string]: `${c.duration}s`,
             animationDelay: `${c.delay}s`,
-            border: "1.5px solid rgba(160,140,255,0.6)",
-            background: "rgba(120,100,220,0.2)",
+            border: "1.5px solid var(--onboarding-cube-border)",
+            background: "var(--onboarding-cube-bg)",
             transform: "rotate(45deg)",
-            boxShadow: "0 0 6px rgba(160,120,255,0.3)",
+            boxShadow: "0 0 6px var(--onboarding-cube-shadow)",
           }}
         />
       ))}
@@ -169,13 +160,13 @@ function HeroBg() {
             ["--duration" as string]: `${s.duration}s`,
             animationDelay: `${s.delay}s`,
             opacity: 0,
-            boxShadow: i % 4 === 0 ? "0 0 4px 1px rgba(160,140,255,0.6)" : "none",
+            boxShadow: i % 4 === 0 ? `0 0 4px 1px var(--onboarding-star-shadow)` : "none",
           }}
         />
       ))}
 
       {/* 底部渐变遮罩 */}
-      <div className="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-[#15121b] via-[#15121b]/80 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-[60%] pointer-events-none" style={{ background: "linear-gradient(to top, var(--background) 0%, color-mix(in srgb, var(--background) 80%, transparent) 40%, transparent 100%)" }} />
     </div>
   )
 }
@@ -203,22 +194,22 @@ function LanguagePicker() {
         aria-label="Select language"
       >
         <span className="text-[18px] leading-none">{flags[language]}</span>
-        <span className="text-xs text-[#cbc3d7] font-medium">{names[language]}</span>
+        <span className="text-xs text-on-surface-variant font-medium">{names[language]}</span>
         <ChevronDown className={`w-3.5 h-3.5 text-on-surface-variant transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={2} />
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-1.5 w-44 bg-[#1e1b24] border border-outline-variant rounded-[14px] overflow-hidden shadow-xl z-50">
+        <div className="absolute right-0 top-full mt-1.5 w-44 bg-surface-container border border-outline-variant rounded-[14px] overflow-hidden shadow-xl z-50">
           {LANGUAGES.map(lang => (
             <button
               key={lang}
               onClick={() => { setLanguage(lang); setOpen(false) }}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 text-left transition-colors ${
-                lang === language ? "bg-[#a078ff]/10" : "hover:bg-surface-container-highest"
+                lang === language ? "bg-primary-weak" : "hover:bg-surface-container-highest"
               }`}
             >
               <span className="text-base leading-none">{flags[lang]}</span>
-              <span className={`text-xs ${lang === language ? "text-primary-container font-medium" : "text-[#cbc3d7]"}`}>
+              <span className={`text-xs ${lang === language ? "text-primary-container font-medium" : "text-on-surface-variant"}`}>
                 {names[lang]}
               </span>
             </button>
@@ -247,21 +238,21 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   if (option.isPrimary) {
     const primaryContent = (
       <div className="flex items-center gap-4">
-        <div className="flex items-center justify-center w-11 h-11 rounded-[12px] bg-[#a078ff]/20 text-primary-container shrink-0">
+        <div className="flex items-center justify-center w-12 h-12 rounded-[14px] bg-primary-container text-white shrink-0 shadow-lg" style={{ boxShadow: "0 4px 20px var(--primary-accent)" }}>
           {option.icon}
         </div>
         <div className="flex-1 text-left">
           <h3 className="text-base font-semibold text-foreground leading-6">{t(option.titleKey)}</h3>
-          <p className="text-xs text-on-surface-variant mt-0.5 leading-5">{t(option.descKey)}</p>
+          <p className="text-[13px] text-on-surface-variant mt-0.5 leading-5">{t(option.descKey)}</p>
         </div>
-        <ChevronRight className="w-5 h-5 text-primary-container shrink-0" />
+        <ChevronRight className="w-5 h-5 text-on-surface-variant shrink-0" />
       </div>
     )
     return (
       <Link
         href={option.href || "/"}
-        className="w-full p-4 bg-surface-container-high border border-[#a078ff]/40 rounded-[18px] transition-all duration-200 active:scale-[0.98] hover:border-[#a078ff]/70 block"
-        style={{ boxShadow: "0 0 20px rgba(160,120,255,0.08)" }}
+        className="w-full p-4 bg-surface-container/80 backdrop-blur-xl border border-outline-variant/50 rounded-[24px] transition-all duration-200 active:scale-[0.98] hover:border-primary-container/50 hover:bg-surface-container block"
+        style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.05)" }}
       >
         {primaryContent}
       </Link>
@@ -270,8 +261,8 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
 
   // 次级选项 — 紧凑垂直卡片
   const secondaryContent = (
-    <div className="flex flex-col items-center gap-2 py-3">
-      <div className="flex items-center justify-center w-10 h-10 rounded-[12px] bg-surface-container-highest/50 text-on-surface-variant">
+    <div className="flex flex-col items-center gap-2.5 py-4">
+      <div className="flex items-center justify-center w-10 h-10 rounded-[12px] bg-surface-container-highest/60 text-on-surface-variant">
         {option.icon}
       </div>
       <h3 className="text-xs font-medium text-on-surface-variant text-center leading-tight">{t(option.titleKey)}</h3>
@@ -281,9 +272,11 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   if (option.isDrawer) {
     return (
       <ImportDrawer>
-        <button className="flex-1 bg-surface-container-high/50 hover:bg-surface-container-high border border-outline-variant rounded-[14px] transition-all duration-200 active:scale-[0.98]">
+        <div className="flex-1 bg-surface-container/60 backdrop-blur-lg hover:bg-surface-container/80 border border-outline-variant/40 rounded-[20px] transition-all duration-200 active:scale-[0.98] block"
+          style={{ boxShadow: "0 4px 16px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.03)" }}
+        >
           {secondaryContent}
-        </button>
+        </div>
       </ImportDrawer>
     )
   }
@@ -291,7 +284,8 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   return (
     <Link
       href={option.href || "/"}
-      className="flex-1 bg-surface-container-high/50 hover:bg-surface-container-high border border-outline-variant rounded-[14px] transition-all duration-200 active:scale-[0.98] block"
+      className="flex-1 bg-surface-container/60 backdrop-blur-lg hover:bg-surface-container/80 border border-outline-variant/40 rounded-[20px] transition-all duration-200 active:scale-[0.98] block"
+      style={{ boxShadow: "0 4px 16px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.03)" }}
     >
       {secondaryContent}
     </Link>
@@ -366,9 +360,9 @@ export default function OnboardingPage() {
       {/* ── Bottom content zone - options and footer ── */}
       <div className="relative z-10">
         {/* 文字区域背景渐变 - 让文字更易读 */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#15121b]/90 to-[#15121b] pointer-events-none" />
+        <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent 0%, var(--background) 30%)" }} />
         <div className="relative pb-28">
-          <div className="flex flex-col px-5 pt-4 max-w-sm mx-auto w-full">
+          <div className="flex flex-col px-5 -mt-6 max-w-sm mx-auto w-full">
 
             {/* Primary option */}
             <div className="mb-3">
@@ -385,14 +379,10 @@ export default function OnboardingPage() {
         </div>
 
         {/* Footer - fixed at bottom */}
-        <footer className="absolute bottom-0 left-0 right-0 px-5 pb-8 pt-4 bg-gradient-to-t from-[#15121b] via-[#15121b] to-transparent">
+        <footer className="absolute bottom-0 left-0 right-0 px-5 pb-8 pt-6">
           <div className="text-center">
-            <p className="text-xs text-on-surface-variant mb-2 leading-4">{t("onboarding.agreeText")}</p>
-            <p className="text-[11px] text-[#6b6478] leading-4">
-              {t("onboarding.termsPrefix")}
-              <button className="text-on-surface-variant hover:underline">{t("onboarding.termsLink")}</button>
-              {t("onboarding.termsAnd")}
-              <button className="text-on-surface-variant hover:underline">{t("onboarding.privacyLink")}</button>
+            <p className="text-[11px] text-on-surface-variant/50 leading-4">
+              使用即表示同意《服务条款》和《隐私政策》
             </p>
           </div>
         </footer>

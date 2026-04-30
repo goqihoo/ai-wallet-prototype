@@ -3,6 +3,7 @@
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { Info, ChevronRight } from "lucide-react"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 
 interface BackupReminderSheetProps {
   open: boolean
@@ -12,18 +13,20 @@ interface BackupReminderSheetProps {
 
 export function BackupReminderSheet({ open, onClose, onBackupClick }: BackupReminderSheetProps) {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent 
         side="bottom" 
-        className="h-auto bg-surface-container rounded-t-[24px] p-0 border-0 outline-none"
+        className={`h-auto ${isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none`}
       >
         <div className="flex flex-col px-5 py-6">
           {/* Icon */}
           <div className="flex justify-center mb-4">
-            <div className="w-16 h-16 rounded-full bg-[#f97316]/10 flex items-center justify-center">
-              <Info className="w-8 h-8 text-[#f97316]" />
+              <div className="w-16 h-16 rounded-full bg-warning/10 flex items-center justify-center">
+              <Info className="w-8 h-8 text-warning" />
             </div>
           </div>
 
@@ -41,8 +44,8 @@ export function BackupReminderSheet({ open, onClose, onBackupClick }: BackupRemi
           <div className="space-y-3">
             <button
               onClick={onBackupClick}
-              className="w-full py-4 rounded-[12px] text-base font-semibold bg-[#a078ff] text-[#340080] flex items-center justify-center gap-2"
-              style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+              className="w-full py-4 rounded-[12px] text-base font-semibold bg-primary-container text-on-primary-container flex items-center justify-center gap-2 btn-elevated"
+              
             >
               {t("backup.backupNow")}
               <ChevronRight className="w-5 h-5" />

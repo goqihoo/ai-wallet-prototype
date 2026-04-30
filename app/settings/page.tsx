@@ -261,7 +261,7 @@ export default function SettingsPage() {
 
                   {/* Selection indicator */}
                   {userType === level.id ? (
-                    <div className="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center">
+                    <div className="w-6 h-6 rounded-full bg-primary-container glow-primary flex items-center justify-center">
                       <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
                     </div>
                   ) : (
@@ -393,7 +393,7 @@ export default function SettingsPage() {
 
                   {/* Selection indicator */}
                   {language === lang ? (
-                    <div className="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center">
+                    <div className="w-6 h-6 rounded-full bg-primary-container glow-primary flex items-center justify-center">
                       <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
                     </div>
                   ) : (
@@ -455,10 +455,9 @@ export default function SettingsPage() {
                       </div>
                       <div className="flex-1 text-left">
                         <p className="text-sm font-semibold text-foreground">{t(def.nameKey)}</p>
-                        <p className="text-xs text-on-surface-variant mt-0.5">{t(def.descKey)}</p>
                       </div>
                       {isActive ? (
-                        <div className="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+                        <div className="w-5 h-5 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
                           <Check className="w-3 h-3 text-white" strokeWidth={3} />
                         </div>
                       ) : (
@@ -496,10 +495,9 @@ export default function SettingsPage() {
                       </div>
                       <div className="flex-1 text-left">
                         <p className="text-sm font-semibold text-foreground">{t(def.nameKey)}</p>
-                        <p className="text-xs text-on-surface-variant mt-0.5">{t(def.descKey)}</p>
                       </div>
                       {isActive ? (
-                        <div className="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+                        <div className="w-5 h-5 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
                           <Check className="w-3 h-3 text-white" strokeWidth={3} />
                         </div>
                       ) : (

@@ -9,6 +9,7 @@ import {
   Send,
   QrCode,
   ArrowLeftRight,
+  ArrowUpRight,
   Eye,
   EyeOff,
   X,
@@ -31,6 +32,7 @@ import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { isWhitelisted } from "@/lib/whitelist-tokens"
 import Image from "next/image"
 
@@ -68,13 +70,21 @@ function EmptyWalletHome({
   const isFromExchange = entryType === "exchange"
   return (
     <>
-      <div className="mx-5 mb-4 p-5 rounded-xl bg-surface-container border border-outline-variant">
-        <p className="text-sm text-on-surface-variant mb-2 text-center">{t("home.totalAssets")}</p>
-        <p className="text-4xl font-bold text-foreground text-center tracking-tight">$0.00</p>
+      <div className="mx-5 mb-4 p-6 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 transition-shadow">
+        <p className="text-xs text-on-surface-variant uppercase tracking-wider font-medium mb-3 text-center">{t("home.totalAssets")}</p>
+        <div className="mb-3">
+          <p className="text-5xl font-bold text-foreground text-center tracking-tighter">$0.00</p>
+        </div>
+        <div className="flex items-center justify-center gap-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-color-positive-bg">
+            <ArrowUpRight className="w-3.5 h-3.5 text-color-positive" strokeWidth={2.5} />
+            <span className="text-xs font-semibold text-color-positive">+0.00%</span>
+          </div>
+        </div>
       </div>
       {/* Airdrop banner - click disabled as component not used */}
       <div 
-        className="mx-5 mb-4 p-5 rounded-xl bg-gradient-to-br from-primary-container to-[#7c3aed] relative overflow-hidden cursor-pointer active:scale-[0.98] transition-transform glow-primary"
+        className="mx-5 mb-4 p-5 rounded-xl bg-gradient-to-br from-primary-container to-[#7c3aed] relative overflow-hidden cursor-pointer active:scale-[0.98] transition-all shadow-elevation-3 hover:shadow-elevation-4"
       >
         <div className="absolute top-2 right-2 text-white/15 text-4xl">&#10022;</div>
         <div className="absolute bottom-4 right-8 text-white/10 text-2xl">+</div>
@@ -92,7 +102,7 @@ function EmptyWalletHome({
           {t("home.joinNow")}
         </button>
       </div>
-      <div className="mx-5 mb-4 p-5 rounded-xl bg-surface-container border border-outline-variant">
+      <div className="mx-5 mb-4 p-5 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 transition-shadow">
         <h3 className="text-base font-semibold text-foreground mb-2">
           {isFromExchange ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
         </h3>
@@ -103,7 +113,7 @@ function EmptyWalletHome({
         </p>
         <button 
           onClick={isFromExchange ? onExchangeWithdrawClick : onReceiveClick}
-          className="inline-flex items-center gap-1 px-5 py-3 rounded-lg bg-primary-container text-primary-foreground text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all"
+          className="inline-flex items-center gap-1 px-5 py-3 rounded-lg bg-primary-container glow-primary text-primary-foreground text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all btn-elevated"
         >
           {isFromExchange ? t("home.startTransfer") : t("home.receiveTransfer")}
           <ChevronRight className="w-4 h-4" />
@@ -112,7 +122,7 @@ function EmptyWalletHome({
       <div className="mx-5 space-y-3 mb-24">
         <button 
           onClick={onBuyClick}
-          className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container border border-outline-variant hover:border-outline hover:bg-surface-container-high active:scale-[0.98] transition-all"
+          className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-[0.98] transition-all"
         >
           <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
             <DollarSign className="w-5 h-5 text-primary-container" />
@@ -122,7 +132,7 @@ function EmptyWalletHome({
         </button>
         <button 
           onClick={onReceiveClick}
-          className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container border border-outline-variant hover:border-outline hover:bg-surface-container-high active:scale-[0.98] transition-all"
+          className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-[0.98] transition-all"
         >
           <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
             {isFromExchange
@@ -140,13 +150,15 @@ function EmptyWalletHome({
 }
 
 function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, onHistoryClick, balance = "$4,852.35", hasAssets = true, entryType = "import" }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; onHistoryClick: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType }) {
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const { t } = useTranslation()
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(false)
 
   return (
     <>
-      <div className="mx-5 mb-4 p-5 rounded-xl bg-surface-container border border-outline-variant">
+      <div className={`mx-5 mb-4 p-6 rounded-2xl ${isLightMode ? "bg-surface-container border border-outline-variant/50 shadow-elevation-1" : "card-premium"}`}>
         <div className="flex items-center justify-center gap-2 mb-2">
           <p className="text-sm text-on-surface-variant">{t("home.totalAssets")}</p>
           <button onClick={() => setShowBalance(!showBalance)} className="hover:opacity-80 transition-opacity">
@@ -177,7 +189,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             </p>
             <button
               onClick={entryType === "exchange" ? onExchangeWithdrawClick : onReceiveClick}
-              className="inline-flex items-center gap-1 px-5 py-3 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-sm font-semibold"
+              className="inline-flex items-center gap-1 px-5 py-3 rounded-[12px] bg-primary-strong text-on-primary-container text-sm font-semibold"
             >
               {entryType === "exchange" ? t("home.startTransfer") : t("home.receiveTransfer")}
               <ChevronRight className="w-4 h-4" />
@@ -222,7 +234,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             <Link
               key={action.labelKey}
               href={action.href}
-              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-xl bg-surface-container border border-outline-variant hover:border-outline hover:bg-surface-container-high active:scale-95 transition-all"
+              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-95 transition-all"
             >
               <action.icon className="w-6 h-6 text-primary-container" />
               <span className="text-xs font-medium text-on-surface-variant">{t(action.labelKey)}</span>
@@ -231,7 +243,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             <button
               key={action.labelKey}
               onClick={action.onClick}
-              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-xl bg-surface-container border border-outline-variant hover:border-outline hover:bg-surface-container-high active:scale-95 transition-all"
+              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-95 transition-all"
             >
               <action.icon className="w-6 h-6 text-primary-container" />
               <span className="text-xs font-medium text-on-surface-variant">{t(action.labelKey)}</span>
@@ -245,41 +257,42 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           <h3 className="text-base font-semibold text-foreground">{t("home.myAssets")}</h3>
           <HelpCircle className="w-4 h-4 text-on-surface-variant" />
         </div>
-        <div className="space-y-2">
+        <div className={isLightMode ? "space-y-0" : "space-y-2"}>
           {tokens.map((token) => (
             <Link
               key={token.symbol}
               href={`/token/${token.symbol}`}
               prefetch={true}
-              className="w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container border border-outline-variant hover:border-outline hover:bg-surface-container-high transition-all"
+              className={
+                isLightMode
+                  ? "w-full flex items-center gap-3 px-1 py-3.5 border-b border-outline-variant/30 last:border-b-0 transition-colors hover:bg-surface-container/40"
+                  : "w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container-high/40 border border-outline-variant/40 card-elevated"
+              }
             >
-              <div className="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high shrink-0">
-                <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
+              <div className="icon-container bg-surface-container-high flex items-center justify-center">
+                <Image src={token.logo} alt={token.name} width={32} height={32} className="w-full h-full object-cover rounded-md" />
               </div>
               <div className="flex-1 text-left">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-sm font-medium text-foreground">{token.symbol}</span>
+                  <span className="text-sm font-semibold text-foreground">{token.symbol}</span>
                   {isWhitelisted(token.symbol) && (
-                    <ShieldCheck className="w-3.5 h-3.5 text-primary-container" strokeWidth={2} />
+                    <ShieldCheck className="w-3.5 h-3.5 text-primary-container flex-shrink-0" strokeWidth={2} />
                   )}
                 </div>
-                <span className="text-xs text-on-surface-variant">{token.name}</span>
+                <span className="text-xs text-on-surface-variant leading-tight mt-0.5">{token.name}</span>
               </div>
-              <div className="text-right">
-                <p className="text-sm font-medium text-foreground">{token.amount}</p>
-                <p className="text-xs text-on-surface-variant">{token.value}</p>
+              <div className="text-right shrink-0">
+                <p className="text-sm font-semibold text-foreground">{token.amount}</p>
+                <p className="text-xs text-on-surface-variant leading-tight mt-0.5">{token.value}</p>
               </div>
             </Link>
           ))}
         </div>
 
-        <div className="mt-4 pt-4 border-t border-outline-variant">
-          <button onClick={() => setShowHidden(!showHidden)} className="flex items-center justify-between w-full py-2 text-sm text-on-surface-variant hover:text-foreground transition-colors">
+        <div className="mt-4 pt-4">
+          <button onClick={() => setShowHidden(!showHidden)} className="flex items-center justify-center gap-1.5 w-full py-2 text-xs text-on-surface-variant/60 hover:text-on-surface-variant transition-colors">
             <span>{t("home.hiddenTokens")}</span>
-            {showHidden
-              ? <ChevronLeft className="w-4 h-4 -rotate-90" />
-              : <ChevronLeft className="w-4 h-4 rotate-90" />
-            }
+            <ChevronLeft className={`w-3.5 h-3.5 transition-transform ${showHidden ? '-rotate-90' : 'rotate-90'}`} />
           </button>
         {showHidden && (
           <div>
@@ -289,15 +302,15 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             </div>
             <div className="mt-3 space-y-1">
               {hiddenTokens.map((token) => (
-                <div key={token.symbol} className="flex items-center gap-3 p-3 rounded-lg opacity-60">
-                  <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-foreground text-xs font-bold shrink-0">
+                <div key={token.symbol} className="flex items-center gap-3 p-3 rounded-lg opacity-60 hover:opacity-100 transition-opacity">
+                  <div className="icon-container-sm bg-surface-container-high flex items-center justify-center text-foreground text-xs font-bold shrink-0">
                     {token.symbol[0]}
                   </div>
                   <div className="flex-1">
-                    <span className="text-sm font-medium text-foreground">{token.symbol}</span>
-                    <p className="text-xs text-on-surface-variant">{token.name}</p>
+                    <span className="text-sm font-semibold text-foreground">{token.symbol}</span>
+                    <p className="text-xs text-on-surface-variant leading-tight mt-0.5">{token.name}</p>
                   </div>
-                  <p className="text-sm font-medium text-foreground">{token.amount}</p>
+                  <p className="text-sm font-semibold text-foreground shrink-0">{token.amount}</p>
                 </div>
               ))}
             </div>
@@ -362,9 +375,6 @@ export default function HomePage() {
             setShowExchangeWithdraw(true)
           }
         }}
-        balance={entryType === "import" ? "$4,852.35" : "$0.00"}
-        hasAssets={entryType === "import" || contextHasBalance}
-        entryType={entryType}
       />
 
       <BottomNav active="wallet" />

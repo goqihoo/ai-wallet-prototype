@@ -5,6 +5,7 @@ import { X, Copy, Share2, Eye, Info } from "lucide-react"
 import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 
 interface ReceiveSheetProps {
   open: boolean
@@ -13,6 +14,8 @@ interface ReceiveSheetProps {
 
 export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const [copied, setCopied] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const { isBackedUp, onboardingMethod } = useWallet()
@@ -41,7 +44,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           />
 
           {/* Backup prompt sheet */}
-          <div className="relative bg-[#1a1721] rounded-t-[24px] w-full max-w-[430px] overflow-hidden">
+          <div className={`relative ${isLightMode ? "bg-background" : "bg-[#1a1721]"} rounded-t-[24px] w-full max-w-[430px] overflow-hidden`}>
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
               <div className="w-10 h-1 rounded-lg bg-surface-container-high" />
@@ -58,8 +61,8 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
               </p>
               <button
                 onClick={() => setShowBackupFlow(true)}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080] mb-3"
-                style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080] mb-3"
+                
               >
                 立即备份
               </button>
@@ -90,7 +93,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
       />
 
       {/* Sheet */}
-      <div className="relative bg-[#1a1721] rounded-t-[24px] w-full max-w-[430px] overflow-hidden h-[92vh]">
+      <div className={`relative ${isLightMode ? "bg-background" : "bg-[#1a1721]"} rounded-t-[24px] w-full max-w-[430px] overflow-hidden h-[92vh]`}>
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1">
           <div className="w-10 h-1 rounded-lg bg-surface-container-high" />
@@ -163,7 +166,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
 
             {/* Center logo overlay */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center shadow-lg border-2 border-white">
+              <div className="w-10 h-10 rounded-lg bg-primary-container glow-primary flex items-center justify-center shadow-lg border-2 border-white">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                   <circle cx="12" cy="12" r="9" stroke="white" strokeWidth="2.5" />
                   <path d="M8 12h8M12 8v8" stroke="white" strokeWidth="2.5" strokeLinecap="round" />

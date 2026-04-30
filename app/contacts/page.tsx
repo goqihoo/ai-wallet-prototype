@@ -85,17 +85,17 @@ function DeleteConfirmDialog({
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center px-6">
       <div className="absolute inset-0 bg-black/70" onClick={onCancel} />
-      <div className="relative bg-[#1e1b24] rounded-2xl w-full max-w-sm border border-outline-variant overflow-hidden">
+      <div className="relative bg-surface-container-high rounded-2xl w-full max-w-sm border border-outline-variant overflow-hidden">
         {/* Icon */}
         <div className="flex flex-col items-center pt-7 pb-5 px-6">
-          <div className="w-14 h-14 rounded-full bg-[#ef4444]/12 flex items-center justify-center mb-4">
-            <Trash2 className="w-7 h-7 text-[#ef4444]" strokeWidth={1.8} />
+          <div className="w-14 h-14 rounded-full bg-color-negative-bg flex items-center justify-center mb-4">
+            <Trash2 className="w-7 h-7 text-color-negative" strokeWidth={1.8} />
           </div>
           <h3 className="text-base font-semibold text-foreground mb-1.5">{t("contacts.deleteContact")}</h3>
           <p className="text-xs text-on-surface-variant text-center leading-relaxed">
             {t("contacts.deleteConfirm")} <span className="text-foreground font-medium">{contact.name}</span>?
           </p>
-          <p className="text-xs text-[#494454] text-center mt-1  leading-relaxed">
+          <p className="text-xs text-on-surface-variant/60 text-center mt-1 leading-relaxed">
             {truncateAddress(contact.address)}
           </p>
         </div>
@@ -110,7 +110,7 @@ function DeleteConfirmDialog({
           </button>
           <button
             onClick={onConfirm}
-            className="flex-1 h-13 py-4 text-sm font-semibold text-[#ef4444] active:bg-[#ef4444]/10 transition-colors"
+            className="flex-1 h-13 py-4 text-sm font-semibold text-color-negative active:bg-color-negative-bg transition-colors"
           >
             {t("common.delete")}
           </button>
@@ -142,8 +142,8 @@ function ContactRow({
         {isSafe ? (
           <div className="w-5 h-5 rounded-full border-2 border-outline-variant" />
         ) : (
-          <div className="w-6 h-6 rounded-full bg-[#ef4444]/15 flex items-center justify-center">
-            <ShieldAlert className="w-3.5 h-3.5 text-[#ef4444]" strokeWidth={2} />
+          <div className="w-6 h-6 rounded-full bg-color-negative-bg flex items-center justify-center">
+            <ShieldAlert className="w-3.5 h-3.5 text-color-negative" strokeWidth={2} />
           </div>
         )}
       </div>
@@ -159,7 +159,7 @@ function ContactRow({
             <Pencil className="w-3.5 h-3.5 text-on-surface-variant" strokeWidth={1.8} />
           </button>
         </div>
-        <p className="text-xs text-[#494454] mt-0.5 truncate">
+        <p className="text-xs text-on-surface-variant/60 mt-0.5 truncate">
           {truncateAddress(contact.address)}
         </p>
       </div>
@@ -246,20 +246,20 @@ function AddContactSheet({
               </div>
               <div>
                 <label className="text-xs font-medium text-on-surface-variant mb-2 block">{t("contacts.address")}</label>
-                <div className={`flex items-center gap-3 px-4 h-12 rounded-[12px] bg-surface-container-high border transition-colors ${addressError ? "border-[#ef4444]" : "border-outline-variant focus-within:border-outline"}`}>
+                <div className={`flex items-center gap-3 px-4 h-12 rounded-[12px] bg-surface-container-high border transition-colors ${addressError ? "border-color-negative" : "border-outline-variant focus-within:border-outline"}`}>
                   <input
                     type="text"
                     placeholder={t("contacts.addressPlaceholder")}
                     value={address}
                     onChange={(e) => { setAddress(e.target.value); setAddressError(null) }}
-                    className="flex-1 bg-transparent text-sm text-foreground placeholder-[#494454] outline-none"
+                    className="flex-1 bg-transparent text-sm text-foreground placeholder-on-surface-variant/50 outline-none"
                   />
                   <button className="shrink-0">
                     <QrCode className="w-5 h-5 text-primary-container" strokeWidth={1.8} />
                   </button>
                 </div>
                 {addressError ? (
-                  <p className="text-xs text-[#ef4444] mt-1.5">{addressError}</p>
+                  <p className="text-xs text-color-negative mt-1.5">{addressError}</p>
                 ) : (
                   <div className="flex justify-end mt-2">
                     <button
@@ -288,16 +288,16 @@ function AddContactSheet({
               </div>
               <div>
                 <label className="text-xs font-medium text-primary-container mb-2 block">
-                  {t("contacts.name")} <span className="text-[#ef4444]">*</span>
+                  {t("contacts.name")} <span className="text-color-negative">*</span>
                 </label>
-                <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-surface-container-high border border-[#a078ff]/40 focus-within:border-[#a078ff]">
+                <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-surface-container-high border border-primary-container/40 focus-within:border-primary-container transition-colors">
                   <input
                     type="text"
                     placeholder={t("contacts.namePlaceholder")}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     autoFocus
-                    className="flex-1 bg-transparent text-sm text-foreground placeholder-[#494454] outline-none"
+                    className="flex-1 bg-transparent text-sm text-foreground placeholder-on-surface-variant/50 outline-none"
                   />
                 </div>
               </div>
@@ -318,8 +318,8 @@ function AddContactSheet({
             }}
             className={`w-full h-14 rounded-[14px] text-base font-semibold transition-all active:scale-[0.98] ${
               step === 2 && !canSave
-                ? "bg-[#a078ff]/30 text-primary-container/50"
-                : "bg-[#a078ff] text-[#1a1425]"
+                ? "bg-primary-weak text-primary-container/50"
+                : "bg-primary-container text-on-primary-container"
             }`}
           >
             {step === 1 ? t("contacts.addContact") : t("contacts.saveContact")}
@@ -379,7 +379,7 @@ function EditContactSheet({
             <label className="text-xs font-medium text-primary-container mb-2 block">
               {t("contacts.name")}
             </label>
-            <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-surface-container-high border border-[#a078ff]/40 focus-within:border-[#a078ff] transition-colors">
+            <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-surface-container-high border border-primary-container/40 focus-within:border-primary-container transition-colors">
               <input
                 type="text"
                 value={name}
@@ -389,7 +389,7 @@ function EditContactSheet({
               />
               {name.length > 0 && (
                 <button onClick={() => setName("")} className="shrink-0">
-                  <X className="w-4 h-4 text-[#494454]" />
+                  <X className="w-4 h-4 text-on-surface-variant/50" />
                 </button>
               )}
             </div>

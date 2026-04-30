@@ -5,6 +5,7 @@ import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { ChevronLeft, ChevronRight, Check, Shield, KeyRound, KeySquare, EyeOff, ShieldAlert } from "lucide-react"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 
 interface BackupFlowProps {
   open: boolean
@@ -43,6 +44,8 @@ function getQuizOptions(correctWord: string, allWords: string[]) {
 export function BackupFlow({ open, onClose, onComplete, showWarning = false }: BackupFlowProps) {
   const { setIsBackedUp } = useWallet()
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   // step 0 = security warning (optional), step 1 = show mnemonic, step 2 = quiz, step 3 = success
   const [step, setStep] = useState(showWarning ? 0 : 1)
   const [understood, setUnderstood] = useState(false)
@@ -96,7 +99,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className="h-[92vh] bg-surface-container rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
+      <SheetContent side="bottom" className={`h-[92vh] ${isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none flex flex-col`}>
         
         {/* Header — hidden on success step */}
         {step < 3 && (
@@ -120,7 +123,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
 
               {/* Top icon */}
               <div className="flex flex-col items-center mb-6">
-                <div className="w-16 h-16 rounded-3xl bg-primary-container/10 border border-primary-container/20 flex items-center justify-center mb-3">
+                <div className="w-16 h-16 rounded-3xl bg-primary-container glow-primary/10 border border-primary-container/20 flex items-center justify-center mb-3">
                   <ShieldAlert className="w-8 h-8 text-primary-container" strokeWidth={1.6} />
                 </div>
                 <p className="text-xs text-primary-container font-medium mb-1">{t("backup.securityRisk")}</p>
@@ -133,7 +136,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
               <div className="space-y-4 mb-8">
                 {/* Item 1 */}
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-[14px] bg-primary-container/10 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-11 h-11 rounded-[14px] bg-primary-container glow-primary/10 flex items-center justify-center shrink-0 mt-0.5">
                     <KeySquare className="w-5 h-5 text-primary-container" strokeWidth={1.6} />
                   </div>
                   <div className="flex-1">
@@ -149,7 +152,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
 
                 {/* Item 2 */}
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-[14px] bg-primary-container/10 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-11 h-11 rounded-[14px] bg-primary-container glow-primary/10 flex items-center justify-center shrink-0 mt-0.5">
                     <EyeOff className="w-5 h-5 text-primary-container" strokeWidth={1.6} />
                   </div>
                   <div className="flex-1">
@@ -165,7 +168,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
 
                 {/* Item 3 */}
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-[14px] bg-primary-container/10 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-11 h-11 rounded-[14px] bg-primary-container glow-primary/10 flex items-center justify-center shrink-0 mt-0.5">
                     <Shield className="w-5 h-5 text-primary-container" strokeWidth={1.6} />
                   </div>
                   <div className="flex-1">
@@ -200,10 +203,9 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
                 disabled={!understood}
                 className={`w-full py-4 rounded-[12px] text-base font-semibold flex items-center justify-center gap-2 transition-all ${
                   understood
-                    ? "bg-primary-container text-[#1a0a40]"
-                    : "bg-surface-container-highest text-[#494454]"
+                    ? "bg-primary-container text-on-primary-container"
+                    : "bg-surface-container-highest text-on-surface-variant"
                 }`}
-                style={understood ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}
               >
                 {t("backup.continueCta")}
                 <ChevronRight className="w-5 h-5" />
@@ -234,9 +236,9 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
               </div>
 
               {/* Warning Banner */}
-              <div className="flex items-start gap-3 p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-[14px]">
-                <Shield className="w-5 h-5 text-[#ef4444] shrink-0 mt-0.5" />
-                <p className="text-xs text-[#ef4444] leading-relaxed">
+              <div className="flex items-start gap-3 p-4 bg-negative-bg border border-negative/20 rounded-[14px]">
+                <Shield className="w-5 h-5 text-negative shrink-0 mt-0.5" />
+                <p className="text-xs text-negative leading-relaxed">
                   警告：不要分享、不要截图、不要保存到云端。助记词一旦泄露，你的资产就没了。
                 </p>
               </div>
@@ -246,8 +248,8 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
             <div className="px-4 pb-8 pt-4 shrink-0">
               <button
                 onClick={handleContinue}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080]"
-                style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-on-primary-container glow-primary btn-elevated"
+                
               >
                 继续
               </button>
@@ -317,9 +319,9 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
             <div className="flex-1 flex flex-col items-center justify-center px-6">
               {/* Icon */}
               <div className="relative mb-8">
-                <div className="w-24 h-24 rounded-lg bg-[#22c55e]/10 flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-lg bg-[#22c55e]/20 flex items-center justify-center">
-                    <Check className="w-8 h-8 text-[#22c55e]" strokeWidth={2.5} />
+                <div className="w-24 h-24 rounded-lg bg-positive-bg flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-lg bg-positive/20 flex items-center justify-center">
+                    <Check className="w-8 h-8 text-positive" strokeWidth={2.5} />
                   </div>
                 </div>
                 {/* Shield badge */}
@@ -340,8 +342,8 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
             <div className="px-4 pb-8 pt-4 shrink-0">
               <button
                 onClick={() => { onComplete?.(); onClose() }}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080]"
-                style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-on-primary-container glow-primary btn-elevated"
+                
               >
                 完成
               </button>

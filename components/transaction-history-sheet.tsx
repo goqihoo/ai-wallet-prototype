@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { ChevronDown, Search, ArrowDownLeft, ArrowUpRight, RefreshCw, CheckCircle2, X } from "lucide-react"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 
 interface Transaction {
@@ -38,6 +39,8 @@ export function TransactionHistorySheet({
   tokenSymbol?: string
 }) {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const [filter, setFilter] = useState(tokenSymbol || "ALL")
   const [showFilterDropdown, setShowFilterDropdown] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
@@ -76,7 +79,7 @@ export function TransactionHistorySheet({
 
   return (
     <Sheet open={isOpen} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className="h-[92vh] bg-surface-container rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
+      <SheetContent side="bottom" className={`h-[92vh] ${isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none flex flex-col`}>
         {/* Header */}
         <div className="flex items-center justify-center px-5 pt-8 pb-4 shrink-0">
           <h2 className="text-base font-semibold text-foreground">交易记录</h2>
@@ -128,11 +131,15 @@ export function TransactionHistorySheet({
           {Object.entries(groupedTx).map(([group, txs]) => (
             <div key={group} className="mb-6">
               <p className="text-sm font-medium text-on-surface-variant mb-3">{group}</p>
-              <div className="flex flex-col gap-3">
+              <div className={isLightMode ? "flex flex-col gap-0" : "flex flex-col gap-3"}>
                 {txs.map((tx) => (
                   <div
                     key={tx.id}
-                    className="flex items-center justify-between p-5 bg-surface-container-high border border-outline-variant rounded-2xl"
+                    className={
+                      isLightMode
+                        ? "flex items-center justify-between px-1 py-4 border-b border-outline-variant/30 last:border-b-0"
+                        : "flex items-center justify-between p-5 bg-surface-container-high border border-outline-variant rounded-2xl"
+                    }
                   >
                     <div className="flex items-center gap-4">
                       {/* Icon */}

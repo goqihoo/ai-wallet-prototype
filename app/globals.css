@@ -30,45 +30,66 @@ body {
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Obsidian Sovereign Design System v2.0 */
+  /* Omniporta Design System v3.0 — "Bank-like Wallet" */
   
   /* ═══════════════════════════════════════════════════════════════
-     SURFACES — Enhanced depth with better contrast ratios
-     Using a refined purple-tinted dark palette for cohesion
+     SURFACES — Three-layer dark palette for depth and trust
+     App Bg → Card 1 → Card 2 (emphasis)
   ═══════════════════════════════════════════════════════════════ */
-  --background: #0c0a12;
-  --surface-container-lowest: #08060d;
-  --surface-container-low: #14111c;
-  --surface-container: #1a1724;
-  --surface-container-high: #24202e;
-  --surface-container-highest: #2e2a38;
-  --surface-bright: #38344a;
+  --background: #0B0F14;
+  --surface-container-lowest: #0B0F14;
+  --surface-container-low: #0f1419;
+  --surface-container: #121821;
+  --surface-container-high: #151D28;
+  --surface-container-highest: #1a2230;
+  --surface-bright: #1f2837;
   
   /* ═══════════════════════════════════════════════════════════════
-     TEXT — Improved readability with better contrast
+     TEXT — High contrast for readability and trust
   ═══════════════════════════════════════════════════════════════ */
-  --on-surface: #f4f0fa;
-  --on-surface-variant: #c4bdd2;
-  --outline: #8a8299;
-  --outline-variant: #3d3a4a;
+  --on-surface: #f9fafb;
+  --on-surface-variant: #9ca3af;
+  --outline: #6b7280;
+  --outline-variant: #374151;
   
   /* ═══════════════════════════════════════════════════════════════
-     PRIMARY — Refined Royal Purple with better vibrancy
-     Shifted toward a more modern violet-blue for premium feel
+     PRIMARY — Vibrant Violet #7C3AED (Three-tier system)
+     Strong (action), Weak (selection), Accent (small elements)
   ═══════════════════════════════════════════════════════════════ */
-  --primary: #c4b5fd;
+  --primary: #a78bfa;
   --on-primary: #2e1065;
-  --primary-container: #8b5cf6;
+  --primary-container: #7C3AED;
   --on-primary-container: #ffffff;
-  --inverse-primary: #7c3aed;
+  --inverse-primary: #6d28d9;
   --surface-tint: #c4b5fd;
+  
+  /* Primary tier system */
+  --primary-strong: #7C3AED;
+  --primary-weak: rgba(124, 58, 237, 0.12);
+  --primary-weak-hover: rgba(124, 58, 237, 0.08);
+  --primary-accent: rgba(124, 58, 237, 0.40);
   
   /* Primary gradient endpoints for special elements */
   --primary-gradient-start: #a78bfa;
-  --primary-gradient-end: #7c3aed;
+  --primary-gradient-end: #7C3AED;
+
+  /* ═══════════════════════════════════════════════════════════════
+     ONBOARDING EFFECTS — Customizable glow for each theme
+  ═══════════════════════════════════════════════════════════════ */
+  --onboarding-glow-light: rgba(160, 120, 255, 0.35);
+  --onboarding-glow-dark: rgba(100, 80, 220, 0.18);
+  --onboarding-glow-bright: rgba(200, 160, 255, 0.45);
+  --onboarding-ripple-1: rgba(160, 120, 255, 0.5);
+  --onboarding-ripple-2: rgba(120, 90, 255, 0.35);
+  --onboarding-ripple-3: rgba(140, 100, 255, 0.3);
+  --onboarding-cube-border: rgba(160, 140, 255, 0.6);
+  --onboarding-cube-bg: rgba(120, 100, 220, 0.2);
+  --onboarding-cube-shadow: rgba(160, 120, 255, 0.3);
+  --onboarding-star-shadow: rgba(160, 140, 255, 0.6);
+  --onboarding-bottom-gradient: #15121b;
   
   /* ═══════════════════════════════════════════════════════════════
-     SECONDARY — Cool slate with subtle purple undertone
+     SECONDARY — Cool slate for calm UI
   ═══════════════════════════════════════════════════════════════ */
   --secondary: #cbd5e1;
   --on-secondary: #1e293b;
@@ -76,27 +97,28 @@ body {
   --on-secondary-container: #e2e8f0;
   
   /* ═══════════════════════════════════════════════════════════════
-     TERTIARY — Warm Amber for highlights and warnings
+     SEMANTIC COLORS — Global, consistent across all themes
   ═══════════════════════════════════════════════════════════════ */
-  --tertiary: #fbbf24;
-  --on-tertiary: #422006;
-  --tertiary-container: #d97706;
-  --on-tertiary-container: #fef3c7;
+  --color-positive: #0CA678;
+  --color-positive-bg: #0CA67814;
+  --color-negative: #E24B4A;
+  --color-negative-bg: #E24B4A14;
+  --color-warning: #EF9F27;
+  --color-warning-bg: #EF9F2714;
+  --color-info: #1A56DB;
+  --color-info-bg: #1A56DB14;
   
   /* ═══════════════════════════════════════════════════════════════
-     ERROR — Refined Ruby Red
+     ELEVATIONS — Shadow system for depth
   ═══════════════════════════════════════════════════════════════ */
-  --error: #fca5a5;
-  --on-error: #7f1d1d;
-  --error-container: #dc2626;
-  --on-error-container: #fef2f2;
+  --elevation-0: none;
+  --elevation-1: 0 2px 4px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+  --elevation-2: 0 4px 8px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.12);
+  --elevation-3: 0 8px 16px rgba(0, 0, 0, 0.20), 0 4px 8px rgba(0, 0, 0, 0.16);
+  --elevation-4: 0 12px 24px rgba(0, 0, 0, 0.24), 0 6px 12px rgba(0, 0, 0, 0.18);
   
-  /* ═══════════════════════════════════════════════════════════════
-     SUCCESS — Vibrant Emerald
-  ═══════════════════════════════════════════════════════════════ */
-  --safe: #34d399;
-  --safe-subtle: rgba(52, 211, 153, 0.12);
-  --safe-border: rgba(52, 211, 153, 0.30);
+  /* Icon container background */
+  --icon-container-bg: #1A2230;
   
   /* Mapped tokens for shadcn compatibility */
   --foreground: var(--on-surface);
@@ -108,40 +130,24 @@ body {
   --muted-foreground: var(--on-surface-variant);
   --accent: var(--surface-container-high);
   --accent-foreground: var(--on-surface);
-  --destructive: var(--error-container);
-  --destructive-foreground: var(--on-error-container);
+  --destructive: #E24B4A;
+  --destructive-foreground: #ffffff;
   --border: var(--outline-variant);
   --input: var(--surface-container-lowest);
   --ring: var(--primary-container);
-  
-  /* ═══════════════════════════════════════════════════════════════
-     BORDER RADIUS — Harmonized scale with golden ratio influence
-  ═══════════════════════════════════════════════════════════════ */
-  --radius: 0.75rem;
-  --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-2xl: 28px;
-  --radius-full: 9999px;
-  
-  /* Sidebar */
-  --sidebar: var(--surface-container-low);
-  --sidebar-foreground: var(--on-surface);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--on-primary);
-  --sidebar-accent: var(--surface-container);
-  --sidebar-accent-foreground: var(--on-surface);
-  --sidebar-border: var(--outline-variant);
-  --sidebar-ring: var(--primary-container);
-  
-  /* Chart colors */
-  --chart-1: var(--primary-container);
-  --chart-2: var(--safe);
-  --chart-3: var(--tertiary);
-  --chart-4: var(--secondary);
-  --chart-5: var(--error);
+
+  /* Onboarding effects - Light theme */
+  --onboarding-glow-light: rgba(109, 40, 217, 0.25);
+  --onboarding-glow-dark: rgba(80, 20, 160, 0.10);
+  --onboarding-glow-bright: rgba(140, 80, 240, 0.35);
+  --onboarding-ripple-1: rgba(109, 40, 217, 0.4);
+  --onboarding-ripple-2: rgba(90, 30, 180, 0.25);
+  --onboarding-ripple-3: rgba(110, 50, 200, 0.2);
+  --onboarding-cube-border: rgba(140, 80, 230, 0.5);
+  --onboarding-cube-bg: rgba(110, 60, 200, 0.1);
+  --onboarding-cube-shadow: rgba(109, 40, 217, 0.2);
+  --onboarding-star-shadow: rgba(150, 100, 250, 0.4);
+  --onboarding-bottom-gradient: rgba(109, 40, 217, 0.08);
 }
 
 @theme inline {
@@ -182,7 +188,16 @@ body {
   --color-surface-bright: var(--surface-bright);
   --color-on-surface-variant: var(--on-surface-variant);
   
-  /* Semantic Colors */
+  /* Semantic Colors — fixed, do not override per theme */
+  --color-positive: #0CA678;
+  --color-positive-bg: #0CA67814;
+  --color-negative: #E24B4A;
+  --color-negative-bg: #E24B4A14;
+  --color-warning: #EF9F27;
+  --color-warning-bg: #EF9F2714;
+  --color-info: #1A56DB;
+  --color-info-bg: #1A56DB14;
+
   --color-tertiary: var(--tertiary);
   --color-safe: var(--safe);
   --color-chart-1: var(--chart-1);
@@ -192,13 +207,13 @@ body {
   --color-chart-5: var(--chart-5);
   
   /* Border Radius Scale */
-  --radius-xs: var(--radius-xs);
-  --radius-sm: var(--radius-sm);
-  --radius-md: var(--radius-md);
-  --radius-lg: var(--radius-lg);
-  --radius-xl: var(--radius-xl);
-  --radius-2xl: var(--radius-2xl);
-  --radius-full: var(--radius-full);
+  --radius-xs: 0.375rem;   /* 6px */
+  --radius-sm: 0.5rem;     /* 8px */
+  --radius-md: 0.75rem;    /* 12px */
+  --radius-lg: 1rem;       /* 16px */
+  --radius-xl: 1.25rem;    /* 20px */
+  --radius-2xl: 1.5rem;    /* 24px */
+  --radius-full: 9999px;
   
   /* Sidebar */
   --color-sidebar: var(--sidebar);
@@ -224,46 +239,73 @@ body {
    Inspired by Coinbase Design System — Blue70 primary, Gray0-100 neutrals.
    "Deep blue projects authority and stability in financial contexts." */
 .theme-vault {
-  --background: #0a0e14;
-  --surface-container-lowest: #060a0f;
-  --surface-container-low: #111620;
-  --surface-container: #181f2c;
-  --surface-container-high: #1f2838;
-  --surface-container-highest: #283244;
-  --surface-bright: #303d52;
+  --background: #0B0F14;
+  --surface-container-lowest: #0B0F14;
+  --surface-container-low: #0f1419;
+  --surface-container: #121821;
+  --surface-container-high: #151D28;
+  --surface-container-highest: #1a2230;
+  --surface-bright: #1f2837;
 
-  --on-surface: #e8edf5;
-  --on-surface-variant: #8fa0bc;
-  --outline: #4a6080;
-  --outline-variant: #1a2438;
-
-  --primary: #a8c4f0;
-  --on-primary: #061840;
-  --primary-container: #0052cc;
+  --on-surface: #f9fafb;
+  --on-surface-variant: #9ca3af;
+  --outline: #6b7280;
+  --outline-variant: #374151;
+  
+  /* Primary tier system - Vault Purple */
+  --primary: #d8b4fe;
+  --on-primary: #3f1f60;
+  --primary-container: #A78BFA !important;
   --on-primary-container: #ffffff;
-  --inverse-primary: #1c60d4;
-  --surface-tint: #a8c4f0;
-  --primary-gradient-start: #4d9ef7;
-  --primary-gradient-end: #0052cc;
+  --primary-strong: #A78BFA;
+  --primary-weak: rgba(167, 139, 250, 0.12);
+  --primary-weak-hover: rgba(167, 139, 250, 0.08);
+  --primary-accent: rgba(167, 139, 250, 0.40);
+  --inverse-primary: #7c3aed;
+  --surface-tint: #d8b4fe;
+  --primary-gradient-start: #c084fc;
+  --primary-gradient-end: #A78BFA;
+  --icon-container-bg: #1A2230;
 
-  --secondary: #94aec8;
-  --on-secondary: #0e1e2e;
-  --secondary-container: #1a3050;
-  --on-secondary-container: #c8daf0;
+  /* Onboarding effects */
+  --onboarding-glow-light: rgba(167, 139, 250, 0.35);
+  --onboarding-glow-dark: rgba(130, 100, 220, 0.18);
+  --onboarding-glow-bright: rgba(200, 170, 255, 0.45);
+  --onboarding-ripple-1: rgba(167, 139, 250, 0.5);
+  --onboarding-ripple-2: rgba(140, 110, 255, 0.35);
+  --onboarding-ripple-3: rgba(150, 120, 255, 0.3);
+  --onboarding-cube-border: rgba(180, 150, 255, 0.6);
+  --onboarding-cube-bg: rgba(150, 120, 220, 0.2);
+  --onboarding-cube-shadow: rgba(167, 139, 250, 0.3);
+  --onboarding-star-shadow: rgba(180, 160, 255, 0.6);
+  --onboarding-bottom-gradient: #15121b;
 
-  --tertiary: #1fda9a;
-  --on-tertiary: #003320;
-  --tertiary-container: #00875a;
-  --on-tertiary-container: #d1fdf0;
+  --secondary: #6a7a90;
+  --on-secondary: #0d2830;
+  --secondary-container: #1a2a3a;
+  --on-secondary-container: #c0ccd8;
 
-  --error: #ff6b6b;
-  --on-error: #5c0000;
-  --error-container: #cc0000;
-  --on-error-container: #ffeaea;
+  --tertiary: #7a8898;
+  --on-tertiary: #0a1420;
+  --tertiary-container: #1a2434;
+  --on-tertiary-container: #c8d4e0;
 
-  --safe: #1fda9a;
-  --safe-subtle: rgba(31, 218, 154, 0.12);
-  --safe-border: rgba(31, 218, 154, 0.30);
+  --error: #ff6b81;
+  --on-error: #5c0010;
+  --error-container: #cc0020;
+  --on-error-container: #ffeaee;
+
+  --safe: #40c4be;
+  --card-highlight: rgba(255, 255, 255, 0.08);
+  --card-gradient-start: rgba(255, 255, 255, 0.04);
+  --card-gradient-end: rgba(255, 255, 255, 0.01);
+  --card-gradient-start-hover: rgba(255, 255, 255, 0.06);
+  --card-gradient-end-hover: rgba(255, 255, 255, 0.02);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --card-border-top: rgba(255, 255, 255, 0.16);
+  --card-inset-light: rgba(255, 255, 255, 0.10);
+  --safe-subtle: rgba(64, 196, 190, 0.12);
+  --safe-border: rgba(64, 196, 190, 0.30);
 
   --foreground: var(--on-surface);
   --card: var(--surface-container);
@@ -281,41 +323,60 @@ body {
   --ring: var(--primary-container);
 }
 
-/* THEME: Ledger (Teal × Deep Navy)
-   Crypto Wallet Dashboard UI palette from ColorsWall research.
-   Ledger Navy #1c1c2e + Token Teal #26a69a. Cold precision for traders. */
+/* THEME: Ledger (Cool Blue × Charcoal)
+   Professional banking aesthetic */
 .theme-ledger {
-  --background: #0d0d1a;
-  --surface-container-lowest: #080810;
-  --surface-container-low: #131322;
-  --surface-container: #1a1a2e;
-  --surface-container-high: #22223a;
-  --surface-container-highest: #2a2a46;
-  --surface-bright: #323258;
+  --background: #0B0F14;
+  --surface-container-lowest: #0B0F14;
+  --surface-container-low: #0f1419;
+  --surface-container: #121821;
+  --surface-container-high: #151D28;
+  --surface-container-highest: #1a2230;
+  --surface-bright: #1f2837;
 
-  --on-surface: #ddf5f4;
-  --on-surface-variant: #7eccc6;
-  --outline: #3a8a84;
-  --outline-variant: #102828;
+  --on-surface: #f9fafb;
+  --on-surface-variant: #9ca3af;
+  --outline: #6b7280;
+  --outline-variant: #374151;
 
-  --primary: #80d8d4;
-  --on-primary: #002624;
-  --primary-container: #1a8f8a;
+  /* Primary tier system */
+  --primary-strong: #60A5FA;
+  --primary-weak: rgba(96, 165, 250, 0.12);
+  --primary-weak-hover: rgba(96, 165, 250, 0.08);
+  --primary-accent: rgba(96, 165, 250, 0.40);
+  --icon-container-bg: #1A2230;
+  --inverse-primary: #2563eb;
+  --surface-tint: #93c5fd;
+  --primary-gradient-start: #60a5fa;
+  --primary-gradient-end: #3b82f6;
+
+  /* Onboarding effects */
+  --onboarding-glow-light: rgba(96, 165, 250, 0.35);
+  --onboarding-glow-dark: rgba(60, 120, 200, 0.18);
+  --onboarding-glow-bright: rgba(120, 180, 255, 0.45);
+  --onboarding-ripple-1: rgba(96, 165, 250, 0.5);
+  --onboarding-ripple-2: rgba(80, 140, 255, 0.35);
+  --onboarding-ripple-3: rgba(100, 160, 255, 0.3);
+  --onboarding-cube-border: rgba(120, 170, 255, 0.6);
+  --onboarding-cube-bg: rgba(90, 140, 220, 0.2);
+  --onboarding-cube-shadow: rgba(96, 165, 250, 0.3);
+  --onboarding-star-shadow: rgba(120, 160, 255, 0.6);
+  --onboarding-bottom-gradient: #15121b;
+
+  --primary: #93c5fd;
+  --on-primary: #0c2e5c;
+  --primary-container: #60A5FA;
   --on-primary-container: #ffffff;
-  --inverse-primary: #0d7370;
-  --surface-tint: #80d8d4;
-  --primary-gradient-start: #40c4be;
-  --primary-gradient-end: #1a8f8a;
 
-  --secondary: #7ab8c4;
+  --secondary: #6a7a90;
   --on-secondary: #0d2830;
-  --secondary-container: #1a4850;
-  --on-secondary-container: #c0e8f0;
+  --secondary-container: #1a2a3a;
+  --on-secondary-container: #c0ccd8;
 
-  --tertiary: #ffd54f;
-  --on-tertiary: #3d2800;
-  --tertiary-container: #c49600;
-  --on-tertiary-container: #fff8e1;
+  --tertiary: #7a8898;
+  --on-tertiary: #0a1420;
+  --tertiary-container: #1a2434;
+  --on-tertiary-container: #c8d4e0;
 
   --error: #ff6b81;
   --on-error: #5c0010;
@@ -323,6 +384,14 @@ body {
   --on-error-container: #ffeaee;
 
   --safe: #40c4be;
+  --card-highlight: rgba(255, 255, 255, 0.08);
+  --card-gradient-start: rgba(255, 255, 255, 0.04);
+  --card-gradient-end: rgba(255, 255, 255, 0.01);
+  --card-gradient-start-hover: rgba(255, 255, 255, 0.06);
+  --card-gradient-end-hover: rgba(255, 255, 255, 0.02);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --card-border-top: rgba(255, 255, 255, 0.16);
+  --card-inset-light: rgba(255, 255, 255, 0.10);
   --safe-subtle: rgba(64, 196, 190, 0.12);
   --safe-border: rgba(64, 196, 190, 0.30);
 
@@ -346,37 +415,55 @@ body {
    "Secure Greens" — the emerging trend in 2026 fintech.
    "Green bridges emotional reassurance that blue can't reach." */
 .theme-onyx {
-  --background: #060e0a;
-  --surface-container-lowest: #030804;
-  --surface-container-low: #0c1610;
-  --surface-container: #111e16;
-  --surface-container-high: #17281c;
-  --surface-container-highest: #1e3224;
-  --surface-bright: #263e2c;
+  --background: #0B0F14;
+  --surface-container-lowest: #0B0F14;
+  --surface-container-low: #0f1419;
+  --surface-container: #121821;
+  --surface-container-high: #151D28;
+  --surface-container-highest: #1a2230;
+  --surface-bright: #1f2837;
 
-  --on-surface: #dff5e8;
-  --on-surface-variant: #7ec49a;
-  --outline: #3a8a5e;
-  --outline-variant: #0e2a1a;
+  --on-surface: #f9fafb;
+  --on-surface-variant: #9ca3af;
+  --outline: #6b7280;
+  --outline-variant: #374151;
 
-  --primary: #6ee7a4;
-  --on-primary: #002814;
-  --primary-container: #059669;
+  --primary: #67e8f9;
+  --on-primary: #003545;
+  --primary-container: #38BDF8;
   --on-primary-container: #ffffff;
-  --inverse-primary: #047a56;
-  --surface-tint: #6ee7a4;
-  --primary-gradient-start: #34d399;
-  --primary-gradient-end: #059669;
+  
+  /* Primary tier system */
+  --primary-strong: #38BDF8;
+  --primary-weak: rgba(56, 189, 248, 0.12);
+  --primary-weak-hover: rgba(56, 189, 248, 0.08);
+  --primary-accent: rgba(56, 189, 248, 0.40);
+  --icon-container-bg: #1A2230;
+  --inverse-primary: #0284c7;
+  --surface-tint: #06b6d4;
+  --primary-gradient-start: #22d3ee;
+  --primary-gradient-end: #06b6d4;
 
-  --secondary: #74bea0;
-  --on-secondary: #0a2018;
-  --secondary-container: #164030;
-  --on-secondary-container: #b8e8d0;
+  /* Onboarding effects */
+  --onboarding-glow-light: rgba(56, 189, 248, 0.35);
+  --onboarding-glow-dark: rgba(30, 140, 200, 0.18);
+  --onboarding-glow-bright: rgba(100, 210, 255, 0.45);
+  --onboarding-ripple-1: rgba(56, 189, 248, 0.5);
+  --onboarding-ripple-2: rgba(40, 160, 220, 0.35);
+  --onboarding-ripple-3: rgba(60, 180, 240, 0.3);
+  --onboarding-cube-border: rgba(80, 200, 255, 0.6);
+  --onboarding-cube-bg: rgba(50, 160, 220, 0.2);
+  --onboarding-cube-shadow: rgba(56, 189, 248, 0.3);
+  --onboarding-star-shadow: rgba(100, 200, 255, 0.6);
+  --onboarding-bottom-gradient: #15121b;
+  --on-secondary: #0f172a;
+  --secondary-container: #1e293b;
+  --on-secondary-container: #cbd5e1;
 
-  --tertiary: #fbbf24;
-  --on-tertiary: #422006;
-  --tertiary-container: #d97706;
-  --on-tertiary-container: #fef3c7;
+  --tertiary: #94a3b8;
+  --on-tertiary: #0f172a;
+  --tertiary-container: #1e293b;
+  --on-tertiary-container: #e2e8f0;
 
   --error: #fca5a5;
   --on-error: #7f1d1d;
@@ -384,6 +471,14 @@ body {
   --on-error-container: #fef2f2;
 
   --safe: #34d399;
+  --card-highlight: rgba(255, 255, 255, 0.08);
+  --card-gradient-start: rgba(255, 255, 255, 0.04);
+  --card-gradient-end: rgba(255, 255, 255, 0.01);
+  --card-gradient-start-hover: rgba(255, 255, 255, 0.06);
+  --card-gradient-end-hover: rgba(255, 255, 255, 0.02);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --card-border-top: rgba(255, 255, 255, 0.16);
+  --card-inset-light: rgba(255, 255, 255, 0.10);
   --safe-subtle: rgba(52, 211, 153, 0.12);
   --safe-border: rgba(52, 211, 153, 0.30);
 
@@ -405,24 +500,24 @@ body {
 
 /* ═══════════════════════════════════════════════════════════════
    LIGHT THEMES
-════════���══════════════════════════════════════════════════════ */
+════════���══════════════════════════════════════════════�������═══════ */
 
 /* THEME: Frost (Blue × White)
    Inspired by Revolut — #0075EB on white. Clean, institutional.
    "Coinbase-style: bgPrimary white, Blue70 primary, Slate neutrals." */
 .theme-frost {
-  --background: #f8fafc;
+  --background: #ffffff;
   --surface-container-lowest: #ffffff;
-  --surface-container-low: #f1f5f9;
-  --surface-container: #e8eef5;
-  --surface-container-high: #dce6f0;
-  --surface-container-highest: #cdd8e8;
+  --surface-container-low: #f7f7f7;
+  --surface-container: #f2f2f2;
+  --surface-container-high: #e9e9e9;
+  --surface-container-highest: #dedede;
   --surface-bright: #ffffff;
 
-  --on-surface: #0f1a2e;
-  --on-surface-variant: #475569;
-  --outline: #94a3b8;
-  --outline-variant: #cbd5e1;
+  --on-surface: #111111;
+  --on-surface-variant: #6b7280;
+  --outline: #a0a0a0;
+  --outline-variant: #e4e4e4;
 
   --primary: #0052cc;
   --on-primary: #ffffff;
@@ -432,6 +527,13 @@ body {
   --surface-tint: #dbeafe;
   --primary-gradient-start: #1c60d4;
   --primary-gradient-end: #0052cc;
+  
+  /* Primary tier system */
+  --primary-strong: #1C60D4;
+  --primary-weak: rgba(28, 96, 212, 0.08);
+  --primary-weak-hover: rgba(28, 96, 212, 0.04);
+  --primary-accent: rgba(28, 96, 212, 0.30);
+  --icon-container-bg: #f2f2f2;
 
   --secondary: #334155;
   --on-secondary: #ffffff;
@@ -449,6 +551,14 @@ body {
   --on-error-container: #7f1d1d;
 
   --safe: #059669;
+  --card-highlight: rgba(0, 0, 0, 0.06);
+  --card-gradient-start: rgba(0, 0, 0, 0.02);
+  --card-gradient-end: rgba(0, 0, 0, 0.005);
+  --card-gradient-start-hover: rgba(0, 0, 0, 0.03);
+  --card-gradient-end-hover: rgba(0, 0, 0, 0.01);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-border-top: rgba(0, 0, 0, 0.12);
+  --card-inset-light: rgba(0, 0, 0, 0.04);
   --safe-subtle: rgba(5, 150, 105, 0.08);
   --safe-border: rgba(5, 150, 105, 0.25);
 
@@ -466,43 +576,63 @@ body {
   --border: var(--outline-variant);
   --input: var(--surface-container-lowest);
   --ring: var(--primary-container);
+
+  /* Onboarding effects - Light theme */
+  --onboarding-glow-light: rgba(28, 96, 212, 0.25);
+  --onboarding-glow-dark: rgba(0, 50, 150, 0.10);
+  --onboarding-glow-bright: rgba(70, 130, 220, 0.35);
+  --onboarding-ripple-1: rgba(28, 96, 212, 0.4);
+  --onboarding-ripple-2: rgba(10, 70, 180, 0.25);
+  --onboarding-ripple-3: rgba(30, 100, 200, 0.2);
+  --onboarding-cube-border: rgba(60, 130, 220, 0.5);
+  --onboarding-cube-bg: rgba(30, 100, 180, 0.1);
+  --onboarding-cube-shadow: rgba(28, 96, 212, 0.2);
+  --onboarding-star-shadow: rgba(70, 140, 240, 0.4);
+  --onboarding-bottom-gradient: rgba(28, 96, 212, 0.08);
 }
 
 /* THEME: Sage (Emerald × Warm White)
    "Secure Greens" trend 2026 — Robinhood/Wise/Chime aesthetic.
    Deep Sage + Champagne. "Growth and prosperity over cold authority." */
 .theme-sage {
-  --background: #f4faf7;
+  --background: #ffffff;
   --surface-container-lowest: #ffffff;
-  --surface-container-low: #edf7f2;
-  --surface-container: #e0f0e8;
-  --surface-container-high: #cce8d8;
-  --surface-container-highest: #b8ddc8;
+  --surface-container-low: #f7f7f7;
+  --surface-container: #f2f2f2;
+  --surface-container-high: #e9e9e9;
+  --surface-container-highest: #dedede;
   --surface-bright: #ffffff;
 
-  --on-surface: #0a1f14;
-  --on-surface-variant: #3d6650;
-  --outline: #7aaa90;
-  --outline-variant: #c4e0d0;
+  --on-surface: #111111;
+  --on-surface-variant: #6b7280;
+  --outline: #a0a0a0;
+  --outline-variant: #e4e4e4;
 
-  --primary: #047857;
+  --primary: #0d9488;
   --on-primary: #ffffff;
-  --primary-container: #059669;
+  --primary-container: #0D9488 !important;
   --on-primary-container: #ffffff;
   --inverse-primary: #34d399;
-  --surface-tint: #d1fae5;
-  --primary-gradient-start: #059669;
-  --primary-gradient-end: #047857;
+  --surface-tint: #ccfbf1;
+  --primary-gradient-start: #14b8a6;
+  --primary-gradient-end: #0d9488;
+  
+  /* Primary tier system */
+  --primary-strong: #0D9488;
+  --primary-weak: rgba(13, 148, 136, 0.08);
+  --primary-weak-hover: rgba(13, 148, 136, 0.04);
+  --primary-accent: rgba(13, 148, 136, 0.30);
+  --icon-container-bg: #f2f2f2;
 
   --secondary: #1e4032;
   --on-secondary: #ffffff;
   --secondary-container: #dcfce7;
   --on-secondary-container: #0a2a1c;
 
-  --tertiary: #b45309;
-  --on-tertiary: #ffffff;
-  --tertiary-container: #fef3c7;
-  --on-tertiary-container: #422006;
+  --tertiary: #9CA3AF;
+  --on-tertiary: #111827;
+  --tertiary-container: #f3f4f6;
+  --on-tertiary-container: #374151;
 
   --error: #dc2626;
   --on-error: #ffffff;
@@ -510,6 +640,14 @@ body {
   --on-error-container: #7f1d1d;
 
   --safe: #047857;
+  --card-highlight: rgba(0, 0, 0, 0.06);
+  --card-gradient-start: rgba(0, 0, 0, 0.02);
+  --card-gradient-end: rgba(0, 0, 0, 0.005);
+  --card-gradient-start-hover: rgba(0, 0, 0, 0.03);
+  --card-gradient-end-hover: rgba(0, 0, 0, 0.01);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-border-top: rgba(0, 0, 0, 0.12);
+  --card-inset-light: rgba(0, 0, 0, 0.04);
   --safe-subtle: rgba(4, 120, 87, 0.08);
   --safe-border: rgba(4, 120, 87, 0.25);
 
@@ -533,27 +671,34 @@ body {
    Classic financial trust. Revolut Light (#f4f4f4) + Brand Blue.
    Navy on off-white: the "pinstriped suit" that never fails. */
 .theme-pearl {
-  --background: #f5f5f7;
+  --background: #ffffff;
   --surface-container-lowest: #ffffff;
-  --surface-container-low: #ededf0;
-  --surface-container: #e4e4e9;
-  --surface-container-high: #d8d8e0;
-  --surface-container-highest: #cbcbd4;
+  --surface-container-low: #f7f7f7;
+  --surface-container: #f2f2f2;
+  --surface-container-high: #e9e9e9;
+  --surface-container-highest: #dedede;
   --surface-bright: #ffffff;
 
-  --on-surface: #191c1f;
-  --on-surface-variant: #505a63;
-  --outline: #8d969e;
-  --outline-variant: #c9c9cd;
+  --on-surface: #111111;
+  --on-surface-variant: #6b7280;
+  --outline: #a0a0a0;
+  --outline-variant: #e4e4e4;
 
-  --primary: #191c1f;
+  --primary: #4f46e5;
   --on-primary: #ffffff;
-  --primary-container: #494fdf;
+  --primary-container: #494FDF !important;
   --on-primary-container: #ffffff;
   --inverse-primary: #a8acff;
   --surface-tint: #e8e9ff;
-  --primary-gradient-start: #494fdf;
-  --primary-gradient-end: #191c1f;
+  --primary-gradient-start: #6366f1;
+  --primary-gradient-end: #494fdf;
+  
+  /* Primary tier system */
+  --primary-strong: #494FDF;
+  --primary-weak: rgba(73, 79, 223, 0.08);
+  --primary-weak-hover: rgba(73, 79, 223, 0.04);
+  --primary-accent: rgba(73, 79, 223, 0.30);
+  --icon-container-bg: #f2f2f2;
 
   --secondary: #505a63;
   --on-secondary: #ffffff;
@@ -571,6 +716,14 @@ body {
   --on-error-container: #5c0010;
 
   --safe: #00a87e;
+  --card-highlight: rgba(0, 0, 0, 0.06);
+  --card-gradient-start: rgba(0, 0, 0, 0.02);
+  --card-gradient-end: rgba(0, 0, 0, 0.005);
+  --card-gradient-start-hover: rgba(0, 0, 0, 0.03);
+  --card-gradient-end-hover: rgba(0, 0, 0, 0.01);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-border-top: rgba(0, 0, 0, 0.12);
+  --card-inset-light: rgba(0, 0, 0, 0.04);
   --safe-subtle: rgba(0, 168, 126, 0.08);
   --safe-border: rgba(0, 168, 126, 0.25);
 
@@ -594,44 +747,59 @@ body {
    Light mode AI-native. Modern fintechs going "purple" for innovation.
    "Purple signals a blend of security and forward-thinking technology." */
 .theme-dusk {
-  --background: #f8f7ff;
+  --background: #ffffff;
   --surface-container-lowest: #ffffff;
-  --surface-container-low: #f0eefe;
-  --surface-container: #e8e4fd;
-  --surface-container-high: #ddd8fc;
-  --surface-container-highest: #d0c8f8;
+  --surface-container-low: #f7f7f7;
+  --surface-container: #f2f2f2;
+  --surface-container-high: #e9e9e9;
+  --surface-container-highest: #dedede;
   --surface-bright: #ffffff;
 
-  --on-surface: #1a1040;
-  --on-surface-variant: #5a4e80;
-  --outline: #9a90c0;
-  --outline-variant: #d8d0f8;
+  --on-surface: #111111;
+  --on-surface-variant: #6b7280;
+  --outline: #a0a0a0;
+  --outline-variant: #e4e4e4;
 
-  --primary: #5b21b6;
+  --primary: #7c3aed;
   --on-primary: #ffffff;
-  --primary-container: #7c3aed;
+  --primary-container: #6D28D9 !important;
   --on-primary-container: #ffffff;
   --inverse-primary: #c4b5fd;
   --surface-tint: #ede9fe;
-  --primary-gradient-start: #7c3aed;
-  --primary-gradient-end: #5b21b6;
+  --primary-gradient-start: #a78bfa;
+  --primary-gradient-end: #6d28d9;
+  
+  /* Primary tier system */
+  --primary-strong: #6D28D9;
+  --primary-weak: rgba(109, 40, 217, 0.08);
+  --primary-weak-hover: rgba(109, 40, 217, 0.04);
+  --primary-accent: rgba(109, 40, 217, 0.30);
+  --icon-container-bg: #f2f2f2;
 
-  --secondary: #3b2a6e;
+  --secondary: #374151;
   --on-secondary: #ffffff;
-  --secondary-container: #ede9fe;
-  --on-secondary-container: #1a0a40;
+  --secondary-container: #f3f4f6;
+  --on-secondary-container: #111827;
 
-  --tertiary: #c2410c;
+  --tertiary: #6b7280;
   --on-tertiary: #ffffff;
-  --tertiary-container: #fff7ed;
-  --on-tertiary-container: #431407;
+  --tertiary-container: #f9fafb;
+  --on-tertiary-container: #111827;
 
-  --error: #be123c;
+  --error: #b91c1c;
   --on-error: #ffffff;
-  --error-container: #fce7f0;
-  --on-error-container: #4c0519;
+  --error-container: #fee2e2;
+  --on-error-container: #7f1d1d;
 
-  --safe: #065f46;
+  --safe: #047857;
+  --card-highlight: rgba(0, 0, 0, 0.06);
+  --card-gradient-start: rgba(0, 0, 0, 0.02);
+  --card-gradient-end: rgba(0, 0, 0, 0.005);
+  --card-gradient-start-hover: rgba(0, 0, 0, 0.03);
+  --card-gradient-end-hover: rgba(0, 0, 0, 0.01);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-border-top: rgba(0, 0, 0, 0.12);
+  --card-inset-light: rgba(0, 0, 0, 0.04);
   --safe-subtle: rgba(6, 95, 70, 0.08);
   --safe-border: rgba(6, 95, 70, 0.25);
 
@@ -660,7 +828,7 @@ body {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ══════════════════════════════════════��════════════════════════
    GLASS EFFECTS — Premium frosted glass with depth
 ═══════════════════════════════════════════════════════════════ */
 .glass {
@@ -688,7 +856,7 @@ body {
   border-top: 1px solid rgba(255, 255, 255, 0.10);
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═════════════���═════════════════════════════════════════════════
    GLOW EFFECTS — Refined ambient lighting
 ═══════════════════════════════════════════════════════════════ */
 .glow-primary {
@@ -712,7 +880,7 @@ body {
 
 /* ═══════════════════════════════════════════════════════════════
    SUBTLE TINT BACKGROUNDS — Token-driven, theme-adaptive
-═══════════════════════════════════════════════════════════════ */
+══════════════════════════════════════════════════════════���════ */
 .bg-primary-subtle {
   background: color-mix(in srgb, var(--primary-container) 12%, transparent);
 }
@@ -1019,6 +1187,191 @@ body {
 .font-semibold { font-weight: 600; }
 .font-bold { font-weight: 700; }
 .font-extrabold { font-weight: 800; }
+
+/* ═══════════════════════════════════════════════════════════════
+   ELEVATION SYSTEM — Professional 4-level shadow hierarchy
+═══════════════════════════════════════════════════════════════ */
+
+/* Level 1: Subtle — Resting cards, list items */
+.shadow-elevation-1 {
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Level 2: Raised — Hovered cards, active items */
+.shadow-elevation-2 {
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Level 3: Floating — Dropdowns, tooltips, popovers */
+.shadow-elevation-3 {
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.08),
+    0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Level 4: Modal — Bottom sheets, modals, overlays */
+.shadow-elevation-4 {
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.10),
+    0 24px 48px rgba(0, 0, 0, 0.16);
+}
+
+/* Glow effects — For accent highlights on primary actions */
+.glow-primary {
+  box-shadow: 
+    0 0 20px var(--primary-container-alpha, rgba(139, 92, 246, 0.25)),
+    0 8px 24px var(--primary-container-alpha, rgba(139, 92, 246, 0.15));
+}
+
+.glow-safe {
+  box-shadow: 
+    0 0 16px rgba(52, 211, 153, 0.20),
+    0 4px 12px rgba(52, 211, 153, 0.12);
+}
+
+/* Interactive elevation transitions */
+.elevation-interactive {
+  transition: box-shadow 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.elevation-interactive:hover {
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.elevation-interactive:active {
+  transform: translateY(1px);
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Card with hover lift effect — Standard cards */
+.card-elevated {
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.04);
+  border-top: 1px solid var(--card-highlight, rgba(255, 255, 255, 0.08));
+  background: linear-gradient(180deg, var(--card-gradient-start, rgba(255, 255, 255, 0.04)) 0%, var(--card-gradient-end, rgba(255, 255, 255, 0.01)) 100%);
+  transition: box-shadow 0.2s ease-out, transform 0.2s ease-out, background 0.2s ease-out;
+}
+
+.card-elevated:hover {
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.08),
+    0 12px 24px rgba(0, 0, 0, 0.10);
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, var(--card-gradient-start-hover, rgba(255, 255, 255, 0.06)) 0%, var(--card-gradient-end-hover, rgba(255, 255, 255, 0.02)) 100%);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PRIMARY COLOR SYSTEM — Three tiers for different use cases
+═══════════════════════════════════════════════════════════════ */
+
+/* Tier 1: Strong Primary — High emphasis actions (buttons, CTAs) */
+.bg-primary-strong {
+  background-color: var(--primary-strong);
+  color: var(--on-primary-container);
+}
+
+.text-primary-strong {
+  color: var(--primary-strong);
+}
+
+/* Tier 2: Weak Primary — Selection backgrounds, hover states */
+.bg-primary-weak {
+  background-color: var(--primary-weak);
+  color: var(--on-surface);
+}
+
+.bg-primary-weak-hover {
+  background-color: var(--primary-weak-hover);
+  color: var(--on-surface);
+}
+
+/* Tier 3: Primary Accent — Small elements, progress, charts */
+.border-primary-accent {
+  border-color: var(--primary-accent);
+}
+
+.text-primary-accent {
+  color: var(--primary-accent);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   UPDATED CARD SYSTEM — Bank-like depth and contrast
+═══════════════════════════════════════════════════════════════ */
+
+/* Card level 1: Standard container */
+.card-level-1 {
+  background-color: var(--surface-container);
+  box-shadow: var(--elevation-1);
+  border-radius: var(--radius-lg);
+  transition: box-shadow 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.card-level-1:hover {
+  box-shadow: var(--elevation-2);
+  transform: translateY(-2px);
+}
+
+/* Card level 2: Emphasis/highlighted container */
+.card-level-2 {
+  background-color: var(--surface-container-high);
+  box-shadow: var(--elevation-2);
+  border-radius: var(--radius-lg);
+}
+
+/* Icon container — Consistent styling */
+.icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--icon-container-bg);
+  border-radius: var(--radius-md);
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.icon-container-sm {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+}
+
+.icon-container-lg {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+}
+
+
+/* Button with subtle depth */
+.btn-elevated {
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.15s ease-out, transform 0.15s ease-out;
+}
+
+.btn-elevated:hover {
+  box-shadow: 
+    0 2px 6px rgba(0, 0, 0, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.btn-elevated:active {
+  transform: translateY(1px);
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
 
 @keyframes check-draw {
   0% { stroke-dashoffset: 30; }

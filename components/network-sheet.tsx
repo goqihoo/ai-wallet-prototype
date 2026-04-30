@@ -31,7 +31,7 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
       />
 
       {/* Sheet */}
-      <div className="relative bg-surface-container rounded-t-[24px] w-full max-w-[430px] overflow-hidden">
+      <div className="relative bg-surface-container rounded-t-3xl w-full max-w-[430px] overflow-hidden shadow-elevation-4">
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1">
           <div className="w-10 h-1 rounded-lg bg-surface-container-high" />
@@ -52,10 +52,10 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
             <button
               key={network.id}
               onClick={() => setSelectedNetwork(network.id as ChainType)}
-              className={`w-full flex items-center gap-3 p-4 rounded-xl transition-all ${
+              className={`w-full flex items-center gap-3 p-4 rounded-xl elevation-interactive ${
                 selectedNetwork === network.id
-                  ? "bg-primary-container/10 border-2 border-primary-container"
-                  : "bg-surface-container-high border border-outline-variant"
+                  ? "bg-primary-container/10 border-2 border-primary-container shadow-elevation-2"
+                  : "bg-surface-container-high border border-outline-variant shadow-elevation-1"
               }`}
             >
               {/* Icon */}
@@ -70,7 +70,7 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
 
               {/* Selection indicator */}
               {selectedNetwork === network.id ? (
-                <div className="w-6 h-6 rounded-lg bg-primary-container flex items-center justify-center">
+                <div className="w-6 h-6 rounded-lg bg-primary-container glow-primary flex items-center justify-center">
                   <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
                 </div>
               ) : (
@@ -84,8 +84,8 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
         <div className="px-4 pb-8 pt-2">
           <button
             onClick={handleConfirm}
-            className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080]"
-            style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+            className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080] btn-elevated"
+            
           >
             切换到此网络
           </button>

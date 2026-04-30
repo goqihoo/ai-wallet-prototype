@@ -1,23 +1,102 @@
 "use client"
 
-import { Lock, ChevronLeft } from "lucide-react"
+import { ChevronLeft } from "lucide-react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { Suspense, useState, useEffect } from "react"
+import { useTranslation } from "@/lib/language-context"
 
 function FaceIdIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg 
+      className={className} 
+      viewBox="0 0 24 24" 
+      fill="none" 
+      stroke="currentColor" 
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {/* Face outline corners */}
       <path d="M7 3H5a2 2 0 0 0-2 2v2" />
       <path d="M17 3h2a2 2 0 0 1 2 2v2" />
       <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
       <path d="M17 21h2a2 2 0 0 0 2-2v-2" />
-      <circle cx="9" cy="9" r="1" fill="currentColor" stroke="none" />
-      <circle cx="15" cy="9" r="1" fill="currentColor" stroke="none" />
-      <path d="M9 15c.83.67 1.83 1 3 1s2.17-.33 3-1" />
+      {/* Face features - eyes */}
+      <circle cx="9" cy="10" r="0.5" fill="currentColor" />
+      <circle cx="15" cy="10" r="0.5" fill="currentColor" />
+      {/* Nose */}
+      <path d="M12 10v3" />
+      {/* Smile */}
+      <path d="M9 15c.83 1 1.94 1.5 3 1.5s2.17-.5 3-1.5" />
     </svg>
   )
 }
 
-export default function ImportBiometricPage() {
+// Face ID 图标组件 - 支持静态/动画两种状态
+function FaceIdScanner({ isAnimating }: { isAnimating: boolean }) {
+  return (
+    <div className="relative flex items-center justify-center" style={{ perspective: "400px" }}>
+      {/* 外层发光 - 动画时绿色，静态时主题色 */}
+      <div
+        className="absolute w-36 h-36 rounded-full transition-all duration-500"
+        style={{ 
+          background: isAnimating 
+            ? "radial-gradient(circle, rgba(48,209,88,0.2) 0%, transparent 70%)" 
+            : "radial-gradient(circle, var(--primary-accent) 0%, transparent 70%)" 
+        }}
+      />
+      {/* 人脸图标 - 点击后才有翻转动画 */}
+      <div
+        className="relative w-28 h-28 flex items-center justify-center transition-all duration-300"
+        style={{ 
+          animation: isAnimating ? "faceFlip 3s ease-in-out infinite" : "none",
+          transform: isAnimating ? undefined : "rotateY(0deg)",
+        }}
+      >
+        <FaceIdIcon className={`w-28 h-28 transition-colors duration-500 ${isAnimating ? "text-[#30D158]" : "text-primary-container"}`} />
+      </div>
+      <style>{`
+        @keyframes faceFlip {
+          0%   { transform: rotateY(0deg); }
+          40%  { transform: rotateY(0deg); }
+          50%  { transform: rotateY(90deg); }
+          60%  { transform: rotateY(180deg); }
+          100% { transform: rotateY(180deg); }
+        }
+      `}</style>
+    </div>
+  )
+}
+
+function BiometricSetupContent() {
+  const router = useRouter()
+  const { t } = useTranslation()
+  const successUrl = "/import/success"
+  
+  const [isScanning, setIsScanning] = useState(false)
+  const [scanComplete, setScanComplete] = useState(false)
+
+  // 页面挂载时立即预加载成功页
+  useEffect(() => {
+    router.prefetch(successUrl)
+  }, [router, successUrl])
+
+  const handleEnableFaceId = () => {
+    if (isScanning) return
+    setIsScanning(true)
+    setTimeout(() => {
+      setScanComplete(true)
+    }, 3000)
+  }
+
+  // 扫描完成后跳转
+  useEffect(() => {
+    if (scanComplete) {
+      router.push(successUrl)
+    }
+  }, [scanComplete, successUrl, router])
+
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
       {/* Header with back button */}
@@ -31,80 +110,47 @@ export default function ImportBiometricPage() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col px-5 min-h-0">
-        {/* Icon with lock badge */}
-        <div className="flex justify-center mt-4 mb-6 shrink-0">
-          <div className="relative">
-            <div className="flex items-center justify-center w-20 h-20 rounded-2xl bg-[rgba(208,188,255,0.08)] border border-outline">
-              <FaceIdIcon className="w-10 h-10 text-[#d0bcff]" />
-            </div>
-            {/* Lock badge */}
-            <div className="absolute -top-2 -right-2 flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high border border-outline">
-              <Lock className="w-4 h-4 text-[#d0bcff]" />
-            </div>
-          </div>
+      <main className="flex-1 flex flex-col items-center px-5 min-h-0">
+
+        {/* Face ID 图标 - 顶部 */}
+        <div className="flex flex-col items-center pt-10 shrink-0">
+          <FaceIdScanner isAnimating={isScanning} />
         </div>
 
-        {/* Title and description */}
-        <div className="text-center mb-6 shrink-0">
+        {/* 标题和描述 - 动画下方，有较大间距 */}
+        <div className="flex flex-col items-center text-center mt-16">
           <h1
-            className="text-[28px] font-semibold text-foreground mb-3 leading-9 tracking-[-0.01em]"
+            className="text-[28px] font-semibold text-foreground mb-4 leading-9 tracking-[-0.01em]"
             style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}
           >
-            保护您的钱包
+            {t("biometric.title")}
           </h1>
-          <p className="text-base text-[#cbc3d7] leading-6 px-4">
-            每次转账时需要面容 ID 确认，保护你的资产
+          <p className="text-base text-on-surface-variant leading-7 px-6">
+            {t("biometric.description")}
           </p>
         </div>
 
-        {/* Phone mockup illustration */}
-        <div className="flex-1 flex items-center justify-center min-h-0">
-          <div className="relative w-[200px] h-[260px]">
-            {/* Phone frame */}
-            <div className="absolute inset-0 rounded-[28px] bg-gradient-to-b from-[#2c2832] to-[#211e27] border border-outline shadow-2xl overflow-hidden">
-              {/* Screen content */}
-              <div className="flex flex-col items-center justify-center h-full px-6">
-                {/* Face ID scanning area */}
-                <div className="relative mb-5">
-                  <div className="relative w-20 h-20">
-                    {/* Corner brackets */}
-                    <svg className="absolute inset-0 w-full h-full text-primary-container" viewBox="0 0 96 96" fill="none">
-                      <path d="M8 24V12a4 4 0 0 1 4-4h12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                      <path d="M72 8h12a4 4 0 0 1 4 4v12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                      <path d="M8 72v12a4 4 0 0 0 4 4h12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                      <path d="M88 72v12a4 4 0 0 1-4 4H72" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                    </svg>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-12 h-12 rounded-[10px] bg-[#37333d] flex items-center justify-center">
-                        <FaceIdIcon className="w-7 h-7 text-foreground" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Scanning dots indicator */}
-                <div className="flex items-center gap-1.5">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#958ea0] animate-pulse" />
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#958ea0] animate-pulse" style={{ animationDelay: '0.2s' }} />
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#958ea0] animate-pulse" style={{ animationDelay: '0.4s' }} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </main>
 
       {/* Bottom CTA */}
       <footer className="px-5 pb-10 pt-4 shrink-0">
-        <Link
-          href="/import/success"
-          className="flex items-center justify-center w-full h-14 rounded-lg bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] text-base font-semibold transition-all active:scale-[0.98]"
-          style={{ boxShadow: '0 0 20px rgba(160,120,255,0.30)' }}
+        <button
+          onClick={handleEnableFaceId}
+          disabled={isScanning}
+          className="flex items-center justify-center w-full h-14 rounded-lg text-base font-semibold transition-all active:scale-[0.98] bg-primary-container hover:opacity-90 text-white disabled:opacity-80"
+          style={{ boxShadow: '0 0 20px var(--primary-accent)' }}
         >
-          启用面容 ID
-        </Link>
+          {t("biometric.enable")}
+        </button>
       </footer>
     </div>
+  )
+}
+
+export default function ImportBiometricPage() {
+  return (
+    <Suspense fallback={<div className="h-screen bg-surface-container" />}>
+      <BiometricSetupContent />
+    </Suspense>
   )
 }

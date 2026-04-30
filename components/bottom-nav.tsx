@@ -21,7 +21,7 @@ export function BottomNav({ active }: { active: NavTab }) {
   ]
 
   return (
-    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-background/95 backdrop-blur-xl border-t border-outline-variant px-2 pb-6 pt-2">
+    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-background/70 backdrop-blur-md border-t border-outline-variant/50 px-2 pb-6 pt-2">
       <div className="flex items-center justify-around">
         {tabs.map(({ id, icon: Icon, labelKey, href }) => {
           const isActive = id === active
@@ -29,13 +29,13 @@ export function BottomNav({ active }: { active: NavTab }) {
             <Link
               key={id}
               href={href}
-              className={`flex flex-col items-center gap-1 py-1 px-3 transition-colors ${isActive ? "" : "hover:opacity-80"}`}
+              className={`flex flex-col items-center gap-1 py-2 px-3 rounded-lg transition-all ${isActive ? "bg-primary-weak" : "hover:bg-surface-container/40"}`}
             >
               <Icon
-                className={`w-6 h-6 transition-colors ${isActive ? "text-primary-container" : "text-outline"}`}
-                strokeWidth={isActive ? 2 : 1.5}
+                className={`w-6 h-6 transition-colors ${isActive ? "text-primary-strong" : "text-outline"}`}
+                strokeWidth={isActive ? 2.5 : 1.5}
               />
-              <span className={`text-[11px] transition-colors ${isActive ? "text-primary-container font-medium" : "text-outline"}`}>
+              <span className={`text-[10px] font-medium transition-colors ${isActive ? "text-primary-strong" : "text-outline"}`}>
                 {t(labelKey)}
               </span>
             </Link>

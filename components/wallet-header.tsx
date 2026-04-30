@@ -48,7 +48,15 @@ export function WalletHeader() {
             <Wallet className="w-5 h-5 text-primary-container" />
           </div>
           <div className="text-left">
-            <p className="text-base font-semibold text-foreground">{displayAccountName}</p>
+            <div className="flex items-center gap-2 mb-0.5">
+              <p className="text-base font-semibold text-foreground">{displayAccountName}</p>
+              {isBackedUp && (
+                <div className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-color-positive-bg/50">
+                  <span className="w-1.5 h-1.5 rounded-full bg-color-positive flex-shrink-0"></span>
+                  <span className="text-xs font-medium text-color-positive">Safe</span>
+                </div>
+              )}
+            </div>
             {isBackedUp && (
               <div className="flex items-center gap-1">
                 <span className="text-xs text-on-surface-variant">{currentAccount.shortAddress}</span>

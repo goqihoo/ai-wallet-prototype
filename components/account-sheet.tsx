@@ -57,7 +57,7 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
       />
 
       {/* Sheet */}
-      <div className="relative bg-surface-container rounded-t-3xl w-full max-w-[430px] overflow-hidden">
+      <div className="relative bg-surface-container rounded-t-3xl w-full max-w-[430px] overflow-hidden shadow-elevation-4 shadow-elevation-4">
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1">
           <div className="w-10 h-1 rounded-full bg-surface-container-high" />
@@ -130,8 +130,8 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
         <div className="px-4 pb-8 pt-2">
           <button
             onClick={handleConfirm}
-            className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-on-primary-container hover:opacity-90 active:opacity-80 transition-opacity"
-            style={{ boxShadow: "0 8px 24px rgba(139, 92, 246, 0.25)" }}
+            className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-on-primary-container hover:opacity-90 active:opacity-80 transition-opacity btn-elevated"
+            
           >
             切换帐户
           </button>

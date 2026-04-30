@@ -5,6 +5,7 @@ import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Che
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 interface SendFlowProps {
@@ -43,6 +44,8 @@ const contacts = [
 
 export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   // If preselectedToken provided, skip step 1 (token selection)
   const initialToken = preselectedToken ? tokens.find(t => t.symbol === preselectedToken) || null : null
   const initialStep = preselectedToken && initialToken ? 2 : 1
@@ -186,7 +189,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className="h-[92vh] bg-surface-container rounded-t-[24px] p-0 border-0 outline-none">
+      <SheetContent side="bottom" className={`h-[92vh] ${isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none`}>
         {/* Header */}
         <header className="flex items-center gap-3 px-4 py-4 border-b border-outline-variant">
           {step > 1 && step < 5 ? (
@@ -212,10 +215,14 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 />
               </div>
             </div>
-            <div className="flex-1 overflow-auto px-4 space-y-2 py-2">
+            <div className={isLightMode ? "flex-1 overflow-auto px-4 space-y-0 py-2" : "flex-1 overflow-auto px-4 space-y-2 py-2"}>
               {filteredTokens.map((token) => (
                 <button key={token.symbol} onClick={() => handleSelectToken(token)}
-                  className="w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container-high border border-outline-variant hover:border-outline transition-colors">
+                  className={
+                    isLightMode
+                      ? "w-full flex items-center gap-3 px-1 py-3.5 border-b border-outline-variant/30 last:border-b-0 transition-colors hover:bg-surface-container/40"
+                      : "w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container-high border border-outline-variant hover:border-outline transition-colors"
+                  }>
                   <div className="w-10 h-10 rounded-lg overflow-hidden bg-surface-container-highest shrink-0">
                     <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
                   </div>
@@ -289,8 +296,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               </div>
 
               {/* Security Tip */}
-              <div className="flex gap-3 p-4 bg-primary-container/8 border border-primary-container/20 rounded-xl">
-                <div className="w-9 h-9 rounded-lg bg-primary-container/20 flex items-center justify-center shrink-0">
+              <div className="flex gap-3 p-4 bg-primary-container glow-primary/8 border border-primary-container/20 rounded-xl">
+                <div className="w-9 h-9 rounded-lg bg-primary-container glow-primary/20 flex items-center justify-center shrink-0">
                   <Shield className="w-5 h-5 text-primary-container" />
                 </div>
                 <div>
@@ -460,7 +467,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               <div className="flex flex-col items-center">
                 {aiResult === "checking" && (
                   <>
-                    <div className="w-20 h-20 rounded-lg bg-primary-container/10 flex items-center justify-center mb-3">
+                    <div className="w-20 h-20 rounded-lg bg-primary-container glow-primary/10 flex items-center justify-center mb-3">
                       <Loader2 className="w-10 h-10 text-primary-container animate-spin" />
                     </div>
                     <p className="text-[18px] font-semibold text-primary-container">AI 检测中...</p>
@@ -468,7 +475,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 )}
                 {aiResult === "safe" && (
                   <>
-                    <div className="w-20 h-20 rounded-lg bg-primary-container/10 flex items-center justify-center mb-3">
+                    <div className="w-20 h-20 rounded-lg bg-primary-container glow-primary/10 flex items-center justify-center mb-3">
                       <div className="w-14 h-14 rounded-lg border-2 border-primary-container flex items-center justify-center">
                         <Shield className="w-7 h-7 text-primary-container" />
                       </div>
@@ -554,8 +561,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               {aiResult === "dangerous" ? (
                 <button
                   onClick={handleBack}
-                  className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080]"
-                  style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}>
+                  className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080] btn-elevated"
+                  >
                   返回修改
                 </button>
               ) : (
@@ -579,7 +586,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         {step === 5 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
             <div className="flex-1 flex flex-col items-center px-4 py-10 overflow-auto">
-              <div className="w-20 h-20 rounded-lg border-2 border-primary-container flex items-center justify-center mb-4" style={{ boxShadow: "0 0 32px rgba(160,120,255,0.30)" }}>
+              <div className="w-20 h-20 rounded-lg border-2 border-primary-container flex items-center justify-center mb-4" >
                 <Check className="w-10 h-10 text-primary-container" />
               </div>
               <p className="text-[20px] font-semibold text-primary-container mb-6">转账成功</p>
@@ -631,8 +638,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             </div>
             <div className="px-4 pb-8 pt-4">
               <button onClick={onClose}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080]"
-                style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}>
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080] btn-elevated"
+                >
                 完成
               </button>
             </div>
