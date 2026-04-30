@@ -30,45 +30,51 @@ body {
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Obsidian Sovereign Design System v2.0 */
+  /* Omniporta Design System v3.0 — "Bank-like Wallet" */
   
   /* ═══════════════════════════════════════════════════════════════
-     SURFACES — Enhanced depth with better contrast ratios
-     Using a refined purple-tinted dark palette for cohesion
+     SURFACES — Three-layer dark palette for depth and trust
+     App Bg → Card 1 → Card 2 (emphasis)
   ═══════════════════════════════════════════════════════════════ */
-  --background: #0c0a12;
-  --surface-container-lowest: #08060d;
-  --surface-container-low: #14111c;
-  --surface-container: #1a1724;
-  --surface-container-high: #24202e;
-  --surface-container-highest: #2e2a38;
-  --surface-bright: #38344a;
+  --background: #0B0F14;
+  --surface-container-lowest: #0B0F14;
+  --surface-container-low: #0f1419;
+  --surface-container: #121821;
+  --surface-container-high: #151D28;
+  --surface-container-highest: #1a2230;
+  --surface-bright: #1f2837;
   
   /* ═══════════════════════════════════════════════════════════════
-     TEXT — Improved readability with better contrast
+     TEXT — High contrast for readability and trust
   ═══════════════════════════════════════════════════════════════ */
-  --on-surface: #f4f0fa;
-  --on-surface-variant: #c4bdd2;
-  --outline: #8a8299;
-  --outline-variant: #3d3a4a;
+  --on-surface: #f9fafb;
+  --on-surface-variant: #9ca3af;
+  --outline: #6b7280;
+  --outline-variant: #374151;
   
   /* ═══════════════════════════════════════════════════════════════
-     PRIMARY — Refined Royal Purple with better vibrancy
-     Shifted toward a more modern violet-blue for premium feel
+     PRIMARY — Indigo #4F46E5 (Three-tier system)
+     Strong (action), Weak (selection), Accent (small elements)
   ═══════════════════════════════════════════════════════════════ */
-  --primary: #a5b4fc;
+  --primary: #818cf8;
   --on-primary: #1e1b4b;
   --primary-container: #4F46E5;
   --on-primary-container: #ffffff;
   --inverse-primary: #4338ca;
   --surface-tint: #a5b4fc;
   
+  /* Primary tier system */
+  --primary-strong: #4F46E5;
+  --primary-weak: rgba(79, 70, 229, 0.12);
+  --primary-weak-hover: rgba(79, 70, 229, 0.08);
+  --primary-accent: rgba(129, 140, 248, 0.40);
+  
   /* Primary gradient endpoints for special elements */
   --primary-gradient-start: #818cf8;
   --primary-gradient-end: #4F46E5;
   
   /* ═══════════════════════════════════════════════════════════════
-     SECONDARY — Cool slate with subtle purple undertone
+     SECONDARY — Cool slate for calm UI
   ═══════════════════════════════════════════════════════════════ */
   --secondary: #cbd5e1;
   --on-secondary: #1e293b;
@@ -76,30 +82,7 @@ body {
   --on-secondary-container: #e2e8f0;
   
   /* ═══════════════════════════════════════════════════════════════
-     TERTIARY — Warm Amber for highlights and warnings
-  ═══════════════════════════════════════════════════════════════ */
-  --tertiary: #fbbf24;
-  --on-tertiary: #422006;
-  --tertiary-container: #d97706;
-  --on-tertiary-container: #fef3c7;
-  
-  /* ═══════════════════════════════════════════════════════════════
-     ERROR — Refined Ruby Red
-  ═══════════════════════════════════════════════════════════════ */
-  --error: #fca5a5;
-  --on-error: #7f1d1d;
-  --error-container: #dc2626;
-  --on-error-container: #fef2f2;
-  
-  /* ═══════════════════════════════════════════════════════════════
-     SUCCESS — Vibrant Emerald
-  ═══════════════════════════════════════════════════════════════ */
-  --safe: #34d399;
-  --safe-subtle: rgba(52, 211, 153, 0.12);
-  --safe-border: rgba(52, 211, 153, 0.30);
-  
-  /* ═══════════════════════════════════════════════════════════════
-     SEMANTIC COLORS — Fixed across ALL themes, never change
+     SEMANTIC COLORS — Global, consistent across all themes
   ═══════════════════════════════════════════════════════════════ */
   --color-positive: #0CA678;
   --color-positive-bg: #0CA67814;
@@ -109,7 +92,19 @@ body {
   --color-warning-bg: #EF9F2714;
   --color-info: #1A56DB;
   --color-info-bg: #1A56DB14;
-
+  
+  /* ═══════════════════════════════════════════════════════════════
+     ELEVATIONS — Shadow system for depth
+  ═══════════════════════════════════════════════════════════════ */
+  --elevation-0: none;
+  --elevation-1: 0 2px 4px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+  --elevation-2: 0 4px 8px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.12);
+  --elevation-3: 0 8px 16px rgba(0, 0, 0, 0.20), 0 4px 8px rgba(0, 0, 0, 0.16);
+  --elevation-4: 0 12px 24px rgba(0, 0, 0, 0.24), 0 6px 12px rgba(0, 0, 0, 0.18);
+  
+  /* Icon container background */
+  --icon-container-bg: #1A2230;
+  
   /* Mapped tokens for shadcn compatibility */
   --foreground: var(--on-surface);
   --card: var(--surface-container);
@@ -120,14 +115,14 @@ body {
   --muted-foreground: var(--on-surface-variant);
   --accent: var(--surface-container-high);
   --accent-foreground: var(--on-surface);
-  --destructive: var(--error-container);
-  --destructive-foreground: var(--on-error-container);
+  --destructive: #E24B4A;
+  --destructive-foreground: #ffffff;
   --border: var(--outline-variant);
   --input: var(--surface-container-lowest);
   --ring: var(--primary-container);
   
   /* ═══════════════════════════════════════════════════════════════
-     BORDER RADIUS — Harmonized scale with golden ratio influence
+     BORDER RADIUS — Consistent scale
   ═══════════════════════════════════════════════════════════════ */
   --radius: 0.75rem;
   --radius-xs: 6px;
@@ -150,10 +145,10 @@ body {
   
   /* Chart colors */
   --chart-1: var(--primary-container);
-  --chart-2: var(--safe);
-  --chart-3: var(--tertiary);
+  --chart-2: var(--color-positive);
+  --chart-3: var(--color-warning);
   --chart-4: var(--secondary);
-  --chart-5: var(--error);
+  --chart-5: var(--color-negative);
 }
 
 @theme inline {
@@ -1178,15 +1173,88 @@ body {
   background: linear-gradient(180deg, var(--card-gradient-start-hover, rgba(255, 255, 255, 0.06)) 0%, var(--card-gradient-end-hover, rgba(255, 255, 255, 0.02)) 100%);
 }
 
-/* Premium card style — For high-importance sections like Total Assets */
-.card-premium {
-  background: linear-gradient(180deg, var(--card-gradient-start, rgba(255, 255, 255, 0.06)) 0%, var(--card-gradient-end, rgba(255, 255, 255, 0.02)) 100%);
-  border: 1px solid var(--card-border, rgba(255, 255, 255, 0.12));
-  border-top: 1px solid var(--card-border-top, rgba(255, 255, 255, 0.16));
-  box-shadow: 
-    0 2px 4px rgba(0, 0, 0, 0.06),
-    inset 0 1px 0 var(--card-inset-light, rgba(255, 255, 255, 0.10));
+/* ═══════════════════════════════════════════════════════════════
+   PRIMARY COLOR SYSTEM — Three tiers for different use cases
+═══════════════════════════════════════════════════════════════ */
+
+/* Tier 1: Strong Primary — High emphasis actions (buttons, CTAs) */
+.bg-primary-strong {
+  background-color: var(--primary-strong);
+  color: var(--on-primary-container);
 }
+
+.text-primary-strong {
+  color: var(--primary-strong);
+}
+
+/* Tier 2: Weak Primary — Selection backgrounds, hover states */
+.bg-primary-weak {
+  background-color: var(--primary-weak);
+  color: var(--on-surface);
+}
+
+.bg-primary-weak-hover {
+  background-color: var(--primary-weak-hover);
+  color: var(--on-surface);
+}
+
+/* Tier 3: Primary Accent — Small elements, progress, charts */
+.border-primary-accent {
+  border-color: var(--primary-accent);
+}
+
+.text-primary-accent {
+  color: var(--primary-accent);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   UPDATED CARD SYSTEM — Bank-like depth and contrast
+═══════════════════════════════════════════════════════════════ */
+
+/* Card level 1: Standard container */
+.card-level-1 {
+  background-color: var(--surface-container);
+  box-shadow: var(--elevation-1);
+  border-radius: var(--radius-lg);
+  transition: box-shadow 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.card-level-1:hover {
+  box-shadow: var(--elevation-2);
+  transform: translateY(-2px);
+}
+
+/* Card level 2: Emphasis/highlighted container */
+.card-level-2 {
+  background-color: var(--surface-container-high);
+  box-shadow: var(--elevation-2);
+  border-radius: var(--radius-lg);
+}
+
+/* Icon container — Consistent styling */
+.icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--icon-container-bg);
+  border-radius: var(--radius-md);
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.icon-container-sm {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+}
+
+.icon-container-lg {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+}
+
 
 /* Button with subtle depth */
 .btn-elevated {
