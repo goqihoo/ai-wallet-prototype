@@ -127,7 +127,7 @@ export default function MarketsPage() {
               return (
                 <div
                   key={token.symbol}
-                  className="flex items-center gap-3 px-4 py-3.5 bg-[#211e27] border border-[#2c2832] rounded-[16px] hover:border-[#494454] transition-colors"
+                  className="flex items-center gap-3 p-4 bg-[#211e27] border border-[#2c2832] rounded-[16px] hover:border-[#494454] transition-colors"
                 >
                   {/* Star */}
                   <button

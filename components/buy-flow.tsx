@@ -193,7 +193,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                     <button
                       key={token.symbol}
                       onClick={() => handleSelectToken(token)}
-                      className="w-full flex items-center gap-3 px-4 py-3.5 bg-[#211e27] border border-[#2c2832] rounded-[16px] hover:border-[#494454] transition-colors text-left"
+                      className="w-full flex items-center gap-3 p-4 bg-[#211e27] border border-[#2c2832] rounded-[16px] hover:border-[#494454] transition-colors text-left"
                     >
                       <div className="w-10 h-10 rounded-full overflow-hidden bg-[#2c2832] shrink-0">
                         <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
