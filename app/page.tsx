@@ -265,23 +265,20 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
     )
   }
 
-  // 次级选项 — 轻量行内风格
+  // 次级选项 — 紧凑垂直卡片
   const secondaryContent = (
-    <div className="flex items-center gap-3">
-      <div className="flex items-center justify-center w-9 h-9 rounded-[10px] bg-[#211e27] border border-[#2c2832] text-[#958ea0] shrink-0">
+    <div className="flex flex-col items-center gap-2 py-3">
+      <div className="flex items-center justify-center w-10 h-10 rounded-[12px] bg-[#2c2832]/50 text-[#958ea0]">
         {option.icon}
       </div>
-      <div className="flex-1 text-left">
-        <h3 className="text-[15px] font-medium text-[#cbc3d7]">{t(option.titleKey)}</h3>
-      </div>
-      <ChevronRight className="w-4 h-4 text-[#494454] shrink-0" />
+      <h3 className="text-[13px] font-medium text-[#958ea0] text-center leading-tight">{t(option.titleKey)}</h3>
     </div>
   )
 
   if (option.isDrawer) {
     return (
       <ImportDrawer>
-        <button className="w-full px-3 py-3 hover:bg-[#211e27] rounded-[14px] transition-all duration-200 active:scale-[0.98]">
+        <button className="flex-1 bg-[#211e27]/50 hover:bg-[#211e27] border border-[#2c2832] rounded-[14px] transition-all duration-200 active:scale-[0.98]">
           {secondaryContent}
         </button>
       </ImportDrawer>
@@ -291,7 +288,7 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   return (
     <Link
       href={option.href || "/"}
-      className="w-full px-3 py-3 hover:bg-[#211e27] rounded-[14px] transition-all duration-200 active:scale-[0.98] block"
+      className="flex-1 bg-[#211e27]/50 hover:bg-[#211e27] border border-[#2c2832] rounded-[14px] transition-all duration-200 active:scale-[0.98] block"
     >
       {secondaryContent}
     </Link>
@@ -373,31 +370,24 @@ export default function OnboardingPage() {
               <OnboardingCard option={options[0]} />
             </div>
 
-            {/* Divider */}
-            <div className="flex items-center gap-3 mb-3">
-              <div className="flex-1 h-px bg-[#2c2832]" />
-              <span className="text-[12px] text-[#494454]">{t("onboarding.orOther") || "或其他方式"}</span>
-              <div className="flex-1 h-px bg-[#2c2832]" />
-            </div>
-
-            {/* Secondary options */}
-            <div className="flex flex-col">
+            {/* Secondary options - horizontal row */}
+            <div className="flex gap-2 mt-1">
               {options.slice(1).map((option, index) => (
                 <OnboardingCard key={index} option={option} />
               ))}
             </div>
           </div>
-
-          {/* Footer */}
-          <footer className="px-5 pb-10 pt-3">
-            <p className="text-center text-[12px] text-[#958ea0] leading-4">
-              {t("onboarding.termsPrefix")}
-              <button className="text-[#d0bcff] hover:underline mx-1">{t("onboarding.termsLink")}</button>
-              {t("onboarding.termsAnd")}
-              <button className="text-[#d0bcff] hover:underline mx-1">{t("onboarding.privacyLink")}</button>
-            </p>
-          </footer>
         </div>
+
+        {/* Footer - fixed at bottom */}
+        <footer className="absolute bottom-0 left-0 right-0 px-5 pb-8 pt-3 bg-gradient-to-t from-[#15121b] via-[#15121b] to-transparent">
+          <p className="text-center text-[12px] text-[#6b6478] leading-4">
+            {t("onboarding.termsPrefix")}
+            <button className="text-[#958ea0] hover:underline mx-1">{t("onboarding.termsLink")}</button>
+            {t("onboarding.termsAnd")}
+            <button className="text-[#958ea0] hover:underline mx-1">{t("onboarding.privacyLink")}</button>
+          </p>
+        </footer>
       </div>
     </div>
   )
