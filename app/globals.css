@@ -407,7 +407,7 @@ body {
 
 /* ═══════════════════════════════════════════════════════════════
    LIGHT THEMES
-═══════════════════════════════════════════════════════════════ */
+════════��══════════════════════════════════════════════════════ */
 
 /* THEME: Frost (Blue × White)
    Inspired by Revolut — #0075EB on white. Clean, institutional.
@@ -1021,7 +1021,6 @@ body {
 .font-semibold { font-weight: 600; }
 .font-bold { font-weight: 700; }
 .font-extrabold { font-weight: 800; }
-}
 
 @keyframes check-draw {
   0% { stroke-dashoffset: 30; }
