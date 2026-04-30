@@ -345,27 +345,27 @@ export default function OnboardingPage() {
       </header>
 
       {/* ── Spacer for animation area ── */}
-      <div className="flex-1 min-h-[32vh] relative z-0" />
+      <div className="flex-1 min-h-[40vh] relative z-0" />
 
-      {/* ── Bottom content zone - transparent ── */}
+      {/* ── Hero text - independent, centered ── */}
+      <div className="relative z-10 py-8 px-5 text-center max-w-sm mx-auto">
+        <h1
+          className="text-[28px] font-semibold text-[#e7e0ed] leading-[1.25] tracking-[-0.01em] mb-2"
+          style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
+        >
+          {t("onboarding.heroTitle")}
+        </h1>
+        <p className="text-[14px] text-[#958ea0] leading-5">
+          {t("onboarding.heroSubtitle")}
+        </p>
+      </div>
+
+      {/* ── Bottom content zone - options and footer ── */}
       <div className="relative z-10">
         {/* 文字区域背景渐变 - 让文字更易读 */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#15121b]/85 to-[#15121b] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#15121b]/90 to-[#15121b] pointer-events-none" />
         <div className="relative pb-28">
-          <div className="flex flex-col px-5 pt-0 max-w-sm mx-auto w-full">
-
-            {/* Hero text */}
-            <div className="text-center mb-5">
-              <h1
-                className="text-[26px] font-semibold text-[#e7e0ed] leading-[1.25] tracking-[-0.01em] mb-2"
-                style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
-              >
-                {t("onboarding.heroTitle")}
-              </h1>
-              <p className="text-[14px] text-[#958ea0] leading-5">
-                {t("onboarding.heroSubtitle")}
-              </p>
-            </div>
+          <div className="flex flex-col px-5 pt-4 max-w-sm mx-auto w-full">
 
             {/* Primary option */}
             <div className="mb-3">
