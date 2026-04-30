@@ -121,7 +121,7 @@ function SuccessContent() {
           >
             {t("success.title")}
           </h1>
-          <p className="text-base text-[#cbc3d7] leading-6 px-2">
+          <p className="text-base text-on-surface-variant leading-6 px-2">
             {t("success.subtitle")}
           </p>
         </div>
@@ -132,8 +132,8 @@ function SuccessContent() {
       <footer className="px-5 pb-10 pt-4 shrink-0 flex flex-col gap-3">
         <Link
           href={homeUrl}
-          className="flex items-center justify-center w-full h-14 rounded-lg bg-[#a078ff] hover:bg-[#b090ff] text-[#340080] text-base font-semibold transition-all active:scale-[0.98]"
-          style={{ boxShadow: '0 0 20px rgba(160,120,255,0.30)' }}
+          className="flex items-center justify-center w-full h-14 rounded-lg bg-primary-container hover:opacity-90 text-white text-base font-semibold transition-all active:scale-[0.98]"
+          style={{ boxShadow: '0 0 20px var(--primary-accent)' }}
         >
           {t("success.enterWallet")}
         </Link>
@@ -142,7 +142,7 @@ function SuccessContent() {
         {!isBackedUp && (
           <button
             onClick={() => setShowBackupFlow(true)}
-            className="flex items-center justify-center gap-2 w-full h-12 rounded-lg bg-transparent border border-outline-variant text-on-surface-variant text-sm font-medium hover:border-outline hover:text-[#cbc3d7] transition-all"
+            className="flex items-center justify-center gap-2 w-full h-12 rounded-lg bg-transparent border border-outline-variant text-on-surface-variant text-sm font-medium hover:border-outline hover:text-foreground transition-all"
           >
             <Key className="w-4 h-4" strokeWidth={1.8} />
             {t("success.backupMnemonic")}
