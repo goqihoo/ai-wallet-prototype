@@ -312,8 +312,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
         {/* ── Step 3: Input Amount ── */}
         {step === 3 && (
-          <div className="flex flex-col flex-1 min-h-0">
-            <div className="flex-1 px-4 py-2 flex flex-col min-h-0">
+          <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
+            <div className="flex-1 px-4 py-2 flex flex-col min-h-0 overflow-y-auto">
 
               {/* Recipient address card */}
               <div className={`px-4 py-4 bg-surface-container-high rounded-[18px] mb-3 relative overflow-hidden transition-all ${scanBorderClass()}`}>
@@ -388,20 +388,20 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               ) : (
                 <>
                   {/* Amount title */}
-                  <p className="text-xs text-on-surface-variant mt-6 mb-2">发送数量</p>
+                  <p className="text-xs text-on-surface-variant mt-4 mb-2">发送数量</p>
                   {/* Amount input card */}
-                  <div className="phantom-card mb-4 flex flex-col items-center justify-center">
+                  <div className="bg-surface-container-high rounded-2xl p-5 flex flex-col">
                     <div className="flex items-center gap-3 w-full">
-                      <p className={`flex-1 min-w-0 text-[56px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-surface-container-highest" : "text-foreground"}`}>
+                      <p className={`flex-1 min-w-0 text-[48px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-on-surface-variant/30" : "text-foreground"}`}>
                         {getDisplayAmount()}
                       </p>
                       <button onClick={() => setShowInUSD(v => !v)}
-                        className="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-surface-container-highest hover:bg-surface-container-highest active:scale-95 transition-all">
+                        className="shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-highest active:scale-95 transition-all">
                         <span className="text-sm font-semibold text-foreground">{getUnitLabel()}</span>
                         <ArrowUpDown className="w-4 h-4 text-on-surface-variant" />
                       </button>
                     </div>
-                    <p className="text-sm text-on-surface-variant mt-3 self-start">{getSecondaryAmount()}</p>
+                    <p className="text-sm text-on-surface-variant mt-2">{getSecondaryAmount()}</p>
                   </div>
                 </>
               )}
