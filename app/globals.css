@@ -253,32 +253,21 @@ body {
   --outline: #6b7280;
   --outline-variant: #374151;
   
-  /* Primary tier system */
-  --primary-strong: #60A5FA;
-  --primary-weak: rgba(96, 165, 250, 0.12);
-  --primary-weak-hover: rgba(96, 165, 250, 0.08);
-  --primary-accent: rgba(96, 165, 250, 0.40);
+  /* Primary tier system - Vault Purple */
+  --primary-strong: #A78BFA;
+  --primary-weak: rgba(167, 139, 250, 0.12);
+  --primary-weak-hover: rgba(167, 139, 250, 0.08);
+  --primary-accent: rgba(167, 139, 250, 0.40);
   --icon-container-bg: #1A2230;
-  --inverse-primary: #2563eb;
-  --surface-tint: #93c5fd;
-  --primary-gradient-start: #60a5fa;
-  --primary-gradient-end: #3b82f6;
 
-  --primary: #93c5fd;
-  --on-primary: #0c2e5c;
-  --primary-container: #60A5FA;
+  --primary: #d8b4fe;
+  --on-primary: #3f1f60;
+  --primary-container: #A78BFA;
   --on-primary-container: #ffffff;
-  
-  /* Primary tier system */
-  --primary-strong: #A0A8B8;
-  --primary-weak: rgba(160, 168, 184, 0.12);
-  --primary-weak-hover: rgba(160, 168, 184, 0.08);
-  --primary-accent: rgba(200, 208, 224, 0.40);
-  --icon-container-bg: #1A2230;
-  --inverse-primary: #c8cfe0;
-  --surface-tint: #A0A8B8;
-  --primary-gradient-start: #b8c0d0;
-  --primary-gradient-end: #A0A8B8;
+  --inverse-primary: #7c3aed;
+  --surface-tint: #d8b4fe;
+  --primary-gradient-start: #c084fc;
+  --primary-gradient-end: #A78BFA;
 
   --secondary: #6a7a90;
   --on-secondary: #0d2830;

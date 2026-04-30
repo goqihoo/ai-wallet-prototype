@@ -39,7 +39,7 @@ export const THEMES: ThemeDefinition[] = [
     nameKey: 'theme.vault',
     descKey: 'theme.vaultDesc',
     mode: 'dark',
-    swatches: ['#0B0F14', '#004BBF', '#0CA678'],
+    swatches: ['#0B0F14', '#A78BFA', '#0CA678'],
     className: 'theme-vault',
     htmlBg: '#0B0F14',
   },
