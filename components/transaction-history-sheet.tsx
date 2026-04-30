@@ -3,7 +3,6 @@
 import { useState } from "react"
 import { ChevronDown, Search, ArrowDownLeft, ArrowUpRight, RefreshCw, CheckCircle2, X } from "lucide-react"
 import { useTranslation } from "@/lib/language-context"
-import { useAppTheme } from "@/lib/theme-context"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 
 interface Transaction {
@@ -39,8 +38,7 @@ export function TransactionHistorySheet({
   tokenSymbol?: string
 }) {
   const { t } = useTranslation()
-  const { currentDef } = useAppTheme()
-  const isLightMode = currentDef?.mode === 'light'
+  const isLightMode = false
   const [filter, setFilter] = useState(tokenSymbol || "ALL")
   const [showFilterDropdown, setShowFilterDropdown] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
@@ -79,31 +77,38 @@ export function TransactionHistorySheet({
 
   return (
     <Sheet open={isOpen} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className={`h-[92vh] ${isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none flex flex-col`}>
+      <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
+        {/* Drag handle */}
+        <div className="flex justify-center pt-3 pb-1 shrink-0">
+          <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
+        </div>
+
         {/* Header */}
-        <div className="flex items-center justify-center px-5 pt-8 pb-4 shrink-0">
-          <h2 className="text-base font-semibold text-foreground">交易记录</h2>
+        <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
+          <div className="w-9" />
+          <h2 className="text-base font-semibold text-foreground">{t("tx.history")}</h2>
+          <div className="w-9" />
         </div>
 
         {/* Filter + Search */}
-        <div className="flex items-center gap-3 px-5 pb-4 shrink-0">
+        <div className="flex items-center gap-3 px-5 py-4 shrink-0">
           {/* Filter dropdown */}
           <div className="relative">
             <button
               onClick={() => setShowFilterDropdown(!showFilterDropdown)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-[12px] bg-surface-container-high border border-outline-variant text-sm text-foreground"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-surface-container-high text-sm text-foreground"
             >
               {filter}
               <ChevronDown className="w-4 h-4 text-on-surface-variant" />
             </button>
             {showFilterDropdown && (
-              <div className="absolute top-full left-0 mt-2 w-28 bg-surface-container-high border border-outline-variant rounded-[12px] overflow-hidden z-10 shadow-xl">
+              <div className="absolute top-full left-0 mt-2 w-28 bg-surface-container-high rounded-2xl overflow-hidden z-10 shadow-xl">
                 {filterOptions.map((opt) => (
                   <button
                     key={opt}
                     onClick={() => { setFilter(opt); setShowFilterDropdown(false) }}
                     className={`w-full px-4 py-2.5 text-left text-sm transition-colors ${
-                      filter === opt ? "bg-[#a078ff]/20 text-primary-container" : "text-foreground hover:bg-surface-container-highest"
+                      filter === opt ? "bg-primary-weak text-primary-container" : "text-foreground hover:bg-surface-container-highest"
                     }`}
                   >
                     {opt}
@@ -114,8 +119,8 @@ export function TransactionHistorySheet({
           </div>
 
           {/* Search */}
-          <div className="flex-1 flex items-center gap-2 px-4 py-2.5 rounded-[12px] bg-surface-container-high border border-outline-variant">
-            <Search className="w-4 h-4 text-on-surface-variant" />
+          <div className="flex-1 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-surface-container-high">
+            <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
             <input
               type="text"
               value={searchQuery}
@@ -130,50 +135,50 @@ export function TransactionHistorySheet({
         <div className="flex-1 overflow-y-auto px-5 pb-10">
           {Object.entries(groupedTx).map(([group, txs]) => (
             <div key={group} className="mb-6">
-              <p className="text-sm font-medium text-on-surface-variant mb-3">{group}</p>
-              <div className={isLightMode ? "flex flex-col gap-0" : "flex flex-col gap-3"}>
+              <p className="text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-3">{group}</p>
+              <div className={isLightMode ? "flex flex-col gap-0" : "flex flex-col gap-2"}>
                 {txs.map((tx) => (
                   <div
                     key={tx.id}
                     className={
                       isLightMode
                         ? "flex items-center justify-between px-1 py-4 border-b border-outline-variant/30 last:border-b-0"
-                        : "flex items-center justify-between p-5 bg-surface-container-high border border-outline-variant rounded-2xl"
+                        : "phantom-row flex items-center justify-between"
                     }
                   >
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-3">
                       {/* Icon */}
-                      <div className="w-14 h-14 rounded-full bg-[#a078ff]/15 flex items-center justify-center relative">
-                        <div className="scale-125">{getIcon(tx.type)}</div>
+                      <div className="w-12 h-12 rounded-full bg-primary-weak flex items-center justify-center relative shrink-0">
+                        <div className="scale-110">{getIcon(tx.type)}</div>
                         {tx.status === "success" && (
-                          <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#22c55e] flex items-center justify-center border-2 border-[#211e27]">
+                          <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#22c55e] flex items-center justify-center border-2 border-background">
                             <CheckCircle2 className="w-3.5 h-3.5 text-white" />
                           </div>
                         )}
                         {tx.status === "failed" && (
-                          <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#ef4444] flex items-center justify-center border-2 border-[#211e27]">
+                          <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#ef4444] flex items-center justify-center border-2 border-background">
                             <X className="w-3 h-3 text-white" />
                           </div>
                         )}
                       </div>
                       {/* Info */}
                       <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="text-base font-semibold text-foreground">{getTypeLabel(tx.type)}</span>
+                        <div className="flex items-center gap-2 mb-0.5">
+                          <span className="text-sm font-semibold text-foreground">{getTypeLabel(tx.type)}</span>
                           {tx.status === "pending" && (
-                            <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#f59e0b]/20 text-[#f59e0b]">处理中</span>
+                            <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#f59e0b]/20 text-[#f59e0b]">{t("tx.pending")}</span>
                           )}
                         </div>
-                        <p className="text-sm text-on-surface-variant">{tx.type === "send" ? "发送至" : "来自"} {tx.from}</p>
-                        <p className="text-xs text-[#6b6478] mt-0.5">{tx.date}</p>
+                        <p className="text-xs text-on-surface-variant">{tx.type === "send" ? t("tx.sentTo") : t("tx.from")} {tx.from}</p>
+                        <p className="text-xs text-on-surface-variant/60 mt-0.5">{tx.date}</p>
                       </div>
                     </div>
                     {/* Amount */}
-                    <div className="text-right">
-                      <p className={`text-base font-bold ${tx.amount.startsWith("+") ? "text-[#22c55e]" : "text-foreground"}`}>
+                    <div className="text-right shrink-0">
+                      <p className={`text-sm font-bold ${tx.amount.startsWith("+") ? "text-safe" : "text-foreground"}`}>
                         {tx.amount} {tx.symbol}
                       </p>
-                      <p className="text-sm text-on-surface-variant mt-0.5">≈ {tx.usdValue}</p>
+                      <p className="text-xs text-on-surface-variant mt-0.5">≈ {tx.usdValue}</p>
                     </div>
                   </div>
                 ))}
@@ -184,10 +189,10 @@ export function TransactionHistorySheet({
           {Object.keys(groupedTx).length === 0 && (
             <div className="flex flex-col items-center justify-center py-20">
               <div className="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-4">
-                <RefreshCw className="w-8 h-8 text-[#494454]" />
+                <RefreshCw className="w-8 h-8 text-on-surface-variant" />
               </div>
-              <p className="text-base text-on-surface-variant">暂无交易记录</p>
-              <p className="text-sm text-[#6b6478] mt-1">您的交易将显示在这里</p>
+              <p className="text-base text-on-surface-variant">{t("tx.empty")}</p>
+              <p className="text-sm text-on-surface-variant/60 mt-1">{t("tx.emptyDesc")}</p>
             </div>
           )}
         </div>
