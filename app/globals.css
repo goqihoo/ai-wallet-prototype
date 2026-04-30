@@ -212,56 +212,58 @@ body {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   THEME: Obsidian (Purple × Black) — Default
-   Deep space with royal violet accents. Premium AI/DeFi feel.
+   DARK THEMES
 ═══════════════════════════════════════════════════════════════ */
+
+/* THEME: Obsidian (Purple × Black) — Default
+   AI-native. Deep space violet. Used by top DeFi wallets.
+   Research: Purple signals security + innovation in crypto (Bitget, Trust Wallet).  */
 /* Already defined in :root above */
 
-/* ═══════════════════════════════════════════════════════════════
-   THEME: Aurum (Gold × Black)
-   Wealth-first aesthetic. Traditional finance meets crypto.
-═══════════════════════════════════════════════════════════════ */
-.theme-aurum {
-  --background: #0c0900;
-  --surface-container-lowest: #080600;
-  --surface-container-low: #141005;
-  --surface-container: #1c160a;
-  --surface-container-high: #261e0e;
-  --surface-container-highest: #302614;
-  --surface-bright: #3d3018;
+/* THEME: Vault (Cobalt × Graphite)
+   Inspired by Coinbase Design System — Blue70 primary, Gray0-100 neutrals.
+   "Deep blue projects authority and stability in financial contexts." */
+.theme-vault {
+  --background: #0a0e14;
+  --surface-container-lowest: #060a0f;
+  --surface-container-low: #111620;
+  --surface-container: #181f2c;
+  --surface-container-high: #1f2838;
+  --surface-container-highest: #283244;
+  --surface-bright: #303d52;
 
-  --on-surface: #f5eedc;
-  --on-surface-variant: #c8b98a;
-  --outline: #8a7848;
-  --outline-variant: #3d3010;
+  --on-surface: #e8edf5;
+  --on-surface-variant: #8fa0bc;
+  --outline: #4a6080;
+  --outline-variant: #1a2438;
 
-  --primary: #fde68a;
-  --on-primary: #3d2000;
-  --primary-container: #d97706;
+  --primary: #a8c4f0;
+  --on-primary: #061840;
+  --primary-container: #0052cc;
   --on-primary-container: #ffffff;
-  --inverse-primary: #b45309;
-  --surface-tint: #fde68a;
-  --primary-gradient-start: #fbbf24;
-  --primary-gradient-end: #d97706;
+  --inverse-primary: #1c60d4;
+  --surface-tint: #a8c4f0;
+  --primary-gradient-start: #4d9ef7;
+  --primary-gradient-end: #0052cc;
 
-  --secondary: #d6c9a4;
-  --on-secondary: #2c2208;
-  --secondary-container: #4a3c1a;
-  --on-secondary-container: #ede4c8;
+  --secondary: #94aec8;
+  --on-secondary: #0e1e2e;
+  --secondary-container: #1a3050;
+  --on-secondary-container: #c8daf0;
 
-  --tertiary: #34d399;
-  --on-tertiary: #064e3b;
-  --tertiary-container: #059669;
-  --on-tertiary-container: #d1fae5;
+  --tertiary: #1fda9a;
+  --on-tertiary: #003320;
+  --tertiary-container: #00875a;
+  --on-tertiary-container: #d1fdf0;
 
-  --error: #fca5a5;
-  --on-error: #7f1d1d;
-  --error-container: #dc2626;
-  --on-error-container: #fef2f2;
+  --error: #ff6b6b;
+  --on-error: #5c0000;
+  --error-container: #cc0000;
+  --on-error-container: #ffeaea;
 
-  --safe: #34d399;
-  --safe-subtle: rgba(52, 211, 153, 0.12);
-  --safe-border: rgba(52, 211, 153, 0.30);
+  --safe: #1fda9a;
+  --safe-subtle: rgba(31, 218, 154, 0.12);
+  --safe-border: rgba(31, 218, 154, 0.30);
 
   --foreground: var(--on-surface);
   --card: var(--surface-container);
@@ -279,51 +281,50 @@ body {
   --ring: var(--primary-container);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   THEME: Arctic (Cyan × Black)
-   Cold precision. Favored by traders and quant-focused users.
-═══════════════════════════════════════════════════════════════ */
-.theme-arctic {
-  --background: #00090c;
-  --surface-container-lowest: #000608;
-  --surface-container-low: #041318;
-  --surface-container: #081c22;
-  --surface-container-high: #0e262e;
-  --surface-container-highest: #15313b;
-  --surface-bright: #1c3d49;
+/* THEME: Ledger (Teal × Deep Navy)
+   Crypto Wallet Dashboard UI palette from ColorsWall research.
+   Ledger Navy #1c1c2e + Token Teal #26a69a. Cold precision for traders. */
+.theme-ledger {
+  --background: #0d0d1a;
+  --surface-container-lowest: #080810;
+  --surface-container-low: #131322;
+  --surface-container: #1a1a2e;
+  --surface-container-high: #22223a;
+  --surface-container-highest: #2a2a46;
+  --surface-bright: #323258;
 
-  --on-surface: #e0f7fa;
-  --on-surface-variant: #94d4df;
-  --outline: #4a9aaa;
-  --outline-variant: #0e3040;
+  --on-surface: #ddf5f4;
+  --on-surface-variant: #7eccc6;
+  --outline: #3a8a84;
+  --outline-variant: #102828;
 
-  --primary: #a5f3fc;
-  --on-primary: #003544;
-  --primary-container: #0891b2;
+  --primary: #80d8d4;
+  --on-primary: #002624;
+  --primary-container: #1a8f8a;
   --on-primary-container: #ffffff;
-  --inverse-primary: #0e7490;
-  --surface-tint: #a5f3fc;
-  --primary-gradient-start: #67e8f9;
-  --primary-gradient-end: #0891b2;
+  --inverse-primary: #0d7370;
+  --surface-tint: #80d8d4;
+  --primary-gradient-start: #40c4be;
+  --primary-gradient-end: #1a8f8a;
 
-  --secondary: #b2d8e0;
+  --secondary: #7ab8c4;
   --on-secondary: #0d2830;
-  --secondary-container: #1d4854;
-  --on-secondary-container: #cceef5;
+  --secondary-container: #1a4850;
+  --on-secondary-container: #c0e8f0;
 
-  --tertiary: #c4b5fd;
-  --on-tertiary: #2e1065;
-  --tertiary-container: #7c3aed;
-  --on-tertiary-container: #ede9fe;
+  --tertiary: #ffd54f;
+  --on-tertiary: #3d2800;
+  --tertiary-container: #c49600;
+  --on-tertiary-container: #fff8e1;
 
-  --error: #fca5a5;
-  --on-error: #7f1d1d;
-  --error-container: #dc2626;
-  --on-error-container: #fef2f2;
+  --error: #ff6b81;
+  --on-error: #5c0010;
+  --error-container: #cc0020;
+  --on-error-container: #ffeaee;
 
-  --safe: #34d399;
-  --safe-subtle: rgba(52, 211, 153, 0.12);
-  --safe-border: rgba(52, 211, 153, 0.30);
+  --safe: #40c4be;
+  --safe-subtle: rgba(64, 196, 190, 0.12);
+  --safe-border: rgba(64, 196, 190, 0.30);
 
   --foreground: var(--on-surface);
   --card: var(--surface-container);
@@ -341,37 +342,36 @@ body {
   --ring: var(--primary-container);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   THEME: Midnight Blue (Royal Blue × Black)
-   Institutional trust. Mature, secure, established.
-═══════════════════════════════════════════════════════════════ */
-.theme-midnight {
-  --background: #03060f;
-  --surface-container-lowest: #010409;
-  --surface-container-low: #080d1e;
-  --surface-container: #0e1428;
-  --surface-container-high: #141c34;
-  --surface-container-highest: #1c2642;
-  --surface-bright: #253052;
+/* THEME: Onyx (Emerald × Charcoal)
+   "Secure Greens" — the emerging trend in 2026 fintech.
+   "Green bridges emotional reassurance that blue can't reach." */
+.theme-onyx {
+  --background: #060e0a;
+  --surface-container-lowest: #030804;
+  --surface-container-low: #0c1610;
+  --surface-container: #111e16;
+  --surface-container-high: #17281c;
+  --surface-container-highest: #1e3224;
+  --surface-bright: #263e2c;
 
-  --on-surface: #e8ecf8;
-  --on-surface-variant: #9aabd4;
-  --outline: #4c6399;
-  --outline-variant: #152040;
+  --on-surface: #dff5e8;
+  --on-surface-variant: #7ec49a;
+  --outline: #3a8a5e;
+  --outline-variant: #0e2a1a;
 
-  --primary: #bfcff8;
-  --on-primary: #0a1540;
-  --primary-container: #2563eb;
+  --primary: #6ee7a4;
+  --on-primary: #002814;
+  --primary-container: #059669;
   --on-primary-container: #ffffff;
-  --inverse-primary: #1d4ed8;
-  --surface-tint: #bfcff8;
-  --primary-gradient-start: #93c5fd;
-  --primary-gradient-end: #2563eb;
+  --inverse-primary: #047a56;
+  --surface-tint: #6ee7a4;
+  --primary-gradient-start: #34d399;
+  --primary-gradient-end: #059669;
 
-  --secondary: #b0bedd;
-  --on-secondary: #101e38;
-  --secondary-container: #1e3058;
-  --on-secondary-container: #d4dcee;
+  --secondary: #74bea0;
+  --on-secondary: #0a2018;
+  --secondary-container: #164030;
+  --on-secondary-container: #b8e8d0;
 
   --tertiary: #fbbf24;
   --on-tertiary: #422006;
@@ -404,62 +404,248 @@ body {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   THEME: Rose (Rose Gold × Charcoal)
-   Elegant luxury. Appeals to lifestyle and fashion crypto users.
+   LIGHT THEMES
 ═══════════════════════════════════════════════════════════════ */
-.theme-rose {
-  --background: #0e0609;
-  --surface-container-lowest: #090304;
-  --surface-container-low: #170b0e;
-  --surface-container: #1f1115;
-  --surface-container-high: #2a171c;
-  --surface-container-highest: #361d23;
-  --surface-bright: #42242c;
 
-  --on-surface: #f8eaed;
-  --on-surface-variant: #d4a4b0;
-  --outline: #8a5462;
-  --outline-variant: #401820;
+/* THEME: Frost (Blue × White)
+   Inspired by Revolut — #0075EB on white. Clean, institutional.
+   "Coinbase-style: bgPrimary white, Blue70 primary, Slate neutrals." */
+.theme-frost {
+  --background: #f8fafc;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f1f5f9;
+  --surface-container: #e8eef5;
+  --surface-container-high: #dce6f0;
+  --surface-container-highest: #cdd8e8;
+  --surface-bright: #ffffff;
 
-  --primary: #fecdd3;
-  --on-primary: #4c0a14;
-  --primary-container: #e11d48;
+  --on-surface: #0f1a2e;
+  --on-surface-variant: #475569;
+  --outline: #94a3b8;
+  --outline-variant: #cbd5e1;
+
+  --primary: #0052cc;
+  --on-primary: #ffffff;
+  --primary-container: #1c60d4;
   --on-primary-container: #ffffff;
-  --inverse-primary: #be123c;
-  --surface-tint: #fecdd3;
-  --primary-gradient-start: #fda4af;
-  --primary-gradient-end: #e11d48;
+  --inverse-primary: #4d9ef7;
+  --surface-tint: #dbeafe;
+  --primary-gradient-start: #1c60d4;
+  --primary-gradient-end: #0052cc;
 
-  --secondary: #ddb8c0;
-  --on-secondary: #2c1018;
-  --secondary-container: #5a2030;
-  --on-secondary-container: #f0d4da;
+  --secondary: #334155;
+  --on-secondary: #ffffff;
+  --secondary-container: #e2e8f0;
+  --on-secondary-container: #1e293b;
 
-  --tertiary: #fbbf24;
-  --on-tertiary: #422006;
-  --tertiary-container: #d97706;
-  --on-tertiary-container: #fef3c7;
+  --tertiary: #d97706;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #fef3c7;
+  --on-tertiary-container: #422006;
 
-  --error: #fca5a5;
-  --on-error: #7f1d1d;
-  --error-container: #dc2626;
-  --on-error-container: #fef2f2;
+  --error: #dc2626;
+  --on-error: #ffffff;
+  --error-container: #fee2e2;
+  --on-error-container: #7f1d1d;
 
-  --safe: #34d399;
-  --safe-subtle: rgba(52, 211, 153, 0.12);
-  --safe-border: rgba(52, 211, 153, 0.30);
+  --safe: #059669;
+  --safe-subtle: rgba(5, 150, 105, 0.08);
+  --safe-border: rgba(5, 150, 105, 0.25);
 
   --foreground: var(--on-surface);
-  --card: var(--surface-container);
+  --card: var(--surface-container-lowest);
   --card-foreground: var(--on-surface);
-  --popover: var(--surface-container-highest);
+  --popover: var(--surface-container-lowest);
   --popover-foreground: var(--on-surface);
-  --muted: var(--surface-container-high);
+  --muted: var(--surface-container-low);
   --muted-foreground: var(--on-surface-variant);
-  --accent: var(--surface-container-high);
+  --accent: var(--surface-container);
   --accent-foreground: var(--on-surface);
-  --destructive: var(--error-container);
-  --destructive-foreground: var(--on-error-container);
+  --destructive: var(--error);
+  --destructive-foreground: var(--on-error);
+  --border: var(--outline-variant);
+  --input: var(--surface-container-lowest);
+  --ring: var(--primary-container);
+}
+
+/* THEME: Sage (Emerald × Warm White)
+   "Secure Greens" trend 2026 — Robinhood/Wise/Chime aesthetic.
+   Deep Sage + Champagne. "Growth and prosperity over cold authority." */
+.theme-sage {
+  --background: #f4faf7;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #edf7f2;
+  --surface-container: #e0f0e8;
+  --surface-container-high: #cce8d8;
+  --surface-container-highest: #b8ddc8;
+  --surface-bright: #ffffff;
+
+  --on-surface: #0a1f14;
+  --on-surface-variant: #3d6650;
+  --outline: #7aaa90;
+  --outline-variant: #c4e0d0;
+
+  --primary: #047857;
+  --on-primary: #ffffff;
+  --primary-container: #059669;
+  --on-primary-container: #ffffff;
+  --inverse-primary: #34d399;
+  --surface-tint: #d1fae5;
+  --primary-gradient-start: #059669;
+  --primary-gradient-end: #047857;
+
+  --secondary: #1e4032;
+  --on-secondary: #ffffff;
+  --secondary-container: #dcfce7;
+  --on-secondary-container: #0a2a1c;
+
+  --tertiary: #b45309;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #fef3c7;
+  --on-tertiary-container: #422006;
+
+  --error: #dc2626;
+  --on-error: #ffffff;
+  --error-container: #fee2e2;
+  --on-error-container: #7f1d1d;
+
+  --safe: #047857;
+  --safe-subtle: rgba(4, 120, 87, 0.08);
+  --safe-border: rgba(4, 120, 87, 0.25);
+
+  --foreground: var(--on-surface);
+  --card: var(--surface-container-lowest);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-container-lowest);
+  --popover-foreground: var(--on-surface);
+  --muted: var(--surface-container-low);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface-container);
+  --accent-foreground: var(--on-surface);
+  --destructive: var(--error);
+  --destructive-foreground: var(--on-error);
+  --border: var(--outline-variant);
+  --input: var(--surface-container-lowest);
+  --ring: var(--primary-container);
+}
+
+/* THEME: Pearl (Warm White × Deep Navy)
+   Classic financial trust. Revolut Light (#f4f4f4) + Brand Blue.
+   Navy on off-white: the "pinstriped suit" that never fails. */
+.theme-pearl {
+  --background: #f5f5f7;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #ededf0;
+  --surface-container: #e4e4e9;
+  --surface-container-high: #d8d8e0;
+  --surface-container-highest: #cbcbd4;
+  --surface-bright: #ffffff;
+
+  --on-surface: #191c1f;
+  --on-surface-variant: #505a63;
+  --outline: #8d969e;
+  --outline-variant: #c9c9cd;
+
+  --primary: #191c1f;
+  --on-primary: #ffffff;
+  --primary-container: #494fdf;
+  --on-primary-container: #ffffff;
+  --inverse-primary: #a8acff;
+  --surface-tint: #e8e9ff;
+  --primary-gradient-start: #494fdf;
+  --primary-gradient-end: #191c1f;
+
+  --secondary: #505a63;
+  --on-secondary: #ffffff;
+  --secondary-container: #eef0f2;
+  --on-secondary-container: #191c1f;
+
+  --tertiary: #ec7e00;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #fef3c7;
+  --on-tertiary-container: #3d2000;
+
+  --error: #e23b4a;
+  --on-error: #ffffff;
+  --error-container: #fde8ea;
+  --on-error-container: #5c0010;
+
+  --safe: #00a87e;
+  --safe-subtle: rgba(0, 168, 126, 0.08);
+  --safe-border: rgba(0, 168, 126, 0.25);
+
+  --foreground: var(--on-surface);
+  --card: var(--surface-container-lowest);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-container-lowest);
+  --popover-foreground: var(--on-surface);
+  --muted: var(--surface-container-low);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface-container);
+  --accent-foreground: var(--on-surface);
+  --destructive: var(--error);
+  --destructive-foreground: var(--on-error);
+  --border: var(--outline-variant);
+  --input: var(--surface-container-lowest);
+  --ring: var(--primary-container);
+}
+
+/* THEME: Dusk (Violet × Lavender)
+   Light mode AI-native. Modern fintechs going "purple" for innovation.
+   "Purple signals a blend of security and forward-thinking technology." */
+.theme-dusk {
+  --background: #f8f7ff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f0eefe;
+  --surface-container: #e8e4fd;
+  --surface-container-high: #ddd8fc;
+  --surface-container-highest: #d0c8f8;
+  --surface-bright: #ffffff;
+
+  --on-surface: #1a1040;
+  --on-surface-variant: #5a4e80;
+  --outline: #9a90c0;
+  --outline-variant: #d8d0f8;
+
+  --primary: #5b21b6;
+  --on-primary: #ffffff;
+  --primary-container: #7c3aed;
+  --on-primary-container: #ffffff;
+  --inverse-primary: #c4b5fd;
+  --surface-tint: #ede9fe;
+  --primary-gradient-start: #7c3aed;
+  --primary-gradient-end: #5b21b6;
+
+  --secondary: #3b2a6e;
+  --on-secondary: #ffffff;
+  --secondary-container: #ede9fe;
+  --on-secondary-container: #1a0a40;
+
+  --tertiary: #c2410c;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #fff7ed;
+  --on-tertiary-container: #431407;
+
+  --error: #be123c;
+  --on-error: #ffffff;
+  --error-container: #fce7f0;
+  --on-error-container: #4c0519;
+
+  --safe: #065f46;
+  --safe-subtle: rgba(6, 95, 70, 0.08);
+  --safe-border: rgba(6, 95, 70, 0.25);
+
+  --foreground: var(--on-surface);
+  --card: var(--surface-container-lowest);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-container-lowest);
+  --popover-foreground: var(--on-surface);
+  --muted: var(--surface-container-low);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface-container);
+  --accent-foreground: var(--on-surface);
+  --destructive: var(--error);
+  --destructive-foreground: var(--on-error);
   --border: var(--outline-variant);
   --input: var(--surface-container-lowest);
   --ring: var(--primary-container);
@@ -525,22 +711,22 @@ body {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   SUBTLE TINT BACKGROUNDS — Enhanced color coding
+   SUBTLE TINT BACKGROUNDS — Token-driven, theme-adaptive
 ═══════════════════════════════════════════════════════════════ */
 .bg-primary-subtle {
-  background: rgba(139, 92, 246, 0.10);
+  background: color-mix(in srgb, var(--primary-container) 12%, transparent);
 }
 
 .bg-amber-subtle {
-  background: rgba(251, 191, 36, 0.12);
+  background: color-mix(in srgb, var(--tertiary) 14%, transparent);
 }
 
 .bg-error-subtle {
-  background: rgba(220, 38, 38, 0.12);
+  background: color-mix(in srgb, var(--error-container) 14%, transparent);
 }
 
 .bg-safe-subtle {
-  background: rgba(52, 211, 153, 0.12);
+  background: var(--safe-subtle);
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -580,9 +766,9 @@ body {
 
 .card-interactive:hover {
   background: var(--surface-container-high);
-  border-color: rgba(139, 92, 246, 0.3);
+  border-color: color-mix(in srgb, var(--primary-container) 30%, transparent);
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
 .card-interactive:active {

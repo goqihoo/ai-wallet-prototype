@@ -2,58 +2,101 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 
-export type AppTheme = 'obsidian' | 'aurum' | 'arctic' | 'midnight' | 'rose'
+export type AppTheme =
+  | 'obsidian'
+  | 'vault'
+  | 'ledger'
+  | 'onyx'
+  | 'frost'
+  | 'sage'
+  | 'pearl'
+  | 'dusk'
 
 export interface ThemeDefinition {
   id: AppTheme
   nameKey: string
   descKey: string
-  /** Preview swatch: [background, primary-container, surface-container] */
+  mode: 'dark' | 'light'
+  /** Preview swatches: [background, primary-container, safe/accent] */
   swatches: [string, string, string]
   className: string
   htmlBg: string
 }
 
 export const THEMES: ThemeDefinition[] = [
+  // ── Dark themes ──────────────────────────────────────────────
   {
     id: 'obsidian',
     nameKey: 'theme.obsidian',
     descKey: 'theme.obsidianDesc',
-    swatches: ['#0c0a12', '#8b5cf6', '#1a1724'],
+    mode: 'dark',
+    swatches: ['#0c0a12', '#8b5cf6', '#34d399'],
     className: '',
     htmlBg: '#08060d',
   },
   {
-    id: 'aurum',
-    nameKey: 'theme.aurum',
-    descKey: 'theme.aurumDesc',
-    swatches: ['#0c0900', '#d97706', '#1c160a'],
-    className: 'theme-aurum',
-    htmlBg: '#080600',
+    id: 'vault',
+    nameKey: 'theme.vault',
+    descKey: 'theme.vaultDesc',
+    mode: 'dark',
+    swatches: ['#0a0e14', '#0052cc', '#1fda9a'],
+    className: 'theme-vault',
+    htmlBg: '#060a0f',
   },
   {
-    id: 'arctic',
-    nameKey: 'theme.arctic',
-    descKey: 'theme.arcticDesc',
-    swatches: ['#00090c', '#0891b2', '#081c22'],
-    className: 'theme-arctic',
-    htmlBg: '#000608',
+    id: 'ledger',
+    nameKey: 'theme.ledger',
+    descKey: 'theme.ledgerDesc',
+    mode: 'dark',
+    swatches: ['#0d0d1a', '#1a8f8a', '#ffd54f'],
+    className: 'theme-ledger',
+    htmlBg: '#080810',
   },
   {
-    id: 'midnight',
-    nameKey: 'theme.midnight',
-    descKey: 'theme.midnightDesc',
-    swatches: ['#03060f', '#2563eb', '#0e1428'],
-    className: 'theme-midnight',
-    htmlBg: '#010409',
+    id: 'onyx',
+    nameKey: 'theme.onyx',
+    descKey: 'theme.onyxDesc',
+    mode: 'dark',
+    swatches: ['#060e0a', '#059669', '#fbbf24'],
+    className: 'theme-onyx',
+    htmlBg: '#030804',
+  },
+  // ── Light themes ─────────────────────────────────────────────
+  {
+    id: 'frost',
+    nameKey: 'theme.frost',
+    descKey: 'theme.frostDesc',
+    mode: 'light',
+    swatches: ['#f8fafc', '#0052cc', '#059669'],
+    className: 'theme-frost',
+    htmlBg: '#e8eef5',
   },
   {
-    id: 'rose',
-    nameKey: 'theme.rose',
-    descKey: 'theme.roseDesc',
-    swatches: ['#0e0609', '#e11d48', '#1f1115'],
-    className: 'theme-rose',
-    htmlBg: '#090304',
+    id: 'sage',
+    nameKey: 'theme.sage',
+    descKey: 'theme.sageDesc',
+    mode: 'light',
+    swatches: ['#f4faf7', '#059669', '#b45309'],
+    className: 'theme-sage',
+    htmlBg: '#e0f0e8',
+  },
+  {
+    id: 'pearl',
+    nameKey: 'theme.pearl',
+    descKey: 'theme.pearlDesc',
+    mode: 'light',
+    swatches: ['#f5f5f7', '#494fdf', '#00a87e'],
+    className: 'theme-pearl',
+    htmlBg: '#e4e4e9',
+  },
+  {
+    id: 'dusk',
+    nameKey: 'theme.dusk',
+    descKey: 'theme.duskDesc',
+    mode: 'light',
+    swatches: ['#f8f7ff', '#7c3aed', '#065f46'],
+    className: 'theme-dusk',
+    htmlBg: '#e8e4fd',
   },
 ]
 
@@ -70,7 +113,6 @@ const STORAGE_KEY = 'app-theme'
 export function AppThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<AppTheme>('obsidian')
 
-  // Hydrate from localStorage on mount
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY) as AppTheme | null
     if (stored && THEMES.find(t => t.id === stored)) {
@@ -93,8 +135,13 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
       body.classList.add(def.className)
     }
 
-    // Update html background to match
+    // Update html background color and body box-shadow for light themes
     document.documentElement.style.background = def.htmlBg
+    if (def.mode === 'light') {
+      body.style.boxShadow = '0 0 40px rgba(0,0,0,0.18)'
+    } else {
+      body.style.boxShadow = '0 0 40px rgba(0,0,0,0.8)'
+    }
   }
 
   function setTheme(next: AppTheme) {

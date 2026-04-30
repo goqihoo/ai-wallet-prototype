@@ -427,45 +427,94 @@ export default function SettingsPage() {
                 <X className="w-6 h-6 text-foreground" />
               </button>
             </div>
-            <div className="px-4 py-4 space-y-2.5 pb-10">
-              {THEMES.map((def) => {
-                const isActive = theme === def.id
-                return (
-                  <button
-                    key={def.id}
-                    onClick={() => { setTheme(def.id); setShowThemeSheet(false) }}
-                    className={`w-full flex items-center gap-4 p-4 rounded-xl transition-all ${
-                      isActive
-                        ? 'border-2 border-primary-container bg-primary-subtle'
-                        : 'border border-outline-variant bg-surface-container hover:border-outline hover:bg-surface-container-high'
-                    }`}
-                  >
-                    {/* Color preview */}
-                    <div
-                      className="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center overflow-hidden"
-                      style={{ background: def.swatches[0], border: `2px solid ${def.swatches[1]}40` }}
+            <div className="px-4 pt-3 pb-10 overflow-y-auto max-h-[72vh]">
+              {/* Dark themes */}
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-on-surface-variant px-1 mb-2.5">
+                {t("theme.groupDark")}
+              </p>
+              <div className="space-y-2 mb-5">
+                {THEMES.filter(d => d.mode === 'dark').map((def) => {
+                  const isActive = theme === def.id
+                  return (
+                    <button
+                      key={def.id}
+                      onClick={() => { setTheme(def.id); setShowThemeSheet(false) }}
+                      className="w-full flex items-center gap-3.5 p-3.5 rounded-xl transition-all active:scale-[0.98]"
+                      style={{
+                        background: isActive ? `${def.swatches[1]}22` : def.swatches[0],
+                        border: isActive ? `2px solid ${def.swatches[1]}` : `1px solid ${def.swatches[1]}35`,
+                      }}
                     >
-                      <div className="flex gap-1">
-                        <span className="w-2.5 h-2.5 rounded-full" style={{ background: def.swatches[1] }} />
-                        <span className="w-2.5 h-2.5 rounded-full" style={{ background: def.swatches[2] }} />
+                      <div
+                        className="w-10 h-10 rounded-lg shrink-0 flex items-center justify-center gap-1"
+                        style={{ background: `${def.swatches[0]}`, border: `1.5px solid ${def.swatches[1]}55` }}
+                      >
+                        <span className="w-2 h-2 rounded-full" style={{ background: def.swatches[1] }} />
+                        <span className="w-2 h-2 rounded-full" style={{ background: def.swatches[2] }} />
                       </div>
-                    </div>
-                    {/* Info */}
-                    <div className="flex-1 text-left">
-                      <p className="text-[15px] font-semibold text-foreground">{t(def.nameKey)}</p>
-                      <p className="text-[12px] text-on-surface-variant mt-0.5">{t(def.descKey)}</p>
-                    </div>
-                    {/* Selection indicator */}
-                    {isActive ? (
-                      <div className="w-6 h-6 rounded-full flex items-center justify-center shrink-0" style={{ background: def.swatches[1] }}>
-                        <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
+                      <div className="flex-1 text-left">
+                        <p className="text-[14px] font-semibold" style={{ color: '#f0ecfa' }}>
+                          {t(def.nameKey)}
+                        </p>
+                        <p className="text-[11px] mt-0.5 leading-4" style={{ color: `${def.swatches[2]}bb` }}>
+                          {t(def.descKey)}
+                        </p>
                       </div>
-                    ) : (
-                      <div className="w-6 h-6 rounded-full border-2 border-outline shrink-0" />
-                    )}
-                  </button>
-                )
-              })}
+                      {isActive ? (
+                        <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ background: def.swatches[1] }}>
+                          <Check className="w-3 h-3 text-white" strokeWidth={3} />
+                        </div>
+                      ) : (
+                        <div className="w-5 h-5 rounded-full shrink-0" style={{ border: `1.5px solid ${def.swatches[1]}60` }} />
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
+
+              {/* Light themes */}
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-on-surface-variant px-1 mb-2.5">
+                {t("theme.groupLight")}
+              </p>
+              <div className="space-y-2">
+                {THEMES.filter(d => d.mode === 'light').map((def) => {
+                  const isActive = theme === def.id
+                  return (
+                    <button
+                      key={def.id}
+                      onClick={() => { setTheme(def.id); setShowThemeSheet(false) }}
+                      className="w-full flex items-center gap-3.5 p-3.5 rounded-xl transition-all active:scale-[0.98]"
+                      style={{
+                        background: isActive ? `${def.swatches[1]}14` : def.swatches[0],
+                        border: isActive ? `2px solid ${def.swatches[1]}` : `1px solid ${def.swatches[1]}45`,
+                      }}
+                    >
+                      <div
+                        className="w-10 h-10 rounded-lg shrink-0 flex items-center justify-center gap-1"
+                        style={{ background: def.swatches[0], border: `1.5px solid ${def.swatches[1]}55` }}
+                      >
+                        <span className="w-2 h-2 rounded-full" style={{ background: def.swatches[1] }} />
+                        <span className="w-2 h-2 rounded-full" style={{ background: def.swatches[2] }} />
+                      </div>
+                      <div className="flex-1 text-left">
+                        <p className="text-[14px] font-semibold" style={{ color: def.swatches[1] }}>
+                          {t(def.nameKey)}
+                        </p>
+                        <p className="text-[11px] mt-0.5 leading-4" style={{ color: '#64748b' }}>
+                          {t(def.descKey)}
+                        </p>
+                      </div>
+                      {isActive ? (
+                        <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ background: def.swatches[1] }}>
+                          <Check className="w-3 h-3 text-white" strokeWidth={3} />
+                        </div>
+                      ) : (
+                        <div className="w-5 h-5 rounded-full shrink-0" style={{ border: `1.5px solid ${def.swatches[1]}80` }} />
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
             </div>
           </div>
         </div>
