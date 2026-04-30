@@ -1,9 +1,11 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet, Search } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet, Search, ShieldCheck } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
+import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
+import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 interface BuyFlowProps {
   open: boolean
@@ -13,17 +15,15 @@ interface BuyFlowProps {
 
 const presetAmounts = [10, 100, 200, 500]
 
-const recommendedTokens = [
-  { symbol: "ETH", name: "Ethereum", color: "#627eea", price: 3000 },
-  { symbol: "USDT", name: "Tether", color: "#26a17b", price: 1 },
-]
-
-const popularTokens = [
-  { symbol: "USDC", name: "USD Coin", color: "#2775ca", price: 1 },
-  { symbol: "BNB", name: "Binance Coin", color: "#f3ba2f", price: 300 },
-  { symbol: "SOL", name: "Solana", color: "#9945ff", price: 108 },
-  { symbol: "ADA", name: "Cardano", color: "#0033ad", price: 0.45 },
-]
+// First 2 whitelist tokens as recommended, rest as popular
+const allWhitelistTokens = WHITELIST_TOKENS.map((t) => ({
+  symbol: t.symbol,
+  name:   t.name,
+  logo:   t.logo,
+  price:  t.priceNum,
+}))
+const recommendedTokens = allWhitelistTokens.slice(0, 2)
+const popularTokens = allWhitelistTokens.slice(2)
 
 const keypadKeys = [
   { key: "1", label: "" },
@@ -174,14 +174,14 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                           : "bg-[#211e27] border border-[#2c2832] hover:border-[#494454]"
                       }`}
                     >
-                      <div
-                        className="w-10 h-10 rounded-full flex items-center justify-center text-white text-[13px] font-bold shrink-0"
-                        style={{ backgroundColor: token.color }}
-                      >
-                        {token.symbol.slice(0, 1)}
+                      <div className="w-10 h-10 rounded-full overflow-hidden bg-[#211e27] shrink-0">
+                        <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
                       </div>
                       <div className="text-left">
-                        <p className="text-[15px] font-medium text-[#e7e0ed]">{token.name}</p>
+                        <div className="flex items-center gap-1">
+                          <p className="text-[15px] font-medium text-[#e7e0ed]">{token.name}</p>
+                          <ShieldCheck className="w-3.5 h-3.5 text-[#a078ff] shrink-0" strokeWidth={2} />
+                        </div>
                         <p className="text-[13px] text-[#958ea0]">{token.symbol}</p>
                       </div>
                     </button>
@@ -201,14 +201,14 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                         i < filteredPopular.length - 1 ? "border-b border-[#2c2832]" : ""
                       }`}
                     >
-                      <div
-                        className="w-10 h-10 rounded-full flex items-center justify-center text-white text-[13px] font-bold shrink-0"
-                        style={{ backgroundColor: token.color }}
-                      >
-                        {token.symbol.slice(0, 1)}
+                      <div className="w-10 h-10 rounded-full overflow-hidden bg-[#211e27] shrink-0">
+                        <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
                       </div>
                       <div>
-                        <p className="text-[15px] font-medium text-[#e7e0ed]">{token.name}</p>
+                        <div className="flex items-center gap-1.5">
+                          <p className="text-[15px] font-medium text-[#e7e0ed]">{token.name}</p>
+                          <ShieldCheck className="w-3.5 h-3.5 text-[#a078ff] shrink-0" strokeWidth={2} />
+                        </div>
                         <p className="text-[13px] text-[#958ea0]">{token.symbol}</p>
                       </div>
                     </button>

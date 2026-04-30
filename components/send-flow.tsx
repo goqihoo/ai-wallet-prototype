@@ -1,9 +1,11 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle, Copy, ChevronDown } from "lucide-react"
+import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, ShieldCheck } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
+import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
+import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 interface SendFlowProps {
   open: boolean
@@ -13,14 +15,24 @@ interface SendFlowProps {
 
 type RiskLevel = "safe" | "risky" | "dangerous"
 
-const tokens = [
-  { symbol: "ETH",  name: "Ethereum",     balance: "2.45",     value: "$5,820.40", price: 2375.67, color: "#627eea" },
-  { symbol: "USDT", name: "Tether",        balance: "1,250.00", value: "$1,250.00", price: 1,       color: "#26a17b" },
-  { symbol: "USDC", name: "USD Coin",      balance: "420.50",   value: "$420.50",   price: 1,       color: "#2775ca" },
-  { symbol: "BNB",  name: "Binance Coin",  balance: "12.80",    value: "$3,840.00", price: 300,     color: "#f3ba2f" },
-  { symbol: "SOL",  name: "Solana",        balance: "85.20",    value: "$9,200.00", price: 108,     color: "#9945ff" },
-  { symbol: "ADA",  name: "Cardano",       balance: "1,500.00", value: "$675.00",   price: 0.45,    color: "#0033ad" },
-]
+// Holdings for display in send token list
+const holdingsMap: Record<string, { balance: string; value: string }> = {
+  ETH:     { balance: "0.00",    value: "$0.00" },
+  USDC:    { balance: "542.00",  value: "$542.00" },
+  WETH:    { balance: "2.14",    value: "$4,461.41" },
+  cbBTC:   { balance: "0.024",   value: "$1,707.07" },
+  AERO:    { balance: "98.00",   value: "$85.46" },
+  VIRTUAL: { balance: "31.00",   value: "$56.73" },
+}
+
+const tokens = WHITELIST_TOKENS.map((t) => ({
+  symbol:  t.symbol,
+  name:    t.name,
+  logo:    t.logo,
+  price:   t.priceNum,
+  balance: holdingsMap[t.symbol]?.balance ?? "0.00",
+  value:   holdingsMap[t.symbol]?.value   ?? "$0.00",
+}))
 
 const contacts = [
   { name: "王小明 (Binance)",   address: "0x742d...f44e1A", shortAddr: "0x742d...f44e1A", risk: "safe"      as RiskLevel, txRisk: "safe"      as RiskLevel },
@@ -204,11 +216,14 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               {filteredTokens.map((token, i) => (
                 <button key={token.symbol} onClick={() => handleSelectToken(token)}
                   className={`w-full flex items-center gap-3 p-4 rounded-[16px] mb-2 transition-all ${i === 0 ? "bg-[#211e27] border-2 border-[#a078ff]" : "hover:bg-[#211e27] border-2 border-transparent"}`}>
-                  <div className="w-12 h-12 rounded-full flex items-center justify-center text-white text-[14px] font-bold" style={{ backgroundColor: token.color }}>
-                    {token.symbol.slice(0, 1)}
+                  <div className="w-12 h-12 rounded-full overflow-hidden bg-[#211e27] shrink-0">
+                    <Image src={token.logo} alt={token.name} width={48} height={48} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 text-left">
-                    <p className="text-[16px] font-medium text-[#e7e0ed]">{token.name}</p>
+                    <div className="flex items-center gap-1.5">
+                      <p className="text-[16px] font-medium text-[#e7e0ed]">{token.name}</p>
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#a078ff] shrink-0" strokeWidth={2} />
+                    </div>
                     <p className="text-[14px] text-[#958ea0]">{token.symbol}</p>
                   </div>
                   <div className="text-right">
