@@ -29,15 +29,25 @@ export function BottomNav({ active }: { active: NavTab }) {
             <Link
               key={id}
               href={href}
-              className={`flex flex-col items-center gap-1 py-2 px-3 rounded-lg transition-all ${isActive ? "bg-primary-weak" : "hover:bg-surface-container/40"}`}
+              className="flex flex-col items-center gap-1 py-2 px-3 rounded-lg transition-all relative"
             >
-              <Icon
-                className={`w-6 h-6 transition-colors ${isActive ? "text-primary-strong" : "text-outline"}`}
-                strokeWidth={isActive ? 2.5 : 1.5}
-              />
-              <span className={`text-[10px] font-medium transition-colors ${isActive ? "text-primary-strong" : "text-outline"}`}>
-                {t(labelKey)}
-              </span>
+              {/* Glow effect for active state */}
+              {isActive && (
+                <div className="absolute inset-0 -m-4 rounded-full bg-primary-weak opacity-30 blur-lg pointer-events-none" />
+              )}
+              {/* Active background */}
+              <div className={`absolute inset-0 rounded-lg transition-all ${isActive ? "bg-primary-weak" : "hover:bg-surface-container/40"}`} />
+              
+              {/* Content */}
+              <div className="relative z-10 flex flex-col items-center gap-1">
+                <Icon
+                  className={`w-6 h-6 transition-colors ${isActive ? "text-primary-strong" : "text-outline"}`}
+                  strokeWidth={isActive ? 2.5 : 1.5}
+                />
+                <span className={`text-[10px] font-medium transition-colors ${isActive ? "text-primary-strong" : "text-outline"}`}>
+                  {t(labelKey)}
+                </span>
+              </div>
             </Link>
           )
         })}
