@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet, Search, ShieldCheck, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet, Search, ShieldCheck } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
@@ -400,23 +400,6 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
         {/* Step 4: Success */}
         {step === 4 && (
           <div className="flex flex-col flex-1 min-h-0 bg-background">
-            {/* Drag handle */}
-            <div className="flex justify-center pt-3 pb-1">
-              <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
-            </div>
-
-            {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
-              <div className="w-9" />
-              <h2 className="text-base font-semibold text-foreground">{t("buy.buySuccess")}</h2>
-              <button
-                onClick={onClose}
-                className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors"
-              >
-                <X className="w-5 h-5 text-on-surface-variant" />
-              </button>
-            </div>
-
             <div className="flex-1 flex flex-col items-center px-4 py-8 overflow-y-auto">
               {/* Success Icon */}
               <div className="w-16 h-16 rounded-full bg-[#22c55e]/20 flex items-center justify-center mb-4">
