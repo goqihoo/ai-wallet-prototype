@@ -399,7 +399,7 @@ export default function HomePage() {
   const hasAssets = entryType === "import" || contextHasBalance
 
   return (
-    <div className="min-h-screen bg-[#15121b] pb-20">
+    <div className="h-full overflow-y-auto bg-[#15121b] pb-20">
       <WalletHeader />
 
       <ImportedWalletHome
