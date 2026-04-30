@@ -18,11 +18,13 @@ import {
   Settings,
   ChevronLeft,
   ShieldCheck,
+  ClockIcon,
 } from "lucide-react"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
 import { ExchangeWithdrawFlow } from "@/components/exchange-withdraw-flow"
+import { TransactionHistorySheet } from "@/components/transaction-history-sheet"
 import { BackupReminderSheet } from "@/components/backup-reminder-sheet"
 import { BackupFlow } from "@/components/backup-flow"
 import { WalletHeader } from "@/components/wallet-header"
@@ -202,7 +204,7 @@ function EmptyWalletHome({
   )
 }
 
-function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, balance = "$4,852.35", hasAssets = true, entryType = "import" }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType }) {
+function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, onHistoryClick, balance = "$4,852.35", hasAssets = true, entryType = "import" }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; onHistoryClick: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType }) {
   const { t } = useTranslation()
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(false)
@@ -279,7 +281,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           { icon: Send, labelKey: "home.send", onClick: onSendClick, href: null },
           { icon: QrCode, labelKey: "home.receive", onClick: onReceiveClick, href: null },
           { icon: DollarSign, labelKey: "home.buy", onClick: onBuyClick, href: null },
-          { icon: ArrowLeftRight, labelKey: "nav.swap", onClick: null, href: "/swap" },
+          { icon: ClockIcon, labelKey: "home.history", onClick: onHistoryClick, href: null },
         ].map((action) => (
           action.href ? (
             <Link
@@ -384,6 +386,7 @@ export default function HomePage() {
   const [showReceive, setShowReceive] = useState(false)
   const [showBuyFlow, setShowBuyFlow] = useState(false)
   const [showExchangeWithdraw, setShowExchangeWithdraw] = useState(false)
+  const [showHistory, setShowHistory] = useState(false)
   const [showBackupReminder, setShowBackupReminder] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance, isBackedUp } = useWallet()
@@ -419,6 +422,7 @@ export default function HomePage() {
         onSendClick={() => setShowSendFlow(true)}
         onReceiveClick={() => setShowReceive(true)}
         onBuyClick={() => setShowBuyFlow(true)}
+        onHistoryClick={() => setShowHistory(true)}
         onExchangeWithdrawClick={() => {
           // Show backup reminder if not backed up and coming from exchange
           if (entryType === "exchange" && !isBackedUp) {
@@ -434,6 +438,7 @@ export default function HomePage() {
 
       <BottomNav active="wallet" />
 
+      <TransactionHistorySheet open={showHistory} onClose={() => setShowHistory(false)} symbol="ALL" />
       <SendFlow open={showSendFlow} onClose={() => setShowSendFlow(false)} />
       <ReceiveSheet open={showReceive} onClose={() => setShowReceive(false)} />
       <BuyFlow open={showBuyFlow} onClose={() => setShowBuyFlow(false)} />
