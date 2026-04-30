@@ -340,11 +340,7 @@ body {
   --outline-variant: #374151;
   
   /* Primary tier system - Ledger Cool Blue */
-  --primary: #93c5fd;
-  --on-primary: #0c2e5c;
-  --primary-container: #60A5FA !important;
-  --on-primary-container: #ffffff;
-  --primary-strong: #60A5FA;
+  --primary-strong: #60A5FA !important;
   --primary-weak: rgba(96, 165, 250, 0.12);
   --primary-weak-hover: rgba(96, 165, 250, 0.08);
   --primary-accent: rgba(96, 165, 250, 0.40);
@@ -429,11 +425,11 @@ body {
 
   --primary: #67e8f9;
   --on-primary: #003545;
-  --primary-container: #38BDF8;
+  --primary-container: #38BDF8 !important;
   --on-primary-container: #ffffff;
   
   /* Primary tier system */
-  --primary-strong: #38BDF8;
+  --primary-strong: #38BDF8 !important;
   --primary-weak: rgba(56, 189, 248, 0.12);
   --primary-weak-hover: rgba(56, 189, 248, 0.08);
   --primary-accent: rgba(56, 189, 248, 0.40);
