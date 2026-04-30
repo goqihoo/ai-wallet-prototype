@@ -380,13 +380,16 @@ export default function OnboardingPage() {
         </div>
 
         {/* Footer - fixed at bottom */}
-        <footer className="absolute bottom-0 left-0 right-0 px-5 pb-8 pt-3 bg-gradient-to-t from-[#15121b] via-[#15121b] to-transparent">
-          <p className="text-center text-[12px] text-[#6b6478] leading-4">
-            {t("onboarding.termsPrefix")}
-            <button className="text-[#958ea0] hover:underline mx-1">{t("onboarding.termsLink")}</button>
-            {t("onboarding.termsAnd")}
-            <button className="text-[#958ea0] hover:underline mx-1">{t("onboarding.privacyLink")}</button>
-          </p>
+        <footer className="absolute bottom-0 left-0 right-0 px-5 pb-8 pt-4 bg-gradient-to-t from-[#15121b] via-[#15121b] to-transparent">
+          <div className="text-center">
+            <p className="text-[12px] text-[#958ea0] mb-2 leading-4">{t("onboarding.agreeText")}</p>
+            <p className="text-[11px] text-[#6b6478] leading-4">
+              {t("onboarding.termsPrefix")}
+              <button className="text-[#958ea0] hover:underline">{t("onboarding.termsLink")}</button>
+              {t("onboarding.termsAnd")}
+              <button className="text-[#958ea0] hover:underline">{t("onboarding.privacyLink")}</button>
+            </p>
+          </div>
         </footer>
       </div>
     </div>
