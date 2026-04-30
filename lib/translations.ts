@@ -1928,7 +1928,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // theme
     "theme.groupDark": "深色",
     "theme.groupLight": "浅色",
-    "theme.obsidian": "黑��石",
+    "theme.obsidian": "黑曜石",
     "theme.obsidianDesc": "深空紫色 — AI 原生感，顶级 DeFi 钱包首选",
     "theme.vault": "金库",
     "theme.vaultDesc": "钴蓝 × 石墨黑 — 机构级权威感（Coinbase 风格）",
