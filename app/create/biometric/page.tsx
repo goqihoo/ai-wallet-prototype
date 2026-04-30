@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronLeft, Lock } from "lucide-react"
+import { ChevronLeft } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { Suspense, useState, useEffect } from "react"
@@ -33,145 +33,31 @@ function FaceIdIcon({ className }: { className?: string }) {
   )
 }
 
-// Face ID 扫描动效组件 - iPhone风格绿色人脸网格
+// Face ID 翻转动效组件
 function FaceIdScanner() {
-  const [scanProgress, setScanProgress] = useState(0) // 0-100 扫描进度
-  const [isScanning, setIsScanning] = useState(true)
-  
-  useEffect(() => {
-    if (!isScanning) return
-    const interval = setInterval(() => {
-      setScanProgress(prev => {
-        if (prev >= 100) {
-          return 0 // 循环扫描
-        }
-        return prev + 2
-      })
-    }, 50)
-    return () => clearInterval(interval)
-  }, [isScanning])
-
-  const greenColor = "#30D158" // iPhone绿色
-  const gridOpacity = Math.min(scanProgress / 50, 1)
-
   return (
-    <div className="relative w-48 h-48">
+    <div className="relative flex items-center justify-center" style={{ perspective: "400px" }}>
       {/* 外层绿色发光 */}
-      <div 
-        className="absolute inset-[-20px] rounded-full transition-opacity duration-300"
-        style={{
-          background: `radial-gradient(circle, rgba(48,209,88,${0.1 + gridOpacity * 0.1}) 0%, transparent 70%)`,
-        }}
+      <div
+        className="absolute w-36 h-36 rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(48,209,88,0.15) 0%, transparent 70%)" }}
       />
-      
-      {/* 扫描框四角 */}
-      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 192 192" fill="none">
-        <defs>
-          <filter id="greenGlow">
-            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-            <feMerge>
-              <feMergeNode in="coloredBlur"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
-        </defs>
-        
-        {/* 四个圆角框 */}
-        <path d="M16 56V24a8 8 0 0 1 8-8h32" stroke={greenColor} strokeWidth="4" strokeLinecap="round" filter="url(#greenGlow)" />
-        <path d="M136 16h32a8 8 0 0 1 8 8v32" stroke={greenColor} strokeWidth="4" strokeLinecap="round" filter="url(#greenGlow)" />
-        <path d="M176 136v32a8 8 0 0 1-8 8h-32" stroke={greenColor} strokeWidth="4" strokeLinecap="round" filter="url(#greenGlow)" />
-        <path d="M56 176H24a8 8 0 0 1-8-8v-32" stroke={greenColor} strokeWidth="4" strokeLinecap="round" filter="url(#greenGlow)" />
-      </svg>
-
-      {/* 人脸网格 - iPhone风格 */}
-      <div className="absolute inset-6 flex items-center justify-center">
-        <svg 
-          className="w-full h-full" 
-          viewBox="0 0 160 160" 
-          fill="none"
-          style={{ opacity: gridOpacity }}
-        >
-          <defs>
-            <filter id="faceGlow">
-              <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
-              <feMerge>
-                <feMergeNode in="coloredBlur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
-          </defs>
-          
-          {/* 脸部轮廓 - 椭圆形网格线 */}
-          <ellipse cx="80" cy="85" rx="50" ry="60" stroke={greenColor} strokeWidth="1.5" fill="none" filter="url(#faceGlow)" opacity={scanProgress > 20 ? 1 : 0} className="transition-opacity duration-300" />
-          <ellipse cx="80" cy="85" rx="40" ry="50" stroke={greenColor} strokeWidth="1" fill="none" filter="url(#faceGlow)" opacity={scanProgress > 30 ? 0.8 : 0} className="transition-opacity duration-300" />
-          <ellipse cx="80" cy="85" rx="30" ry="38" stroke={greenColor} strokeWidth="1" fill="none" filter="url(#faceGlow)" opacity={scanProgress > 40 ? 0.6 : 0} className="transition-opacity duration-300" />
-          
-          {/* 横向网格线 */}
-          {[45, 60, 75, 90, 105, 120].map((y, i) => (
-            <path 
-              key={`h-${i}`}
-              d={`M${40 + i * 2} ${y} Q80 ${y + (i % 2 === 0 ? 5 : -5)} ${120 - i * 2} ${y}`}
-              stroke={greenColor} 
-              strokeWidth="0.8" 
-              fill="none"
-              filter="url(#faceGlow)"
-              opacity={scanProgress > (25 + i * 10) ? 0.7 : 0}
-              className="transition-opacity duration-200"
-            />
-          ))}
-          
-          {/* 纵向网格线 */}
-          {[55, 70, 80, 90, 105].map((x, i) => (
-            <path 
-              key={`v-${i}`}
-              d={`M${x} 35 Q${x + (i === 2 ? 0 : (i < 2 ? -8 : 8))} 85 ${x} 135`}
-              stroke={greenColor} 
-              strokeWidth="0.8" 
-              fill="none"
-              filter="url(#faceGlow)"
-              opacity={scanProgress > (30 + i * 8) ? 0.6 : 0}
-              className="transition-opacity duration-200"
-            />
-          ))}
-          
-          {/* 眼睛区域 */}
-          <ellipse cx="60" cy="70" rx="12" ry="8" stroke={greenColor} strokeWidth="1.2" fill="none" filter="url(#faceGlow)" opacity={scanProgress > 50 ? 1 : 0} className="transition-opacity duration-300" />
-          <ellipse cx="100" cy="70" rx="12" ry="8" stroke={greenColor} strokeWidth="1.2" fill="none" filter="url(#faceGlow)" opacity={scanProgress > 50 ? 1 : 0} className="transition-opacity duration-300" />
-          
-          {/* 眼睛瞳孔 */}
-          <circle cx="60" cy="70" r="4" fill={greenColor} filter="url(#faceGlow)" opacity={scanProgress > 60 ? 1 : 0} className="transition-opacity duration-300" />
-          <circle cx="100" cy="70" r="4" fill={greenColor} filter="url(#faceGlow)" opacity={scanProgress > 60 ? 1 : 0} className="transition-opacity duration-300" />
-          
-          {/* 鼻子 */}
-          <path d="M80 78 L76 98 L80 102 L84 98 L80 78" stroke={greenColor} strokeWidth="1.2" fill="none" filter="url(#faceGlow)" opacity={scanProgress > 70 ? 1 : 0} className="transition-opacity duration-300" />
-          
-          {/* 嘴巴 */}
-          <path d="M60 115 Q80 125 100 115" stroke={greenColor} strokeWidth="1.5" fill="none" filter="url(#faceGlow)" opacity={scanProgress > 80 ? 1 : 0} className="transition-opacity duration-300" />
-          <path d="M65 115 Q80 120 95 115" stroke={greenColor} strokeWidth="1" fill="none" filter="url(#faceGlow)" opacity={scanProgress > 85 ? 0.8 : 0} className="transition-opacity duration-300" />
-        </svg>
+      {/* 翻转的人脸图标 */}
+      <div
+        className="relative w-28 h-28 flex items-center justify-center"
+        style={{ animation: "faceFlip 3s ease-in-out infinite" }}
+      >
+        <FaceIdIcon className="w-28 h-28 text-[#30D158]" />
       </div>
-      
-      {/* 扫描线 - 从上到下移动 */}
-      <div 
-        className="absolute left-6 right-6 h-[2px] rounded-full"
-        style={{
-          top: `${24 + (scanProgress / 100) * 120}px`,
-          background: `linear-gradient(90deg, transparent 0%, ${greenColor} 50%, transparent 100%)`,
-          boxShadow: `0 0 12px 3px rgba(48,209,88,0.6)`,
-          opacity: scanProgress < 95 ? 1 : 0,
-          transition: 'opacity 0.3s',
-        }}
-      />
-      
-      {/* 扫描完成的闪烁效果 */}
-      {scanProgress >= 95 && (
-        <div 
-          className="absolute inset-6 rounded-full animate-pulse"
-          style={{
-            background: `radial-gradient(circle, rgba(48,209,88,0.2) 0%, transparent 70%)`,
-          }}
-        />
-      )}
+      <style>{`
+        @keyframes faceFlip {
+          0%   { transform: rotateY(0deg); }
+          40%  { transform: rotateY(0deg); }
+          50%  { transform: rotateY(90deg); }
+          60%  { transform: rotateY(180deg); }
+          100% { transform: rotateY(180deg); }
+        }
+      `}</style>
     </div>
   )
 }
@@ -195,22 +81,18 @@ function BiometricSetupContent() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col px-5 min-h-0">
-        {/* Icon with lock badge */}
-        <div className="flex justify-center mt-4 mb-6 shrink-0">
-          <div className="relative">
-            <div className="flex items-center justify-center w-20 h-20 rounded-[20px] bg-[rgba(208,188,255,0.08)] border border-[#494454]">
-              <FaceIdIcon className="w-10 h-10 text-[#d0bcff]" />
-            </div>
-            {/* Lock badge */}
-            <div className="absolute -top-2 -right-2 flex items-center justify-center w-8 h-8 rounded-full bg-[#211e27] border border-[#494454]">
-              <Lock className="w-4 h-4 text-[#d0bcff]" />
-            </div>
-          </div>
+      <main className="flex-1 flex flex-col items-center px-5 min-h-0">
+
+        {/* Face ID 翻转动效 - 顶部 */}
+        <div className="flex flex-col items-center pt-8 pb-6 shrink-0">
+          <FaceIdScanner />
+          <p className="mt-5 text-[14px] text-[#30D158] animate-pulse tracking-wide">
+            {t("biometric.scanning") || "正在识别面容..."}
+          </p>
         </div>
 
-        {/* Title and description */}
-        <div className="text-center mb-6 shrink-0">
+        {/* 标题和描述 - 垂直居中 */}
+        <div className="flex-1 flex flex-col items-center justify-center text-center pb-6">
           <h1
             className="text-[28px] font-semibold text-[#e7e0ed] mb-3 leading-9 tracking-[-0.01em]"
             style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}
@@ -222,15 +104,6 @@ function BiometricSetupContent() {
           </p>
         </div>
 
-        {/* Face ID Scanner Animation */}
-        <div className="flex-1 flex flex-col items-center justify-center min-h-0">
-          <FaceIdScanner />
-          
-          {/* 扫描状态提示 */}
-          <p className="mt-6 text-[14px] text-[#958ea0] animate-pulse">
-            {t("biometric.scanning") || "正在识别面容..."}
-          </p>
-        </div>
       </main>
 
       {/* Bottom CTA */}
