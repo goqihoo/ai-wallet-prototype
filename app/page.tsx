@@ -273,7 +273,7 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
     return (
       <ImportDrawer>
         <button 
-          className="flex-1 bg-surface-container/60 backdrop-blur-lg hover:bg-surface-container/80 border border-outline-variant/40 rounded-[20px] transition-all duration-200 active:scale-[0.98]"
+          className="flex-1 bg-surface-container/60 backdrop-blur-lg hover:bg-surface-container/80 border border-outline-variant/40 rounded-[20px] transition-all duration-200 active:scale-[0.98] w-full"
           style={{ boxShadow: "0 4px 16px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.03)" }}
         >
           {secondaryContent}
