@@ -29,15 +29,13 @@ export function BottomNav({ active }: { active: NavTab }) {
             <Link
               key={id}
               href={href}
-              className="flex flex-col items-center gap-1 py-2 px-3 rounded-lg transition-all relative"
+              className="flex flex-col items-center gap-1 py-2 px-3 transition-all relative"
             >
-              {/* Glow effect for active state */}
+              {/* Square active background */}
               {isActive && (
-                <div className="absolute inset-0 -m-4 rounded-full bg-primary-weak opacity-30 blur-lg pointer-events-none" />
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-2xl bg-primary-weak pointer-events-none" />
               )}
-              {/* Active background */}
-              <div className={`absolute inset-0 rounded-lg transition-all ${isActive ? "bg-primary-weak" : "hover:bg-surface-container/40"}`} />
-              
+
               {/* Content */}
               <div className="relative z-10 flex flex-col items-center gap-1">
                 <Icon
