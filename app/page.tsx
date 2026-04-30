@@ -73,6 +73,9 @@ function HeroBg() {
         priority
       />
 
+      {/* 背景弱化遮罩 - 降低对比度让图片不抢眼 */}
+      <div className="absolute inset-0 bg-black/15 pointer-events-none" />
+
       {/* 球体呼吸光晕 —— 更强烈的紫色光晕 */}
       <div
         className="absolute left-1/2 rounded-full animate-orb-pulse pointer-events-none"
