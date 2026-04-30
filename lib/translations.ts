@@ -1940,8 +1940,6 @@ export const translations: Record<Language, Record<string, string>> = {
     "theme.obsidianDesc": "深空紫色 — AI 原生感，顶级 DeFi 钱包首选",
     "theme.vault": "薰衣草",
     "theme.vaultDesc": "钴蓝 × 石墨黑 — 机构级权威感（Coinbase 风格）",
-    "theme.lavender": "紫丁香",
-    "theme.lavenderDesc": "柔和紫色 — 优雅宁静的设计感",
     "theme.ledger": "天青",
     "theme.ledgerDesc": "青绿 × 深海军蓝 — 交易者的冷静精准",
     "theme.onyx": "青蓝",
@@ -1960,7 +1958,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "success.subtitle": "你的资产现在由你完全掌控，AI 将帮你安全管理",
     "success.title": "你有自己的钱包了",
     // swap
-    "swap.balance": "余额",
+    "swap.balance": "���额",
     "swap.confirm": "确认",
     "swap.confirmSwap": "确认兑换",
     "swap.enterAmount": "输���金额",

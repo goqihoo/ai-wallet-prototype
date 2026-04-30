@@ -5,7 +5,6 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 export type AppTheme =
   | 'obsidian'
   | 'vault'
-  | 'lavender'
   | 'ledger'
   | 'onyx'
   | 'frost'
@@ -42,15 +41,6 @@ export const THEMES: ThemeDefinition[] = [
     mode: 'dark',
     swatches: ['#0B0F14', '#A78BFA', '#0CA678'],
     className: 'theme-vault',
-    htmlBg: '#0B0F14',
-  },
-  {
-    id: 'lavender',
-    nameKey: 'theme.lavender',
-    descKey: 'theme.lavenderDesc',
-    mode: 'dark',
-    swatches: ['#0B0F14', '#C4B5FD', '#0CA678'],
-    className: 'theme-lavender',
     htmlBg: '#0B0F14',
   },
   {
@@ -121,12 +111,12 @@ const ThemeContext = createContext<ThemeContextValue | null>(null)
 const STORAGE_KEY = 'app-theme'
 
 export function AppThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<AppTheme>('lavender')
+  const [theme, setThemeState] = useState<AppTheme>('vault')
 
   useEffect(() => {
     // Apply initial theme on mount
     const stored = localStorage.getItem(STORAGE_KEY) as AppTheme | null
-    const themeToApply = (stored && THEMES.find(t => t.id === stored)) ? stored : 'lavender'
+    const themeToApply = (stored && THEMES.find(t => t.id === stored)) ? stored : 'vault'
     applyTheme(themeToApply)
     setThemeState(themeToApply)
   }, [])
