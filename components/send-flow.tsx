@@ -385,8 +385,11 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </div>
                 </div>
               ) : (
-                /* Amount input card */
-                <div className="bg-[#1a1720] border border-[#2c2832] rounded-[20px] p-5 mb-4 flex flex-col items-center justify-center">
+                <>
+                  {/* Amount title */}
+                  <p className="text-[14px] font-semibold text-[#e7e0ed] mb-3">发送数量</p>
+                  {/* Amount input card */}
+                  <div className="bg-[#1a1720] border border-[#2c2832] rounded-[20px] p-5 mb-4 flex flex-col items-center justify-center">
                   <div className="flex items-center gap-3 w-full">
                     <p className={`flex-1 min-w-0 text-[56px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-[#2e2a38]" : "text-[#e7e0ed]"}`}>
                       {getDisplayAmount()}
@@ -399,6 +402,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </div>
                   <p className="text-[15px] text-[#958ea0] mt-3 self-start">{getSecondaryAmount()}</p>
                 </div>
+                </>
               )}
             </div>
 
