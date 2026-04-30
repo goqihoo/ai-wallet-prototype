@@ -134,17 +134,6 @@ export default function MarketsPage() {
                     onClick={() => toggleStar(token.symbol)}
                     className="w-8 h-8 flex items-center justify-center shrink-0 active:scale-90 transition-transform"
                   >
-                  {/* Row (tappable) */}
-                  <Link
-                    href={`/token/${token.symbol}`}
-                    prefetch={true}
-                    className="flex-1 flex items-center gap-3 active:opacity-70 transition-opacity"
-                  >
-                  {/* Star */}
-                  <button
-                    onClick={() => toggleStar(token.symbol)}
-                    className="w-8 h-8 flex items-center justify-center shrink-0 active:scale-90 transition-transform"
-                  >
                     <Star
                       className="w-4 h-4 transition-colors"
                       fill={isStarred ? "#a078ff" : "none"}
