@@ -125,9 +125,6 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
     const def = THEMES.find(t => t.id === next)!
     const body = document.body
 
-    console.log("[v0] Applying theme:", next, "className:", def.className)
-    console.log("[v0] Body classes before:", body.className)
-
     // Remove all theme classes
     THEMES.forEach(t => {
       if (t.className) body.classList.remove(t.className)
@@ -137,9 +134,6 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
     if (def.className) {
       body.classList.add(def.className)
     }
-
-    console.log("[v0] Body classes after:", body.className)
-    console.log("[v0] primary-container value:", getComputedStyle(body).getPropertyValue('--primary-container'))
 
     // Update html background color and body box-shadow for light themes
     document.documentElement.style.background = def.htmlBg
