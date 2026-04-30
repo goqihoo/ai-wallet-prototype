@@ -108,7 +108,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
             onClick={onClose}
             className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#2c2832] transition-colors"
           >
-            <X className="w-5 h-5 text-[#cbc3d7]" strokeWidth={1.5} />
+            <X className="w-5 h-5 text-[#958ea0]" />
           </button>
         </div>
 
