@@ -276,7 +276,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         </>
       )}
 
-      {hasAssets && <div className="mx-5 mb-6 flex gap-4">
+      {hasAssets && <div className="mx-5 mb-6 flex gap-3">
         {[
           { icon: Send, labelKey: "home.send", onClick: onSendClick, href: null },
           { icon: QrCode, labelKey: "home.receive", onClick: onReceiveClick, href: null },
@@ -287,23 +287,19 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             <Link
               key={action.labelKey}
               href={action.href}
-              className="flex-1 flex flex-col items-center gap-3 py-4 active:scale-95 transition-transform"
+              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] active:scale-95 transition-all"
             >
-              <div className="w-16 h-16 rounded-[20px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center">
-                <action.icon className="w-7 h-7 text-[#a078ff]" />
-              </div>
-              <span className="text-[14px] font-medium text-[#cbc3d7]">{t(action.labelKey)}</span>
+              <action.icon className="w-6 h-6 text-[#a078ff]" />
+              <span className="text-[13px] font-medium text-[#cbc3d7]">{t(action.labelKey)}</span>
             </Link>
           ) : (
             <button
               key={action.labelKey}
               onClick={action.onClick}
-              className="flex-1 flex flex-col items-center gap-3 py-4 active:scale-95 transition-transform"
+              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] active:scale-95 transition-all"
             >
-              <div className="w-16 h-16 rounded-[20px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center">
-                <action.icon className="w-7 h-7 text-[#a078ff]" />
-              </div>
-              <span className="text-[14px] font-medium text-[#cbc3d7]">{t(action.labelKey)}</span>
+              <action.icon className="w-6 h-6 text-[#a078ff]" />
+              <span className="text-[13px] font-medium text-[#cbc3d7]">{t(action.labelKey)}</span>
             </button>
           )
         ))}
