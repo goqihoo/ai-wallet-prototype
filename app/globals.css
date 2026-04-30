@@ -149,8 +149,6 @@ body {
   --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
   --font-display: 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
   --font-mono: 'Menlo', 'Courier New', monospace;
-  --font-display: 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
-  --font-mono: 'SF Mono', 'Fira Code', 'Fira Code Fallback', monospace;
   
   /* Core Colors */
   --color-background: var(--background);
@@ -407,7 +405,7 @@ body {
 
 /* ═══════════════════════════════════════════════════════════════
    LIGHT THEMES
-════════��══════════════════════════════════════════════════════ */
+════════���══════════════════════════════════════════════════════ */
 
 /* THEME: Frost (Blue × White)
    Inspired by Revolut — #0075EB on white. Clean, institutional.
