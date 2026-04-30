@@ -187,10 +187,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none">
-        {/* Drag handle */}
-        <div className="flex justify-center pt-3 pb-1 shrink-0">
-          <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
-        </div>
         {/* Header */}
         <header className="flex items-center gap-3 px-4 py-4 border-b border-outline-variant/30">
           {step > 1 && step < 5 ? (

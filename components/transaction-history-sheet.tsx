@@ -78,11 +78,6 @@ export function TransactionHistorySheet({
   return (
     <Sheet open={isOpen} onOpenChange={(o) => !o && onClose()}>
       <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
-        {/* Drag handle */}
-        <div className="flex justify-center pt-3 pb-1 shrink-0">
-          <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
-        </div>
-
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
           <div className="w-9" />
