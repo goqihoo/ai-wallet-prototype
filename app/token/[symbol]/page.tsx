@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ChevronLeft, Star, Send, QrCode, DollarSign, ScrollText, HelpCircle, ShieldCheck, X, ChevronRight, Copy, Check, CheckCircle2, ArrowDownLeft, ArrowDownUp, Info } from "lucide-react"
-import { AreaChart, Area, XAxis, ResponsiveContainer, Tooltip } from "recharts"
+import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
@@ -50,17 +50,30 @@ Object.entries(holdings).forEach(([sym, h]) => {
   if (tokenData[sym]) Object.assign(tokenData[sym], h)
 })
 
-function generateChartData(basePrice: number, period: string) {
-  const points = period === "1H" ? 12 : period === "1D" ? 24 : period === "1W" ? 28 : 30
-  const labels1D = ["04:00", "08:00", "12:00", "16:00", "20:00", "23:59"]
+function generateCandlestickData(basePrice: number, period: string) {
+  const points = period === "1H" ? 12 : period === "1D" ? 24 : period === "1W" ? 14 : 20
   const data = []
-  let price = basePrice * 0.95
+  let price = basePrice * 0.97
   for (let i = 0; i < points; i++) {
-    price = price + (Math.random() - 0.45) * basePrice * 0.015
+    const open = price
+    const change = (Math.random() - 0.48) * basePrice * 0.03
+    const close = Math.max(price + change, basePrice * 0.85)
+    const high = Math.max(open, close) + Math.random() * basePrice * 0.01
+    const low = Math.min(open, close) - Math.random() * basePrice * 0.01
+    const isUp = close >= open
     data.push({
-      time: period === "1D" ? labels1D[Math.floor(i / (points / labels1D.length))] || "" : `${i}`,
-      price: Math.max(price, basePrice * 0.85),
+      time: `${i}`,
+      open,
+      high,
+      low,
+      close,
+      // For stacked bar chart: bottom wick, body, top wick
+      bottomWick: low,
+      body: [Math.min(open, close), Math.max(open, close)],
+      topWick: high,
+      isUp,
     })
+    price = close
   }
   return data
 }
@@ -98,8 +111,7 @@ export default function TokenDetailPage() {
   const availableUsdt = 2000.00
   const availableToken = 1.5000
 
-  const chartData = generateChartData(token.priceNum, activePeriod)
-  const xLabels = ["04:00", "08:00", "12:00", "16:00", "20:00", "23:59"]
+  const chartData = generateCandlestickData(token.priceNum, activePeriod)
 
   // Mock trade values (buy side - legacy refs for success sheet)
   const buyUsdtAmount = parseFloat(buyAmount) || 0
@@ -224,40 +236,53 @@ export default function TokenDetailPage() {
           </div>
         </div>
 
-        {/* Chart */}
+        {/* Chart - Candlestick */}
         <div className="mx-5 mb-3 p-4 rounded-[16px] bg-[#1a1720] border border-[#2c2832]">
-          <div className="h-[160px] w-full">
+          <div className="h-[180px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={chartData} margin={{ top: 4, right: 0, bottom: 0, left: 0 }}>
-                <defs>
-                  <linearGradient id="priceGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#a078ff" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#a078ff" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
+              <ComposedChart data={chartData} margin={{ top: 10, right: 10, bottom: 0, left: 10 }}>
                 <XAxis
                   dataKey="time"
-                  ticks={xLabels}
-                  tick={{ fill: "#958ea0", fontSize: 11 }}
+                  tick={{ fill: "#958ea0", fontSize: 10 }}
                   axisLine={false}
                   tickLine={false}
-                  interval="preserveStartEnd"
+                  interval="preserveEnd"
+                />
+                <YAxis
+                  domain={["auto", "auto"]}
+                  tick={{ fill: "#958ea0", fontSize: 10 }}
+                  axisLine={false}
+                  tickLine={false}
+                  width={50}
+                  tickFormatter={(v) => `$${v.toFixed(0)}`}
                 />
                 <Tooltip
                   contentStyle={{ background: "#2c2832", border: "1px solid #494454", borderRadius: 8 }}
                   labelStyle={{ color: "#958ea0", fontSize: 12 }}
-                  itemStyle={{ color: "#e7e0ed", fontSize: 13 }}
-                  formatter={(v: number) => [`$${v.toFixed(2)}`, "价格"]}
+                  formatter={(value: number | number[], name: string) => {
+                    if (Array.isArray(value)) return [`$${value[0].toFixed(2)} - $${value[1].toFixed(2)}`, "区间"]
+                    return [`$${value.toFixed(2)}`, name === "high" ? "最高" : name === "low" ? "最低" : "价格"]
+                  }}
                 />
-                <Area
-                  type="monotone"
-                  dataKey="price"
-                  stroke="#a078ff"
-                  strokeWidth={2}
-                  fill="url(#priceGradient)"
-                  dot={false}
-                />
-              </AreaChart>
+                {/* Wick lines */}
+                {chartData.map((entry, index) => (
+                  <ReferenceLine
+                    key={`wick-${index}`}
+                    segment={[
+                      { x: entry.time, y: entry.low },
+                      { x: entry.time, y: entry.high }
+                    ]}
+                    stroke={entry.isUp ? "#30a46c" : "#e5484d"}
+                    strokeWidth={1}
+                  />
+                ))}
+                {/* Candle bodies */}
+                <Bar dataKey="body" barSize={8}>
+                  {chartData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.isUp ? "#30a46c" : "#e5484d"} />
+                  ))}
+                </Bar>
+              </ComposedChart>
             </ResponsiveContainer>
           </div>
 
@@ -280,17 +305,17 @@ export default function TokenDetailPage() {
         </div>
 
         {/* Action Buttons */}
-        <div className="mx-5 mb-5 grid grid-cols-4 gap-3">
+        <div className="mx-5 mb-6 grid grid-cols-4 gap-4">
           {actionButtons.map((action) => (
             <button
               key={action.labelKey}
               onClick={action.onClick}
               className="flex flex-col items-center gap-3 py-4 rounded-[20px] active:scale-95 transition-transform"
             >
-              <div className="w-14 h-14 rounded-[16px] bg-[#2c2832] flex items-center justify-center">
-                <action.icon className="w-6 h-6 text-[#a078ff]" strokeWidth={1.5} />
+              <div className="w-16 h-16 rounded-[20px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center">
+                <action.icon className="w-7 h-7 text-[#a078ff]" strokeWidth={1.5} />
               </div>
-              <span className="text-[12px] text-[#cbc3d7] leading-tight text-center">{t(action.labelKey)}</span>
+              <span className="text-[14px] font-medium text-[#cbc3d7] leading-tight text-center">{t(action.labelKey)}</span>
             </button>
           ))}
         </div>
