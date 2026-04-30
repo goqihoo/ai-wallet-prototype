@@ -3,7 +3,6 @@
 import { useState, useRef, useEffect } from "react"
 import { ChevronRight, Download, Plus, Grid2x2, ChevronDown } from "lucide-react"
 import Link from "next/link"
-import Image from "next/image"
 import { Logo } from "@/components/logo"
 import { ImportDrawer } from "@/components/import-drawer"
 import { useTranslation } from "@/lib/language-context"
@@ -63,48 +62,40 @@ function HeroBg() {
 
   return (
     <div className="absolute inset-0" aria-hidden="true">
-      {/* 背景图 */}
-      <Image
-        src="/onboarding-bg.png"
-        alt=""
-        fill
-        className="object-cover"
-        style={{ objectPosition: "center center" }}
-        priority
-      />
+      {/* 纯主题色背景 */}
+      <div className="absolute inset-0" style={{ background: "var(--background)" }} />
 
-      {/* 背景渐变遮罩 - 上面透明，下面深色，让文字更清晰 */}
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--background) 20%, transparent) 40%, color-mix(in srgb, var(--background) 85%, transparent) 70%, var(--background) 100%)" }} />
-
-      {/* 球体呼吸光晕 —— 更强烈的紫色光晕 */}
+      {/* 外层大光晕 — 低透明度主题色 */}
       <div
-        className="absolute left-1/2 rounded-full animate-orb-pulse pointer-events-none"
+        className="absolute left-1/2 rounded-full pointer-events-none"
         style={{
-          top: "10%",
-          width: 320,
-          height: 320,
+          top: "-10%",
+          width: 500,
+          height: 500,
           transform: "translateX(-50%)",
-          background: `radial-gradient(circle, var(--onboarding-glow-light) 0%, var(--onboarding-glow-dark) 40%, transparent 70%)`,
-        }}
-      />
-      {/* 内层更亮的核心光晕 */}
-      <div
-        className="absolute left-1/2 rounded-full animate-orb-pulse pointer-events-none"
-        style={{
-          top: "16%",
-          width: 140,
-          height: 140,
-          transform: "translateX(-50%)",
-          animationDelay: "0.4s",
-          background: `radial-gradient(circle, var(--onboarding-glow-bright) 0%, var(--onboarding-glow-dark) 50%, transparent 75%)`,
+          background: `radial-gradient(circle, var(--onboarding-glow-light) 0%, var(--onboarding-glow-dark) 45%, transparent 72%)`,
+          filter: "blur(4px)",
         }}
       />
 
-      {/* 涟漪扩散效果 - 三层更明显 */}
+      {/* 核心亮点 */}
+      <div
+        className="absolute left-1/2 rounded-full animate-orb-pulse pointer-events-none"
+        style={{
+          top: "4%",
+          width: 180,
+          height: 180,
+          transform: "translateX(-50%)",
+          background: `radial-gradient(circle, var(--onboarding-glow-bright) 0%, var(--onboarding-glow-light) 40%, transparent 75%)`,
+          filter: "blur(2px)",
+        }}
+      />
+
+      {/* 涟漪扩散效果 - 三层 */}
       <div
         className="absolute left-1/2 animate-ripple-1 pointer-events-none"
         style={{
-          top: "30%",
+          top: "28%",
           width: 220,
           height: 44,
           transform: "translateX(-50%)",
@@ -115,9 +106,9 @@ function HeroBg() {
       <div
         className="absolute left-1/2 animate-ripple-2 pointer-events-none"
         style={{
-          top: "30%",
-          width: 300,
-          height: 60,
+          top: "28%",
+          width: 310,
+          height: 62,
           transform: "translateX(-50%)",
           border: "1px solid var(--onboarding-ripple-2)",
           borderRadius: "50%",
@@ -126,9 +117,9 @@ function HeroBg() {
       <div
         className="absolute left-1/2 animate-ripple-3 pointer-events-none"
         style={{
-          top: "30%",
-          width: 380,
-          height: 76,
+          top: "28%",
+          width: 400,
+          height: 80,
           transform: "translateX(-50%)",
           border: "1px solid var(--onboarding-ripple-3)",
           borderRadius: "50%",
