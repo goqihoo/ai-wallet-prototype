@@ -3,6 +3,7 @@ import { Inter, Manrope } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { WalletProvider } from '@/lib/wallet-context'
 import { LanguageProvider } from '@/lib/language-context'
+import { AppThemeProvider } from '@/lib/theme-context'
 import { PasswordGuard } from '@/components/password-guard'
 import './globals.css'
 
@@ -68,15 +69,17 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="zh-CN" className={`${inter.variable} ${manrope.variable} bg-[#15121b]`}>
-      <body className="font-sans antialiased min-h-screen bg-[#15121b]">
-        <LanguageProvider>
-          <PasswordGuard>
-            <WalletProvider>
-              {children}
-            </WalletProvider>
-          </PasswordGuard>
-        </LanguageProvider>
+    <html lang="zh-CN" className={`${inter.variable} ${manrope.variable}`}>
+      <body className="font-sans antialiased min-h-screen">
+        <AppThemeProvider>
+          <LanguageProvider>
+            <PasswordGuard>
+              <WalletProvider>
+                {children}
+              </WalletProvider>
+            </PasswordGuard>
+          </LanguageProvider>
+        </AppThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

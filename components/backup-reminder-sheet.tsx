@@ -17,7 +17,7 @@ export function BackupReminderSheet({ open, onClose, onBackupClick }: BackupRemi
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent 
         side="bottom" 
-        className="h-auto bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none"
+        className="h-auto bg-surface-container rounded-t-[24px] p-0 border-0 outline-none"
       >
         <div className="flex flex-col px-5 py-6">
           {/* Icon */}
@@ -28,12 +28,12 @@ export function BackupReminderSheet({ open, onClose, onBackupClick }: BackupRemi
           </div>
 
           {/* Title */}
-          <h2 className="text-[20px] font-semibold text-[#e7e0ed] mb-2 text-center">
+          <h2 className="text-[20px] font-semibold text-foreground mb-2 text-center">
             {t("backup.title")}
           </h2>
 
           {/* Description */}
-          <p className="text-[14px] text-[#958ea0] text-center mb-6 leading-relaxed">
+          <p className="text-sm text-on-surface-variant text-center mb-6 leading-relaxed">
             {t("backup.reminder")}
           </p>
 
@@ -41,7 +41,7 @@ export function BackupReminderSheet({ open, onClose, onBackupClick }: BackupRemi
           <div className="space-y-3">
             <button
               onClick={onBackupClick}
-              className="w-full py-4 rounded-[12px] text-[16px] font-semibold bg-[#a078ff] text-[#340080] flex items-center justify-center gap-2"
+              className="w-full py-4 rounded-[12px] text-base font-semibold bg-[#a078ff] text-[#340080] flex items-center justify-center gap-2"
               style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
             >
               {t("backup.backupNow")}
@@ -49,7 +49,7 @@ export function BackupReminderSheet({ open, onClose, onBackupClick }: BackupRemi
             </button>
             <button
               onClick={onClose}
-              className="w-full py-4 rounded-[12px] text-[16px] font-medium bg-[#211e27] border border-[#2c2832] text-[#958ea0]"
+              className="w-full py-4 rounded-[12px] text-base font-medium bg-surface-container-high border border-outline-variant text-on-surface-variant"
             >
               {t("backup.laterCta")}
             </button>

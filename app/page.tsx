@@ -203,22 +203,22 @@ function LanguagePicker() {
         aria-label="Select language"
       >
         <span className="text-[18px] leading-none">{flags[language]}</span>
-        <span className="text-[13px] text-[#cbc3d7] font-medium">{names[language]}</span>
-        <ChevronDown className={`w-3.5 h-3.5 text-[#958ea0] transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={2} />
+        <span className="text-xs text-[#cbc3d7] font-medium">{names[language]}</span>
+        <ChevronDown className={`w-3.5 h-3.5 text-on-surface-variant transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={2} />
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-1.5 w-44 bg-[#1e1b24] border border-[#2c2832] rounded-[14px] overflow-hidden shadow-xl z-50">
+        <div className="absolute right-0 top-full mt-1.5 w-44 bg-[#1e1b24] border border-outline-variant rounded-[14px] overflow-hidden shadow-xl z-50">
           {LANGUAGES.map(lang => (
             <button
               key={lang}
               onClick={() => { setLanguage(lang); setOpen(false) }}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 text-left transition-colors ${
-                lang === language ? "bg-[#a078ff]/10" : "hover:bg-[#2c2832]"
+                lang === language ? "bg-[#a078ff]/10" : "hover:bg-surface-container-highest"
               }`}
             >
-              <span className="text-[17px] leading-none">{flags[lang]}</span>
-              <span className={`text-[13px] ${lang === language ? "text-[#a078ff] font-medium" : "text-[#cbc3d7]"}`}>
+              <span className="text-base leading-none">{flags[lang]}</span>
+              <span className={`text-xs ${lang === language ? "text-primary-container font-medium" : "text-[#cbc3d7]"}`}>
                 {names[lang]}
               </span>
             </button>
@@ -247,20 +247,20 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   if (option.isPrimary) {
     const primaryContent = (
       <div className="flex items-center gap-4">
-        <div className="flex items-center justify-center w-11 h-11 rounded-[12px] bg-[#a078ff]/20 text-[#a078ff] shrink-0">
+        <div className="flex items-center justify-center w-11 h-11 rounded-[12px] bg-[#a078ff]/20 text-primary-container shrink-0">
           {option.icon}
         </div>
         <div className="flex-1 text-left">
-          <h3 className="text-[17px] font-semibold text-[#e7e0ed] leading-6">{t(option.titleKey)}</h3>
-          <p className="text-[13px] text-[#958ea0] mt-0.5 leading-5">{t(option.descKey)}</p>
+          <h3 className="text-base font-semibold text-foreground leading-6">{t(option.titleKey)}</h3>
+          <p className="text-xs text-on-surface-variant mt-0.5 leading-5">{t(option.descKey)}</p>
         </div>
-        <ChevronRight className="w-5 h-5 text-[#a078ff] shrink-0" />
+        <ChevronRight className="w-5 h-5 text-primary-container shrink-0" />
       </div>
     )
     return (
       <Link
         href={option.href || "/"}
-        className="w-full p-4 bg-[#211e27] border border-[#a078ff]/40 rounded-[18px] transition-all duration-200 active:scale-[0.98] hover:border-[#a078ff]/70 block"
+        className="w-full p-4 bg-surface-container-high border border-[#a078ff]/40 rounded-[18px] transition-all duration-200 active:scale-[0.98] hover:border-[#a078ff]/70 block"
         style={{ boxShadow: "0 0 20px rgba(160,120,255,0.08)" }}
       >
         {primaryContent}
@@ -271,17 +271,17 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   // 次级选项 — 紧凑垂直卡片
   const secondaryContent = (
     <div className="flex flex-col items-center gap-2 py-3">
-      <div className="flex items-center justify-center w-10 h-10 rounded-[12px] bg-[#2c2832]/50 text-[#958ea0]">
+      <div className="flex items-center justify-center w-10 h-10 rounded-[12px] bg-surface-container-highest/50 text-on-surface-variant">
         {option.icon}
       </div>
-      <h3 className="text-[13px] font-medium text-[#958ea0] text-center leading-tight">{t(option.titleKey)}</h3>
+      <h3 className="text-xs font-medium text-on-surface-variant text-center leading-tight">{t(option.titleKey)}</h3>
     </div>
   )
 
   if (option.isDrawer) {
     return (
       <ImportDrawer>
-        <button className="flex-1 bg-[#211e27]/50 hover:bg-[#211e27] border border-[#2c2832] rounded-[14px] transition-all duration-200 active:scale-[0.98]">
+        <button className="flex-1 bg-surface-container-high/50 hover:bg-surface-container-high border border-outline-variant rounded-[14px] transition-all duration-200 active:scale-[0.98]">
           {secondaryContent}
         </button>
       </ImportDrawer>
@@ -291,7 +291,7 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   return (
     <Link
       href={option.href || "/"}
-      className="flex-1 bg-[#211e27]/50 hover:bg-[#211e27] border border-[#2c2832] rounded-[14px] transition-all duration-200 active:scale-[0.98] block"
+      className="flex-1 bg-surface-container-high/50 hover:bg-surface-container-high border border-outline-variant rounded-[14px] transition-all duration-200 active:scale-[0.98] block"
     >
       {secondaryContent}
     </Link>
@@ -326,7 +326,7 @@ export default function OnboardingPage() {
   ]
 
   return (
-    <div className="h-screen flex flex-col bg-[#15121b] relative overflow-hidden">
+    <div className="h-screen flex flex-col bg-surface-container relative overflow-hidden">
 
       {/* ── Full-height background with animations ── */}
       <div className="absolute inset-0 z-0">
@@ -338,7 +338,7 @@ export default function OnboardingPage() {
         <div className="flex items-center gap-2">
           <Logo className="w-6 h-6" />
           <span
-            className="text-[16px] font-semibold text-[#e7e0ed] tracking-tight"
+            className="text-base font-semibold text-foreground tracking-tight"
             style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
           >
             Omniporta
@@ -353,12 +353,12 @@ export default function OnboardingPage() {
       {/* ── Hero text - independent, centered ── */}
       <div className="relative z-10 py-4 px-5 text-center max-w-sm mx-auto mb-10">
         <h1
-          className="text-[28px] font-semibold text-[#e7e0ed] leading-[1.25] tracking-[-0.01em] mb-2"
+          className="text-[28px] font-semibold text-foreground leading-[1.25] tracking-[-0.01em] mb-2"
           style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
         >
           {t("onboarding.heroTitle")}
         </h1>
-        <p className="text-[14px] text-[#958ea0] leading-5">
+        <p className="text-sm text-on-surface-variant leading-5">
           {t("onboarding.heroSubtitle")}
         </p>
       </div>
@@ -387,12 +387,12 @@ export default function OnboardingPage() {
         {/* Footer - fixed at bottom */}
         <footer className="absolute bottom-0 left-0 right-0 px-5 pb-8 pt-4 bg-gradient-to-t from-[#15121b] via-[#15121b] to-transparent">
           <div className="text-center">
-            <p className="text-[12px] text-[#958ea0] mb-2 leading-4">{t("onboarding.agreeText")}</p>
+            <p className="text-xs text-on-surface-variant mb-2 leading-4">{t("onboarding.agreeText")}</p>
             <p className="text-[11px] text-[#6b6478] leading-4">
               {t("onboarding.termsPrefix")}
-              <button className="text-[#958ea0] hover:underline">{t("onboarding.termsLink")}</button>
+              <button className="text-on-surface-variant hover:underline">{t("onboarding.termsLink")}</button>
               {t("onboarding.termsAnd")}
-              <button className="text-[#958ea0] hover:underline">{t("onboarding.privacyLink")}</button>
+              <button className="text-on-surface-variant hover:underline">{t("onboarding.privacyLink")}</button>
             </p>
           </div>
         </footer>

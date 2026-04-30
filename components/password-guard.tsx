@@ -48,13 +48,13 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
             <div className="w-16 h-16 rounded-full bg-[#a078ff]/10 flex items-center justify-center">
               <Logo className="w-8 h-8" />
             </div>
-            <h1 className="text-[24px] font-bold text-[#e7e0ed]">Omniporta</h1>
+            <h1 className="text-[24px] font-bold text-foreground">Omniporta</h1>
           </div>
 
           {/* Password Form */}
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div>
-              <label className="block text-[14px] text-[#958ea0] mb-2">输入访问密码</label>
+              <label className="block text-sm text-on-surface-variant mb-2">输入访问密码</label>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -64,13 +64,13 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
                     setError('')
                   }}
                   placeholder="请输入密码"
-                  className="w-full px-4 py-3 bg-[#1a1720] border border-[#2c2832] rounded-[12px] text-[#e7e0ed] placeholder:text-[#494454] outline-none focus:border-[#a078ff] transition-colors"
+                  className="w-full px-4 py-3 bg-[#1a1720] border border-outline-variant rounded-[12px] text-foreground placeholder:text-[#494454] outline-none focus:border-[#a078ff] transition-colors"
                   autoFocus
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#958ea0] hover:text-[#a078ff] transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary-container transition-colors"
                 >
                   {showPassword ? (
                     <EyeOff className="w-5 h-5" />
@@ -83,8 +83,8 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
 
             {/* Error Message */}
             {error && (
-              <div className="px-3 py-2 rounded-[8px] bg-[#ef4444]/10 border border-[#ef4444]/30">
-                <p className="text-[13px] text-[#ef4444]">{error}</p>
+              <div className="px-3 py-2 rounded-lg bg-[#ef4444]/10 border border-[#ef4444]/30">
+                <p className="text-xs text-[#ef4444]">{error}</p>
               </div>
             )}
 
@@ -92,10 +92,10 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
             <button
               type="submit"
               disabled={!password}
-              className={`w-full h-12 rounded-[12px] text-[15px] font-semibold transition-all flex items-center justify-center gap-2 ${
+              className={`w-full h-12 rounded-[12px] text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
                 password
                   ? 'bg-[#a078ff] text-[#1a1425] active:scale-[0.98]'
-                  : 'bg-[#2c2832] text-[#958ea0]'
+                  : 'bg-surface-container-highest text-on-surface-variant'
               }`}
               style={password ? { boxShadow: '0 0 20px rgba(160,120,255,0.25)' } : {}}
             >
@@ -105,7 +105,7 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
           </form>
 
           {/* Footer */}
-          <p className="text-center text-[12px] text-[#494454] mt-8">
+          <p className="text-center text-xs text-[#494454] mt-8">
             这是一个私密项目，请输入密码访问
           </p>
         </div>

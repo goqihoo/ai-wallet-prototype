@@ -58,10 +58,10 @@ export function TransactionHistorySheet({
 
   const getIcon = (type: Transaction["type"]) => {
     switch (type) {
-      case "receive": return <ArrowDownLeft className="w-4 h-4 text-[#a078ff]" />
-      case "send": return <ArrowUpRight className="w-4 h-4 text-[#a078ff]" />
+      case "receive": return <ArrowDownLeft className="w-4 h-4 text-primary-container" />
+      case "send": return <ArrowUpRight className="w-4 h-4 text-primary-container" />
       case "buy":
-      case "sell": return <RefreshCw className="w-4 h-4 text-[#a078ff]" />
+      case "sell": return <RefreshCw className="w-4 h-4 text-primary-container" />
     }
   }
 
@@ -76,10 +76,10 @@ export function TransactionHistorySheet({
 
   return (
     <Sheet open={isOpen} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
+      <SheetContent side="bottom" className="h-[92vh] bg-surface-container rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-center px-5 pt-8 pb-4 shrink-0">
-          <h2 className="text-[17px] font-semibold text-[#e7e0ed]">交易记录</h2>
+          <h2 className="text-base font-semibold text-foreground">交易记录</h2>
         </div>
 
         {/* Filter + Search */}
@@ -88,19 +88,19 @@ export function TransactionHistorySheet({
           <div className="relative">
             <button
               onClick={() => setShowFilterDropdown(!showFilterDropdown)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-[12px] bg-[#211e27] border border-[#2c2832] text-[14px] text-[#e7e0ed]"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-[12px] bg-surface-container-high border border-outline-variant text-sm text-foreground"
             >
               {filter}
-              <ChevronDown className="w-4 h-4 text-[#958ea0]" />
+              <ChevronDown className="w-4 h-4 text-on-surface-variant" />
             </button>
             {showFilterDropdown && (
-              <div className="absolute top-full left-0 mt-2 w-28 bg-[#211e27] border border-[#2c2832] rounded-[12px] overflow-hidden z-10 shadow-xl">
+              <div className="absolute top-full left-0 mt-2 w-28 bg-surface-container-high border border-outline-variant rounded-[12px] overflow-hidden z-10 shadow-xl">
                 {filterOptions.map((opt) => (
                   <button
                     key={opt}
                     onClick={() => { setFilter(opt); setShowFilterDropdown(false) }}
-                    className={`w-full px-4 py-2.5 text-left text-[14px] transition-colors ${
-                      filter === opt ? "bg-[#a078ff]/20 text-[#a078ff]" : "text-[#e7e0ed] hover:bg-[#2c2832]"
+                    className={`w-full px-4 py-2.5 text-left text-sm transition-colors ${
+                      filter === opt ? "bg-[#a078ff]/20 text-primary-container" : "text-foreground hover:bg-surface-container-highest"
                     }`}
                   >
                     {opt}
@@ -111,14 +111,14 @@ export function TransactionHistorySheet({
           </div>
 
           {/* Search */}
-          <div className="flex-1 flex items-center gap-2 px-4 py-2.5 rounded-[12px] bg-[#211e27] border border-[#2c2832]">
-            <Search className="w-4 h-4 text-[#958ea0]" />
+          <div className="flex-1 flex items-center gap-2 px-4 py-2.5 rounded-[12px] bg-surface-container-high border border-outline-variant">
+            <Search className="w-4 h-4 text-on-surface-variant" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("tx.searchPlaceholder")}
-              className="flex-1 bg-transparent text-[14px] text-[#e7e0ed] placeholder:text-[#958ea0] outline-none"
+              className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant outline-none"
             />
           </div>
         </div>
@@ -127,12 +127,12 @@ export function TransactionHistorySheet({
         <div className="flex-1 overflow-y-auto px-5 pb-10">
           {Object.entries(groupedTx).map(([group, txs]) => (
             <div key={group} className="mb-6">
-              <p className="text-[14px] font-medium text-[#958ea0] mb-3">{group}</p>
+              <p className="text-sm font-medium text-on-surface-variant mb-3">{group}</p>
               <div className="flex flex-col gap-3">
                 {txs.map((tx) => (
                   <div
                     key={tx.id}
-                    className="flex items-center justify-between p-5 bg-[#211e27] border border-[#2c2832] rounded-[20px]"
+                    className="flex items-center justify-between p-5 bg-surface-container-high border border-outline-variant rounded-2xl"
                   >
                     <div className="flex items-center gap-4">
                       {/* Icon */}
@@ -152,21 +152,21 @@ export function TransactionHistorySheet({
                       {/* Info */}
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-[16px] font-semibold text-[#e7e0ed]">{getTypeLabel(tx.type)}</span>
+                          <span className="text-base font-semibold text-foreground">{getTypeLabel(tx.type)}</span>
                           {tx.status === "pending" && (
                             <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#f59e0b]/20 text-[#f59e0b]">处理中</span>
                           )}
                         </div>
-                        <p className="text-[14px] text-[#958ea0]">{tx.type === "send" ? "发送至" : "来自"} {tx.from}</p>
-                        <p className="text-[12px] text-[#6b6478] mt-0.5">{tx.date}</p>
+                        <p className="text-sm text-on-surface-variant">{tx.type === "send" ? "发送至" : "来自"} {tx.from}</p>
+                        <p className="text-xs text-[#6b6478] mt-0.5">{tx.date}</p>
                       </div>
                     </div>
                     {/* Amount */}
                     <div className="text-right">
-                      <p className={`text-[17px] font-bold ${tx.amount.startsWith("+") ? "text-[#22c55e]" : "text-[#e7e0ed]"}`}>
+                      <p className={`text-base font-bold ${tx.amount.startsWith("+") ? "text-[#22c55e]" : "text-foreground"}`}>
                         {tx.amount} {tx.symbol}
                       </p>
-                      <p className="text-[14px] text-[#958ea0] mt-0.5">≈ {tx.usdValue}</p>
+                      <p className="text-sm text-on-surface-variant mt-0.5">≈ {tx.usdValue}</p>
                     </div>
                   </div>
                 ))}
@@ -176,11 +176,11 @@ export function TransactionHistorySheet({
 
           {Object.keys(groupedTx).length === 0 && (
             <div className="flex flex-col items-center justify-center py-20">
-              <div className="w-16 h-16 rounded-full bg-[#211e27] flex items-center justify-center mb-4">
+              <div className="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-4">
                 <RefreshCw className="w-8 h-8 text-[#494454]" />
               </div>
-              <p className="text-[16px] text-[#958ea0]">暂无交易记录</p>
-              <p className="text-[14px] text-[#6b6478] mt-1">您的交易将显示在这里</p>
+              <p className="text-base text-on-surface-variant">暂无交易记录</p>
+              <p className="text-sm text-[#6b6478] mt-1">您的交易将显示在这里</p>
             </div>
           )}
         </div>

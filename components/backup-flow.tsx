@@ -96,19 +96,19 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
+      <SheetContent side="bottom" className="h-[92vh] bg-surface-container rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
         
         {/* Header — hidden on success step */}
         {step < 3 && (
-          <header className="flex items-center gap-3 px-4 py-4 border-b border-[#2c2832] shrink-0">
+          <header className="flex items-center gap-3 px-4 py-4 border-b border-outline-variant shrink-0">
             {step > 1 ? (
               <button onClick={() => setStep(step - 1)} className="p-1">
-                <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
+                <ChevronLeft className="w-6 h-6 text-foreground" />
               </button>
             ) : (
               <div className="w-8" />
             )}
-            <h1 className="text-[17px] font-semibold text-[#e7e0ed] flex-1 text-center">{getTitle()}</h1>
+            <h1 className="text-base font-semibold text-foreground flex-1 text-center">{getTitle()}</h1>
             <div className="w-8" />
           </header>
         )}
@@ -120,12 +120,12 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
 
               {/* Top icon */}
               <div className="flex flex-col items-center mb-6">
-                <div className="w-16 h-16 rounded-[20px] bg-[#a078ff]/10 border border-[#a078ff]/20 flex items-center justify-center mb-3">
-                  <ShieldAlert className="w-8 h-8 text-[#a078ff]" strokeWidth={1.6} />
+                <div className="w-16 h-16 rounded-3xl bg-primary-container/10 border border-primary-container/20 flex items-center justify-center mb-3">
+                  <ShieldAlert className="w-8 h-8 text-primary-container" strokeWidth={1.6} />
                 </div>
-                <p className="text-[12px] text-[#a078ff] font-medium mb-1">{t("backup.securityRisk")}</p>
-                <h2 className="text-[22px] font-bold text-[#e7e0ed] text-center">
-                  {t("backup.warningTitle1")}<span className="text-[#a078ff]">{t("backup.warningTitle2")}</span>
+                <p className="text-xs text-primary-container font-medium mb-1">{t("backup.securityRisk")}</p>
+                <h2 className="text-[22px] font-bold text-foreground text-center">
+                  {t("backup.warningTitle1")}<span className="text-primary-container">{t("backup.warningTitle2")}</span>
                 </h2>
               </div>
 
@@ -133,45 +133,45 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
               <div className="space-y-4 mb-8">
                 {/* Item 1 */}
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-[14px] bg-[#a078ff]/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <KeySquare className="w-5 h-5 text-[#a078ff]" strokeWidth={1.6} />
+                  <div className="w-11 h-11 rounded-[14px] bg-primary-container/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <KeySquare className="w-5 h-5 text-primary-container" strokeWidth={1.6} />
                   </div>
                   <div className="flex-1">
-                    <p className="text-[15px] font-semibold text-[#e7e0ed] mb-0.5">{t("backup.risk1Title")}</p>
-                    <p className="text-[13px] text-[#958ea0] leading-relaxed">
-                      {t("backup.risk1Desc1")}<span className="text-[#a078ff]">{t("backup.risk1Link")}</span>
+                    <p className="text-sm font-semibold text-foreground mb-0.5">{t("backup.risk1Title")}</p>
+                    <p className="text-xs text-on-surface-variant leading-relaxed">
+                      {t("backup.risk1Desc1")}<span className="text-primary-container">{t("backup.risk1Link")}</span>
                     </p>
                   </div>
                 </div>
 
                 {/* Divider */}
-                <div className="h-px bg-[#2c2832] ml-[60px]" />
+                <div className="h-px bg-surface-container-highest ml-[60px]" />
 
                 {/* Item 2 */}
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-[14px] bg-[#a078ff]/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <EyeOff className="w-5 h-5 text-[#a078ff]" strokeWidth={1.6} />
+                  <div className="w-11 h-11 rounded-[14px] bg-primary-container/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <EyeOff className="w-5 h-5 text-primary-container" strokeWidth={1.6} />
                   </div>
                   <div className="flex-1">
-                    <p className="text-[15px] font-semibold text-[#e7e0ed] mb-0.5">{t("backup.risk2Title")}</p>
-                    <p className="text-[13px] text-[#958ea0] leading-relaxed">
-                      {t("backup.risk2Desc1")}<span className="text-[#a078ff]">{t("backup.risk2Link")}</span>
+                    <p className="text-sm font-semibold text-foreground mb-0.5">{t("backup.risk2Title")}</p>
+                    <p className="text-xs text-on-surface-variant leading-relaxed">
+                      {t("backup.risk2Desc1")}<span className="text-primary-container">{t("backup.risk2Link")}</span>
                     </p>
                   </div>
                 </div>
 
                 {/* Divider */}
-                <div className="h-px bg-[#2c2832] ml-[60px]" />
+                <div className="h-px bg-surface-container-highest ml-[60px]" />
 
                 {/* Item 3 */}
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-[14px] bg-[#a078ff]/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Shield className="w-5 h-5 text-[#a078ff]" strokeWidth={1.6} />
+                  <div className="w-11 h-11 rounded-[14px] bg-primary-container/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <Shield className="w-5 h-5 text-primary-container" strokeWidth={1.6} />
                   </div>
                   <div className="flex-1">
-                    <p className="text-[15px] font-semibold text-[#e7e0ed] mb-0.5">{t("backup.risk3Title")}</p>
-                    <p className="text-[13px] text-[#958ea0] leading-relaxed">
-                      {t("backup.risk3Desc1")}<span className="text-[#a078ff]">{t("backup.risk3Link")}</span>
+                    <p className="text-sm font-semibold text-foreground mb-0.5">{t("backup.risk3Title")}</p>
+                    <p className="text-xs text-on-surface-variant leading-relaxed">
+                      {t("backup.risk3Desc1")}<span className="text-primary-container">{t("backup.risk3Link")}</span>
                     </p>
                   </div>
                 </div>
@@ -183,12 +183,12 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
                 className="flex items-start gap-3 w-full text-left"
               >
                 <div className={`w-5 h-5 rounded-[5px] border-2 shrink-0 mt-0.5 flex items-center justify-center transition-all ${
-                  understood ? "bg-[#a078ff] border-[#a078ff]" : "border-[#494454]"
+                  understood ? "bg-primary-container border-primary-container" : "border-outline"
                 }`}>
                   {understood && <Check className="w-3 h-3 text-white" strokeWidth={3} />}
                 </div>
-                <p className="text-[13px] text-[#958ea0] leading-relaxed">
-                  {t("backup.checkboxText1")}<span className="text-[#e7e0ed] font-semibold">{t("backup.checkboxHighlight")}</span>{t("backup.checkboxText2")}
+                <p className="text-xs text-on-surface-variant leading-relaxed">
+                  {t("backup.checkboxText1")}<span className="text-foreground font-semibold">{t("backup.checkboxHighlight")}</span>{t("backup.checkboxText2")}
                 </p>
               </button>
             </div>
@@ -198,10 +198,10 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
               <button
                 onClick={handleContinue}
                 disabled={!understood}
-                className={`w-full py-4 rounded-[12px] text-[16px] font-semibold flex items-center justify-center gap-2 transition-all ${
+                className={`w-full py-4 rounded-[12px] text-base font-semibold flex items-center justify-center gap-2 transition-all ${
                   understood
-                    ? "bg-[#a078ff] text-[#1a0a40]"
-                    : "bg-[#2c2832] text-[#494454]"
+                    ? "bg-primary-container text-[#1a0a40]"
+                    : "bg-surface-container-highest text-[#494454]"
                 }`}
                 style={understood ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}
               >
@@ -216,19 +216,19 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
         {step === 1 && (
           <div className="flex flex-col flex-1 min-h-0">
             <div className="flex-1 overflow-auto px-4 py-6">
-              <h2 className="text-[20px] font-semibold text-[#e7e0ed] text-center mb-6">抄写助记词到纸上</h2>
+              <h2 className="text-[20px] font-semibold text-foreground text-center mb-6">抄写助记词到纸上</h2>
               
               {/* Mnemonic Grid */}
               <div className="grid grid-cols-3 gap-3 mb-6">
                 {mnemonicWords.map((word, index) => (
                   <div
                     key={index}
-                    className="bg-[#211e27] border border-[#2c2832] rounded-[12px] p-3 text-center"
+                    className="bg-surface-container-high border border-outline-variant rounded-[12px] p-3 text-center"
                   >
-                    <span className="text-[11px] text-[#958ea0] block mb-1">
+                    <span className="text-[11px] text-on-surface-variant block mb-1">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-[15px] font-medium text-[#e7e0ed]">{word}</span>
+                    <span className="text-sm font-medium text-foreground">{word}</span>
                   </div>
                 ))}
               </div>
@@ -236,7 +236,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
               {/* Warning Banner */}
               <div className="flex items-start gap-3 p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-[14px]">
                 <Shield className="w-5 h-5 text-[#ef4444] shrink-0 mt-0.5" />
-                <p className="text-[13px] text-[#ef4444] leading-relaxed">
+                <p className="text-xs text-[#ef4444] leading-relaxed">
                   警告：不要分享、不要截图、不要保存到云端。助记词一旦泄露，你的资产就没了。
                 </p>
               </div>
@@ -246,7 +246,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
             <div className="px-4 pb-8 pt-4 shrink-0">
               <button
                 onClick={handleContinue}
-                className="w-full py-4 rounded-[8px] text-[16px] font-semibold bg-[#a078ff] text-[#340080]"
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080]"
                 style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
               >
                 继续
@@ -259,22 +259,22 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
         {step === 2 && (
           <div className="flex flex-col flex-1 min-h-0">
             <div className="flex-1 overflow-auto px-4 py-6">
-              <h2 className="text-[20px] font-semibold text-[#e7e0ed] text-center mb-8">再次确认</h2>
+              <h2 className="text-[20px] font-semibold text-foreground text-center mb-8">再次确认</h2>
               
               {/* Quiz Questions */}
               <div className="space-y-6">
                 {quizPositions.map((pos) => (
                   <div key={pos}>
-                    <p className="text-[13px] text-[#958ea0] mb-3">第 {pos} 位助记词</p>
+                    <p className="text-xs text-on-surface-variant mb-3">第 {pos} 位助记词</p>
                     <div className="grid grid-cols-3 gap-3">
                       {quizOptions[pos]?.map((option) => (
                         <button
                           key={option}
                           onClick={() => setAnswers(prev => ({ ...prev, [pos]: option }))}
-                          className={`py-3 px-4 rounded-[12px] text-[15px] font-medium transition-all ${
+                          className={`py-3 px-4 rounded-[12px] text-sm font-medium transition-all ${
                             answers[pos] === option
-                              ? "bg-[#a078ff]/15 border-2 border-[#a078ff] text-[#a078ff]"
-                              : "bg-[#211e27] border border-[#2c2832] text-[#e7e0ed] hover:border-[#494454]"
+                              ? "bg-primary-container/15 border-2 border-primary-container text-primary-container"
+                              : "bg-surface-container-high border border-outline-variant text-foreground hover:border-outline"
                           }`}
                         >
                           {option}
@@ -291,10 +291,10 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
               <button
                 onClick={handleContinue}
                 disabled={!allAnswered}
-                className={`w-full py-4 rounded-[8px] text-[16px] font-semibold flex items-center justify-center gap-2 transition-all ${
+                className={`w-full py-4 rounded-lg text-base font-semibold flex items-center justify-center gap-2 transition-all ${
                   allAnswered
-                    ? "bg-[#a078ff] text-[#340080]"
-                    : "bg-[#2c2832] text-[#958ea0]"
+                    ? "bg-primary-container text-[#340080]"
+                    : "bg-surface-container-highest text-on-surface-variant"
                 }`}
                 style={allAnswered ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}
               >
@@ -303,7 +303,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
               </button>
               <button
                 onClick={handleRestart}
-                className="w-full py-4 rounded-[8px] text-[16px] font-medium bg-[#211e27] border border-[#2c2832] text-[#e7e0ed]"
+                className="w-full py-4 rounded-lg text-base font-medium bg-surface-container-high border border-outline-variant text-foreground"
               >
                 重新开始备份
               </button>
@@ -317,21 +317,21 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
             <div className="flex-1 flex flex-col items-center justify-center px-6">
               {/* Icon */}
               <div className="relative mb-8">
-                <div className="w-24 h-24 rounded-full bg-[#22c55e]/10 flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-full bg-[#22c55e]/20 flex items-center justify-center">
+                <div className="w-24 h-24 rounded-lg bg-[#22c55e]/10 flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-lg bg-[#22c55e]/20 flex items-center justify-center">
                     <Check className="w-8 h-8 text-[#22c55e]" strokeWidth={2.5} />
                   </div>
                 </div>
                 {/* Shield badge */}
-                <div className="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-[#15121b] flex items-center justify-center border-2 border-[#2c2832]">
-                  <KeyRound className="w-4 h-4 text-[#a078ff]" strokeWidth={1.8} />
+                <div className="absolute -bottom-1 -right-1 w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center border-2 border-outline-variant">
+                  <KeyRound className="w-4 h-4 text-primary-container" strokeWidth={1.8} />
                 </div>
               </div>
 
-              <h2 className="text-[24px] font-semibold text-[#e7e0ed] mb-3 text-balance text-center">
+              <h2 className="text-[24px] font-semibold text-foreground mb-3 text-balance text-center">
                 备份成功
               </h2>
-              <p className="text-[15px] text-[#958ea0] text-center leading-relaxed text-pretty">
+              <p className="text-sm text-on-surface-variant text-center leading-relaxed text-pretty">
                 你的助记词已安全记录。请妥善保管，切勿泄露给任何人。
               </p>
             </div>
@@ -340,7 +340,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
             <div className="px-4 pb-8 pt-4 shrink-0">
               <button
                 onClick={() => { onComplete?.(); onClose() }}
-                className="w-full py-4 rounded-[8px] text-[16px] font-semibold bg-[#a078ff] text-[#340080]"
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080]"
                 style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
               >
                 完成

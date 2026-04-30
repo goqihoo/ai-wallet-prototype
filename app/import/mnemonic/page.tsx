@@ -33,18 +33,18 @@ export default function ImportMnemonicPage() {
   }
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-[#15121b]">
+    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
       {/* Header */}
       <header className="flex items-center px-4 pt-12 pb-2 shrink-0">
         <Link
           href="/"
-          className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-[#211e27] transition-colors"
+          className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors"
         >
-          <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
+          <ChevronLeft className="w-6 h-6 text-foreground" />
         </Link>
       </header>
 
-      <div className="h-px bg-[#2c2832] mx-4 shrink-0" />
+      <div className="h-px bg-surface-container-highest mx-4 shrink-0" />
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col px-5 pt-6 min-h-0">
@@ -52,16 +52,16 @@ export default function ImportMnemonicPage() {
         <div className="mb-6 shrink-0">
           <div className="flex items-center gap-2 mb-2">
             <h1
-              className="text-[24px] font-semibold text-[#e7e0ed] tracking-[-0.01em]"
+              className="text-[24px] font-semibold text-foreground tracking-[-0.01em]"
               style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}
             >
               导入助记词
             </h1>
-            <button className="flex items-center justify-center w-6 h-6 rounded-full border border-[#494454] hover:bg-[#211e27] transition-colors">
-              <HelpCircle className="w-4 h-4 text-[#a078ff]" />
+            <button className="flex items-center justify-center w-6 h-6 rounded-full border border-outline hover:bg-surface-container-high transition-colors">
+              <HelpCircle className="w-4 h-4 text-primary-container" />
             </button>
           </div>
-          <p className="text-[15px] text-[#cbc3d7]">
+          <p className="text-sm text-[#cbc3d7]">
             用 12 或 24 个单词恢复你的钱包
           </p>
         </div>
@@ -69,17 +69,17 @@ export default function ImportMnemonicPage() {
         {/* Word grid (shown when valid words entered) */}
         {isValid ? (
           <div className="shrink-0">
-            <div className="bg-[#211e27] border border-[#494454] rounded-[16px] p-4">
+            <div className="bg-surface-container-high border border-outline rounded-xl p-4">
               <div className="grid grid-cols-3 gap-3">
                 {words.slice(0, 24).map((word, index) => (
                   <div
                     key={index}
-                    className="bg-[#2c2832] border border-[#37333d] rounded-[10px] px-3 py-2.5"
+                    className="bg-surface-container-highest border border-[#37333d] rounded-[10px] px-3 py-2.5"
                   >
-                    <p className="text-[11px] text-[#958ea0] mb-0.5">
+                    <p className="text-[11px] text-on-surface-variant mb-0.5">
                       {String(index + 1).padStart(2, "0")}
                     </p>
-                    <p className="text-[14px] font-semibold text-[#e7e0ed] leading-tight">
+                    <p className="text-sm font-semibold text-foreground leading-tight">
                       {word}
                     </p>
                   </div>
@@ -90,7 +90,7 @@ export default function ImportMnemonicPage() {
               <div className="flex justify-end mt-3">
                 <button
                   onClick={handleClear}
-                  className="flex items-center gap-1.5 text-[13px] text-[#958ea0] hover:text-[#e7e0ed] transition-colors"
+                  className="flex items-center gap-1.5 text-xs text-on-surface-variant hover:text-foreground transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   清除重填
@@ -100,21 +100,21 @@ export default function ImportMnemonicPage() {
           </div>
         ) : (
           /* Textarea (shown when editing) */
-          <div className="relative bg-[#211e27] border border-[#494454] rounded-[16px] overflow-hidden shrink-0">
+          <div className="relative bg-surface-container-high border border-outline rounded-xl overflow-hidden shrink-0">
             <textarea
               value={mnemonic}
               onChange={(e) => setMnemonic(e.target.value)}
               placeholder="例如: abandon ability able about above absent absorb abstract absurd abuse access accident..."
-              className="w-full h-[140px] px-4 py-4 bg-transparent text-[15px] text-[#e7e0ed] placeholder:text-[#958ea0] resize-none focus:outline-none leading-6"
+              className="w-full h-[140px] px-4 py-4 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant resize-none focus:outline-none leading-6"
               autoFocus
             />
             {/* Paste button */}
             <button
               onClick={handlePaste}
-              className="absolute bottom-4 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] hover:bg-[#37333d] transition-colors"
+              className="absolute bottom-4 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-[#37333d] transition-colors"
             >
-              <ClipboardPaste className="w-4 h-4 text-[#a078ff]" />
-              <span className="text-[14px] font-medium text-[#a078ff]">粘贴</span>
+              <ClipboardPaste className="w-4 h-4 text-primary-container" />
+              <span className="text-sm font-medium text-primary-container">粘贴</span>
             </button>
           </div>
         )}
@@ -127,7 +127,7 @@ export default function ImportMnemonicPage() {
         <button
           onClick={handleSubmit}
           disabled={!isValid}
-          className={`flex items-center justify-center w-full h-14 rounded-[8px] text-[16px] font-semibold transition-all active:scale-[0.98] ${
+          className={`flex items-center justify-center w-full h-14 rounded-lg text-base font-semibold transition-all active:scale-[0.98] ${
             isValid
               ? "bg-[#a078ff] hover:bg-[#b090ff] text-[#340080]"
               : "bg-[rgba(160,120,255,0.2)] text-[rgba(224,212,255,0.3)] cursor-not-allowed"
