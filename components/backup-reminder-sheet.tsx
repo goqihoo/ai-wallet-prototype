@@ -25,8 +25,8 @@ export function BackupReminderSheet({ open, onClose, onBackupClick }: BackupRemi
         <div className="flex flex-col px-5 py-6">
           {/* Icon */}
           <div className="flex justify-center mb-4">
-            <div className="w-16 h-16 rounded-full bg-[#f97316]/10 flex items-center justify-center">
-              <Info className="w-8 h-8 text-[#f97316]" />
+              <div className="w-16 h-16 rounded-full bg-warning/10 flex items-center justify-center">
+              <Info className="w-8 h-8 text-warning" />
             </div>
           </div>
 
@@ -44,7 +44,7 @@ export function BackupReminderSheet({ open, onClose, onBackupClick }: BackupRemi
           <div className="space-y-3">
             <button
               onClick={onBackupClick}
-              className="w-full py-4 rounded-[12px] text-base font-semibold bg-[#a078ff] text-[#340080] flex items-center justify-center gap-2"
+              className="w-full py-4 rounded-[12px] text-base font-semibold bg-primary-container text-on-primary-container flex items-center justify-center gap-2 btn-elevated"
               
             >
               {t("backup.backupNow")}

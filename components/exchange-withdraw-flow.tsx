@@ -77,8 +77,8 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
       <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent side="bottom" className={`h-[92vh] ${isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none flex flex-col`}>
           <div className="flex-1 flex flex-col items-center justify-center px-6">
-            <div className="w-16 h-16 rounded-full bg-[#f97316]/10 flex items-center justify-center mb-4">
-              <Info className="w-8 h-8 text-[#f97316]" />
+            <div className="w-16 h-16 rounded-full bg-warning/10 flex items-center justify-center mb-4">
+              <Info className="w-8 h-8 text-warning" />
             </div>
             <h2 className="text-[20px] font-semibold text-foreground mb-2 text-center">请先备份钱包</h2>
             <p className="text-sm text-on-surface-variant text-center mb-6 leading-relaxed">
@@ -86,7 +86,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
             </p>
             <button
               onClick={() => setShowBackupFlow(true)}
-              className="w-full py-4 rounded-lg text-base font-semibold bg-[#a078ff] text-[#340080] mb-3"
+              className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-on-primary-container btn-elevated mb-3"
               
             >
               立即备份
@@ -157,7 +157,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
                     <p className="text-base font-medium text-primary-container">{currentAccount.shortAddress}</p>
                     <button
                       onClick={handleCopy}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#a078ff]/10 text-primary-container text-xs font-medium"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container/10 text-primary-container text-xs font-medium"
                     >
                       {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                       {copied ? "已复制" : "复制"}
@@ -200,7 +200,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
             <div className="px-5 pb-8 pt-4 shrink-0">
               <button
                 onClick={handleConfirmWithdraw}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-[#a078ff] text-[#340080] flex items-center justify-center gap-2"
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-on-primary-container btn-elevated flex items-center justify-center gap-2"
                 
               >
                 确认已提现
@@ -215,7 +215,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
           <div className="flex-1 flex flex-col min-h-0">
             <div className="flex-1 flex flex-col items-center justify-center px-6">
               {/* Spinner */}
-              <div className="w-20 h-20 rounded-full bg-[#a078ff]/10 flex items-center justify-center mb-6">
+              <div className="w-20 h-20 rounded-full bg-primary-container/10 flex items-center justify-center mb-6">
                 <Loader2 className="w-10 h-10 text-primary-container animate-spin" />
               </div>
 

@@ -170,7 +170,7 @@ export default function MarketsPage() {
                     {/* Price + change */}
                     <div className="text-right shrink-0">
                       <p className="text-sm font-semibold text-foreground">{token.price}</p>
-                      <div className={`flex items-center justify-end gap-0.5 ${isUp ? "text-safe" : "text-[#e5484d]"}`}>
+                      <div className={`flex items-center justify-end gap-0.5 ${isUp ? "text-positive" : "text-negative"}`}>
                         {isUp
                           ? <TrendingUp className="w-3 h-3" />
                           : <TrendingDown className="w-3 h-3" />

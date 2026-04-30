@@ -203,10 +203,9 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
                 disabled={!understood}
                 className={`w-full py-4 rounded-[12px] text-base font-semibold flex items-center justify-center gap-2 transition-all ${
                   understood
-                    ? "bg-primary-container text-[#1a0a40]"
-                    : "bg-surface-container-highest text-[#494454]"
+                    ? "bg-primary-container text-on-primary-container"
+                    : "bg-surface-container-highest text-on-surface-variant"
                 }`}
-                style={understood ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}
               >
                 {t("backup.continueCta")}
                 <ChevronRight className="w-5 h-5" />
@@ -237,9 +236,9 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
               </div>
 
               {/* Warning Banner */}
-              <div className="flex items-start gap-3 p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-[14px]">
-                <Shield className="w-5 h-5 text-[#ef4444] shrink-0 mt-0.5" />
-                <p className="text-xs text-[#ef4444] leading-relaxed">
+              <div className="flex items-start gap-3 p-4 bg-negative-bg border border-negative/20 rounded-[14px]">
+                <Shield className="w-5 h-5 text-negative shrink-0 mt-0.5" />
+                <p className="text-xs text-negative leading-relaxed">
                   警告：不要分享、不要截图、不要保存到云端。助记词一旦泄露，你的资产就没了。
                 </p>
               </div>
@@ -249,7 +248,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
             <div className="px-4 pb-8 pt-4 shrink-0">
               <button
                 onClick={handleContinue}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080] btn-elevated"
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-on-primary-container glow-primary btn-elevated"
                 
               >
                 继续
@@ -320,9 +319,9 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
             <div className="flex-1 flex flex-col items-center justify-center px-6">
               {/* Icon */}
               <div className="relative mb-8">
-                <div className="w-24 h-24 rounded-lg bg-[#22c55e]/10 flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-lg bg-[#22c55e]/20 flex items-center justify-center">
-                    <Check className="w-8 h-8 text-[#22c55e]" strokeWidth={2.5} />
+                <div className="w-24 h-24 rounded-lg bg-positive-bg flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-lg bg-positive/20 flex items-center justify-center">
+                    <Check className="w-8 h-8 text-positive" strokeWidth={2.5} />
                   </div>
                 </div>
                 {/* Shield badge */}
@@ -343,7 +342,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
             <div className="px-4 pb-8 pt-4 shrink-0">
               <button
                 onClick={() => { onComplete?.(); onClose() }}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080]"
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-on-primary-container glow-primary btn-elevated"
                 
               >
                 完成

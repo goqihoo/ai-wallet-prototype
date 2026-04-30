@@ -222,7 +222,7 @@ export default function TokenDetailPage() {
                 <span className="text-sm text-on-surface-variant">USDT</span>
               </div>
               <div className="flex items-center gap-1 mt-1">
-                <span className={`text-sm font-medium ${token.changePositive ? "text-safe" : "text-[#e5484d]"}`}>
+                <span className={`text-sm font-medium ${token.changePositive ? "text-positive" : "text-negative"}`}>
                   {token.changePositive ? "↗" : "↘"} {token.change} (今日)
                 </span>
               </div>

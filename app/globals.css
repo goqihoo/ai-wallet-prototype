@@ -56,16 +56,16 @@ body {
      PRIMARY — Refined Royal Purple with better vibrancy
      Shifted toward a more modern violet-blue for premium feel
   ═══════════════════════════════════════════════════════════════ */
-  --primary: #c4b5fd;
-  --on-primary: #2e1065;
-  --primary-container: #8b5cf6;
+  --primary: #a5b4fc;
+  --on-primary: #1e1b4b;
+  --primary-container: #4F46E5;
   --on-primary-container: #ffffff;
-  --inverse-primary: #7c3aed;
-  --surface-tint: #c4b5fd;
+  --inverse-primary: #4338ca;
+  --surface-tint: #a5b4fc;
   
   /* Primary gradient endpoints for special elements */
-  --primary-gradient-start: #a78bfa;
-  --primary-gradient-end: #7c3aed;
+  --primary-gradient-start: #818cf8;
+  --primary-gradient-end: #4F46E5;
   
   /* ═══════════════════════════════════════════════════════════════
      SECONDARY — Cool slate with subtle purple undertone
@@ -98,6 +98,18 @@ body {
   --safe-subtle: rgba(52, 211, 153, 0.12);
   --safe-border: rgba(52, 211, 153, 0.30);
   
+  /* ═══════════════════════════════════════════════════════════════
+     SEMANTIC COLORS — Fixed across ALL themes, never change
+  ═══════════════════════════════════════════════════════════════ */
+  --color-positive: #0CA678;
+  --color-positive-bg: #0CA67814;
+  --color-negative: #E24B4A;
+  --color-negative-bg: #E24B4A14;
+  --color-warning: #EF9F27;
+  --color-warning-bg: #EF9F2714;
+  --color-info: #1A56DB;
+  --color-info-bg: #1A56DB14;
+
   /* Mapped tokens for shadcn compatibility */
   --foreground: var(--on-surface);
   --card: var(--surface-container);
@@ -182,7 +194,16 @@ body {
   --color-surface-bright: var(--surface-bright);
   --color-on-surface-variant: var(--on-surface-variant);
   
-  /* Semantic Colors */
+  /* Semantic Colors — fixed, do not override per theme */
+  --color-positive: #0CA678;
+  --color-positive-bg: #0CA67814;
+  --color-negative: #E24B4A;
+  --color-negative-bg: #E24B4A14;
+  --color-warning: #EF9F27;
+  --color-warning-bg: #EF9F2714;
+  --color-info: #1A56DB;
+  --color-info-bg: #1A56DB14;
+
   --color-tertiary: var(--tertiary);
   --color-safe: var(--safe);
   --color-chart-1: var(--chart-1);
@@ -237,14 +258,14 @@ body {
   --outline: #4a6080;
   --outline-variant: #1a2438;
 
-  --primary: #a8c4f0;
-  --on-primary: #061840;
-  --primary-container: #0052cc;
+  --primary: #93b4e8;
+  --on-primary: #051530;
+  --primary-container: #004BBF;
   --on-primary-container: #ffffff;
-  --inverse-primary: #1c60d4;
-  --surface-tint: #a8c4f0;
-  --primary-gradient-start: #4d9ef7;
-  --primary-gradient-end: #0052cc;
+  --inverse-primary: #1a5ac8;
+  --surface-tint: #93b4e8;
+  --primary-gradient-start: #3d8de8;
+  --primary-gradient-end: #004BBF;
 
   --secondary: #94aec8;
   --on-secondary: #0e1e2e;
@@ -306,24 +327,24 @@ body {
   --outline: #3a8a84;
   --outline-variant: #102828;
 
-  --primary: #80d8d4;
-  --on-primary: #002624;
-  --primary-container: #1a8f8a;
-  --on-primary-container: #ffffff;
-  --inverse-primary: #0d7370;
-  --surface-tint: #80d8d4;
-  --primary-gradient-start: #40c4be;
-  --primary-gradient-end: #1a8f8a;
+  --primary: #A0A8B8;
+  --on-primary: #0d0d1a;
+  --primary-container: #A0A8B8;
+  --on-primary-container: #0d0d1a;
+  --inverse-primary: #c8cfe0;
+  --surface-tint: #A0A8B8;
+  --primary-gradient-start: #b8c0d0;
+  --primary-gradient-end: #A0A8B8;
 
-  --secondary: #7ab8c4;
+  --secondary: #6a7a90;
   --on-secondary: #0d2830;
-  --secondary-container: #1a4850;
-  --on-secondary-container: #c0e8f0;
+  --secondary-container: #1a2a3a;
+  --on-secondary-container: #c0ccd8;
 
-  --tertiary: #ffd54f;
-  --on-tertiary: #3d2800;
-  --tertiary-container: #c49600;
-  --on-tertiary-container: #fff8e1;
+  --tertiary: #7a8898;
+  --on-tertiary: #0a1420;
+  --tertiary-container: #1a2434;
+  --on-tertiary-container: #c8d4e0;
 
   --error: #ff6b81;
   --on-error: #5c0010;
@@ -370,29 +391,29 @@ body {
   --surface-container-highest: #1e3224;
   --surface-bright: #263e2c;
 
-  --on-surface: #dff5e8;
-  --on-surface-variant: #7ec49a;
-  --outline: #3a8a5e;
-  --outline-variant: #0e2a1a;
+  --on-surface: #e8f0ea;
+  --on-surface-variant: #8a9e90;
+  --outline: #3a5040;
+  --outline-variant: #0e2018;
 
-  --primary: #6ee7a4;
-  --on-primary: #002814;
+  --primary: #4ade80;
+  --on-primary: #00200a;
   --primary-container: #059669;
   --on-primary-container: #ffffff;
   --inverse-primary: #047a56;
-  --surface-tint: #6ee7a4;
-  --primary-gradient-start: #34d399;
+  --surface-tint: #4ade80;
+  --primary-gradient-start: #22c55e;
   --primary-gradient-end: #059669;
 
-  --secondary: #74bea0;
-  --on-secondary: #0a2018;
-  --secondary-container: #164030;
-  --on-secondary-container: #b8e8d0;
+  --secondary: #64748b;
+  --on-secondary: #0f172a;
+  --secondary-container: #1e293b;
+  --on-secondary-container: #cbd5e1;
 
-  --tertiary: #fbbf24;
-  --on-tertiary: #422006;
-  --tertiary-container: #d97706;
-  --on-tertiary-container: #fef3c7;
+  --tertiary: #94a3b8;
+  --on-tertiary: #0f172a;
+  --tertiary-container: #1e293b;
+  --on-tertiary-container: #e2e8f0;
 
   --error: #fca5a5;
   --on-error: #7f1d1d;
@@ -531,10 +552,10 @@ body {
   --secondary-container: #dcfce7;
   --on-secondary-container: #0a2a1c;
 
-  --tertiary: #b45309;
-  --on-tertiary: #ffffff;
-  --tertiary-container: #fef3c7;
-  --on-tertiary-container: #422006;
+  --tertiary: #9CA3AF;
+  --on-tertiary: #111827;
+  --tertiary-container: #f3f4f6;
+  --on-tertiary-container: #374151;
 
   --error: #dc2626;
   --on-error: #ffffff;
@@ -655,31 +676,31 @@ body {
   --outline: #a0a0a0;
   --outline-variant: #e4e4e4;
 
-  --primary: #5b21b6;
+  --primary: #4c1d95;
   --on-primary: #ffffff;
-  --primary-container: #7c3aed;
+  --primary-container: #6d28d9;
   --on-primary-container: #ffffff;
   --inverse-primary: #c4b5fd;
   --surface-tint: #ede9fe;
-  --primary-gradient-start: #7c3aed;
-  --primary-gradient-end: #5b21b6;
+  --primary-gradient-start: #6d28d9;
+  --primary-gradient-end: #4c1d95;
 
-  --secondary: #3b2a6e;
+  --secondary: #374151;
   --on-secondary: #ffffff;
-  --secondary-container: #ede9fe;
-  --on-secondary-container: #1a0a40;
+  --secondary-container: #f3f4f6;
+  --on-secondary-container: #111827;
 
-  --tertiary: #c2410c;
+  --tertiary: #6b7280;
   --on-tertiary: #ffffff;
-  --tertiary-container: #fff7ed;
-  --on-tertiary-container: #431407;
+  --tertiary-container: #f9fafb;
+  --on-tertiary-container: #111827;
 
-  --error: #be123c;
+  --error: #b91c1c;
   --on-error: #ffffff;
-  --error-container: #fce7f0;
-  --on-error-container: #4c0519;
+  --error-container: #fee2e2;
+  --on-error-container: #7f1d1d;
 
-  --safe: #065f46;
+  --safe: #047857;
   --card-highlight: rgba(0, 0, 0, 0.06);
   --card-gradient-start: rgba(0, 0, 0, 0.02);
   --card-gradient-end: rgba(0, 0, 0, 0.005);
