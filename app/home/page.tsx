@@ -189,7 +189,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             </p>
             <button
               onClick={entryType === "exchange" ? onExchangeWithdrawClick : onReceiveClick}
-              className="inline-flex items-center gap-1 px-5 py-3 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-sm font-semibold"
+              className="inline-flex items-center gap-1 px-5 py-3 rounded-[12px] bg-primary-strong text-on-primary-container text-sm font-semibold"
             >
               {entryType === "exchange" ? t("home.startTransfer") : t("home.receiveTransfer")}
               <ChevronRight className="w-4 h-4" />
