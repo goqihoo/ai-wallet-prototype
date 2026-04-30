@@ -211,6 +211,260 @@ body {
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   THEME: Obsidian (Purple × Black) — Default
+   Deep space with royal violet accents. Premium AI/DeFi feel.
+═══════════════════════════════════════════════════════════════ */
+/* Already defined in :root above */
+
+/* ═══════════════════════════════════════════════════════════════
+   THEME: Aurum (Gold × Black)
+   Wealth-first aesthetic. Traditional finance meets crypto.
+═══════════════════════════════════════════════════════════════ */
+.theme-aurum {
+  --background: #0c0900;
+  --surface-container-lowest: #080600;
+  --surface-container-low: #141005;
+  --surface-container: #1c160a;
+  --surface-container-high: #261e0e;
+  --surface-container-highest: #302614;
+  --surface-bright: #3d3018;
+
+  --on-surface: #f5eedc;
+  --on-surface-variant: #c8b98a;
+  --outline: #8a7848;
+  --outline-variant: #3d3010;
+
+  --primary: #fde68a;
+  --on-primary: #3d2000;
+  --primary-container: #d97706;
+  --on-primary-container: #ffffff;
+  --inverse-primary: #b45309;
+  --surface-tint: #fde68a;
+  --primary-gradient-start: #fbbf24;
+  --primary-gradient-end: #d97706;
+
+  --secondary: #d6c9a4;
+  --on-secondary: #2c2208;
+  --secondary-container: #4a3c1a;
+  --on-secondary-container: #ede4c8;
+
+  --tertiary: #34d399;
+  --on-tertiary: #064e3b;
+  --tertiary-container: #059669;
+  --on-tertiary-container: #d1fae5;
+
+  --error: #fca5a5;
+  --on-error: #7f1d1d;
+  --error-container: #dc2626;
+  --on-error-container: #fef2f2;
+
+  --safe: #34d399;
+  --safe-subtle: rgba(52, 211, 153, 0.12);
+  --safe-border: rgba(52, 211, 153, 0.30);
+
+  --foreground: var(--on-surface);
+  --card: var(--surface-container);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-container-highest);
+  --popover-foreground: var(--on-surface);
+  --muted: var(--surface-container-high);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface-container-high);
+  --accent-foreground: var(--on-surface);
+  --destructive: var(--error-container);
+  --destructive-foreground: var(--on-error-container);
+  --border: var(--outline-variant);
+  --input: var(--surface-container-lowest);
+  --ring: var(--primary-container);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THEME: Arctic (Cyan × Black)
+   Cold precision. Favored by traders and quant-focused users.
+═══════════════════════════════════════════════════════════════ */
+.theme-arctic {
+  --background: #00090c;
+  --surface-container-lowest: #000608;
+  --surface-container-low: #041318;
+  --surface-container: #081c22;
+  --surface-container-high: #0e262e;
+  --surface-container-highest: #15313b;
+  --surface-bright: #1c3d49;
+
+  --on-surface: #e0f7fa;
+  --on-surface-variant: #94d4df;
+  --outline: #4a9aaa;
+  --outline-variant: #0e3040;
+
+  --primary: #a5f3fc;
+  --on-primary: #003544;
+  --primary-container: #0891b2;
+  --on-primary-container: #ffffff;
+  --inverse-primary: #0e7490;
+  --surface-tint: #a5f3fc;
+  --primary-gradient-start: #67e8f9;
+  --primary-gradient-end: #0891b2;
+
+  --secondary: #b2d8e0;
+  --on-secondary: #0d2830;
+  --secondary-container: #1d4854;
+  --on-secondary-container: #cceef5;
+
+  --tertiary: #c4b5fd;
+  --on-tertiary: #2e1065;
+  --tertiary-container: #7c3aed;
+  --on-tertiary-container: #ede9fe;
+
+  --error: #fca5a5;
+  --on-error: #7f1d1d;
+  --error-container: #dc2626;
+  --on-error-container: #fef2f2;
+
+  --safe: #34d399;
+  --safe-subtle: rgba(52, 211, 153, 0.12);
+  --safe-border: rgba(52, 211, 153, 0.30);
+
+  --foreground: var(--on-surface);
+  --card: var(--surface-container);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-container-highest);
+  --popover-foreground: var(--on-surface);
+  --muted: var(--surface-container-high);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface-container-high);
+  --accent-foreground: var(--on-surface);
+  --destructive: var(--error-container);
+  --destructive-foreground: var(--on-error-container);
+  --border: var(--outline-variant);
+  --input: var(--surface-container-lowest);
+  --ring: var(--primary-container);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THEME: Midnight Blue (Royal Blue × Black)
+   Institutional trust. Mature, secure, established.
+═══════════════════════════════════════════════════════════════ */
+.theme-midnight {
+  --background: #03060f;
+  --surface-container-lowest: #010409;
+  --surface-container-low: #080d1e;
+  --surface-container: #0e1428;
+  --surface-container-high: #141c34;
+  --surface-container-highest: #1c2642;
+  --surface-bright: #253052;
+
+  --on-surface: #e8ecf8;
+  --on-surface-variant: #9aabd4;
+  --outline: #4c6399;
+  --outline-variant: #152040;
+
+  --primary: #bfcff8;
+  --on-primary: #0a1540;
+  --primary-container: #2563eb;
+  --on-primary-container: #ffffff;
+  --inverse-primary: #1d4ed8;
+  --surface-tint: #bfcff8;
+  --primary-gradient-start: #93c5fd;
+  --primary-gradient-end: #2563eb;
+
+  --secondary: #b0bedd;
+  --on-secondary: #101e38;
+  --secondary-container: #1e3058;
+  --on-secondary-container: #d4dcee;
+
+  --tertiary: #fbbf24;
+  --on-tertiary: #422006;
+  --tertiary-container: #d97706;
+  --on-tertiary-container: #fef3c7;
+
+  --error: #fca5a5;
+  --on-error: #7f1d1d;
+  --error-container: #dc2626;
+  --on-error-container: #fef2f2;
+
+  --safe: #34d399;
+  --safe-subtle: rgba(52, 211, 153, 0.12);
+  --safe-border: rgba(52, 211, 153, 0.30);
+
+  --foreground: var(--on-surface);
+  --card: var(--surface-container);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-container-highest);
+  --popover-foreground: var(--on-surface);
+  --muted: var(--surface-container-high);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface-container-high);
+  --accent-foreground: var(--on-surface);
+  --destructive: var(--error-container);
+  --destructive-foreground: var(--on-error-container);
+  --border: var(--outline-variant);
+  --input: var(--surface-container-lowest);
+  --ring: var(--primary-container);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   THEME: Rose (Rose Gold × Charcoal)
+   Elegant luxury. Appeals to lifestyle and fashion crypto users.
+═══════════════════════════════════════════════════════════════ */
+.theme-rose {
+  --background: #0e0609;
+  --surface-container-lowest: #090304;
+  --surface-container-low: #170b0e;
+  --surface-container: #1f1115;
+  --surface-container-high: #2a171c;
+  --surface-container-highest: #361d23;
+  --surface-bright: #42242c;
+
+  --on-surface: #f8eaed;
+  --on-surface-variant: #d4a4b0;
+  --outline: #8a5462;
+  --outline-variant: #401820;
+
+  --primary: #fecdd3;
+  --on-primary: #4c0a14;
+  --primary-container: #e11d48;
+  --on-primary-container: #ffffff;
+  --inverse-primary: #be123c;
+  --surface-tint: #fecdd3;
+  --primary-gradient-start: #fda4af;
+  --primary-gradient-end: #e11d48;
+
+  --secondary: #ddb8c0;
+  --on-secondary: #2c1018;
+  --secondary-container: #5a2030;
+  --on-secondary-container: #f0d4da;
+
+  --tertiary: #fbbf24;
+  --on-tertiary: #422006;
+  --tertiary-container: #d97706;
+  --on-tertiary-container: #fef3c7;
+
+  --error: #fca5a5;
+  --on-error: #7f1d1d;
+  --error-container: #dc2626;
+  --on-error-container: #fef2f2;
+
+  --safe: #34d399;
+  --safe-subtle: rgba(52, 211, 153, 0.12);
+  --safe-border: rgba(52, 211, 153, 0.30);
+
+  --foreground: var(--on-surface);
+  --card: var(--surface-container);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-container-highest);
+  --popover-foreground: var(--on-surface);
+  --muted: var(--surface-container-high);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface-container-high);
+  --accent-foreground: var(--on-surface);
+  --destructive: var(--error-container);
+  --destructive-foreground: var(--on-error-container);
+  --border: var(--outline-variant);
+  --input: var(--surface-container-lowest);
+  --ring: var(--primary-container);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
