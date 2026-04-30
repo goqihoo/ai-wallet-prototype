@@ -351,7 +351,7 @@ export default function OnboardingPage() {
       <div className="flex-1 min-h-[32vh] relative z-0" />
 
       {/* ── Hero text - independent, centered ── */}
-      <div className="relative z-10 py-4 px-5 text-center max-w-sm mx-auto">
+      <div className="relative z-10 py-4 px-5 text-center max-w-sm mx-auto mb-10">
         <h1
           className="text-[28px] font-semibold text-[#e7e0ed] leading-[1.25] tracking-[-0.01em] mb-2"
           style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
