@@ -584,11 +584,11 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
               {/* Expandable Transaction Details */}
               {showTxDetails && (
-                <div className="w-full bg-surface-container-high rounded-2xl p-4 space-y-4">
+                <div className="w-full bg-surface-container-high rounded-2xl p-4 space-y-3">
                   <div>
-                    <p className="text-xs text-primary-container mb-1">发款地址 (From)</p>
-                    <div className="flex items-start gap-2">
-                      <p className="text-xs text-foreground break-all leading-relaxed flex-1 min-w-0">0x71C7656EC7ab88b098defB751B7401B5f6d8976F</p>
+                    <p className="text-xs text-primary-container mb-2">发款地址 (From)</p>
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="text-xs text-foreground break-words flex-1">0x71C7656EC7ab88b098defB751B7401B5f6d8976F</p>
                       <button className="p-1.5 rounded-full hover:bg-surface-container-highest shrink-0">
                         <Copy className="w-4 h-4 text-on-surface-variant" />
                       </button>
@@ -596,9 +596,9 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </div>
                   <div className="border-t border-outline-variant/30" />
                   <div>
-                    <p className="text-xs text-primary-container mb-1">收款地址 (To)</p>
-                    <div className="flex items-start gap-2">
-                      <p className="text-xs text-foreground break-all leading-relaxed flex-1 min-w-0">0x3A12b456Eb7ab88b098defB751B7401B5f6d89123</p>
+                    <p className="text-xs text-primary-container mb-2">收款地址 (To)</p>
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="text-xs text-foreground break-words flex-1">0x3A12b456Eb7ab88b098defB751B7401B5f6d89123</p>
                       <button className="p-1.5 rounded-full hover:bg-surface-container-highest shrink-0">
                         <Copy className="w-4 h-4 text-on-surface-variant" />
                       </button>
@@ -607,12 +607,12 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   <div className="border-t border-outline-variant/30" />
                   <div className="flex items-center justify-between gap-4">
                     <p className="text-xs text-on-surface-variant shrink-0">交易时间</p>
-                    <p className="text-xs font-medium text-foreground text-right">2024-05-20 14:30:45</p>
+                    <p className="text-xs font-medium text-foreground">2024-05-20 14:30:45</p>
                   </div>
                   <div className="border-t border-outline-variant/30" />
                   <div className="flex items-center justify-between gap-4">
                     <p className="text-xs text-on-surface-variant shrink-0">网络手续费</p>
-                    <p className="text-xs font-medium text-foreground text-right">0.00042 ETH</p>
+                    <p className="text-xs font-medium text-foreground">0.00042 ETH</p>
                   </div>
                 </div>
               )}
