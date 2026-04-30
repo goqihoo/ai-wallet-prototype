@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet, Search, ShieldCheck, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet, Search, ShieldCheck } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
@@ -141,9 +141,6 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               <div className="w-8" />
             )}
             <h1 className="text-[17px] font-semibold text-[#e7e0ed] flex-1">{getTitle()}</h1>
-            <button onClick={onClose} className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#2c2832] transition-colors">
-              <X className="w-5 h-5 text-[#958ea0]" />
-            </button>
           </header>
         )}
 

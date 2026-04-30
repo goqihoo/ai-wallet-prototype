@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { ChevronLeft, Copy, Check, Clock, Loader2, Info, Wallet, X } from "lucide-react"
+import { ChevronLeft, Copy, Check, Clock, Loader2, Info, Wallet } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
@@ -133,9 +133,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
             <div className="w-8" />
           )}
           <h1 className="text-[17px] font-semibold text-[#e7e0ed]">交易所提现</h1>
-          <button onClick={onClose} className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#2c2832] transition-colors">
-            <X className="w-5 h-5 text-[#958ea0]" />
-          </button>
+          <div className="w-8" />
         </header>
 
         {/* Step 1: Guide */}

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { ChevronLeft, ChevronRight, Check, Shield, KeyRound, X, KeySquare, EyeOff, ShieldAlert } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Shield, KeyRound, KeySquare, EyeOff, ShieldAlert } from "lucide-react"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 
@@ -109,9 +109,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
               <div className="w-8" />
             )}
             <h1 className="text-[17px] font-semibold text-[#e7e0ed] flex-1 text-center">{getTitle()}</h1>
-            <button onClick={onClose} className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#2c2832] transition-colors">
-              <X className="w-5 h-5 text-[#958ea0]" />
-            </button>
+            <div className="w-8" />
           </header>
         )}
 
