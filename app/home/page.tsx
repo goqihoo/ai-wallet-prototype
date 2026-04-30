@@ -140,7 +140,7 @@ function EmptyWalletHome({
   )
 }
 
-function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, onHistoryClick, balance = "$4,852.35", hasAssets = true, entryType = "import" }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; onHistoryClick: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType }) {
+function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, onHistoryClick, balance = "$4,852.35", hasAssets = true, entryType = "import", isLightMode = false }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; onHistoryClick: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType; isLightMode?: boolean }) {
   const { t } = useTranslation()
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(false)
@@ -366,9 +366,7 @@ export default function HomePage() {
             setShowExchangeWithdraw(true)
           }
         }}
-        balance={entryType === "import" ? "$4,852.35" : "$0.00"}
-        hasAssets={entryType === "import" || contextHasBalance}
-        entryType={entryType}
+        isLightMode={isLightMode}
       />
 
       <BottomNav active="wallet" />
