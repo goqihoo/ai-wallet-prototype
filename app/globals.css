@@ -64,7 +64,7 @@ body {
   --surface-tint: #c4b5fd;
   
   /* Primary tier system */
-  --primary-strong: #7C3AED;
+  --primary-strong: #7C3AED !important;
   --primary-weak: rgba(124, 58, 237, 0.12);
   --primary-weak-hover: rgba(124, 58, 237, 0.08);
   --primary-accent: rgba(124, 58, 237, 0.40);
@@ -257,7 +257,7 @@ body {
   --on-primary: #3f1f60;
   --primary-container: #A78BFA !important;
   --on-primary-container: #ffffff;
-  --primary-strong: #A78BFA;
+  --primary-strong: #A78BFA !important;
   --primary-weak: rgba(167, 139, 250, 0.12);
   --primary-weak-hover: rgba(167, 139, 250, 0.08);
   --primary-accent: rgba(167, 139, 250, 0.40);
@@ -852,7 +852,7 @@ body {
   border-top: 1px solid rgba(255, 255, 255, 0.10);
 }
 
-/* ════════���════���═══��═════════════════════════════════════════════
+/* ════════���════���═══��═══���═════════════════════════════════════════
    GLOW EFFECTS — Refined ambient lighting
 ═══════════════════════════════════════════════════════════════ */
 .glow-primary {
