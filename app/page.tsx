@@ -292,6 +292,13 @@ export default function OnboardingPage() {
 
   const options: OnboardingOption[] = [
     {
+      icon: <Plus className="w-6 h-6" strokeWidth={1.5} />,
+      titleKey: "onboarding.createWallet",
+      descKey: "onboarding.createWalletDesc",
+      href: "/create/biometric",
+      isPrimary: true,
+    },
+    {
       icon: <Grid2x2 className="w-6 h-6" strokeWidth={1.5} />,
       titleKey: "onboarding.fromExchange",
       descKey: "onboarding.fromExchangeDesc",
@@ -302,13 +309,6 @@ export default function OnboardingPage() {
       titleKey: "onboarding.importWallet",
       descKey: "onboarding.importWalletDesc",
       isDrawer: true,
-    },
-    {
-      icon: <Plus className="w-6 h-6" strokeWidth={1.5} />,
-      titleKey: "onboarding.createWallet",
-      descKey: "onboarding.createWalletDesc",
-      href: "/create/biometric",
-      isPrimary: true,
     },
   ]
 
