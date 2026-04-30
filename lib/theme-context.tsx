@@ -114,11 +114,11 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<AppTheme>('obsidian')
 
   useEffect(() => {
+    // Apply initial theme on mount
     const stored = localStorage.getItem(STORAGE_KEY) as AppTheme | null
-    if (stored && THEMES.find(t => t.id === stored)) {
-      applyTheme(stored)
-      setThemeState(stored)
-    }
+    const themeToApply = (stored && THEMES.find(t => t.id === stored)) ? stored : 'obsidian'
+    applyTheme(themeToApply)
+    setThemeState(themeToApply)
   }, [])
 
   function applyTheme(next: AppTheme) {

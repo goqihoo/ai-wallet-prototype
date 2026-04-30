@@ -69,8 +69,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="zh-CN" className={`${inter.variable} ${manrope.variable}`}>
-      <body className="font-sans antialiased min-h-screen">
+    <html lang="zh-CN" className={`${inter.variable} ${manrope.variable} bg-background`}>
+      <body className="font-sans antialiased min-h-screen bg-background">
         <AppThemeProvider>
           <LanguageProvider>
             <PasswordGuard>
