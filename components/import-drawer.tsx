@@ -14,7 +14,7 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
       <DrawerTrigger asChild>
         {children}
       </DrawerTrigger>
-      <DrawerContent className="bg-[#1e1b24] border-t border-outline rounded-t-[24px]">
+      <DrawerContent className="bg-background border-t border-outline rounded-t-[24px]">
         <DrawerHeader className="px-5 pb-4 pt-2">
           <div className="flex items-center gap-2">
             <DrawerTitle 
@@ -27,7 +27,7 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
               <HelpCircle className="w-4 h-4 text-primary-container" />
             </button>
           </div>
-          <p className="text-sm text-[#cbc3d7] mt-1 text-left">
+          <p className="text-sm text-on-surface-variant mt-1 text-left">
             选择助记词或私钥导入已有钱包
           </p>
         </DrawerHeader>
@@ -36,10 +36,10 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
           {/* Mnemonic option - Recommended */}
           <Link
             href="/import/mnemonic"
-            className="w-full flex items-center gap-4 p-4 bg-[rgba(208,188,255,0.06)] hover:bg-[rgba(208,188,255,0.10)] border-2 border-[#a078ff] rounded-xl transition-all duration-200 active:scale-[0.98] group"
+            className="w-full flex items-center gap-4 p-4 bg-primary-weak hover:bg-primary-accent border-2 border-primary-container rounded-xl transition-all duration-200 active:scale-[0.98] group"
           >
-            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-[#a078ff]">
-              <FileText className="w-6 h-6 text-[#340080]" strokeWidth={1.5} />
+            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-container">
+              <FileText className="w-6 h-6 text-white" strokeWidth={1.5} />
             </div>
             <div className="flex-1 text-left">
               <h3 className="text-base font-medium text-foreground leading-6">
@@ -54,8 +54,8 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
             href="/import/private-key"
             className="w-full flex items-center gap-4 p-4 bg-surface-container-high hover:bg-surface-container-highest border border-outline rounded-xl transition-all duration-200 active:scale-[0.98] group"
           >
-            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-[#37333d]">
-              <Key className="w-6 h-6 text-[#cbc3d7]" strokeWidth={1.5} />
+            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-surface-container">
+              <Key className="w-6 h-6 text-on-surface-variant" strokeWidth={1.5} />
             </div>
             <div className="flex-1 text-left">
               <h3 className="text-base font-medium text-foreground leading-6">导入私钥</h3>
