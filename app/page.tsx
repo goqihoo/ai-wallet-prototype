@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
+import { useState, useEffect } from "react"
 import { ChevronRight, Download, Plus, Grid2x2, ChevronDown } from "lucide-react"
 import Link from "next/link"
 import { Logo } from "@/components/logo"
@@ -231,7 +231,7 @@ interface OnboardingOption {
   isPrimary?: boolean
 }
 
-function OnboardingCard({ option, container }: { option: OnboardingOption; container?: HTMLElement | null }) {
+function OnboardingCard({ option }: { option: OnboardingOption }) {
   const { t } = useTranslation()
 
   // 主选项 — 大突出按钮
@@ -297,7 +297,6 @@ function OnboardingCard({ option, container }: { option: OnboardingOption; conta
 
 export default function OnboardingPage() {
   const { t } = useTranslation()
-  const containerRef = useRef<HTMLDivElement>(null)
 
   const options: OnboardingOption[] = [
     {
@@ -322,7 +321,7 @@ export default function OnboardingPage() {
   ]
 
   return (
-    <div ref={containerRef} className="h-screen flex flex-col bg-surface-container relative overflow-hidden">
+    <div className="h-screen flex flex-col bg-surface-container relative overflow-hidden">
 
       {/* ── Full-height background with animations ── */}
       <div className="absolute inset-0 z-0">
@@ -368,13 +367,13 @@ export default function OnboardingPage() {
 
             {/* Primary option */}
             <div className="mb-3">
-              <OnboardingCard option={options[0]} container={containerRef.current} />
+              <OnboardingCard option={options[0]} />
             </div>
 
             {/* Secondary options - horizontal row */}
             <div className="flex gap-2 mt-1">
               {options.slice(1).map((option, index) => (
-                <OnboardingCard key={index} option={option} container={containerRef.current} />
+                <OnboardingCard key={index} option={option} />
               ))}
             </div>
           </div>

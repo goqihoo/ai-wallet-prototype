@@ -1,42 +1,33 @@
 "use client"
 
 import { ChevronRight, FileText, Key, HelpCircle } from "lucide-react"
-import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
+import { BottomSheet } from "@/components/bottom-sheet"
 import Link from "next/link"
+import { useState } from "react"
 
 interface ImportDrawerProps {
   children: React.ReactNode
-  container?: HTMLElement | null
 }
 
-export function ImportDrawer({ children, container }: ImportDrawerProps) {
-  return (
-    <Drawer>
-      <DrawerTrigger asChild>
-        {children}
-      </DrawerTrigger>
-      <DrawerContent container={container} className="bg-background border-t border-outline rounded-t-[24px]">
-        <DrawerHeader className="px-5 pb-4 pt-2">
-          <div className="flex items-center gap-2">
-            <DrawerTitle 
-              className="text-[20px] font-semibold text-foreground tracking-[-0.01em]"
-              style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}
-            >
-              选择导入方式
-            </DrawerTitle>
-            <button className="flex items-center justify-center w-6 h-6 rounded-full border border-outline hover:bg-surface-container-high transition-colors">
-              <HelpCircle className="w-4 h-4 text-primary-container" />
-            </button>
-          </div>
-          <p className="text-sm text-on-surface-variant mt-1 text-left">
-            选择助记词或私钥导入已有钱包
-          </p>
-        </DrawerHeader>
+export function ImportDrawer({ children }: ImportDrawerProps) {
+  const [open, setOpen] = useState(false)
 
-        <div className="px-5 pb-8 flex flex-col gap-3">
+  return (
+    <>
+      <div onClick={() => setOpen(true)}>
+        {children}
+      </div>
+      
+      <BottomSheet open={open} onOpenChange={setOpen} title="选择导入方式">
+        <div className="text-sm text-on-surface-variant mb-4">
+          选择助记词或私钥导入已有钱包
+        </div>
+
+        <div className="flex flex-col gap-3">
           {/* Mnemonic option - Recommended */}
           <Link
             href="/import/mnemonic"
+            onClick={() => setOpen(false)}
             className="w-full flex items-center gap-4 p-4 bg-primary-weak hover:bg-primary-accent border-2 border-primary-container rounded-xl transition-all duration-200 active:scale-[0.98] group"
           >
             <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-container">
@@ -53,6 +44,7 @@ export function ImportDrawer({ children, container }: ImportDrawerProps) {
           {/* Private key option */}
           <Link
             href="/import/private-key"
+            onClick={() => setOpen(false)}
             className="w-full flex items-center gap-4 p-4 bg-surface-container-high hover:bg-surface-container-highest border border-outline rounded-xl transition-all duration-200 active:scale-[0.98] group"
           >
             <div className="flex items-center justify-center w-12 h-12 rounded-full bg-surface-container">
@@ -64,7 +56,7 @@ export function ImportDrawer({ children, container }: ImportDrawerProps) {
             <ChevronRight className="w-5 h-5 text-on-surface-variant group-hover:text-foreground transition-colors" />
           </Link>
         </div>
-      </DrawerContent>
-    </Drawer>
+      </BottomSheet>
+    </>
   )
 }
