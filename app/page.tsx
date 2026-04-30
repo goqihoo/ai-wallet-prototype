@@ -345,17 +345,17 @@ export default function OnboardingPage() {
       </header>
 
       {/* ── Spacer for animation area ── */}
-      <div className="flex-1 min-h-[16vh] relative z-0" />
+      <div className="flex-1 min-h-[8vh] relative z-0" />
 
       {/* ── Bottom content zone - transparent ── */}
       <div className="relative z-10">
         {/* 文字区域背景渐变 - 让文字更易读 */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#15121b]/85 to-[#15121b] pointer-events-none" />
         <div className="relative pb-28">
-          <div className="flex flex-col px-5 pt-4 max-w-sm mx-auto w-full">
+          <div className="flex flex-col px-5 pt-2 max-w-sm mx-auto w-full">
 
             {/* Hero text */}
-            <div className="text-center mb-6">
+            <div className="text-center mb-4">
               <h1
                 className="text-[26px] font-semibold text-[#e7e0ed] leading-[1.25] tracking-[-0.01em] mb-2"
                 style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
