@@ -42,21 +42,21 @@ export function WalletHeader() {
           disabled={!canSwitch}
           className={`flex items-center gap-3 ${canSwitch ? "active:opacity-70" : "cursor-default"}`}
         >
-          <div className="w-10 h-10 rounded-[12px] bg-[#2c2832] border border-[#494454] flex items-center justify-center">
-            <Wallet className="w-5 h-5 text-[#a078ff]" />
+          <div className="w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center">
+            <Wallet className="w-5 h-5 text-primary-container" />
           </div>
           <div className="text-left">
-            <p className="text-[16px] font-semibold text-[#e7e0ed]">{displayAccountName}</p>
+            <p className="text-base font-semibold text-foreground">{displayAccountName}</p>
             {isBackedUp && (
               <div className="flex items-center gap-1">
-                <span className="text-[13px] text-[#958ea0]">{currentAccount.shortAddress}</span>
+                <span className="text-[13px] text-on-surface-variant">{currentAccount.shortAddress}</span>
                 <button
                   onClick={handleCopy}
                   className="p-0.5 rounded active:opacity-60 transition-opacity"
                 >
                   {copied
-                    ? <Check className="w-3.5 h-3.5 text-[#30a46c]" strokeWidth={2.5} />
-                    : <Copy className="w-3.5 h-3.5 text-[#958ea0]" />
+                    ? <Check className="w-3.5 h-3.5 text-safe" strokeWidth={2.5} />
+                    : <Copy className="w-3.5 h-3.5 text-on-surface-variant" />
                   }
                 </button>
               </div>
