@@ -69,7 +69,7 @@ export default function SwapPage() {
         <div className="relative mt-4">
 
           {/* Pay Card — USDT fixed */}
-          <div className="bg-surface-container-high rounded-xl border border-outline p-4 mb-2">
+          <div className="phantom-card">
             <p className="text-sm text-on-surface-variant mb-2">{t("swap.from")}</p>
             <div className="flex items-center justify-between mb-3">
               <input
@@ -80,7 +80,7 @@ export default function SwapPage() {
                 placeholder="0"
               />
               {/* USDT — not selectable */}
-              <div className="flex items-center gap-2 px-3 py-2 bg-surface-container rounded-full border border-outline">
+              <div className="flex items-center gap-2 px-3 py-2 bg-surface-container-high hover:bg-surface-container-highest rounded-full transition-colors">
                 <div className="w-5 h-5 bg-[#26A17B] rounded-full flex items-center justify-center text-white font-bold" style={{ fontSize: 9 }}>T</div>
                 <span className="text-sm font-medium text-foreground">USDT</span>
               </div>
@@ -90,15 +90,15 @@ export default function SwapPage() {
             </div>
           </div>
 
-          {/* Swap Direction Button */}
+          {/* Swap Direction Button — Phantom style circular button with lavender background */}
           <div className="absolute left-1/2 -translate-x-1/2 top-[calc(50%-20px)] z-10">
-            <button className="flex items-center justify-center w-10 h-10 rounded-full bg-surface-container border-4 border-[#15121b]">
-              <ArrowUpDown className="w-5 h-5 text-primary-container" />
+            <button className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-container glow-primary hover:opacity-90 active:scale-95 transition-all">
+              <ArrowUpDown className="w-6 h-6 text-on-primary-container" strokeWidth={2.5} />
             </button>
           </div>
 
           {/* Receive Card — token selectable */}
-          <div className="bg-surface-container-high rounded-xl border border-outline p-4">
+          <div className="phantom-card">
             <p className="text-sm text-on-surface-variant mb-2">{t("swap.to")}</p>
             <div className="flex items-center justify-between mb-3">
               <p className="text-[36px] font-semibold text-foreground">{receiveAmount}</p>
@@ -107,7 +107,7 @@ export default function SwapPage() {
               <div className="relative" ref={pickerRef}>
                 <button
                   onClick={() => setShowTokenPicker(v => !v)}
-                  className="flex items-center gap-2 px-3 py-2 bg-surface-container rounded-full border border-outline active:scale-95 transition-transform"
+                  className="flex items-center gap-2 px-3 py-2 bg-surface-container-high hover:bg-surface-container-highest rounded-full transition-colors active:scale-95"
                 >
                   <TokenIcon symbol={selectedToken.symbol} logo={selectedToken.logo} size="w-5 h-5" />
                   <span className="text-sm font-medium text-foreground">{selectedToken.symbol}</span>
@@ -116,7 +116,7 @@ export default function SwapPage() {
 
                 {/* Dropdown */}
                 {showTokenPicker && (
-                  <div className="absolute right-0 top-[calc(100%+8px)] w-52 bg-surface-container-high border border-outline-variant rounded-xl overflow-hidden z-50 shadow-xl">
+                  <div className="absolute right-0 top-[calc(100%+8px)] w-52 bg-surface-container-high rounded-2xl overflow-hidden z-50 shadow-xl border border-outline-variant/30">
                     {RECEIVE_TOKENS.map(token => (
                       <button
                         key={token.symbol}
