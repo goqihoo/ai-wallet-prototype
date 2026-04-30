@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet, Search } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { useTranslation } from "@/lib/language-context"
@@ -42,6 +42,7 @@ const keypadKeys = [
 
 export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   const { t } = useTranslation()
+  const inputRef = useRef<HTMLInputElement>(null)
   const allTokens = [...recommendedTokens, ...popularTokens]
   
   // If preselectedToken provided, skip step 1 (token selection)
@@ -56,6 +57,10 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
   useEffect(() => {
     if (open) {
+      // 弹窗打开时，确保输入框不获得焦点
+      if (inputRef.current) {
+        inputRef.current.blur()
+      }
       // When opening, initialize based on preselectedToken
       if (preselectedToken && initialToken) {
         setStep(2)
@@ -152,6 +157,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               <div className="flex items-center gap-2 px-4 py-3 bg-[#211e27] border border-[#2c2832] rounded-[12px] mb-5">
                 <Search className="w-5 h-5 text-[#958ea0]" />
                 <input
+                  ref={inputRef}
                   type="text"
                   placeholder={t("markets.searchPlaceholder")}
                   value={searchToken}
