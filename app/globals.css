@@ -254,20 +254,19 @@ body {
   --outline-variant: #374151;
   
   /* Primary tier system - Vault Purple */
+  --primary: #d8b4fe;
+  --on-primary: #3f1f60;
+  --primary-container: #A78BFA !important;
+  --on-primary-container: #ffffff;
   --primary-strong: #A78BFA;
   --primary-weak: rgba(167, 139, 250, 0.12);
   --primary-weak-hover: rgba(167, 139, 250, 0.08);
   --primary-accent: rgba(167, 139, 250, 0.40);
-  --icon-container-bg: #1A2230;
-
-  --primary: #d8b4fe;
-  --on-primary: #3f1f60;
-  --primary-container: #A78BFA;
-  --on-primary-container: #ffffff;
   --inverse-primary: #7c3aed;
   --surface-tint: #d8b4fe;
   --primary-gradient-start: #c084fc;
   --primary-gradient-end: #A78BFA;
+  --icon-container-bg: #1A2230;
 
   --secondary: #6a7a90;
   --on-secondary: #0d2830;
