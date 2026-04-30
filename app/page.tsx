@@ -352,17 +352,20 @@ export default function OnboardingPage() {
         {/* Gradient fade from transparent to solid */}
         <div className="absolute -top-20 left-0 right-0 h-20 bg-gradient-to-b from-transparent to-[#15121b]/95 pointer-events-none" />
         
-        <div className="bg-[#15121b]/95 backdrop-blur-sm pb-28">
-          <div className="flex flex-col px-5 pt-2 max-w-sm mx-auto w-full">
+        <div className="bg-[#15121b]/95 backdrop-blur-sm pb-28 rounded-t-[28px]" style={{ marginTop: "-32px" }}>
+          <div className="flex flex-col px-5 pt-6 max-w-sm mx-auto w-full">
 
             {/* Hero text */}
-            <div className="text-center mb-5 pt-2">
+            <div className="text-center mb-6">
               <h1
-                className="text-[26px] font-semibold text-[#e7e0ed] leading-[1.25] tracking-[-0.01em]"
+                className="text-[26px] font-semibold text-[#e7e0ed] leading-[1.25] tracking-[-0.01em] mb-2"
                 style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
               >
                 {t("onboarding.heroTitle")}
               </h1>
+              <p className="text-[14px] text-[#958ea0] leading-5">
+                {t("onboarding.heroSubtitle")}
+              </p>
             </div>
 
             {/* Primary option */}
