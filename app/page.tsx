@@ -121,14 +121,13 @@ function HeroBg() {
         }}
       />
       <div
-        className="absolute left-1/2 animate-ripple-1 pointer-events-none"
+        className="absolute left-1/2 animate-ripple-3 pointer-events-none"
         style={{
           top: "30%",
           width: 380,
           height: 76,
           transform: "translateX(-50%)",
-          animationDelay: "1s",
-          border: "1px solid rgba(100,70,240,0.2)",
+          border: "1px solid rgba(140,100,255,0.3)",
           borderRadius: "50%",
         }}
       />
@@ -197,7 +196,7 @@ function LanguagePicker() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen(v => !v)}
-        className="flex items-center gap-1.5 px-3 py-2 rounded-[12px] bg-[#211e27]/70 hover:bg-[#2c2832] border border-[#2c2832] hover:border-[#494454] transition-all"
+        className="flex items-center gap-1.5 px-2 py-1.5 rounded-[10px] hover:bg-white/5 transition-all"
         aria-label="Select language"
       >
         <span className="text-[18px] leading-none">{flags[language]}</span>
