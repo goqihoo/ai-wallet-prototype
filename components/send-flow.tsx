@@ -488,28 +488,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 )}
               </div>
 
-              {/* Middle: Risk banners + transaction summary */}
+              {/* Middle: Transaction summary + Risk banners */}
               <div className="w-full flex flex-col gap-3 my-4">
-                {/* Risk detail banner — risky */}
-                {aiResult === "risky" && (
-                  <div className="w-full p-4 bg-[#f59e0b]/10 border border-[#f59e0b]/30 rounded-xl">
-                    <div className="flex items-start gap-3">
-                      <AlertTriangle className="w-5 h-5 text-[#f59e0b] shrink-0 mt-0.5" />
-                      <div>
-                        <p className="text-sm font-semibold text-[#f59e0b] mb-1">AI 发现该地址存在风险</p>
-                        <p className="text-xs text-[#f59e0b]/80 leading-relaxed">该地址近期���可疑交易记录。继续转账将由您自行承担风险。</p>
-                      </div>
-                    </div>
-                    <label className="flex items-center gap-2 mt-4 cursor-pointer">
-                      <div onClick={() => setRiskAcknowledged(v => !v)}
-                        className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${riskAcknowledged ? "bg-[#f59e0b] border-[#f59e0b]" : "border-[#f59e0b]/50"}`}>
-                        {riskAcknowledged && <Check className="w-3 h-3 text-white" />}
-                      </div>
-                      <span className="text-xs text-[#f59e0b]">我知���风险，仍要继续</span>
-                    </label>
-                  </div>
-                )}
-
                 {/* Transaction Summary — no network fee */}
                 <div className="w-full p-4 bg-surface-container-high rounded-2xl">
                   <div className="flex items-start gap-3">
@@ -524,9 +504,29 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </div>
                 </div>
 
+                {/* Risk detail banner — risky */}
+                {aiResult === "risky" && (
+                  <div className="w-full p-4 bg-[#f59e0b]/10 rounded-2xl">
+                    <div className="flex items-start gap-3">
+                      <AlertTriangle className="w-5 h-5 text-[#f59e0b] shrink-0 mt-0.5" />
+                      <div>
+                        <p className="text-sm font-semibold text-[#f59e0b] mb-1">AI 发现该地址存在风险</p>
+                        <p className="text-xs text-[#f59e0b]/80 leading-relaxed">该地址近期有可疑交易记录。继续转账将由您自行承担风险。</p>
+                      </div>
+                    </div>
+                    <label className="flex items-center gap-2 mt-4 cursor-pointer">
+                      <div onClick={() => setRiskAcknowledged(v => !v)}
+                        className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${riskAcknowledged ? "bg-[#f59e0b] border-[#f59e0b]" : "border-[#f59e0b]/50"}`}>
+                        {riskAcknowledged && <Check className="w-3 h-3 text-white" />}
+                      </div>
+                      <span className="text-xs text-[#f59e0b]">我知道风险，仍要继续</span>
+                    </label>
+                  </div>
+                )}
+
                 {/* Dangerous reason banner */}
                 {aiResult === "dangerous" && (
-                  <div className="w-full p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-xl">
+                  <div className="w-full p-4 bg-[#ef4444]/10 rounded-2xl">
                     <p className="text-sm font-semibold text-[#ef4444] mb-1.5">为什么危险？</p>
                     <p className="text-xs text-[#ef4444]/80 leading-relaxed">该交易存在高风险，检测到异常交易模式与已知诈骗高度吻合。</p>
                   </div>
