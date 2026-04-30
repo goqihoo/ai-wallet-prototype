@@ -126,6 +126,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
     if (step === 1) return t("buy.selectToken")
     if (step === 2) return `${t("buy.title")} ${selectedToken?.symbol || "ETH"}`
     if (step === 3) return t("buy.securePayment")
+    if (step === 4) return t("buy.buySuccess")
     return ""
   }
 
@@ -134,18 +135,16 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
       <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col" onOpenAutoFocus={(e) => e.preventDefault()}>
 
         {/* Shared header — system default close button on Sheet */}
-        {step < 4 && (
-          <header className="flex items-center gap-3 px-4 py-4 border-b border-outline-variant/30 shrink-0">
-            {step > 1 ? (
-              <button onClick={() => setStep(step - 1)} className="p-1">
-                <ChevronLeft className="w-6 h-6 text-foreground" />
-              </button>
-            ) : (
-              <div className="w-8" />
-            )}
-            <h1 className="text-base font-semibold text-foreground flex-1">{getTitle()}</h1>
-          </header>
-        )}
+        <header className="flex items-center gap-3 px-4 py-4 border-b border-outline-variant/30 shrink-0">
+          {step > 1 && step < 4 ? (
+            <button onClick={() => setStep(step - 1)} className="p-1">
+              <ChevronLeft className="w-6 h-6 text-foreground" />
+            </button>
+          ) : (
+            <div className="w-8" />
+          )}
+          <h1 className="text-base font-semibold text-foreground flex-1">{getTitle()}</h1>
+        </header>
 
         {/* Step 1: Select Token */}
         {step === 1 && (
