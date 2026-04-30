@@ -24,14 +24,11 @@ export function BottomSheet({ open, onOpenChange, children, title }: BottomSheet
 
       {/* Bottom Sheet */}
       <div
-        className={cn(
-          "fixed bottom-0 left-0 right-0 z-50 bg-background rounded-t-2xl border-t border-outline transition-all duration-300 ease-out",
-          open ? "translate-y-0" : "translate-y-full"
-        )}
+        className="fixed z-50 bg-background rounded-t-2xl border-t border-outline transition-transform duration-300 ease-out"
         style={{
-          maxWidth: "480px",
-          margin: "0 auto",
+          bottom: 0,
           left: "50%",
+          width: "min(100vw, 480px)",
           transform: `translateX(-50%) ${open ? "translateY(0)" : "translateY(100%)"}`,
         }}
       >
