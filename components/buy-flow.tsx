@@ -393,10 +393,9 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                 确认支付 ${amount}.00
               </button>
             </div>
-            </div>
+          </div>
+        )}
 
-            {/* CTA */}
-            <div className="px-4 pb-8 pt-3 shrink-0">
         {/* Step 4: Success */}
         {step === 4 && (
           <div className="flex flex-col flex-1 min-h-0 bg-background">
