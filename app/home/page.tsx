@@ -31,6 +31,7 @@ import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { isWhitelisted } from "@/lib/whitelist-tokens"
 import Image from "next/image"
 
@@ -146,7 +147,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
 
   return (
     <>
-      <div className="mx-5 mb-4 p-6 rounded-2xl card-premium">
+      <div className={`mx-5 mb-4 p-6 rounded-2xl ${isLightMode ? "bg-surface-container border border-outline-variant/50 shadow-elevation-1" : "card-premium"}`}>
         <div className="flex items-center justify-center gap-2 mb-2">
           <p className="text-sm text-on-surface-variant">{t("home.totalAssets")}</p>
           <button onClick={() => setShowBalance(!showBalance)} className="hover:opacity-80 transition-opacity">
@@ -245,13 +246,17 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           <h3 className="text-base font-semibold text-foreground">{t("home.myAssets")}</h3>
           <HelpCircle className="w-4 h-4 text-on-surface-variant" />
         </div>
-        <div className="space-y-2">
+        <div className={isLightMode ? "space-y-0" : "space-y-2"}>
           {tokens.map((token) => (
             <Link
               key={token.symbol}
               href={`/token/${token.symbol}`}
               prefetch={true}
-              className="w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container-high/40 border border-outline-variant/40 card-elevated"
+              className={
+                isLightMode
+                  ? "w-full flex items-center gap-3 px-1 py-3.5 border-b border-outline-variant/30 last:border-b-0 transition-colors hover:bg-surface-container/40"
+                  : "w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container-high/40 border border-outline-variant/40 card-elevated"
+              }
             >
               <div className="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high shrink-0">
                 <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
@@ -318,6 +323,8 @@ export default function HomePage() {
   const [showBackupReminder, setShowBackupReminder] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance, isBackedUp } = useWallet()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef.mode === 'light'
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
