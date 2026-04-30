@@ -381,6 +381,9 @@ export default function OnboardingPage() {
         {/* Footer - fixed at bottom */}
         <footer className="absolute bottom-0 left-0 right-0 px-5 pb-8 pt-6">
           <div className="text-center">
+            <p className="text-[11px] text-on-surface-variant/50 leading-4">
+              使用即表示同意《服务条款》和《隐私政策》
+            </p>
           </div>
         </footer>
       </div>
