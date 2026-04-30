@@ -434,7 +434,7 @@ export default function HomePage() {
 
       <BottomNav active="wallet" />
 
-      <TransactionHistorySheet open={showHistory} onClose={() => setShowHistory(false)} symbol="ALL" />
+      <TransactionHistorySheet isOpen={showHistory} onClose={() => setShowHistory(false)} tokenSymbol="ALL" />
       <SendFlow open={showSendFlow} onClose={() => setShowSendFlow(false)} />
       <ReceiveSheet open={showReceive} onClose={() => setShowReceive(false)} />
       <BuyFlow open={showBuyFlow} onClose={() => setShowBuyFlow(false)} />
