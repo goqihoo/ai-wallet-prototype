@@ -31,7 +31,7 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
       />
 
       {/* Sheet */}
-      <div className="relative bg-surface-container rounded-t-[24px] w-full max-w-[430px] overflow-hidden">
+      <div className="relative bg-surface-container rounded-t-3xl w-full max-w-[430px] overflow-hidden shadow-elevation-4">
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1">
           <div className="w-10 h-1 rounded-lg bg-surface-container-high" />
@@ -52,10 +52,10 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
             <button
               key={network.id}
               onClick={() => setSelectedNetwork(network.id as ChainType)}
-              className={`w-full flex items-center gap-3 p-4 rounded-xl transition-all ${
+              className={`w-full flex items-center gap-3 p-4 rounded-xl elevation-interactive ${
                 selectedNetwork === network.id
-                  ? "bg-primary-container/10 border-2 border-primary-container"
-                  : "bg-surface-container-high border border-outline-variant"
+                  ? "bg-primary-container/10 border-2 border-primary-container shadow-elevation-2"
+                  : "bg-surface-container-high border border-outline-variant shadow-elevation-1"
               }`}
             >
               {/* Icon */}
