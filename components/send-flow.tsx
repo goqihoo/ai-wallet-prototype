@@ -216,19 +216,19 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               {filteredTokens.map((token) => (
                 <button key={token.symbol} onClick={() => handleSelectToken(token)}
                   className="w-full flex items-center gap-3 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] transition-colors">
-                  <div className="w-12 h-12 rounded-full overflow-hidden bg-[#211e27] shrink-0">
-                    <Image src={token.logo} alt={token.name} width={48} height={48} className="w-full h-full object-cover" />
+                  <div className="w-10 h-10 rounded-full overflow-hidden bg-[#2c2832] shrink-0">
+                    <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 text-left">
                     <div className="flex items-center gap-1.5">
-                      <p className="text-[16px] font-medium text-[#e7e0ed]">{token.name}</p>
+                      <p className="text-[15px] font-medium text-[#e7e0ed]">{token.name}</p>
                       <ShieldCheck className="w-3.5 h-3.5 text-[#a078ff] shrink-0" strokeWidth={2} />
                     </div>
-                    <p className="text-[14px] text-[#958ea0]">{token.symbol}</p>
+                    <p className="text-[13px] text-[#958ea0]">{token.symbol}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[16px] font-medium text-[#e7e0ed]">{token.balance}</p>
-                    <p className="text-[14px] text-[#958ea0]">{token.value}</p>
+                    <p className="text-[15px] font-medium text-[#e7e0ed]">{token.balance}</p>
+                    <p className="text-[13px] text-[#958ea0]">{token.value}</p>
                   </div>
                 </button>
               ))}
