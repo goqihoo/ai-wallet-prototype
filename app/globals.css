@@ -53,25 +53,25 @@ body {
   --outline-variant: #374151;
   
   /* ═══════════════════════════════════════════════════════════════
-     PRIMARY — Indigo #4F46E5 (Three-tier system)
+     PRIMARY — Vibrant Violet #7C3AED (Three-tier system)
      Strong (action), Weak (selection), Accent (small elements)
   ═══════════════════════════════════════════════════════════════ */
-  --primary: #818cf8;
-  --on-primary: #1e1b4b;
-  --primary-container: #4F46E5;
+  --primary: #a78bfa;
+  --on-primary: #2e1065;
+  --primary-container: #7C3AED;
   --on-primary-container: #ffffff;
-  --inverse-primary: #4338ca;
-  --surface-tint: #a5b4fc;
+  --inverse-primary: #6d28d9;
+  --surface-tint: #c4b5fd;
   
   /* Primary tier system */
-  --primary-strong: #4F46E5;
-  --primary-weak: rgba(79, 70, 229, 0.12);
-  --primary-weak-hover: rgba(79, 70, 229, 0.08);
-  --primary-accent: rgba(129, 140, 248, 0.40);
+  --primary-strong: #7C3AED;
+  --primary-weak: rgba(124, 58, 237, 0.12);
+  --primary-weak-hover: rgba(124, 58, 237, 0.08);
+  --primary-accent: rgba(167, 139, 250, 0.40);
   
   /* Primary gradient endpoints for special elements */
-  --primary-gradient-start: #818cf8;
-  --primary-gradient-end: #4F46E5;
+  --primary-gradient-start: #a78bfa;
+  --primary-gradient-end: #7C3AED;
   
   /* ═══════════════════════════════════════════════════════════════
      SECONDARY — Cool slate for calm UI
@@ -405,16 +405,16 @@ body {
   --outline: #6b7280;
   --outline-variant: #374151;
 
-  --primary: #4ade80;
+  --primary: #34d399;
   --on-primary: #00200a;
-  --primary-container: #059669;
+  --primary-container: #047857;
   --on-primary-container: #ffffff;
   
   /* Primary tier system */
-  --primary-strong: #059669;
-  --primary-weak: rgba(5, 150, 105, 0.12);
-  --primary-weak-hover: rgba(5, 150, 105, 0.08);
-  --primary-accent: rgba(74, 222, 128, 0.40);
+  --primary-strong: #047857;
+  --primary-weak: rgba(4, 120, 87, 0.12);
+  --primary-weak-hover: rgba(4, 120, 87, 0.08);
+  --primary-accent: rgba(4, 120, 87, 0.40);
   --icon-container-bg: #1A2230;
   --inverse-primary: #047a56;
   --surface-tint: #4ade80;
