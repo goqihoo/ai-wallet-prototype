@@ -5,8 +5,8 @@ import { ChevronDown, ArrowUpDown, ShieldCheck, HelpCircle, Check, CheckCircle2,
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
-import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
+import { Sheet, SheetContent } from "@/components/ui/sheet"
 import Image from "next/image"
 
 // Build receive tokens from whitelist, compute a mock rate relative to $1208 USDT
@@ -27,8 +27,6 @@ function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: s
 
 export default function SwapPage() {
   const { t } = useTranslation()
-  const { currentDef } = useAppTheme()
-  const isLightMode = currentDef?.mode === 'light'
   const [payAmount, setPayAmount] = useState("1208.43")
   const [selectedToken, setSelectedToken] = useState(RECEIVE_TOKENS.find(t => t.symbol === "ETH") || RECEIVE_TOKENS[0])
   const [showTokenPicker, setShowTokenPicker] = useState(false)
@@ -62,14 +60,14 @@ export default function SwapPage() {
   }, [showTokenPicker])
 
   return (
-    <div className={`h-screen overflow-hidden flex flex-col ${isLightMode ? "bg-background" : "bg-surface-container"}`}>
+    <div className="h-screen overflow-hidden flex flex-col bg-background">
       <WalletHeader />
 
       <main className="flex-1 flex flex-col px-5 min-h-0 overflow-y-auto pb-28">
         <div className="relative mt-4">
 
           {/* Pay Card — USDT fixed */}
-          <div className="bg-surface-container-high rounded-xl border border-outline p-4 mb-2">
+          <div className="bg-surface-container-high rounded-2xl p-4">
             <p className="text-sm text-on-surface-variant mb-2">{t("swap.from")}</p>
             <div className="flex items-center justify-between mb-3">
               <input
@@ -80,7 +78,7 @@ export default function SwapPage() {
                 placeholder="0"
               />
               {/* USDT — not selectable */}
-              <div className="flex items-center gap-2 px-3 py-2 bg-surface-container rounded-full border border-outline">
+              <div className="flex items-center gap-2 px-3 py-2 bg-surface-container-high hover:bg-surface-container-highest rounded-full transition-colors">
                 <div className="w-5 h-5 bg-[#26A17B] rounded-full flex items-center justify-center text-white font-bold" style={{ fontSize: 9 }}>T</div>
                 <span className="text-sm font-medium text-foreground">USDT</span>
               </div>
@@ -90,15 +88,15 @@ export default function SwapPage() {
             </div>
           </div>
 
-          {/* Swap Direction Button */}
+          {/* Swap Direction Button — Phantom style circular button with lavender background */}
           <div className="absolute left-1/2 -translate-x-1/2 top-[calc(50%-20px)] z-10">
-            <button className="flex items-center justify-center w-10 h-10 rounded-full bg-surface-container border-4 border-[#15121b]">
-              <ArrowUpDown className="w-5 h-5 text-primary-container" />
+            <button className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-container glow-primary hover:opacity-90 active:scale-95 transition-all">
+              <ArrowUpDown className="w-6 h-6 text-on-primary-container" strokeWidth={2.5} />
             </button>
           </div>
 
           {/* Receive Card — token selectable */}
-          <div className="bg-surface-container-high rounded-xl border border-outline p-4">
+          <div className="bg-surface-container-high rounded-2xl p-4 mt-5">
             <p className="text-sm text-on-surface-variant mb-2">{t("swap.to")}</p>
             <div className="flex items-center justify-between mb-3">
               <p className="text-[36px] font-semibold text-foreground">{receiveAmount}</p>
@@ -107,7 +105,7 @@ export default function SwapPage() {
               <div className="relative" ref={pickerRef}>
                 <button
                   onClick={() => setShowTokenPicker(v => !v)}
-                  className="flex items-center gap-2 px-3 py-2 bg-surface-container rounded-full border border-outline active:scale-95 transition-transform"
+                  className="flex items-center gap-2 px-3 py-2 bg-surface-container-high hover:bg-surface-container-highest rounded-full transition-colors active:scale-95"
                 >
                   <TokenIcon symbol={selectedToken.symbol} logo={selectedToken.logo} size="w-5 h-5" />
                   <span className="text-sm font-medium text-foreground">{selectedToken.symbol}</span>
@@ -116,7 +114,7 @@ export default function SwapPage() {
 
                 {/* Dropdown */}
                 {showTokenPicker && (
-                  <div className="absolute right-0 top-[calc(100%+8px)] w-52 bg-surface-container-high border border-outline-variant rounded-xl overflow-hidden z-50 shadow-xl">
+                  <div className="absolute right-0 top-[calc(100%+8px)] w-52 bg-surface-container-high rounded-2xl overflow-hidden z-50 shadow-xl border border-outline-variant/30">
                     {RECEIVE_TOKENS.map(token => (
                       <button
                         key={token.symbol}
@@ -155,8 +153,7 @@ export default function SwapPage() {
         {/* Swap Button */}
         <button
           onClick={() => setShowSuccess(true)}
-          className="mt-8 w-full h-14 rounded-lg bg-primary-container text-on-primary-container text-base font-semibold transition-all active:scale-[0.98] btn-elevated glow-primary"
-          
+          className="mt-8 w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold transition-all active:scale-[0.98] glow-primary"
         >
           {t("swap.swap")}
         </button>
@@ -171,20 +168,13 @@ export default function SwapPage() {
       <BottomNav active="swap" />
 
       {/* Success Bottom Sheet */}
-      {showSuccess && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
-          {/* Backdrop */}
-          <div className="absolute inset-0 bg-black/60" onClick={() => setShowSuccess(false)} />
-
-          {/* Sheet */}
-          <div className="relative bg-[#1a1725] rounded-t-[28px] px-5 pt-6 pb-10 flex flex-col gap-5 max-h-[90vh] overflow-y-auto w-full max-w-[430px]">
-            {/* Handle */}
-            <div className="absolute top-3 left-1/2 -translate-x-1/2 w-10 h-1 rounded-full bg-surface-container-highest" />
-
+      <Sheet open={showSuccess} onOpenChange={setShowSuccess}>
+        <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
+          <div className="flex-1 flex flex-col px-5 py-6 gap-5 overflow-y-auto">
             {/* Success Icon */}
-            <div className="flex flex-col items-center gap-3 mt-2">
-              <div className="w-16 h-16 rounded-full bg-[#22c55e]/15 flex items-center justify-center">
-                <CheckCircle2 className="w-9 h-9 text-[#22c55e]" />
+            <div className="flex flex-col items-center gap-3">
+              <div className="w-16 h-16 rounded-full bg-primary-weak flex items-center justify-center">
+                <CheckCircle2 className="w-9 h-9 text-primary-container" />
               </div>
               <div className="text-center">
                 <p className="text-[22px] font-bold text-foreground">{t("swap.successTitle")}</p>
@@ -193,7 +183,7 @@ export default function SwapPage() {
             </div>
 
             {/* Summary Card */}
-            <div className="bg-surface-container-high rounded-[18px] border border-outline-variant overflow-hidden">
+            <div className="bg-surface-container-high rounded-2xl overflow-hidden">
               {/* Always-visible: key figures */}
               <div className="px-4 pt-4 pb-3 flex flex-col gap-3">
                 {/* Sent */}
@@ -216,7 +206,7 @@ export default function SwapPage() {
               {/* Collapsible details toggle */}
               <button
                 onClick={() => setSummaryExpanded(v => !v)}
-                className="w-full flex items-center justify-between px-4 py-3 border-t border-outline-variant text-xs text-on-surface-variant active:bg-surface-container-highest/40 transition-colors"
+                className="w-full flex items-center justify-between px-4 py-3 border-t border-outline-variant/30 text-xs text-on-surface-variant active:bg-surface-container-highest/40 transition-colors"
               >
                 <span>{summaryExpanded ? t("tokenInfo.hideDetails") : t("tokenInfo.showDetails")}</span>
                 <ChevronUp className={`w-4 h-4 transition-transform duration-200 ${summaryExpanded ? "" : "rotate-180"}`} />
@@ -224,7 +214,7 @@ export default function SwapPage() {
 
               {/* Collapsible: fee + txid */}
               {summaryExpanded && (
-                <div className="px-4 pb-4 flex flex-col gap-3 border-t border-outline-variant">
+                <div className="px-4 pb-4 flex flex-col gap-3 border-t border-outline-variant/30">
                   {/* Fee */}
                   <div className="flex items-center justify-between pt-3">
                     <span className="text-sm text-on-surface-variant">{t("swap.networkFee")}</span>
@@ -233,11 +223,11 @@ export default function SwapPage() {
                   {/* TxID */}
                   <div>
                     <p className="text-xs text-on-surface-variant mb-1.5">{t("swap.txHash")}</p>
-                    <div className="flex items-start justify-between gap-2 p-3 bg-surface-container rounded-[12px]">
-                      <p className="text-xs text-foreground break-all leading-relaxed flex-1">{txHash}</p>
+                    <div className="flex items-start gap-2 p-3 bg-surface-container-highest rounded-2xl">
+                      <p className="text-xs text-foreground break-all leading-relaxed flex-1 min-w-0">{txHash}</p>
                       <button onClick={handleCopy} className="shrink-0 p-1 mt-0.5">
                         {copied
-                          ? <Check className="w-4 h-4 text-[#22c55e]" />
+                          ? <Check className="w-4 h-4 text-primary-container" />
                           : <Copy className="w-4 h-4 text-on-surface-variant" />
                         }
                       </button>
@@ -250,14 +240,13 @@ export default function SwapPage() {
             {/* Confirm Button */}
             <button
               onClick={() => setShowSuccess(false)}
-              className="w-full h-14 rounded-[12px] bg-[#a078ff] text-[#340080] text-base font-semibold active:scale-[0.98] transition-transform"
-              
+              className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold active:scale-[0.98] transition-transform glow-primary"
             >
               {t("swap.confirm")}
             </button>
           </div>
-        </div>
-      )}
+        </SheetContent>
+      </Sheet>
     </div>
   )
 }

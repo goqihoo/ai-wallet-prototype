@@ -40,8 +40,8 @@ function SettingRow({
   divider?: boolean
 }) {
   return (
-    <div className={`flex items-center gap-3 px-4 py-4 ${divider ? 'border-b border-outline-variant' : ''}`}>
-      <div className="w-9 h-9 rounded-[10px] bg-primary-subtle flex items-center justify-center shrink-0">
+    <div className={`flex items-center gap-3 px-4 py-3.5 ${divider ? 'border-b border-outline-variant/30' : ''}`}>
+      <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0">
         <Icon className="w-[18px] h-[18px] text-primary-container" strokeWidth={1.8} />
       </div>
       <div className="flex-1 min-w-0">
@@ -92,30 +92,32 @@ export default function SettingsPage() {
         <div className="flex flex-col gap-4">
 
           {/* Group 1: Wallet management */}
-          <div className="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant">
-            <button onClick={() => setShowBackupFlow(true)} className="w-full text-left">
+          <div className="bg-surface-container-high rounded-2xl overflow-hidden">
+            <button onClick={() => setShowBackupFlow(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
               <SettingRow icon={Wallet} label={t("settings.backupWallet")} sub={t("settings.backupDesc")} right={chevron} />
             </button>
-            <Link href="/contacts">
+            <Link href="/contacts" className="block hover:bg-surface-container-highest/50 transition-colors">
               <SettingRow icon={Users} label={t("settings.contacts")} sub={t("settings.contactsDesc")} right={chevron} divider={false} />
             </Link>
           </div>
 
           {/* Group 2: Display preferences */}
-          <div className="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant">
-            <button onClick={() => setShowLanguageSheet(true)} className="w-full text-left">
+          <div className="bg-surface-container-high rounded-2xl overflow-hidden">
+            <button onClick={() => setShowLanguageSheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
               <SettingRow
                 icon={Globe}
                 label={t("settings.language")}
                 right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{languageNames[language]} {chevron}</span>}
               />
             </button>
-            <SettingRow
-              icon={DollarSign}
-              label={t("settings.currency")}
-              right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">CNY (¥) {chevron}</span>}
-            />
-            <button onClick={() => setShowThemeSheet(true)} className="w-full text-left">
+            <div className="hover:bg-surface-container-highest/50 transition-colors">
+              <SettingRow
+                icon={DollarSign}
+                label={t("settings.currency")}
+                right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">CNY (¥) {chevron}</span>}
+              />
+            </div>
+            <button onClick={() => setShowThemeSheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
               <SettingRow
                 icon={Palette}
                 label={t("settings.appTheme")}
@@ -139,60 +141,74 @@ export default function SettingsPage() {
           </div>
 
           {/* Group 3: Advanced */}
-          <div className="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant">
-            <button onClick={() => setShowUserLevelSheet(true)} className="w-full text-left">
+          <div className="bg-surface-container-high rounded-2xl overflow-hidden">
+            <button onClick={() => setShowUserLevelSheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
               <SettingRow
                 icon={BadgeCheck}
                 label={t("settings.userLevel")}
                 right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{userTypeLabelMap[userType]} {chevron}</span>}
               />
             </button>
-            <button onClick={() => setShowHomeSwitchSheet(true)} className="w-full text-left">
+            <button onClick={() => setShowHomeSwitchSheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
               <SettingRow
                 icon={LayoutGrid}
                 label={t("settings.userSource")}
                 right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{currentOnboardingLabel} {chevron}</span>}
               />
             </button>
-            <SettingRow
-              icon={ScanFace}
-              label={t("settings.aiDetection")}
-              right={<Toggle value={aiDetection} onChange={() => setAiDetection(v => !v)} />}
-            />
-            <SettingRow
-              icon={Trash2}
-              label={t("settings.clearCache")}
-              right={<span className="text-xs font-medium text-primary-container">{t("common.done")}</span>}
-            />
-            <SettingRow
-              icon={LayoutGrid}
-              label={t("settings.activityConfig")}
-              right={
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-on-surface-variant">{t("settings.production")}</span>
-                  <Toggle value={activityConfig} onChange={() => setActivityConfig(v => !v)} />
-                </div>
-              }
-            />
-            <SettingRow
-              icon={Code2}
-              label={t("settings.closeDevMode")}
-              right={chevron}
-              divider={false}
-            />
+            <div className="hover:bg-surface-container-highest/50 transition-colors">
+              <SettingRow
+                icon={ScanFace}
+                label={t("settings.aiDetection")}
+                right={<Toggle value={aiDetection} onChange={() => setAiDetection(v => !v)} />}
+              />
+            </div>
+            <div className="hover:bg-surface-container-highest/50 transition-colors">
+              <SettingRow
+                icon={Trash2}
+                label={t("settings.clearCache")}
+                right={<span className="text-xs font-medium text-primary-container">{t("common.done")}</span>}
+              />
+            </div>
+            <div className="hover:bg-surface-container-highest/50 transition-colors">
+              <SettingRow
+                icon={LayoutGrid}
+                label={t("settings.activityConfig")}
+                right={
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs text-on-surface-variant">{t("settings.production")}</span>
+                    <Toggle value={activityConfig} onChange={() => setActivityConfig(v => !v)} />
+                  </div>
+                }
+              />
+            </div>
+            <button className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
+              <SettingRow
+                icon={Code2}
+                label={t("settings.closeDevMode")}
+                right={chevron}
+                divider={false}
+              />
+            </button>
           </div>
 
           {/* Group 4: Legal */}
-          <div className="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant">
-            <SettingRow icon={FileText} label={t("settings.termsOfService")} right={extLink} />
-            <SettingRow icon={Lock} label={t("settings.privacyPolicy")} right={extLink} />
-            <SettingRow icon={Info} label={t("settings.aboutApp")} sub={`${t("settings.version")} v2.0.0`} right={extLink} divider={false} />
+          <div className="bg-surface-container-high rounded-2xl overflow-hidden">
+            <div className="hover:bg-surface-container-highest/50 transition-colors">
+              <SettingRow icon={FileText} label={t("settings.termsOfService")} right={extLink} />
+            </div>
+            <div className="hover:bg-surface-container-highest/50 transition-colors">
+              <SettingRow icon={Lock} label={t("settings.privacyPolicy")} right={extLink} />
+            </div>
+            <div className="hover:bg-surface-container-highest/50 transition-colors">
+              <SettingRow icon={Info} label={t("settings.aboutApp")} sub={`${t("settings.version")} v2.0.0`} right={extLink} divider={false} />
+            </div>
           </div>
 
           {/* Group 5: Danger */}
-          <div className="bg-destructive/5 rounded-xl overflow-hidden border border-destructive/15">
-            <button onClick={() => router.push("/")} className="w-full flex items-center gap-3 px-4 py-4">
-              <div className="w-9 h-9 rounded-[10px] bg-destructive/10 flex items-center justify-center shrink-0">
+          <div className="bg-surface-container-high rounded-2xl overflow-hidden">
+            <button onClick={() => router.push("/")} className="w-full flex items-center gap-3 px-4 py-3.5 hover:bg-surface-container-highest/50 transition-colors">
+              <div className="w-8 h-8 rounded-full bg-destructive/15 flex items-center justify-center shrink-0">
                 <LogOut className="w-[18px] h-[18px] text-destructive" strokeWidth={1.8} />
               </div>
               <span className="text-sm font-medium text-destructive">{t("settings.logout")}</span>
@@ -214,14 +230,14 @@ export default function SettingsPage() {
           />
 
           {/* Sheet */}
-          <div className="relative bg-background rounded-t-[24px] w-full max-w-[430px] overflow-hidden border-t border-outline-variant">
+          <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden">
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
-              <div className="w-10 h-1 rounded-full bg-outline-variant" />
+              <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
             </div>
 
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
               <div className="w-8" />
               <h2 className="text-base font-semibold text-foreground">{t("settings.userLevel")}</h2>
               <button onClick={() => setShowUserLevelSheet(false)} className="p-1">
@@ -242,14 +258,14 @@ export default function SettingsPage() {
                     setUserType(level.id)
                     setShowUserLevelSheet(false)
                   }}
-                  className={`w-full flex items-center gap-3 p-4 rounded-xl transition-all ${
+                  className={`w-full flex items-center gap-3 p-4 rounded-2xl transition-all ${
                     userType === level.id
                       ? "bg-primary-subtle border-2 border-primary-container"
-                      : "bg-surface-container border border-outline-variant hover:border-outline"
+                      : "bg-surface-container-high hover:bg-surface-container-highest"
                   }`}
                 >
                   {/* Icon */}
-                  <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center">
                     <BadgeCheck className="w-5 h-5 text-primary-container" />
                   </div>
 
@@ -265,7 +281,7 @@ export default function SettingsPage() {
                       <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
                     </div>
                   ) : (
-                    <div className="w-6 h-6 rounded-full border-2 border-outline" />
+                    <div className="w-6 h-6 rounded-full border-2 border-outline-variant" />
                   )}
                 </button>
               ))}
@@ -287,14 +303,14 @@ export default function SettingsPage() {
           />
 
           {/* Sheet */}
-          <div className="relative bg-background rounded-t-[24px] w-full max-w-[430px] overflow-hidden border-t border-outline-variant">
+          <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden">
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
-              <div className="w-10 h-1 rounded-full bg-outline-variant" />
+              <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
             </div>
 
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
               <div className="w-8" />
               <h2 className="text-base font-semibold text-foreground">{t("settings.userSource")}</h2>
               <button onClick={() => setShowHomeSwitchSheet(false)} className="p-1">
@@ -316,10 +332,10 @@ export default function SettingsPage() {
                     setShowHomeSwitchSheet(false)
                     router.push(entry.url)
                   }}
-                  className="w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container border border-outline-variant hover:border-outline transition-all"
+                  className="w-full flex items-center gap-3 p-4 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest transition-all"
                 >
                   {/* Icon */}
-                  <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center">
                     <Wallet className="w-5 h-5 text-primary-container" />
                   </div>
 
@@ -351,14 +367,14 @@ export default function SettingsPage() {
           />
 
           {/* Sheet */}
-          <div className="relative bg-background rounded-t-[24px] w-full max-w-[430px] overflow-hidden border-t border-outline-variant">
+          <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden">
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
-              <div className="w-10 h-1 rounded-full bg-outline-variant" />
+              <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
             </div>
 
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
               <div className="w-8" />
               <h2 className="text-base font-semibold text-foreground">{t("settings.language")}</h2>
               <button onClick={() => setShowLanguageSheet(false)} className="p-1">
@@ -375,10 +391,10 @@ export default function SettingsPage() {
                     setLanguage(lang)
                     setShowLanguageSheet(false)
                   }}
-                  className={`w-full flex items-center gap-3 p-4 rounded-xl transition-all ${
+                  className={`w-full flex items-center gap-3 p-4 rounded-2xl transition-all ${
                     language === lang
                       ? "bg-primary-subtle border-2 border-primary-container"
-                      : "bg-surface-container border border-outline-variant hover:border-outline"
+                      : "bg-surface-container-high hover:bg-surface-container-highest"
                   }`}
                 >
                   {/* Icon - Country flag */}
@@ -397,7 +413,7 @@ export default function SettingsPage() {
                       <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
                     </div>
                   ) : (
-                    <div className="w-6 h-6 rounded-full border-2 border-outline" />
+                    <div className="w-6 h-6 rounded-full border-2 border-outline-variant" />
                   )}
                 </button>
               ))}
@@ -416,11 +432,11 @@ export default function SettingsPage() {
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             onClick={() => setShowThemeSheet(false)}
           />
-          <div className="relative bg-background rounded-t-[24px] w-full max-w-[430px] overflow-hidden border-t border-outline-variant">
+          <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden">
             <div className="flex justify-center pt-3 pb-1">
-              <div className="w-10 h-1 rounded-full bg-outline-variant" />
+              <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
             </div>
-            <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
               <div className="w-8" />
               <h2 className="text-base font-semibold text-foreground">{t("settings.appTheme")}</h2>
               <button onClick={() => setShowThemeSheet(false)} className="p-1">
@@ -439,14 +455,14 @@ export default function SettingsPage() {
                     <button
                       key={def.id}
                       onClick={() => { setTheme(def.id); setShowThemeSheet(false) }}
-                      className={`w-full flex items-center gap-3.5 p-3.5 rounded-xl transition-all active:scale-[0.98] ${
+                      className={`w-full flex items-center gap-3.5 p-3.5 rounded-2xl transition-all active:scale-[0.98] ${
                         isActive
                           ? 'bg-primary-subtle border-2 border-primary-container'
-                          : 'bg-surface-container border border-outline-variant hover:border-outline'
+                          : 'bg-surface-container-high hover:bg-surface-container-highest'
                       }`}
                     >
                       {/* Color swatch icon — the only theme-specific visual */}
-                      <div className="w-10 h-10 rounded-lg shrink-0 overflow-hidden flex flex-col">
+                      <div className="w-10 h-10 rounded-full shrink-0 overflow-hidden flex flex-col">
                         <div className="flex-1" style={{ background: def.swatches[0] }} />
                         <div className="h-3 flex">
                           <div className="flex-1" style={{ background: def.swatches[1] }} />
@@ -461,7 +477,7 @@ export default function SettingsPage() {
                           <Check className="w-3 h-3 text-white" strokeWidth={3} />
                         </div>
                       ) : (
-                        <div className="w-5 h-5 rounded-full border-2 border-outline shrink-0" />
+                        <div className="w-5 h-5 rounded-full border-2 border-outline-variant shrink-0" />
                       )}
                     </button>
                   )
@@ -479,14 +495,14 @@ export default function SettingsPage() {
                     <button
                       key={def.id}
                       onClick={() => { setTheme(def.id); setShowThemeSheet(false) }}
-                      className={`w-full flex items-center gap-3.5 p-3.5 rounded-xl transition-all active:scale-[0.98] ${
+                      className={`w-full flex items-center gap-3.5 p-3.5 rounded-2xl transition-all active:scale-[0.98] ${
                         isActive
                           ? 'bg-primary-subtle border-2 border-primary-container'
-                          : 'bg-surface-container border border-outline-variant hover:border-outline'
+                          : 'bg-surface-container-high hover:bg-surface-container-highest'
                       }`}
                     >
                       {/* Color swatch icon */}
-                      <div className="w-10 h-10 rounded-lg shrink-0 overflow-hidden flex flex-col border border-outline-variant">
+                      <div className="w-10 h-10 rounded-full shrink-0 overflow-hidden flex flex-col border border-outline-variant/30">
                         <div className="flex-1" style={{ background: def.swatches[0] }} />
                         <div className="h-3 flex">
                           <div className="flex-1" style={{ background: def.swatches[1] }} />
@@ -501,7 +517,7 @@ export default function SettingsPage() {
                           <Check className="w-3 h-3 text-white" strokeWidth={3} />
                         </div>
                       ) : (
-                        <div className="w-5 h-5 rounded-full border-2 border-outline shrink-0" />
+                        <div className="w-5 h-5 rounded-full border-2 border-outline-variant shrink-0" />
                       )}
                     </button>
                   )

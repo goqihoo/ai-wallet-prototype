@@ -44,15 +44,15 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           />
 
           {/* Backup prompt sheet */}
-          <div className={`relative ${isLightMode ? "bg-background" : "bg-[#1a1721]"} rounded-t-[24px] w-full max-w-[430px] overflow-hidden`}>
+          <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden">
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
-              <div className="w-10 h-1 rounded-lg bg-surface-container-high" />
+              <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
             </div>
 
             {/* Content */}
             <div className="px-5 py-8 flex flex-col items-center">
-              <div className="w-16 h-16 rounded-lg bg-[#f97316]/10 flex items-center justify-center mb-4">
+              <div className="w-16 h-16 rounded-full bg-[#f97316]/10 flex items-center justify-center mb-4">
                 <Info className="w-8 h-8 text-[#f97316]" />
               </div>
               <h2 className="text-[20px] font-semibold text-foreground mb-2 text-center">请先备份钱包</h2>
@@ -61,14 +61,13 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
               </p>
               <button
                 onClick={() => setShowBackupFlow(true)}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080] mb-3"
-                
+                className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container mb-3"
               >
                 立即备份
               </button>
               <button
                 onClick={onClose}
-                className="w-full py-4 rounded-lg text-base font-medium bg-surface-container-high border border-outline-variant text-on-surface-variant"
+                className="w-full py-4 rounded-2xl text-base font-medium bg-surface-container-high text-on-surface-variant"
               >
                 稍后再说
               </button>
@@ -93,23 +92,19 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
       />
 
       {/* Sheet */}
-      <div className={`relative ${isLightMode ? "bg-background" : "bg-[#1a1721]"} rounded-t-[24px] w-full max-w-[430px] overflow-hidden h-[92vh]`}>
+      <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden h-[92vh]">
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1">
-          <div className="w-10 h-1 rounded-lg bg-surface-container-high" />
+          <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
         </div>
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4">
-          <h2
-            className="text-[18px] font-semibold text-foreground"
-            style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
-          >
-            接收代币
-          </h2>
+        <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
+          <div className="w-9" />
+          <h2 className="text-base font-semibold text-foreground">接收代币</h2>
           <button
             onClick={onClose}
-            className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-surface-container-highest transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors"
           >
             <X className="w-5 h-5 text-on-surface-variant" />
           </button>
@@ -121,7 +116,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           <p className="text-xs text-on-surface-variant">Base 链地址</p>
 
           {/* QR Card */}
-          <div className="w-full bg-surface-container-high border border-outline-variant rounded-3xl p-5 flex flex-col items-center gap-4 relative">
+          <div className="w-full bg-surface-container-high rounded-2xl p-5 flex flex-col items-center gap-4 relative">
             <svg
               width="180"
               height="180"
@@ -208,10 +203,10 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
             <button
               key={action.labelKey}
               onClick={action.onClick}
-              className="flex flex-col items-center gap-2 py-3.5 rounded-xl bg-surface-container-high border border-outline-variant hover:bg-surface-container-highest active:scale-95 transition-all"
+              className="flex flex-col items-center gap-2 py-3.5 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest active:scale-95 transition-all"
             >
               <action.icon className="w-5 h-5 text-primary-container" strokeWidth={1.5} />
-              <span className="text-xs text-[#cbc3d7] font-medium">{t(action.labelKey)}</span>
+              <span className="text-xs text-on-surface-variant font-medium">{t(action.labelKey)}</span>
             </button>
           ))}
         </div>

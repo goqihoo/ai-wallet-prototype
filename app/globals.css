@@ -64,7 +64,7 @@ body {
   --surface-tint: #c4b5fd;
   
   /* Primary tier system */
-  --primary-strong: #7C3AED;
+  --primary-strong: #7C3AED !important;
   --primary-weak: rgba(124, 58, 237, 0.12);
   --primary-weak-hover: rgba(124, 58, 237, 0.08);
   --primary-accent: rgba(124, 58, 237, 0.40);
@@ -257,7 +257,7 @@ body {
   --on-primary: #3f1f60;
   --primary-container: #A78BFA !important;
   --on-primary-container: #ffffff;
-  --primary-strong: #A78BFA;
+  --primary-strong: #A78BFA !important;
   --primary-weak: rgba(167, 139, 250, 0.12);
   --primary-weak-hover: rgba(167, 139, 250, 0.08);
   --primary-accent: rgba(167, 139, 250, 0.40);
@@ -324,7 +324,7 @@ body {
 }
 
 /* THEME: Ledger (Cool Blue × Charcoal)
-   Professional banking aesthetic */
+   Professional banking aesthetic with cool sky blue accents */
 .theme-ledger {
   --background: #0B0F14;
   --surface-container-lowest: #0B0F14;
@@ -338,17 +338,18 @@ body {
   --on-surface-variant: #9ca3af;
   --outline: #6b7280;
   --outline-variant: #374151;
-
-  /* Primary tier system */
-  --primary-strong: #60A5FA;
-  --primary-weak: rgba(96, 165, 250, 0.12);
-  --primary-weak-hover: rgba(96, 165, 250, 0.08);
-  --primary-accent: rgba(96, 165, 250, 0.40);
-  --icon-container-bg: #1A2230;
+  
+  /* Primary tier system - Ledger Cool Blue */
+  --primary: #93c5fd;
+  --on-primary: #0c2e5c;
+  --primary-container: #60A5FA !important;
+  --on-primary-container: #ffffff;
+  --primary-strong: #60A5FA !important;
   --inverse-primary: #2563eb;
   --surface-tint: #93c5fd;
   --primary-gradient-start: #60a5fa;
   --primary-gradient-end: #3b82f6;
+  --icon-container-bg: #1A2230;
 
   /* Onboarding effects */
   --onboarding-glow-light: rgba(96, 165, 250, 0.35);
@@ -362,11 +363,6 @@ body {
   --onboarding-cube-shadow: rgba(96, 165, 250, 0.3);
   --onboarding-star-shadow: rgba(120, 160, 255, 0.6);
   --onboarding-bottom-gradient: #15121b;
-
-  --primary: #93c5fd;
-  --on-primary: #0c2e5c;
-  --primary-container: #60A5FA;
-  --on-primary-container: #ffffff;
 
   --secondary: #6a7a90;
   --on-secondary: #0d2830;
@@ -430,11 +426,11 @@ body {
 
   --primary: #67e8f9;
   --on-primary: #003545;
-  --primary-container: #38BDF8;
+  --primary-container: #38BDF8 !important;
   --on-primary-container: #ffffff;
   
   /* Primary tier system */
-  --primary-strong: #38BDF8;
+  --primary-strong: #38BDF8 !important;
   --primary-weak: rgba(56, 189, 248, 0.12);
   --primary-weak-hover: rgba(56, 189, 248, 0.08);
   --primary-accent: rgba(56, 189, 248, 0.40);
@@ -856,7 +852,7 @@ body {
   border-top: 1px solid rgba(255, 255, 255, 0.10);
 }
 
-/* ═════════════���═════════════════════════════════════════════════
+/* ════════���════���═══��═══���═════════════════════════════════════════
    GLOW EFFECTS — Refined ambient lighting
 ═══════════════════════════════════════════════════════════════ */
 .glow-primary {
@@ -1333,22 +1329,83 @@ body {
   align-items: center;
   justify-content: center;
   background-color: var(--icon-container-bg);
-  border-radius: var(--radius-md);
+  border-radius: 9999px; /* Phantom-style: circular icons */
   width: 40px;
   height: 40px;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .icon-container-sm {
   width: 32px;
   height: 32px;
-  border-radius: var(--radius-sm);
+  border-radius: 9999px; /* Phantom-style: circular icons */
+  overflow: hidden;
 }
 
 .icon-container-lg {
   width: 48px;
   height: 48px;
-  border-radius: var(--radius-lg);
+  border-radius: 9999px; /* Phantom-style: circular icons */
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PHANTOM-STYLE CARD SYSTEM — Minimal, borderless, depth via bg
+═══════════════════════════════════════════════════════════════ */
+
+/* Phantom card: Main container card - no border, rounded-2xl, subtle bg */
+.phantom-card {
+  background-color: var(--surface-container-high);
+  border-radius: 1rem; /* rounded-2xl */
+  border: none;
+  padding: 1rem;
+}
+
+/* Phantom row: Token list item - no border, clean separation via gap */
+.phantom-row {
+  background-color: var(--surface-container-high);
+  border-radius: 1rem; /* rounded-2xl */
+  border: none;
+  padding: 1rem;
+  transition: background-color 0.15s ease-out;
+}
+
+.phantom-row:hover {
+  background-color: var(--surface-container-highest);
+}
+
+/* Phantom action button: Send/Receive/Buy etc - minimal, no border */
+.phantom-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem; /* gap-2.5 */
+  padding: 1rem 0.5rem;
+  background-color: var(--surface-container-high);
+  border-radius: 1rem; /* rounded-2xl */
+  border: none;
+  transition: background-color 0.15s ease-out, transform 0.15s ease-out;
+}
+
+.phantom-action-btn:hover {
+  background-color: var(--surface-container-highest);
+}
+
+.phantom-action-btn:active {
+  transform: scale(0.95);
+}
+
+/* Premium card with subtle gradient for main balance display */
+.card-premium {
+  background: linear-gradient(
+    180deg,
+    var(--surface-container-high) 0%,
+    var(--surface-container) 100%
+  );
+  border-radius: 1rem;
+  border: none;
 }
 
 
