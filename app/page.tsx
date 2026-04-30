@@ -382,12 +382,6 @@ export default function OnboardingPage() {
         <footer className="absolute bottom-0 left-0 right-0 px-5 pb-8 pt-6">
           <div className="text-center">
             <p className="text-xs text-on-surface-variant/70 mb-2 leading-4">{t("onboarding.agreeText")}</p>
-            <p className="text-[11px] text-on-surface-variant/50 leading-4">
-              {t("onboarding.termsPrefix")}
-              <button className="text-on-surface-variant/70 hover:underline">{t("onboarding.termsLink")}</button>
-              {t("onboarding.termsAnd")}
-              <button className="text-on-surface-variant/70 hover:underline">{t("onboarding.privacyLink")}</button>
-            </p>
           </div>
         </footer>
       </div>
