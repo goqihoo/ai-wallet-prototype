@@ -140,7 +140,9 @@ function EmptyWalletHome({
   )
 }
 
-function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, onHistoryClick, balance = "$4,852.35", hasAssets = true, entryType = "import", isLightMode = false }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; onHistoryClick: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType; isLightMode?: boolean }) {
+function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, onHistoryClick, balance = "$4,852.35", hasAssets = true, entryType = "import" }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; onHistoryClick: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType }) {
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const { t } = useTranslation()
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(false)
@@ -323,8 +325,6 @@ export default function HomePage() {
   const [showBackupReminder, setShowBackupReminder] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance, isBackedUp } = useWallet()
-  const { currentDef } = useAppTheme()
-  const isLightMode = currentDef?.mode === 'light'
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -366,7 +366,6 @@ export default function HomePage() {
             setShowExchangeWithdraw(true)
           }
         }}
-        isLightMode={isLightMode}
       />
 
       <BottomNav active="wallet" />
