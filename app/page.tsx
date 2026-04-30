@@ -242,8 +242,8 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
           {option.icon}
         </div>
         <div className="flex-1 text-left">
-          <h3 className="text-base font-semibold text-foreground leading-6">{t(option.titleKey)}</h3>
-          <p className="text-[13px] text-on-surface-variant mt-0.5 leading-5">{t(option.descKey)}</p>
+          <h3 className="text-base font-semibold text-white leading-6">{t(option.titleKey)}</h3>
+          <p className="text-[13px] text-white/80 mt-0.5 leading-5">{t(option.descKey)}</p>
         </div>
         <ChevronRight className="w-5 h-5 text-white shrink-0" />
       </div>
