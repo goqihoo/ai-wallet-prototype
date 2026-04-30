@@ -335,7 +335,7 @@ export default function OnboardingPage() {
       </header>
 
       {/* ── Hero text - overlaid on animation diffusion zone ── */}
-      <div className="absolute z-10 left-0 right-0 text-center px-5" style={{ top: "34%" }}>
+      <div className="absolute z-10 left-0 right-0 text-center px-5" style={{ top: "calc(34% + 10px)" }}>
         <h1
           className="text-[28px] font-semibold text-foreground leading-[1.25] tracking-[-0.01em] mb-2"
           style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
