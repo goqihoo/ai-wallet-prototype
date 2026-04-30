@@ -120,14 +120,14 @@ export default function MarketsPage() {
             </p>
           </div>
         ) : (
-          <div className="space-y-0">
+          <div className="space-y-2">
             {filtered.map((token) => {
               const isUp = token.change >= 0
               const isStarred = starred.includes(token.symbol)
               return (
                 <div
                   key={token.symbol}
-                  className="flex items-center gap-3 py-3.5 border-b border-[#1e1b24]"
+                  className="flex items-center gap-3 px-4 py-3.5 bg-[#211e27] border border-[#2c2832] rounded-[16px] hover:border-[#494454] transition-colors"
                 >
                   {/* Star */}
                   <button

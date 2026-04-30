@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { ChevronLeft, Star, Send, QrCode, DollarSign, ScrollText, HelpCircle, ShieldCheck, X, ChevronRight, Copy, Check, CheckCircle2, ArrowDownLeft, ArrowDownUp, Info } from "lucide-react"
+import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, HelpCircle, ShieldCheck, X, ChevronRight, Copy, Check, CheckCircle2, ArrowDownLeft, ArrowDownUp, Info } from "lucide-react"
 import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
@@ -175,7 +175,7 @@ export default function TokenDetailPage() {
     { icon: Send, labelKey: "home.send", onClick: () => setShowSendFlow(true) },
     { icon: QrCode, labelKey: "home.receive", onClick: () => setShowReceiveSheet(true) },
     { icon: DollarSign, labelKey: "home.buy", onClick: () => setShowBuyFlow(true) },
-    { icon: ScrollText, labelKey: "home.history", onClick: () => setShowTxHistory(true) },
+    { icon: ClockIcon, labelKey: "home.history", onClick: () => setShowTxHistory(true) },
   ]
 
   return (
@@ -237,25 +237,12 @@ export default function TokenDetailPage() {
         </div>
 
         {/* Chart - Candlestick */}
-        <div className="mx-5 mb-3 p-4 rounded-[16px] bg-[#1a1720] border border-[#2c2832]">
-          <div className="h-[180px] w-full">
+        <div className="mb-3">
+          <div className="h-[200px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={chartData} margin={{ top: 10, right: 10, bottom: 0, left: 10 }}>
-                <XAxis
-                  dataKey="time"
-                  tick={{ fill: "#958ea0", fontSize: 10 }}
-                  axisLine={false}
-                  tickLine={false}
-                  interval="preserveEnd"
-                />
-                <YAxis
-                  domain={["auto", "auto"]}
-                  tick={{ fill: "#958ea0", fontSize: 10 }}
-                  axisLine={false}
-                  tickLine={false}
-                  width={50}
-                  tickFormatter={(v) => `$${v.toFixed(0)}`}
-                />
+              <ComposedChart data={chartData} margin={{ top: 10, right: 8, bottom: 0, left: 8 }}>
+                <XAxis dataKey="time" hide />
+                <YAxis domain={["auto", "auto"]} hide />
                 <Tooltip
                   contentStyle={{ background: "#2c2832", border: "1px solid #494454", borderRadius: 8 }}
                   labelStyle={{ color: "#958ea0", fontSize: 12 }}
@@ -287,7 +274,7 @@ export default function TokenDetailPage() {
           </div>
 
           {/* Period tabs */}
-          <div className="flex items-center justify-between mt-3 px-1">
+          <div className="flex items-center justify-between mt-3 px-4">
             {periods.map((p) => (
               <button
                 key={p}
@@ -305,17 +292,15 @@ export default function TokenDetailPage() {
         </div>
 
         {/* Action Buttons */}
-        <div className="mx-5 mb-6 grid grid-cols-4 gap-4">
+        <div className="mx-5 mb-6 flex gap-3">
           {actionButtons.map((action) => (
             <button
               key={action.labelKey}
               onClick={action.onClick}
-              className="flex flex-col items-center gap-3 py-4 rounded-[20px] active:scale-95 transition-transform"
+              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] active:scale-95 transition-all"
             >
-              <div className="w-16 h-16 rounded-[20px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center">
-                <action.icon className="w-7 h-7 text-[#a078ff]" strokeWidth={1.5} />
-              </div>
-              <span className="text-[14px] font-medium text-[#cbc3d7] leading-tight text-center">{t(action.labelKey)}</span>
+              <action.icon className="w-6 h-6 text-[#a078ff]" strokeWidth={1.5} />
+              <span className="text-[13px] font-medium text-[#cbc3d7] leading-tight text-center">{t(action.labelKey)}</span>
             </button>
           ))}
         </div>

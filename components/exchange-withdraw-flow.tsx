@@ -125,11 +125,15 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
         
         {/* Header */}
         <header className="flex items-center justify-between px-4 py-4 border-b border-[#2c2832] shrink-0">
-          <button onClick={() => step === "guide" ? onClose() : setStep("guide")} className="p-1">
-            <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
-          </button>
+          {step !== "guide" ? (
+            <button onClick={() => setStep("guide")} className="p-1">
+              <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
+            </button>
+          ) : (
+            <div className="w-8" />
+          )}
           <h1 className="text-[17px] font-semibold text-[#e7e0ed]">交易所提现</h1>
-          <div className="w-6"></div>
+          <div className="w-8" />
         </header>
 
         {/* Step 1: Guide */}

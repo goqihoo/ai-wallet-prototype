@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, ShieldCheck } from "lucide-react"
+import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, ShieldCheck, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
@@ -212,10 +212,10 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 />
               </div>
             </div>
-            <div className="flex-1 overflow-auto px-4">
-              {filteredTokens.map((token, i) => (
+            <div className="flex-1 overflow-auto px-4 space-y-2 py-2">
+              {filteredTokens.map((token) => (
                 <button key={token.symbol} onClick={() => handleSelectToken(token)}
-                  className={`w-full flex items-center gap-3 p-4 rounded-[16px] mb-2 transition-all ${i === 0 ? "bg-[#211e27] border-2 border-[#a078ff]" : "hover:bg-[#211e27] border-2 border-transparent"}`}>
+                  className="w-full flex items-center gap-3 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] transition-colors">
                   <div className="w-12 h-12 rounded-full overflow-hidden bg-[#211e27] shrink-0">
                     <Image src={token.logo} alt={token.name} width={48} height={48} className="w-full h-full object-cover" />
                   </div>
@@ -507,7 +507,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                       <AlertTriangle className="w-5 h-5 text-[#f59e0b] shrink-0 mt-0.5" />
                       <div>
                         <p className="text-[14px] font-semibold text-[#f59e0b] mb-1">AI 发现该地址存在风险</p>
-                        <p className="text-[13px] text-[#f59e0b]/80 leading-relaxed">该地址近期有可疑交易记录。继续转账将由您自行承担风险。</p>
+                        <p className="text-[13px] text-[#f59e0b]/80 leading-relaxed">该地址近期���可疑交易记录。继续转账将由您自行承担风险。</p>
                       </div>
                     </div>
                     <label className="flex items-center gap-2 mt-4 cursor-pointer">

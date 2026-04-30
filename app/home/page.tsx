@@ -18,11 +18,13 @@ import {
   Settings,
   ChevronLeft,
   ShieldCheck,
+  ClockIcon,
 } from "lucide-react"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
 import { ExchangeWithdrawFlow } from "@/components/exchange-withdraw-flow"
+import { TransactionHistorySheet } from "@/components/transaction-history-sheet"
 import { BackupReminderSheet } from "@/components/backup-reminder-sheet"
 import { BackupFlow } from "@/components/backup-flow"
 import { WalletHeader } from "@/components/wallet-header"
@@ -161,7 +163,7 @@ function EmptyWalletHome({
         </h3>
         <p className="text-[14px] text-[#958ea0] leading-6 mb-4">
           {isFromExchange
-            ? "去 Binance/OKX 等交易所转账到当前钱包。完成后，你的资产就会出现在这里。"
+            ? "去 Binance/OKX 等交易所转账���当前钱包。完成后，你的资产就会出现在这里。"
             : "通过应用分享链接或二维码，朋友可直接转账给你"}
         </p>
         <button 
@@ -202,7 +204,7 @@ function EmptyWalletHome({
   )
 }
 
-function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, balance = "$4,852.35", hasAssets = true, entryType = "import" }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType }) {
+function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, onHistoryClick, balance = "$4,852.35", hasAssets = true, entryType = "import" }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; onHistoryClick: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType }) {
   const { t } = useTranslation()
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(false)
@@ -274,34 +276,30 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         </>
       )}
 
-      {hasAssets && <div className="mx-5 mb-6 flex gap-4">
+      {hasAssets && <div className="mx-5 mb-6 flex gap-3">
         {[
           { icon: Send, labelKey: "home.send", onClick: onSendClick, href: null },
           { icon: QrCode, labelKey: "home.receive", onClick: onReceiveClick, href: null },
           { icon: DollarSign, labelKey: "home.buy", onClick: onBuyClick, href: null },
-          { icon: ArrowLeftRight, labelKey: "nav.swap", onClick: null, href: "/swap" },
+          { icon: ClockIcon, labelKey: "home.history", onClick: onHistoryClick, href: null },
         ].map((action) => (
           action.href ? (
             <Link
               key={action.labelKey}
               href={action.href}
-              className="flex-1 flex flex-col items-center gap-3 py-4 active:scale-95 transition-transform"
+              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] active:scale-95 transition-all"
             >
-              <div className="w-16 h-16 rounded-[20px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center">
-                <action.icon className="w-7 h-7 text-[#a078ff]" />
-              </div>
-              <span className="text-[14px] font-medium text-[#cbc3d7]">{t(action.labelKey)}</span>
+              <action.icon className="w-6 h-6 text-[#a078ff]" />
+              <span className="text-[13px] font-medium text-[#cbc3d7]">{t(action.labelKey)}</span>
             </Link>
           ) : (
             <button
               key={action.labelKey}
               onClick={action.onClick}
-              className="flex-1 flex flex-col items-center gap-3 py-4 active:scale-95 transition-transform"
+              className="flex-1 flex flex-col items-center gap-2.5 py-4 px-2 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] active:scale-95 transition-all"
             >
-              <div className="w-16 h-16 rounded-[20px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center">
-                <action.icon className="w-7 h-7 text-[#a078ff]" />
-              </div>
-              <span className="text-[14px] font-medium text-[#cbc3d7]">{t(action.labelKey)}</span>
+              <action.icon className="w-6 h-6 text-[#a078ff]" />
+              <span className="text-[13px] font-medium text-[#cbc3d7]">{t(action.labelKey)}</span>
             </button>
           )
         ))}
@@ -312,15 +310,15 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           <h3 className="text-[16px] font-semibold text-[#e7e0ed]">{t("home.myAssets")}</h3>
           <HelpCircle className="w-4 h-4 text-[#958ea0]" />
         </div>
-        <div className="space-y-1">
+        <div className="space-y-2">
           {tokens.map((token) => (
             <Link
               key={token.symbol}
               href={`/token/${token.symbol}`}
               prefetch={true}
-              className="w-full flex items-center gap-3 p-3 rounded-[12px] hover:bg-[#211e27] transition-colors"
+              className="w-full flex items-center gap-3 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] transition-colors"
             >
-              <div className="w-10 h-10 rounded-full overflow-hidden bg-[#211e27] shrink-0">
+              <div className="w-10 h-10 rounded-full overflow-hidden bg-[#2c2832] shrink-0">
                 <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
               </div>
               <div className="flex-1 text-left">
@@ -384,6 +382,7 @@ export default function HomePage() {
   const [showReceive, setShowReceive] = useState(false)
   const [showBuyFlow, setShowBuyFlow] = useState(false)
   const [showExchangeWithdraw, setShowExchangeWithdraw] = useState(false)
+  const [showHistory, setShowHistory] = useState(false)
   const [showBackupReminder, setShowBackupReminder] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance, isBackedUp } = useWallet()
@@ -419,6 +418,7 @@ export default function HomePage() {
         onSendClick={() => setShowSendFlow(true)}
         onReceiveClick={() => setShowReceive(true)}
         onBuyClick={() => setShowBuyFlow(true)}
+        onHistoryClick={() => setShowHistory(true)}
         onExchangeWithdrawClick={() => {
           // Show backup reminder if not backed up and coming from exchange
           if (entryType === "exchange" && !isBackedUp) {
@@ -434,6 +434,7 @@ export default function HomePage() {
 
       <BottomNav active="wallet" />
 
+      <TransactionHistorySheet isOpen={showHistory} onClose={() => setShowHistory(false)} tokenSymbol="ALL" />
       <SendFlow open={showSendFlow} onClose={() => setShowSendFlow(false)} />
       <ReceiveSheet open={showReceive} onClose={() => setShowReceive(false)} />
       <BuyFlow open={showBuyFlow} onClose={() => setShowBuyFlow(false)} />
