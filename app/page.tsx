@@ -247,14 +247,14 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   if (option.isPrimary) {
     const primaryContent = (
       <div className="flex items-center gap-4">
-        <div className="flex items-center justify-center w-12 h-12 rounded-[14px] bg-primary-container text-on-primary-container shrink-0 shadow-lg" style={{ boxShadow: "0 4px 20px var(--primary-accent)" }}>
+        <div className="flex items-center justify-center w-12 h-12 rounded-[14px] bg-primary-container text-white shrink-0 shadow-lg" style={{ boxShadow: "0 4px 20px var(--primary-accent)" }}>
           {option.icon}
         </div>
         <div className="flex-1 text-left">
           <h3 className="text-base font-semibold text-foreground leading-6">{t(option.titleKey)}</h3>
           <p className="text-[13px] text-on-surface-variant mt-0.5 leading-5">{t(option.descKey)}</p>
         </div>
-        <ChevronRight className="w-5 h-5 text-primary-container shrink-0" />
+        <ChevronRight className="w-5 h-5 text-white shrink-0" />
       </div>
     )
     return (
