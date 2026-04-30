@@ -6,6 +6,8 @@ import { ChevronLeft, Copy, Check, Clock, Loader2, Info, Wallet } from "lucide-r
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
+import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 
 interface ExchangeWithdrawFlowProps {
   open: boolean
@@ -15,6 +17,9 @@ interface ExchangeWithdrawFlowProps {
 export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProps) {
   const router = useRouter()
   const { isBackedUp, currentChain, currentAccount, setHasBalance } = useWallet()
+  const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const [step, setStep] = useState<"backup" | "guide" | "checking" | "confirming" | "success">("guide")
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const [copied, setCopied] = useState(false)

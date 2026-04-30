@@ -5,7 +5,7 @@ import { X, Copy, Share2, Eye, Info } from "lucide-react"
 import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
-import { useAppTheme } from \"@/lib/theme-context\"
+import { useAppTheme } from "@/lib/theme-context"
 
 interface ReceiveSheetProps {
   open: boolean
