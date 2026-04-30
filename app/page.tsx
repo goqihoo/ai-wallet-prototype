@@ -379,7 +379,7 @@ export default function OnboardingPage() {
 
         {/* Footer - fixed at bottom */}
         <footer className="absolute bottom-0 left-0 right-0 px-5 pb-8 pt-6">
-          <div className="text-center">
+          <div className="text-center max-w-[70%] mx-auto">
             <p className="text-[11px] text-on-surface-variant/50 leading-4">
               {t("onboarding.disclaimer")}
             </p>
