@@ -565,8 +565,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
         {/* ── Step 5: Success ── */}
         {step === 5 && (
-          <div className="flex flex-col h-[calc(100%-60px)]">
-            <div className="flex-1 flex flex-col items-center px-4 py-10 overflow-auto">
+          <div className="flex flex-col flex-1 min-h-0">
+            <div className="flex-1 flex flex-col items-center px-4 py-10 overflow-y-auto">
               <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center mb-4">
                 <Check className="w-10 h-10 text-primary-container" />
               </div>
@@ -574,21 +574,21 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               <p className="text-[40px] font-bold text-foreground mb-2">
                 {amount} <span className="text-[24px] font-medium text-on-surface-variant">{selectedToken?.symbol}</span>
               </p>
-              <button 
+              <button
                 onClick={() => setShowTxDetails(v => !v)}
                 className="flex items-center gap-1 text-sm text-on-surface-variant mb-6"
               >
                 点击查看详情
                 <ChevronDown className={`w-4 h-4 transition-transform ${showTxDetails ? "rotate-180" : ""}`} />
               </button>
-              
+
               {/* Expandable Transaction Details */}
               {showTxDetails && (
-                <div className="w-full phantom-card space-y-4">
+                <div className="w-full bg-surface-container-high rounded-2xl p-4 space-y-4">
                   <div>
-                    <p className="text-xs text-primary-container mb-2">发款地址 (From)</p>
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="text-sm font-medium text-foreground break-all leading-relaxed">0x71C7656EC7ab88b098defB751B7401B5f6d8976F</p>
+                    <p className="text-xs text-primary-container mb-1">发款地址 (From)</p>
+                    <div className="flex items-start gap-2">
+                      <p className="text-xs text-foreground break-all leading-relaxed flex-1 min-w-0">0x71C7656EC7ab88b098defB751B7401B5f6d8976F</p>
                       <button className="p-1.5 rounded-full hover:bg-surface-container-highest shrink-0">
                         <Copy className="w-4 h-4 text-on-surface-variant" />
                       </button>
@@ -596,28 +596,28 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </div>
                   <div className="border-t border-outline-variant/30" />
                   <div>
-                    <p className="text-xs text-primary-container mb-2">收款地址 (To)</p>
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="text-sm font-medium text-foreground break-all leading-relaxed">0x3A12b456Eb7ab88b098defB751B7401B5f6d89123</p>
+                    <p className="text-xs text-primary-container mb-1">收款地址 (To)</p>
+                    <div className="flex items-start gap-2">
+                      <p className="text-xs text-foreground break-all leading-relaxed flex-1 min-w-0">0x3A12b456Eb7ab88b098defB751B7401B5f6d89123</p>
                       <button className="p-1.5 rounded-full hover:bg-surface-container-highest shrink-0">
                         <Copy className="w-4 h-4 text-on-surface-variant" />
                       </button>
                     </div>
                   </div>
                   <div className="border-t border-outline-variant/30" />
-                  <div className="flex items-center justify-between">
-                    <p className="text-xs text-on-surface-variant">交易时间</p>
-                    <p className="text-sm font-medium text-foreground">2024-05-20 14:30:45</p>
+                  <div className="flex items-center justify-between gap-4">
+                    <p className="text-xs text-on-surface-variant shrink-0">交易时间</p>
+                    <p className="text-xs font-medium text-foreground text-right">2024-05-20 14:30:45</p>
                   </div>
                   <div className="border-t border-outline-variant/30" />
-                  <div className="flex items-center justify-between">
-                    <p className="text-xs text-on-surface-variant">网络手续费</p>
-                    <p className="text-sm font-medium text-foreground">0.00042 ETH</p>
+                  <div className="flex items-center justify-between gap-4">
+                    <p className="text-xs text-on-surface-variant shrink-0">网络手续费</p>
+                    <p className="text-xs font-medium text-foreground text-right">0.00042 ETH</p>
                   </div>
                 </div>
               )}
             </div>
-            <div className="px-4 pb-8 pt-4">
+            <div className="px-4 pb-8 pt-4 shrink-0">
               <button onClick={onClose}
                 className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container">
                 完成
