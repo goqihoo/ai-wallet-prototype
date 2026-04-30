@@ -233,48 +233,39 @@ interface OnboardingOption {
 function OnboardingCard({ option }: { option: OnboardingOption }) {
   const { t } = useTranslation()
 
-  // 主选项 — 大突出按钮
-  if (option.isPrimary) {
-    const primaryContent = (
-      <div className="flex items-center gap-4">
-        <div className="flex items-center justify-center w-12 h-12 rounded-[14px] bg-primary-container text-white shrink-0 shadow-lg" style={{ boxShadow: "0 4px 20px var(--primary-accent)" }}>
-          {option.icon}
-        </div>
-        <div className="flex-1 text-left">
-          <h3 className="text-base font-semibold text-foreground leading-6">{t(option.titleKey)}</h3>
-          <p className="text-[13px] text-on-surface-variant mt-0.5 leading-5">{t(option.descKey)}</p>
-        </div>
-        <ChevronRight className="w-5 h-5 text-on-surface-variant shrink-0" />
-      </div>
-    )
-    return (
-      <Link
-        href={option.href || "/"}
-        className="w-full p-4 bg-surface-container/80 backdrop-blur-xl border border-outline-variant/50 rounded-[24px] transition-all duration-200 active:scale-[0.98] hover:border-primary-container/50 hover:bg-surface-container block"
-        style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.05)" }}
+  const cardContent = (
+    <div className="flex items-center gap-4">
+      <div
+        className={`flex items-center justify-center w-12 h-12 rounded-full shrink-0 ${
+          option.isPrimary
+            ? "bg-primary-container text-white"
+            : "bg-primary-container/15 text-primary-container"
+        }`}
       >
-        {primaryContent}
-      </Link>
-    )
-  }
-
-  // 次级选项 — 紧凑垂直卡片
-  const secondaryContent = (
-    <div className="flex flex-col items-center gap-2.5 py-4">
-      <div className="flex items-center justify-center w-10 h-10 rounded-[12px] bg-surface-container-highest/60 text-on-surface-variant">
         {option.icon}
       </div>
-      <h3 className="text-xs font-medium text-on-surface-variant text-center leading-tight">{t(option.titleKey)}</h3>
+      <div className="flex-1 text-left">
+        <h3 className={`text-base leading-6 ${option.isPrimary ? "font-bold text-foreground" : "font-semibold text-foreground"}`}>
+          {t(option.titleKey)}
+        </h3>
+        <p className="text-[13px] text-on-surface-variant mt-0.5 leading-5">{t(option.descKey)}</p>
+      </div>
+      <ChevronRight className="w-5 h-5 text-on-surface-variant shrink-0" />
     </div>
   )
+
+  const baseClass = `w-full p-4 rounded-[20px] transition-all duration-200 active:scale-[0.98] block backdrop-blur-xl border`
+  const primaryClass = `${baseClass} bg-surface-container/90 border-primary-container/40 hover:border-primary-container/70`
+  const secondaryClass = `${baseClass} bg-surface-container/70 border-outline-variant/40 hover:border-outline-variant/70`
 
   if (option.isDrawer) {
     return (
       <ImportDrawer>
-        <div className="flex-1 bg-surface-container/60 backdrop-blur-lg hover:bg-surface-container/80 border border-outline-variant/40 rounded-[20px] transition-all duration-200 active:scale-[0.98] block"
-          style={{ boxShadow: "0 4px 16px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.03)" }}
+        <div
+          className={secondaryClass}
+          style={{ boxShadow: "0 4px 16px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.04)" }}
         >
-          {secondaryContent}
+          {cardContent}
         </div>
       </ImportDrawer>
     )
@@ -283,10 +274,13 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   return (
     <Link
       href={option.href || "/"}
-      className="flex-1 bg-surface-container/60 backdrop-blur-lg hover:bg-surface-container/80 border border-outline-variant/40 rounded-[20px] transition-all duration-200 active:scale-[0.98] block"
-      style={{ boxShadow: "0 4px 16px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.03)" }}
+      className={option.isPrimary ? primaryClass : secondaryClass}
+      style={{ boxShadow: option.isPrimary
+        ? "0 8px 24px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.06)"
+        : "0 4px 16px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.04)"
+      }}
     >
-      {secondaryContent}
+      {cardContent}
     </Link>
   )
 }
@@ -298,13 +292,6 @@ export default function OnboardingPage() {
 
   const options: OnboardingOption[] = [
     {
-      icon: <Plus className="w-6 h-6" strokeWidth={1.5} />,
-      titleKey: "onboarding.createWallet",
-      descKey: "onboarding.createWalletDesc",
-      href: "/create/biometric",
-      isPrimary: true,
-    },
-    {
       icon: <Grid2x2 className="w-6 h-6" strokeWidth={1.5} />,
       titleKey: "onboarding.fromExchange",
       descKey: "onboarding.fromExchangeDesc",
@@ -315,6 +302,13 @@ export default function OnboardingPage() {
       titleKey: "onboarding.importWallet",
       descKey: "onboarding.importWalletDesc",
       isDrawer: true,
+    },
+    {
+      icon: <Plus className="w-6 h-6" strokeWidth={1.5} />,
+      titleKey: "onboarding.createWallet",
+      descKey: "onboarding.createWalletDesc",
+      href: "/create/biometric",
+      isPrimary: true,
     },
   ]
 
@@ -361,19 +355,10 @@ export default function OnboardingPage() {
         {/* 文字区域背景渐变 - 让文字更易读 */}
         <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent 0%, var(--background) 30%)" }} />
         <div className="relative pb-28">
-          <div className="flex flex-col px-5 -mt-6 max-w-sm mx-auto w-full">
-
-            {/* Primary option */}
-            <div className="mb-3">
-              <OnboardingCard option={options[0]} />
-            </div>
-
-            {/* Secondary options - horizontal row */}
-            <div className="flex gap-2 mt-1">
-              {options.slice(1).map((option, index) => (
-                <OnboardingCard key={index} option={option} />
-              ))}
-            </div>
+          <div className="flex flex-col gap-3 px-5 max-w-sm mx-auto w-full">
+            {options.map((option, index) => (
+              <OnboardingCard key={index} option={option} />
+            ))}
           </div>
         </div>
 
