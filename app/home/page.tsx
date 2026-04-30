@@ -146,7 +146,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
 
   return (
     <>
-      <div className="mx-5 mb-4 p-5 rounded-xl bg-surface-container border border-outline-variant">
+      <div className="mx-5 mb-4 p-6 rounded-2xl card-premium">
         <div className="flex items-center justify-center gap-2 mb-2">
           <p className="text-sm text-on-surface-variant">{t("home.totalAssets")}</p>
           <button onClick={() => setShowBalance(!showBalance)} className="hover:opacity-80 transition-opacity">
@@ -251,7 +251,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               key={token.symbol}
               href={`/token/${token.symbol}`}
               prefetch={true}
-              className="w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container border border-outline-variant card-elevated"
+              className="w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container-high/40 border border-outline-variant/40 card-elevated"
             >
               <div className="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high shrink-0">
                 <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />

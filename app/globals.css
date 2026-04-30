@@ -405,7 +405,7 @@ body {
 
 /* ═══════════════════════════════════════════════════════════════
    LIGHT THEMES
-════════���══════════════════════════════════════════════���═══════ */
+════════���══════════════════════════════════════════════�����═══════ */
 
 /* THEME: Frost (Blue × White)
    Inspired by Revolut — #0075EB on white. Clean, institutional.
@@ -660,7 +660,7 @@ body {
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ══════════════════════════════════════��════════════════════════
    GLASS EFFECTS — Premium frosted glass with depth
 ═══════════════════════════════════════════════════════════════ */
 .glass {
@@ -1083,12 +1083,14 @@ body {
     0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
-/* Card with hover lift effect */
+/* Card with hover lift effect — Standard cards */
 .card-elevated {
   box-shadow: 
     0 1px 2px rgba(0, 0, 0, 0.06),
     0 1px 3px rgba(0, 0, 0, 0.04);
-  transition: box-shadow 0.2s ease-out, transform 0.2s ease-out;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+  transition: box-shadow 0.2s ease-out, transform 0.2s ease-out, background 0.2s ease-out;
 }
 
 .card-elevated:hover {
@@ -1096,6 +1098,17 @@ body {
     0 4px 8px rgba(0, 0, 0, 0.08),
     0 12px 24px rgba(0, 0, 0, 0.10);
   transform: translateY(-2px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+}
+
+/* Premium card style — For high-importance sections like Total Assets */
+.card-premium {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 /* Button with subtle depth */
