@@ -57,18 +57,18 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
       />
 
       {/* Sheet */}
-      <div className="relative bg-[#15121b] rounded-t-[24px] w-full max-w-[430px] overflow-hidden">
+      <div className="relative bg-surface-container rounded-t-3xl w-full max-w-[430px] overflow-hidden">
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1">
-          <div className="w-10 h-1 rounded-full bg-[#3d3847]" />
+          <div className="w-10 h-1 rounded-full bg-surface-container-high" />
         </div>
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#2c2832]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
           <div className="w-8" />
-          <h2 className="text-[17px] font-semibold text-[#e7e0ed]">你的帐户</h2>
-          <button onClick={onClose} className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#2c2832] transition-colors">
-            <X className="w-5 h-5 text-[#958ea0]" />
+          <h2 className="text-base font-semibold text-foreground">你的帐户</h2>
+          <button onClick={onClose} className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+            <X className="w-5 h-5 text-on-surface-variant" />
           </button>
         </div>
 
@@ -78,51 +78,51 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
             <button
               key={account.address}
               onClick={() => setSelectedAddress(account.address)}
-              className={`w-full flex items-center gap-3 p-4 rounded-[16px] transition-all ${
+              className={`w-full flex items-center gap-3 p-4 rounded-xl transition-all ${
                 selectedAddress === account.address
-                  ? "bg-[#a078ff]/10 border-2 border-[#a078ff]"
-                  : "bg-[#211e27] border border-[#2c2832]"
+                  ? "bg-primary-container/10 border-2 border-primary-container"
+                  : "bg-surface-container-high border border-outline-variant"
               }`}
             >
               {/* Icon */}
-              <div className="w-10 h-10 rounded-full bg-[#2c2832] border border-[#494454] flex items-center justify-center shrink-0">
-                <DollarSign className="w-5 h-5 text-[#a078ff]" />
+              <div className="w-10 h-10 rounded-lg bg-surface-container-highest border border-outline flex items-center justify-center shrink-0">
+                <DollarSign className="w-5 h-5 text-primary-container" />
               </div>
 
               {/* Info */}
               <div className="flex-1 text-left">
                 <div className="flex items-center gap-2">
-                  <span className="text-[15px] font-medium text-[#e7e0ed]">{selectedAddress === currentAccount.address ? displayAccountName : account.name}</span>
+                  <span className="text-sm font-medium text-foreground">{selectedAddress === currentAccount.address ? displayAccountName : account.name}</span>
                   <button 
                     onClick={(e) => { e.stopPropagation() }}
                     className="p-0.5"
                   >
-                    <Pencil className="w-3.5 h-3.5 text-[#a078ff]" />
+                    <Pencil className="w-3.5 h-3.5 text-primary-container" />
                   </button>
                 </div>
                 <div className="flex items-center gap-1.5 mt-0.5">
-                  <span className="text-[13px] text-[#958ea0]">{account.shortAddress}</span>
+                  <span className="text-xs text-on-surface-variant">{account.shortAddress}</span>
                   <button 
                     onClick={(e) => { e.stopPropagation(); handleCopy(account.address) }}
-                    className="p-0.5 rounded active:opacity-60 transition-opacity"
+                    className="p-0.5 rounded active:opacity-60 transition-opacity hover:opacity-80"
                   >
                     {copiedAddress === account.address
-                      ? <Check className="w-3.5 h-3.5 text-[#30a46c]" strokeWidth={2.5} />
-                      : <Copy className="w-3.5 h-3.5 text-[#958ea0]" />
+                      ? <Check className="w-3.5 h-3.5 text-safe" strokeWidth={2.5} />
+                      : <Copy className="w-3.5 h-3.5 text-on-surface-variant" />
                     }
                   </button>
                 </div>
               </div>
 
               {/* Balance */}
-              <span className="text-[15px] font-medium text-[#e7e0ed]">{account.balance}</span>
+              <span className="text-sm font-medium text-foreground">{account.balance}</span>
             </button>
           ))}
 
           {/* Add account button */}
-          <button className="w-full flex items-center justify-center gap-2 py-4 rounded-[16px] border-2 border-dashed border-[#494454] hover:border-[#a078ff]/50 transition-colors">
-            <Plus className="w-5 h-5 text-[#a078ff]" />
-            <span className="text-[15px] font-medium text-[#a078ff]">新增帐户</span>
+          <button className="w-full flex items-center justify-center gap-2 py-4 rounded-xl border-2 border-dashed border-outline hover:border-primary-container/50 transition-colors">
+            <Plus className="w-5 h-5 text-primary-container" />
+            <span className="text-sm font-medium text-primary-container">新增帐户</span>
           </button>
         </div>
 
@@ -130,8 +130,8 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
         <div className="px-4 pb-8 pt-2">
           <button
             onClick={handleConfirm}
-            className="w-full py-4 rounded-[8px] text-[16px] font-semibold bg-[#a078ff] text-[#340080]"
-            style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+            className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-on-primary-container hover:opacity-90 active:opacity-80 transition-opacity"
+            style={{ boxShadow: "0 8px 24px rgba(139, 92, 246, 0.25)" }}
           >
             切换帐户
           </button>

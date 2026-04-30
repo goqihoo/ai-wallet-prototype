@@ -173,62 +173,62 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
   // Risk styling helpers
   const riskBorderClass = () => {
-    if (!addressChecked) return "border border-[#2c2832]"
+    if (!addressChecked) return "border border-outline-variant"
     if (addressRisk === "dangerous") return "border-2 border-[#ef4444]"
     if (addressRisk === "risky") return "border-2 border-[#f59e0b]"
-    return "border border-[#2c2832]"
+    return "border border-outline-variant"
   }
 
   const scanBorderClass = () => {
-    if (addressChecking) return "border-2 border-[#a078ff]"
+    if (addressChecking) return "border-2 border-primary-container"
     return riskBorderClass()
   }
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className="h-[92vh] bg-[#15121b] rounded-t-[24px] p-0 border-0 outline-none">
+      <SheetContent side="bottom" className="h-[92vh] bg-surface-container rounded-t-[24px] p-0 border-0 outline-none">
         {/* Header */}
-        <header className="flex items-center gap-3 px-4 py-4 border-b border-[#2c2832]">
+        <header className="flex items-center gap-3 px-4 py-4 border-b border-outline-variant">
           {step > 1 && step < 5 ? (
             <button onClick={handleBack} className="p-1">
-              <ChevronLeft className="w-6 h-6 text-[#e7e0ed]" />
+              <ChevronLeft className="w-6 h-6 text-foreground" />
             </button>
           ) : (
             <div className="w-8" />
           )}
-          <h1 className="text-[17px] font-semibold text-[#e7e0ed] flex-1">{getTitle()}</h1>
+          <h1 className="text-base font-semibold text-foreground flex-1">{getTitle()}</h1>
         </header>
 
         {/* ── Step 1: Select Token ── */}
         {step === 1 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
             <div className="px-4 py-3">
-              <div className="flex items-center gap-2 px-4 py-3 bg-[#211e27] border border-[#2c2832] rounded-[12px]">
-                <Search className="w-5 h-5 text-[#958ea0]" />
+              <div className="flex items-center gap-2 px-4 py-3 bg-surface-container-high border border-outline-variant rounded-[12px]">
+                <Search className="w-5 h-5 text-on-surface-variant" />
                 <input
                   type="text" placeholder={t("markets.searchPlaceholder")}
                   value={searchToken} onChange={(e) => setSearchToken(e.target.value)}
-                  className="flex-1 bg-transparent text-[15px] text-[#e7e0ed] placeholder:text-[#958ea0] outline-none"
+                  className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant outline-none"
                 />
               </div>
             </div>
             <div className="flex-1 overflow-auto px-4 space-y-2 py-2">
               {filteredTokens.map((token) => (
                 <button key={token.symbol} onClick={() => handleSelectToken(token)}
-                  className="w-full flex items-center gap-3 p-4 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:border-[#494454] transition-colors">
-                  <div className="w-10 h-10 rounded-full overflow-hidden bg-[#2c2832] shrink-0">
+                  className="w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container-high border border-outline-variant hover:border-outline transition-colors">
+                  <div className="w-10 h-10 rounded-lg overflow-hidden bg-surface-container-highest shrink-0">
                     <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 text-left">
                     <div className="flex items-center gap-1.5">
-                      <p className="text-[15px] font-medium text-[#e7e0ed]">{token.name}</p>
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#a078ff] shrink-0" strokeWidth={2} />
+                      <p className="text-sm font-medium text-foreground">{token.name}</p>
+                      <ShieldCheck className="w-3.5 h-3.5 text-primary-container shrink-0" strokeWidth={2} />
                     </div>
-                    <p className="text-[13px] text-[#958ea0]">{token.symbol}</p>
+                    <p className="text-xs text-on-surface-variant">{token.symbol}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[15px] font-medium text-[#e7e0ed]">{token.balance}</p>
-                    <p className="text-[13px] text-[#958ea0]">{token.value}</p>
+                    <p className="text-sm font-medium text-foreground">{token.balance}</p>
+                    <p className="text-xs text-on-surface-variant">{token.value}</p>
                   </div>
                 </button>
               ))}
@@ -240,47 +240,47 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         {step === 2 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
             <div className="flex-1 overflow-auto px-4 py-4">
-              <div className="flex items-center gap-2 px-4 py-3 bg-[#211e27] border border-[#2c2832] rounded-[12px] mb-3">
-                <Search className="w-5 h-5 text-[#958ea0]" />
+              <div className="flex items-center gap-2 px-4 py-3 bg-surface-container-high border border-outline-variant rounded-[12px] mb-3">
+                <Search className="w-5 h-5 text-on-surface-variant" />
                 <input
                   type="text" placeholder={t("send.addressPlaceholder")}
                   value={address} onChange={(e) => setAddress(e.target.value)}
-                  className="flex-1 bg-transparent text-[15px] text-[#e7e0ed] placeholder:text-[#958ea0] outline-none"
+                  className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant outline-none"
                 />
               </div>
               <div className="flex gap-3 mb-6">
                 <button onClick={() => { setAddress("0x742d...f44e1A"); setAddressRisk("safe") }}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-[12px] border border-[#2c2832] bg-[#211e27] active:scale-95 transition-transform">
-                  <Clipboard className="w-4 h-4 text-[#a078ff]" />
-                  <span className="text-[14px] text-[#e7e0ed]">粘贴地址</span>
+                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-[12px] border border-outline-variant bg-surface-container-high active:scale-95 transition-transform">
+                  <Clipboard className="w-4 h-4 text-primary-container" />
+                  <span className="text-[14px] text-foreground">粘贴地址</span>
                 </button>
-                <button className="flex-1 flex items-center justify-center gap-2 py-3 rounded-[12px] border border-[#2c2832] bg-[#211e27] active:scale-95 transition-transform">
-                  <QrCode className="w-4 h-4 text-[#a078ff]" />
-                  <span className="text-[14px] text-[#e7e0ed]">扫码识别</span>
+                <button className="flex-1 flex items-center justify-center gap-2 py-3 rounded-[12px] border border-outline-variant bg-surface-container-high active:scale-95 transition-transform">
+                  <QrCode className="w-4 h-4 text-primary-container" />
+                  <span className="text-[14px] text-foreground">扫码识别</span>
                 </button>
               </div>
 
               {/* Frequent Contacts - click directly goes to step 3 */}
               <div className="mb-4">
                 <div className="flex items-center gap-2 mb-3">
-                  <Clock className="w-4 h-4 text-[#958ea0]" />
-                  <span className="text-[14px] text-[#958ea0]">常用联系人</span>
+                  <Clock className="w-4 h-4 text-on-surface-variant" />
+                  <span className="text-[14px] text-on-surface-variant">常用联系人</span>
                 </div>
-                <div className="bg-[#211e27] border border-[#2c2832] rounded-[16px] overflow-hidden">
+                <div className="bg-surface-container-high border border-outline-variant rounded-xl overflow-hidden">
                   {contacts.map((contact, i) => (
                     <button key={i} onClick={() => handleSelectContact(contact)}
-                      className={`w-full flex items-center gap-3 px-4 py-3 hover:bg-[#2c2832] transition-colors text-left ${i < contacts.length - 1 ? "border-b border-[#2c2832]" : ""}`}>
-                      <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${contact.risk === "dangerous" ? "bg-[#ef4444]/20" : contact.risk === "risky" ? "bg-[#f59e0b]/20" : "bg-[#a078ff]/20"}`}>
+                      className={`w-full flex items-center gap-3 px-4 py-3 hover:bg-surface-container-highest transition-colors text-left ${i < contacts.length - 1 ? "border-b border-outline-variant" : ""}`}>
+                      <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${contact.risk === "dangerous" ? "bg-[#ef4444]/20" : contact.risk === "risky" ? "bg-[#f59e0b]/20" : "bg-primary-container/20"}`}>
                         {contact.risk === "dangerous"
                           ? <XCircle className="w-5 h-5 text-[#ef4444]" />
                           : contact.risk === "risky"
                           ? <AlertTriangle className="w-5 h-5 text-[#f59e0b]" />
-                          : <Wallet className="w-5 h-5 text-[#a078ff]" />
+                          : <Wallet className="w-5 h-5 text-primary-container" />
                         }
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[15px] font-medium text-[#e7e0ed] truncate">{contact.name}</p>
-                        <p className="text-[13px] text-[#958ea0] truncate">{contact.shortAddr}</p>
+                        <p className="text-sm font-medium text-foreground truncate">{contact.name}</p>
+                        <p className="text-xs text-on-surface-variant truncate">{contact.shortAddr}</p>
                       </div>
                       <ChevronLeft className="w-5 h-5 text-[#494454] rotate-180 shrink-0" />
                     </button>
@@ -289,19 +289,19 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               </div>
 
               {/* Security Tip */}
-              <div className="flex gap-3 p-4 bg-[#a078ff]/8 border border-[#a078ff]/20 rounded-[16px]">
-                <div className="w-9 h-9 rounded-full bg-[#a078ff]/20 flex items-center justify-center shrink-0">
-                  <Shield className="w-5 h-5 text-[#a078ff]" />
+              <div className="flex gap-3 p-4 bg-primary-container/8 border border-primary-container/20 rounded-xl">
+                <div className="w-9 h-9 rounded-lg bg-primary-container/20 flex items-center justify-center shrink-0">
+                  <Shield className="w-5 h-5 text-primary-container" />
                 </div>
                 <div>
-                  <p className="text-[14px] font-medium text-[#e7e0ed] mb-1">{t("send.securityTipTitle")}</p>
-                  <p className="text-[13px] text-[#cbc3d7] leading-relaxed">{t("send.securityTipDesc")}</p>
+                  <p className="text-[14px] font-medium text-foreground mb-1">{t("send.securityTipTitle")}</p>
+                  <p className="text-xs text-[#cbc3d7] leading-relaxed">{t("send.securityTipDesc")}</p>
                 </div>
               </div>
             </div>
             <div className="px-4 pb-8 pt-4">
               <button onClick={handleAddressSubmit} disabled={!address}
-                className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${address ? "bg-[#a078ff] text-[#340080]" : "bg-[#2c2832] text-[#958ea0]"}`}
+                className={`w-full py-4 rounded-lg text-base font-semibold transition-all ${address ? "bg-primary-container text-[#340080]" : "bg-surface-container-highest text-on-surface-variant"}`}
                 style={address ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}>
                 继续
               </button>
@@ -315,7 +315,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             <div className="flex-1 px-4 py-2 flex flex-col min-h-0">
 
               {/* Recipient address card */}
-              <div className={`px-4 py-4 bg-[#211e27] rounded-[18px] mb-3 relative overflow-hidden transition-all ${scanBorderClass()}`}>
+              <div className={`px-4 py-4 bg-surface-container-high rounded-[18px] mb-3 relative overflow-hidden transition-all ${scanBorderClass()}`}>
                 {addressChecking && (
                   <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[18px]">
                     <div className="scan-line absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#a078ff] to-transparent" />
@@ -326,16 +326,16 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   .scan-line { animation: scanLine 1s linear infinite; }
                 `}</style>
                 <div className="flex items-start gap-4 flex-1">
-                  <div className={`w-14 h-14 rounded-[14px] shrink-0 flex items-center justify-center ${addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-[#a078ff]/20"}`}>
-                    <Wallet className={`w-7 h-7 ${addressRisk === "dangerous" ? "text-[#ef4444]" : addressRisk === "risky" ? "text-[#f59e0b]" : "text-[#a078ff]"}`} />
+                  <div className={`w-14 h-14 rounded-[14px] shrink-0 flex items-center justify-center ${addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-primary-container/20"}`}>
+                    <Wallet className={`w-7 h-7 ${addressRisk === "dangerous" ? "text-[#ef4444]" : addressRisk === "risky" ? "text-[#f59e0b]" : "text-primary-container"}`} />
                   </div>
                   <div className="flex-1 min-w-0 py-1">
-                    <p className="text-[13px] text-[#958ea0] mb-1">收款方地址</p>
-                    <p className="text-[17px] font-semibold text-[#e7e0ed] break-all leading-relaxed">{address}</p>
+                    <p className="text-xs text-on-surface-variant mb-1">收款方地址</p>
+                    <p className="text-base font-semibold text-foreground break-all leading-relaxed">{address}</p>
                   </div>
                   <div className="shrink-0 text-center">
                     {addressChecking ? (
-                      <div className="flex flex-col items-center gap-1 text-[#a078ff]">
+                      <div className="flex flex-col items-center gap-1 text-primary-container">
                         <Loader2 className="w-5 h-5 animate-spin" />
                         <span className="text-[12px]">检测中</span>
                       </div>
@@ -373,34 +373,34 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
               {/* Dangerous: AI block banner */}
               {addressChecked && addressRisk === "dangerous" ? (
-                <div className="p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-[16px]">
+                <div className="p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-xl">
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-full bg-[#ef4444]/20 flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-[#ef4444]/20 flex items-center justify-center shrink-0">
                       <Shield className="w-5 h-5 text-[#ef4444]" />
                     </div>
                     <div>
                       <p className="text-[14px] font-semibold text-[#ef4444] mb-1">AI 检测：该地址存在高风险，已阻止交易</p>
-                      <p className="text-[13px] text-[#ef4444]/80 leading-relaxed">安全库记录显示此地址近期涉及多起钓鱼和欺诈活动。为保障您的资金安全，系统已强制拦截此次转账。</p>
+                      <p className="text-xs text-[#ef4444]/80 leading-relaxed">安全库记录显示此地址近期涉及多起钓鱼和欺诈活动。为保障您的资金安全，系统已强制拦截此次转账。</p>
                     </div>
                   </div>
                 </div>
               ) : (
                 <>
                   {/* Amount title */}
-                  <p className="text-[13px] text-[#958ea0] mt-6 mb-2">发送数量</p>
+                  <p className="text-xs text-on-surface-variant mt-6 mb-2">发送数量</p>
                   {/* Amount input card */}
-                  <div className="bg-[#1a1720] border border-[#2c2832] rounded-[20px] p-5 mb-4 flex flex-col items-center justify-center">
+                  <div className="bg-[#1a1720] border border-outline-variant rounded-3xl p-5 mb-4 flex flex-col items-center justify-center">
                   <div className="flex items-center gap-3 w-full">
-                    <p className={`flex-1 min-w-0 text-[56px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-[#2e2a38]" : "text-[#e7e0ed]"}`}>
+                    <p className={`flex-1 min-w-0 text-[56px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-[#2e2a38]" : "text-foreground"}`}>
                       {getDisplayAmount()}
                     </p>
                     <button onClick={() => setShowInUSD(v => !v)}
-                      className="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#211e27] border border-[#2c2832] active:scale-95 transition-all">
-                      <span className="text-[15px] font-semibold text-[#e7e0ed]">{getUnitLabel()}</span>
-                      <ArrowUpDown className="w-4 h-4 text-[#958ea0]" />
+                      className="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant active:scale-95 transition-all">
+                      <span className="text-sm font-semibold text-foreground">{getUnitLabel()}</span>
+                      <ArrowUpDown className="w-4 h-4 text-on-surface-variant" />
                     </button>
                   </div>
-                  <p className="text-[15px] text-[#958ea0] mt-3 self-start">{getSecondaryAmount()}</p>
+                  <p className="text-sm text-on-surface-variant mt-3 self-start">{getSecondaryAmount()}</p>
                 </div>
                 </>
               )}
@@ -410,19 +410,19 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             <div className="px-4 pb-6 shrink-0">
               {addressChecked && addressRisk === "dangerous" ? (
                 <button onClick={handleBack}
-                  className="w-full py-4 rounded-[8px] text-[16px] font-semibold bg-[#211e27] border border-[#2c2832] text-[#e7e0ed]">
+                  className="w-full py-4 rounded-lg text-base font-semibold bg-surface-container-high border border-outline-variant text-foreground">
                   取消转帐
                 </button>
               ) : (
                 <>
                   {/* Available balance above keypad */}
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[13px] text-[#958ea0]">
+                    <span className="text-xs text-on-surface-variant">
                       {selectedToken?.balance} {selectedToken?.symbol} 可用
                     </span>
                     <button
                       onClick={() => { if (selectedToken) setAmount(selectedToken.balance) }}
-                      className="text-[13px] text-[#a078ff] font-medium"
+                      className="text-xs text-primary-container font-medium"
                     >
                       全部
                     </button>
@@ -432,8 +432,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   <div className="grid grid-cols-3 gap-2 mb-4">
                     {["1","2","3","4","5","6","7","8","9",".","0","delete"].map((key) => (
                       <button key={key} onClick={() => handleKeyPress(key)}
-                        className="h-13 py-3 rounded-[12px] bg-[#211e27] border border-[#2c2832] flex items-center justify-center text-[20px] font-medium text-[#e7e0ed] active:bg-[#2c2832] active:scale-95 transition-all">
-                        {key === "delete" ? <Delete className="w-6 h-6 text-[#958ea0]" /> : key}
+                        className="h-13 py-3 rounded-[12px] bg-surface-container-high border border-outline-variant flex items-center justify-center text-[20px] font-medium text-foreground active:bg-surface-container-highest active:scale-95 transition-all">
+                        {key === "delete" ? <Delete className="w-6 h-6 text-on-surface-variant" /> : key}
                       </button>
                     ))}
                   </div>
@@ -441,7 +441,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   {/* CTA */}
                   <button onClick={handleAmountSubmit}
                     disabled={!amount || parseFloat(amount) <= 0}
-                    className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${amount && parseFloat(amount) > 0 ? "bg-[#a078ff] text-[#340080]" : "bg-[#2c2832] text-[#958ea0]"}`}
+                    className={`w-full py-4 rounded-lg text-base font-semibold transition-all ${amount && parseFloat(amount) > 0 ? "bg-primary-container text-[#340080]" : "bg-surface-container-highest text-on-surface-variant"}`}
                     style={amount && parseFloat(amount) > 0 ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}>
                     继续
                   </button>
@@ -460,26 +460,26 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               <div className="flex flex-col items-center">
                 {aiResult === "checking" && (
                   <>
-                    <div className="w-20 h-20 rounded-full bg-[#a078ff]/10 flex items-center justify-center mb-3">
-                      <Loader2 className="w-10 h-10 text-[#a078ff] animate-spin" />
+                    <div className="w-20 h-20 rounded-lg bg-primary-container/10 flex items-center justify-center mb-3">
+                      <Loader2 className="w-10 h-10 text-primary-container animate-spin" />
                     </div>
-                    <p className="text-[18px] font-semibold text-[#a078ff]">AI 检测中...</p>
+                    <p className="text-[18px] font-semibold text-primary-container">AI 检测中...</p>
                   </>
                 )}
                 {aiResult === "safe" && (
                   <>
-                    <div className="w-20 h-20 rounded-full bg-[#a078ff]/10 flex items-center justify-center mb-3">
-                      <div className="w-14 h-14 rounded-full border-2 border-[#a078ff] flex items-center justify-center">
-                        <Shield className="w-7 h-7 text-[#a078ff]" />
+                    <div className="w-20 h-20 rounded-lg bg-primary-container/10 flex items-center justify-center mb-3">
+                      <div className="w-14 h-14 rounded-lg border-2 border-primary-container flex items-center justify-center">
+                        <Shield className="w-7 h-7 text-primary-container" />
                       </div>
                     </div>
-                    <p className="text-[18px] font-semibold text-[#a078ff]">正常交易</p>
+                    <p className="text-[18px] font-semibold text-primary-container">正常交易</p>
                   </>
                 )}
                 {aiResult === "risky" && (
                   <>
-                    <div className="w-20 h-20 rounded-full bg-[#f59e0b]/10 flex items-center justify-center mb-3">
-                      <div className="w-14 h-14 rounded-full border-2 border-[#f59e0b] flex items-center justify-center">
+                    <div className="w-20 h-20 rounded-lg bg-[#f59e0b]/10 flex items-center justify-center mb-3">
+                      <div className="w-14 h-14 rounded-lg border-2 border-[#f59e0b] flex items-center justify-center">
                         <AlertTriangle className="w-7 h-7 text-[#f59e0b]" />
                       </div>
                     </div>
@@ -488,8 +488,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 )}
                 {aiResult === "dangerous" && (
                   <>
-                    <div className="w-20 h-20 rounded-full bg-[#ef4444]/10 flex items-center justify-center mb-3">
-                      <div className="w-14 h-14 rounded-full border-2 border-[#ef4444] flex items-center justify-center">
+                    <div className="w-20 h-20 rounded-lg bg-[#ef4444]/10 flex items-center justify-center mb-3">
+                      <div className="w-14 h-14 rounded-lg border-2 border-[#ef4444] flex items-center justify-center">
                         <Shield className="w-7 h-7 text-[#ef4444]" />
                       </div>
                     </div>
@@ -502,12 +502,12 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               <div className="w-full flex flex-col gap-3 my-4">
                 {/* Risk detail banner — risky */}
                 {aiResult === "risky" && (
-                  <div className="w-full p-4 bg-[#f59e0b]/10 border border-[#f59e0b]/30 rounded-[16px]">
+                  <div className="w-full p-4 bg-[#f59e0b]/10 border border-[#f59e0b]/30 rounded-xl">
                     <div className="flex items-start gap-3">
                       <AlertTriangle className="w-5 h-5 text-[#f59e0b] shrink-0 mt-0.5" />
                       <div>
                         <p className="text-[14px] font-semibold text-[#f59e0b] mb-1">AI 发现该地址存在风险</p>
-                        <p className="text-[13px] text-[#f59e0b]/80 leading-relaxed">该地址近期���可疑交易记录。继续转账将由您自行承担风险。</p>
+                        <p className="text-xs text-[#f59e0b]/80 leading-relaxed">该地址近期���可疑交易记录。继续转账将由您自行承担风险。</p>
                       </div>
                     </div>
                     <label className="flex items-center gap-2 mt-4 cursor-pointer">
@@ -515,30 +515,30 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${riskAcknowledged ? "bg-[#f59e0b] border-[#f59e0b]" : "border-[#f59e0b]/50"}`}>
                         {riskAcknowledged && <Check className="w-3 h-3 text-white" />}
                       </div>
-                      <span className="text-[13px] text-[#f59e0b]">我知晓风险，仍要继续</span>
+                      <span className="text-xs text-[#f59e0b]">我知晓风险，仍要继续</span>
                     </label>
                   </div>
                 )}
 
                 {/* Transaction Summary — no network fee */}
-                <div className="w-full p-4 bg-[#211e27] border border-[#2c2832] rounded-[16px]">
+                <div className="w-full p-4 bg-surface-container-high border border-outline-variant rounded-xl">
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#2c2832] flex items-center justify-center shrink-0">
-                      <ArrowUpDown className="w-5 h-5 text-[#958ea0]" />
+                    <div className="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center shrink-0">
+                      <ArrowUpDown className="w-5 h-5 text-on-surface-variant" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[13px] text-[#958ea0] mb-1">你正在向</p>
-                      <p className="text-[14px] font-medium text-[#e7e0ed] mb-1.5 truncate">{address}</p>
-                      <p className="text-[17px] font-semibold text-[#e7e0ed]">发送 {amount} {selectedToken?.symbol}</p>
+                      <p className="text-xs text-on-surface-variant mb-1">你正在向</p>
+                      <p className="text-[14px] font-medium text-foreground mb-1.5 truncate">{address}</p>
+                      <p className="text-base font-semibold text-foreground">发送 {amount} {selectedToken?.symbol}</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Dangerous reason banner */}
                 {aiResult === "dangerous" && (
-                  <div className="w-full p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-[16px]">
+                  <div className="w-full p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-xl">
                     <p className="text-[14px] font-semibold text-[#ef4444] mb-1.5">为什么危险？</p>
-                    <p className="text-[13px] text-[#ef4444]/80 leading-relaxed">该交易存在高风险，检测到异常交易模式与已知诈骗高度吻合。</p>
+                    <p className="text-xs text-[#ef4444]/80 leading-relaxed">该交易存在高风险，检测到异常交易模式与已知诈骗高度吻合。</p>
                   </div>
                 )}
               </div>
@@ -546,7 +546,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               {/* Bottom: Powered by label */}
               <div className="flex items-center gap-2">
                 <Shield className="w-4 h-4 text-[#494454]" />
-                <span className="text-[13px] text-[#958ea0]">Omniporta AI 实时提供安全防护</span>
+                <span className="text-xs text-on-surface-variant">Omniporta AI 实时提供安全防护</span>
               </div>
             </div>
 
@@ -554,7 +554,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               {aiResult === "dangerous" ? (
                 <button
                   onClick={handleBack}
-                  className="w-full py-4 rounded-[8px] text-[16px] font-semibold bg-[#a078ff] text-[#340080]"
+                  className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080]"
                   style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}>
                   返回修改
                 </button>
@@ -562,10 +562,10 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 <button
                   onClick={handleConfirmSend}
                   disabled={aiResult === "checking" || (aiResult === "risky" && !riskAcknowledged)}
-                  className={`w-full py-4 rounded-[8px] text-[16px] font-semibold transition-all ${
+                  className={`w-full py-4 rounded-lg text-base font-semibold transition-all ${
                     aiResult === "safe" || (aiResult === "risky" && riskAcknowledged)
-                      ? "bg-[#a078ff] text-[#340080]"
-                      : "bg-[#2c2832] text-[#958ea0]"
+                      ? "bg-primary-container text-[#340080]"
+                      : "bg-surface-container-highest text-on-surface-variant"
                   }`}
                   style={aiResult === "safe" || (aiResult === "risky" && riskAcknowledged) ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : {}}>
                   确认发送
@@ -579,16 +579,16 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         {step === 5 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
             <div className="flex-1 flex flex-col items-center px-4 py-10 overflow-auto">
-              <div className="w-20 h-20 rounded-full border-2 border-[#a078ff] flex items-center justify-center mb-4" style={{ boxShadow: "0 0 32px rgba(160,120,255,0.30)" }}>
-                <Check className="w-10 h-10 text-[#a078ff]" />
+              <div className="w-20 h-20 rounded-lg border-2 border-primary-container flex items-center justify-center mb-4" style={{ boxShadow: "0 0 32px rgba(160,120,255,0.30)" }}>
+                <Check className="w-10 h-10 text-primary-container" />
               </div>
-              <p className="text-[20px] font-semibold text-[#a078ff] mb-6">转账成功</p>
-              <p className="text-[40px] font-bold text-[#e7e0ed] mb-2">
-                {amount} <span className="text-[24px] font-medium text-[#958ea0]">{selectedToken?.symbol}</span>
+              <p className="text-[20px] font-semibold text-primary-container mb-6">转账成功</p>
+              <p className="text-[40px] font-bold text-foreground mb-2">
+                {amount} <span className="text-[24px] font-medium text-on-surface-variant">{selectedToken?.symbol}</span>
               </p>
               <button 
                 onClick={() => setShowTxDetails(v => !v)}
-                className="flex items-center gap-1 text-[14px] text-[#958ea0] mb-6"
+                className="flex items-center gap-1 text-[14px] text-on-surface-variant mb-6"
               >
                 点击查看详情
                 <ChevronDown className={`w-4 h-4 transition-transform ${showTxDetails ? "rotate-180" : ""}`} />
@@ -596,42 +596,42 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               
               {/* Expandable Transaction Details */}
               {showTxDetails && (
-                <div className="w-full bg-[#211e27] border border-[#2c2832] rounded-[16px] p-4 space-y-4">
+                <div className="w-full bg-surface-container-high border border-outline-variant rounded-xl p-4 space-y-4">
                   <div>
-                    <p className="text-[13px] text-[#a078ff] mb-2">发款地址 (From)</p>
+                    <p className="text-xs text-primary-container mb-2">发款地址 (From)</p>
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-[15px] font-medium text-[#e7e0ed] break-all leading-relaxed">0x71C7656EC7ab88b098defB751B7401B5f6d8976F</p>
-                      <button className="p-1.5 rounded-[6px] hover:bg-[#2c2832] shrink-0">
-                        <Copy className="w-4 h-4 text-[#958ea0]" />
+                      <p className="text-sm font-medium text-foreground break-all leading-relaxed">0x71C7656EC7ab88b098defB751B7401B5f6d8976F</p>
+                      <button className="p-1.5 rounded-[6px] hover:bg-surface-container-highest shrink-0">
+                        <Copy className="w-4 h-4 text-on-surface-variant" />
                       </button>
                     </div>
                   </div>
-                  <div className="border-t border-[#2c2832]" />
+                  <div className="border-t border-outline-variant" />
                   <div>
-                    <p className="text-[13px] text-[#a078ff] mb-2">收款地址 (To)</p>
+                    <p className="text-xs text-primary-container mb-2">收款地址 (To)</p>
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-[15px] font-medium text-[#e7e0ed] break-all leading-relaxed">0x3A12b456Eb7ab88b098defB751B7401B5f6d89123</p>
-                      <button className="p-1.5 rounded-[6px] hover:bg-[#2c2832] shrink-0">
-                        <Copy className="w-4 h-4 text-[#958ea0]" />
+                      <p className="text-sm font-medium text-foreground break-all leading-relaxed">0x3A12b456Eb7ab88b098defB751B7401B5f6d89123</p>
+                      <button className="p-1.5 rounded-[6px] hover:bg-surface-container-highest shrink-0">
+                        <Copy className="w-4 h-4 text-on-surface-variant" />
                       </button>
                     </div>
                   </div>
-                  <div className="border-t border-[#2c2832]" />
+                  <div className="border-t border-outline-variant" />
                   <div className="flex items-center justify-between">
-                    <p className="text-[13px] text-[#958ea0]">交易时间</p>
-                    <p className="text-[15px] font-medium text-[#e7e0ed]">2024-05-20 14:30:45</p>
+                    <p className="text-xs text-on-surface-variant">交易时间</p>
+                    <p className="text-sm font-medium text-foreground">2024-05-20 14:30:45</p>
                   </div>
-                  <div className="border-t border-[#2c2832]" />
+                  <div className="border-t border-outline-variant" />
                   <div className="flex items-center justify-between">
-                    <p className="text-[13px] text-[#958ea0]">网络手续费</p>
-                    <p className="text-[15px] font-medium text-[#e7e0ed]">0.00042 ETH</p>
+                    <p className="text-xs text-on-surface-variant">网络手续费</p>
+                    <p className="text-sm font-medium text-foreground">0.00042 ETH</p>
                   </div>
                 </div>
               )}
             </div>
             <div className="px-4 pb-8 pt-4">
               <button onClick={onClose}
-                className="w-full py-4 rounded-[8px] text-[16px] font-semibold bg-[#a078ff] text-[#340080]"
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080]"
                 style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}>
                 完成
               </button>

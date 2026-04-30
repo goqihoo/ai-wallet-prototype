@@ -44,28 +44,28 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           <div className="relative bg-[#1a1721] rounded-t-[24px] w-full max-w-[430px] overflow-hidden">
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
-              <div className="w-10 h-1 rounded-full bg-[#3d3847]" />
+              <div className="w-10 h-1 rounded-lg bg-surface-container-high" />
             </div>
 
             {/* Content */}
             <div className="px-5 py-8 flex flex-col items-center">
-              <div className="w-16 h-16 rounded-full bg-[#f97316]/10 flex items-center justify-center mb-4">
+              <div className="w-16 h-16 rounded-lg bg-[#f97316]/10 flex items-center justify-center mb-4">
                 <Info className="w-8 h-8 text-[#f97316]" />
               </div>
-              <h2 className="text-[20px] font-semibold text-[#e7e0ed] mb-2 text-center">请先备份钱包</h2>
-              <p className="text-[14px] text-[#958ea0] text-center mb-6 leading-relaxed">
+              <h2 className="text-[20px] font-semibold text-foreground mb-2 text-center">请先备份钱包</h2>
+              <p className="text-[14px] text-on-surface-variant text-center mb-6 leading-relaxed">
                 为了保护你的资产安全，请先备份助记词。<br />备份后即可查看收款地址。
               </p>
               <button
                 onClick={() => setShowBackupFlow(true)}
-                className="w-full py-4 rounded-[8px] text-[16px] font-semibold bg-[#a078ff] text-[#340080] mb-3"
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container text-[#340080] mb-3"
                 style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
               >
                 立即备份
               </button>
               <button
                 onClick={onClose}
-                className="w-full py-4 rounded-[8px] text-[16px] font-medium bg-[#211e27] border border-[#2c2832] text-[#958ea0]"
+                className="w-full py-4 rounded-lg text-base font-medium bg-surface-container-high border border-outline-variant text-on-surface-variant"
               >
                 稍后再说
               </button>
@@ -93,32 +93,32 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
       <div className="relative bg-[#1a1721] rounded-t-[24px] w-full max-w-[430px] overflow-hidden h-[92vh]">
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1">
-          <div className="w-10 h-1 rounded-full bg-[#3d3847]" />
+          <div className="w-10 h-1 rounded-lg bg-surface-container-high" />
         </div>
 
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4">
           <h2
-            className="text-[18px] font-semibold text-[#e7e0ed]"
+            className="text-[18px] font-semibold text-foreground"
             style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
           >
             接收代币
           </h2>
           <button
             onClick={onClose}
-            className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#2c2832] transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-surface-container-highest transition-colors"
           >
-            <X className="w-5 h-5 text-[#958ea0]" />
+            <X className="w-5 h-5 text-on-surface-variant" />
           </button>
         </div>
 
         {/* Content */}
         <div className="px-5 pb-6 flex flex-col items-center gap-4">
           {/* Network label */}
-          <p className="text-[13px] text-[#958ea0]">Base 链地址</p>
+          <p className="text-xs text-on-surface-variant">Base 链地址</p>
 
           {/* QR Card */}
-          <div className="w-full bg-[#211e27] border border-[#2c2832] rounded-[20px] p-5 flex flex-col items-center gap-4 relative">
+          <div className="w-full bg-surface-container-high border border-outline-variant rounded-3xl p-5 flex flex-col items-center gap-4 relative">
             <svg
               width="180"
               height="180"
@@ -163,7 +163,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
 
             {/* Center logo overlay */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-10 h-10 rounded-full bg-[#a078ff] flex items-center justify-center shadow-lg border-2 border-white">
+              <div className="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center shadow-lg border-2 border-white">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                   <circle cx="12" cy="12" r="9" stroke="white" strokeWidth="2.5" />
                   <path d="M8 12h8M12 8v8" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
@@ -174,24 +174,24 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
 
           {/* Address */}
           <div className="flex items-center gap-2">
-            <span className="text-[17px] font-semibold text-[#e7e0ed] tracking-wide">
+            <span className="text-base font-semibold text-foreground tracking-wide">
               {address}
             </span>
             <button
               onClick={handleCopy}
-              className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#2c2832] transition-colors"
+              className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-surface-container-highest transition-colors"
             >
-              <Copy className="w-4 h-4 text-[#a078ff]" strokeWidth={1.5} />
+              <Copy className="w-4 h-4 text-primary-container" strokeWidth={1.5} />
             </button>
           </div>
           {copied && (
-            <p className="text-[12px] text-[#a078ff] -mt-2">已复制</p>
+            <p className="text-[12px] text-primary-container -mt-2">已复制</p>
           )}
 
           {/* Network warning */}
           <div className="w-full flex items-center gap-3 px-4 py-3 rounded-[12px] bg-[#f5a83620] border border-[#f5a836]/20">
             <Info className="w-4 h-4 text-[#f5a836] shrink-0" strokeWidth={1.5} />
-            <p className="text-[13px] text-[#f5a836]">此地址只支持 Base 网络</p>
+            <p className="text-xs text-[#f5a836]">此地址只支持 Base 网络</p>
           </div>
         </div>
 
@@ -205,9 +205,9 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
             <button
               key={action.labelKey}
               onClick={action.onClick}
-              className="flex flex-col items-center gap-2 py-3.5 rounded-[16px] bg-[#211e27] border border-[#2c2832] hover:bg-[#2c2832] active:scale-95 transition-all"
+              className="flex flex-col items-center gap-2 py-3.5 rounded-xl bg-surface-container-high border border-outline-variant hover:bg-surface-container-highest active:scale-95 transition-all"
             >
-              <action.icon className="w-5 h-5 text-[#a078ff]" strokeWidth={1.5} />
+              <action.icon className="w-5 h-5 text-primary-container" strokeWidth={1.5} />
               <span className="text-[12px] text-[#cbc3d7] font-medium">{t(action.labelKey)}</span>
             </button>
           ))}
