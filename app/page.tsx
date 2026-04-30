@@ -204,9 +204,8 @@ function LanguagePicker() {
             <button
               key={lang}
               onClick={() => { setLanguage(lang); setOpen(false) }}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 text-left transition-colors ${
-                lang === language ? "bg-primary-weak" : "hover:bg-surface-container-highest"
-              }`}
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 text-left transition-colors ${lang === language ? "bg-primary-weak" : "hover:bg-surface-container-highest"
+                }`}
             >
               <span className="text-base leading-none">{flags[lang]}</span>
               <span className={`text-xs ${lang === language ? "text-primary-container font-medium" : "text-on-surface-variant"}`}>
@@ -345,7 +344,7 @@ export default function OnboardingPage() {
       <div className="flex-1 min-h-[32vh] relative z-0" />
 
       {/* ── Hero text - independent, centered ── */}
-      <div className="relative z-10 py-4 px-5 text-center max-w-sm mx-auto mb-10">
+      <div className="relative z-10 py-4 px-5 text-center max-w-sm mx-auto mb-20">
         <h1
           className="text-[28px] font-semibold text-foreground leading-[1.25] tracking-[-0.01em] mb-2"
           style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
