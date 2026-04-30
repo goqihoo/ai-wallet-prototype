@@ -156,6 +156,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                   placeholder={t("markets.searchPlaceholder")}
                   value={searchToken}
                   onChange={(e) => setSearchToken(e.target.value)}
+                  autoFocus={false}
                   className="flex-1 bg-transparent text-[15px] text-[#e7e0ed] placeholder:text-[#958ea0] outline-none"
                 />
               </div>
