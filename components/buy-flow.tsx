@@ -323,6 +323,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                   <Wallet className="w-5 h-5 text-primary-container" />
                 </div>
                 <span className="text-sm font-semibold text-foreground">MoonPay</span>
+                <span className="text-xs text-primary-container bg-primary-container/15 px-2 py-0.5 rounded-lg font-medium">{t("buy.recommended")}</span>
                 <span className="ml-auto text-xs text-[#22c55e] bg-[#22c55e]/10 px-2 py-0.5 rounded-lg">SSL 加密</span>
               </div>
 
