@@ -270,10 +270,10 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   <Clock className="w-4 h-4 text-on-surface-variant" />
                   <span className="text-sm text-on-surface-variant">常用联系人</span>
                 </div>
-                <div className="rounded-2xl overflow-hidden">
+                <div className="space-y-2">
                   {contacts.map((contact, i) => (
                     <button key={i} onClick={() => handleSelectContact(contact)}
-                      className={`phantom-row w-full flex items-center gap-3 ${i < contacts.length - 1 ? "border-b border-outline-variant/20" : ""}`}>
+                      className="phantom-row w-full flex items-center gap-3 rounded-2xl">
                       <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${contact.risk === "dangerous" ? "bg-[#ef4444]/20" : contact.risk === "risky" ? "bg-[#f59e0b]/20" : "bg-primary-weak"}`}>
                         {contact.risk === "dangerous"
                           ? <XCircle className="w-5 h-5 text-[#ef4444]" />
