@@ -57,14 +57,14 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
       />
 
       {/* Sheet */}
-      <div className="relative bg-surface-container rounded-t-3xl w-full max-w-[430px] overflow-hidden shadow-elevation-4 shadow-elevation-4">
+      <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden">
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1">
-          <div className="w-10 h-1 rounded-full bg-surface-container-high" />
+          <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
         </div>
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
           <div className="w-8" />
           <h2 className="text-base font-semibold text-foreground">你的帐户</h2>
           <button onClick={onClose} className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
@@ -73,19 +73,19 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
         </div>
 
         {/* Account list */}
-        <div className="px-4 py-4 space-y-3">
+        <div className="px-4 py-4 space-y-2">
           {mockAccounts.map((account) => (
             <button
               key={account.address}
               onClick={() => setSelectedAddress(account.address)}
-              className={`w-full flex items-center gap-3 p-4 rounded-xl transition-all ${
+              className={`w-full flex items-center gap-3 p-4 rounded-2xl transition-all ${
                 selectedAddress === account.address
                   ? "bg-primary-container/10 border-2 border-primary-container"
-                  : "bg-surface-container-high border border-outline-variant"
+                  : "bg-surface-container-high hover:bg-surface-container-highest"
               }`}
             >
               {/* Icon */}
-              <div className="w-10 h-10 rounded-lg bg-surface-container-highest border border-outline flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
                 <DollarSign className="w-5 h-5 text-primary-container" />
               </div>
 
@@ -114,13 +114,19 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
                 </div>
               </div>
 
-              {/* Balance */}
-              <span className="text-sm font-medium text-foreground">{account.balance}</span>
+              {/* Balance + selection indicator */}
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="text-sm font-medium text-foreground">{account.balance}</span>
+                {selectedAddress === account.address
+                  ? <div className="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center"><Check className="w-3 h-3 text-white" strokeWidth={3} /></div>
+                  : <div className="w-5 h-5 rounded-full border-2 border-outline-variant" />
+                }
+              </div>
             </button>
           ))}
 
           {/* Add account button */}
-          <button className="w-full flex items-center justify-center gap-2 py-4 rounded-xl border-2 border-dashed border-outline hover:border-primary-container/50 transition-colors">
+          <button className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest transition-colors">
             <Plus className="w-5 h-5 text-primary-container" />
             <span className="text-sm font-medium text-primary-container">新增帐户</span>
           </button>
@@ -130,8 +136,7 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
         <div className="px-4 pb-8 pt-2">
           <button
             onClick={handleConfirm}
-            className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-on-primary-container hover:opacity-90 active:opacity-80 transition-opacity btn-elevated"
-            
+            className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container hover:opacity-90 active:opacity-80 transition-opacity"
           >
             切换帐户
           </button>
