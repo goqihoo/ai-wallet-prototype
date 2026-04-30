@@ -65,7 +65,7 @@ export default function MarketsPage() {
   }
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
+    <div className={`h-screen overflow-hidden flex flex-col ${isLightMode ? "bg-background" : "bg-surface-container"}`}>
       <WalletHeader />
 
       {/* Tabs */}
