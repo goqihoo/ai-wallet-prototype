@@ -76,13 +76,13 @@ export default function MarketsPage() {
             onClick={() => setActiveTab(tab)}
             className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
               activeTab === tab
-                ? "bg-[#a078ff]/20 text-primary-container"
+                ? "bg-primary-container/15 text-primary-container"
                 : "text-on-surface-variant"
             }`}
           >
             {tab === "hot" ? t("markets.hot") : t("markets.favorites")}
             {tab === "favorites" && starred.length > 0 && (
-              <span className={`ml-1.5 text-xs ${activeTab === "favorites" ? "text-primary-container" : "text-[#494454]"}`}>
+              <span className={`ml-1.5 text-xs ${activeTab === "favorites" ? "text-primary-container" : "text-on-surface-variant/50"}`}>
                 {starred.length}
               </span>
             )}
@@ -99,7 +99,7 @@ export default function MarketsPage() {
             placeholder={t("markets.searchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="flex-1 bg-transparent text-sm text-foreground placeholder-[#494454] outline-none"
+            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant/50 outline-none"
           />
         </div>
       </div>
