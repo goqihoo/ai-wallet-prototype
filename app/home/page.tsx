@@ -103,7 +103,7 @@ function EmptyWalletHome({
         </p>
         <button 
           onClick={isFromExchange ? onExchangeWithdrawClick : onReceiveClick}
-          className="inline-flex items-center gap-1 px-5 py-3 rounded-lg bg-primary-container glow-primary text-primary-foreground text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all"
+          className="inline-flex items-center gap-1 px-5 py-3 rounded-lg bg-primary-container glow-primary text-primary-foreground text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all btn-elevated"
         >
           {isFromExchange ? t("home.startTransfer") : t("home.receiveTransfer")}
           <ChevronRight className="w-4 h-4" />

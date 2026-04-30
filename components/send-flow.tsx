@@ -554,8 +554,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               {aiResult === "dangerous" ? (
                 <button
                   onClick={handleBack}
-                  className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080]"
-                  style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}>
+                  className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080] btn-elevated"
+                  >
                   返回修改
                 </button>
               ) : (
@@ -579,7 +579,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         {step === 5 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
             <div className="flex-1 flex flex-col items-center px-4 py-10 overflow-auto">
-              <div className="w-20 h-20 rounded-lg border-2 border-primary-container flex items-center justify-center mb-4" style={{ boxShadow: "0 0 32px rgba(160,120,255,0.30)" }}>
+              <div className="w-20 h-20 rounded-lg border-2 border-primary-container flex items-center justify-center mb-4" >
                 <Check className="w-10 h-10 text-primary-container" />
               </div>
               <p className="text-[20px] font-semibold text-primary-container mb-6">转账成功</p>
@@ -631,8 +631,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             </div>
             <div className="px-4 pb-8 pt-4">
               <button onClick={onClose}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080]"
-                style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}>
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080] btn-elevated"
+                >
                 完成
               </button>
             </div>

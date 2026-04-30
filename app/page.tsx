@@ -261,7 +261,7 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
       <Link
         href={option.href || "/"}
         className="w-full p-4 bg-surface-container-high border border-[#a078ff]/40 rounded-[18px] transition-all duration-200 active:scale-[0.98] hover:border-[#a078ff]/70 block"
-        style={{ boxShadow: "0 0 20px rgba(160,120,255,0.08)" }}
+        
       >
         {primaryContent}
       </Link>

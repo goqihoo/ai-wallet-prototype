@@ -42,7 +42,7 @@ export function BackupReminderSheet({ open, onClose, onBackupClick }: BackupRemi
             <button
               onClick={onBackupClick}
               className="w-full py-4 rounded-[12px] text-base font-semibold bg-[#a078ff] text-[#340080] flex items-center justify-center gap-2"
-              style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+              
             >
               {t("backup.backupNow")}
               <ChevronRight className="w-5 h-5" />

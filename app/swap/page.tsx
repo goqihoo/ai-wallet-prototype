@@ -153,7 +153,7 @@ export default function SwapPage() {
         <button
           onClick={() => setShowSuccess(true)}
           className="mt-8 w-full h-14 rounded-lg bg-[#a078ff] text-[#340080] text-base font-semibold transition-all active:scale-[0.98]"
-          style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+          
         >
           {t("swap.swap")}
         </button>
@@ -248,7 +248,7 @@ export default function SwapPage() {
             <button
               onClick={() => setShowSuccess(false)}
               className="w-full h-14 rounded-[12px] bg-[#a078ff] text-[#340080] text-base font-semibold active:scale-[0.98] transition-transform"
-              style={{ boxShadow: "0 0 20px rgba(160,120,255,0.25)" }}
+              
             >
               {t("swap.confirm")}
             </button>

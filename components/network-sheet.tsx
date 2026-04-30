@@ -84,8 +84,8 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
         <div className="px-4 pb-8 pt-2">
           <button
             onClick={handleConfirm}
-            className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080]"
-            style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+            className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080] btn-elevated"
+            
           >
             切换到此网络
           </button>

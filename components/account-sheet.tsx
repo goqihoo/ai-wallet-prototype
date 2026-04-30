@@ -130,8 +130,8 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
         <div className="px-4 pb-8 pt-2">
           <button
             onClick={handleConfirm}
-            className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-on-primary-container hover:opacity-90 active:opacity-80 transition-opacity"
-            style={{ boxShadow: "0 8px 24px rgba(139, 92, 246, 0.25)" }}
+            className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-on-primary-container hover:opacity-90 active:opacity-80 transition-opacity btn-elevated"
+            
           >
             切换帐户
           </button>

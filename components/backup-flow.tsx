@@ -246,8 +246,8 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
             <div className="px-4 pb-8 pt-4 shrink-0">
               <button
                 onClick={handleContinue}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080]"
-                style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080] btn-elevated"
+                
               >
                 继续
               </button>
@@ -341,7 +341,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
               <button
                 onClick={() => { onComplete?.(); onClose() }}
                 className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080]"
-                style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+                
               >
                 完成
               </button>

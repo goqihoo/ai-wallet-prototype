@@ -82,7 +82,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
             <button
               onClick={() => setShowBackupFlow(true)}
               className="w-full py-4 rounded-lg text-base font-semibold bg-[#a078ff] text-[#340080] mb-3"
-              style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+              
             >
               立即备份
             </button>
@@ -196,7 +196,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
               <button
                 onClick={handleConfirmWithdraw}
                 className="w-full py-4 rounded-lg text-base font-semibold bg-[#a078ff] text-[#340080] flex items-center justify-center gap-2"
-                style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+                
               >
                 确认已提现
                 <ChevronLeft className="w-5 h-5 rotate-180" />
@@ -311,7 +311,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
               <button
                 onClick={handleComplete}
                 className="w-full py-4 rounded-lg text-base font-semibold bg-[#a078ff] text-[#340080] flex items-center justify-center gap-2"
-                style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+                
               >
                 <Wallet className="w-5 h-5" />
                 完成

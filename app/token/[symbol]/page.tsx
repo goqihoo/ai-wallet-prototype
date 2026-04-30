@@ -365,7 +365,7 @@ export default function TokenDetailPage() {
         <button
           onClick={handleBuyClick}
           className="flex-1 h-14 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-base font-semibold transition-all active:scale-[0.98]"
-          style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+          
         >
           {t("token.buy")}
         </button>
@@ -566,7 +566,7 @@ export default function TokenDetailPage() {
                   <button
                     onClick={handleConfirmTrade}
                     className="w-full h-14 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-base font-semibold active:scale-[0.98] transition-transform"
-                    style={{ boxShadow: "0 0 20px rgba(160,120,255,0.25)" }}
+                    
                   >
                     确认交易
                   </button>
@@ -742,7 +742,7 @@ export default function TokenDetailPage() {
                   <button
                     onClick={handleConfirmTrade}
                     className="w-full h-14 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-base font-semibold active:scale-[0.98] transition-transform"
-                    style={{ boxShadow: "0 0 20px rgba(160,120,255,0.25)" }}
+                    
                   >
                     确认交易
                   </button>
@@ -840,7 +840,7 @@ export default function TokenDetailPage() {
               <button
                 onClick={() => setShowTradeSuccess(false)}
                 className="w-full h-14 rounded-[12px] bg-[#a078ff] text-[#1a1425] text-base font-semibold active:scale-[0.98] transition-transform"
-                style={{ boxShadow: "0 0 20px rgba(160,120,255,0.25)" }}
+                
               >
                 完成
               </button>

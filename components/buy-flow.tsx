@@ -382,8 +382,8 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             <div className="px-4 pb-8 pt-3 shrink-0">
               <button
                 onClick={handleContinue}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080]"
-                style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080] btn-elevated"
+                
               >
                 确认支付 ${amount}.00
               </button>
@@ -443,8 +443,8 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             <div className="px-4 pb-8 pt-4">
               <button
                 onClick={onClose}
-                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080]"
-                style={{ boxShadow: "0 0 20px rgba(160,120,255,0.30)" }}
+                className="w-full py-4 rounded-lg text-base font-semibold bg-primary-container glow-primary text-[#340080] btn-elevated"
+                
               >
                 完成
               </button>
