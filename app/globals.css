@@ -262,6 +262,14 @@ body {
   --on-error-container: #ffeaea;
 
   --safe: #1fda9a;
+  --card-highlight: rgba(255, 255, 255, 0.08);
+  --card-gradient-start: rgba(255, 255, 255, 0.04);
+  --card-gradient-end: rgba(255, 255, 255, 0.01);
+  --card-gradient-start-hover: rgba(255, 255, 255, 0.06);
+  --card-gradient-end-hover: rgba(255, 255, 255, 0.02);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --card-border-top: rgba(255, 255, 255, 0.16);
+  --card-inset-light: rgba(255, 255, 255, 0.10);
   --safe-subtle: rgba(31, 218, 154, 0.12);
   --safe-border: rgba(31, 218, 154, 0.30);
 
@@ -323,6 +331,14 @@ body {
   --on-error-container: #ffeaee;
 
   --safe: #40c4be;
+  --card-highlight: rgba(255, 255, 255, 0.08);
+  --card-gradient-start: rgba(255, 255, 255, 0.04);
+  --card-gradient-end: rgba(255, 255, 255, 0.01);
+  --card-gradient-start-hover: rgba(255, 255, 255, 0.06);
+  --card-gradient-end-hover: rgba(255, 255, 255, 0.02);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --card-border-top: rgba(255, 255, 255, 0.16);
+  --card-inset-light: rgba(255, 255, 255, 0.10);
   --safe-subtle: rgba(64, 196, 190, 0.12);
   --safe-border: rgba(64, 196, 190, 0.30);
 
@@ -384,6 +400,14 @@ body {
   --on-error-container: #fef2f2;
 
   --safe: #34d399;
+  --card-highlight: rgba(255, 255, 255, 0.08);
+  --card-gradient-start: rgba(255, 255, 255, 0.04);
+  --card-gradient-end: rgba(255, 255, 255, 0.01);
+  --card-gradient-start-hover: rgba(255, 255, 255, 0.06);
+  --card-gradient-end-hover: rgba(255, 255, 255, 0.02);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --card-border-top: rgba(255, 255, 255, 0.16);
+  --card-inset-light: rgba(255, 255, 255, 0.10);
   --safe-subtle: rgba(52, 211, 153, 0.12);
   --safe-border: rgba(52, 211, 153, 0.30);
 
@@ -405,7 +429,7 @@ body {
 
 /* ═══════════════════════════════════════════════════════════════
    LIGHT THEMES
-════════���══════════════════════════════════════════════�����═══════ */
+════════���══════════════════════════════════════════════�������═══════ */
 
 /* THEME: Frost (Blue × White)
    Inspired by Revolut — #0075EB on white. Clean, institutional.
@@ -449,6 +473,14 @@ body {
   --on-error-container: #7f1d1d;
 
   --safe: #059669;
+  --card-highlight: rgba(0, 0, 0, 0.06);
+  --card-gradient-start: rgba(0, 0, 0, 0.02);
+  --card-gradient-end: rgba(0, 0, 0, 0.005);
+  --card-gradient-start-hover: rgba(0, 0, 0, 0.03);
+  --card-gradient-end-hover: rgba(0, 0, 0, 0.01);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-border-top: rgba(0, 0, 0, 0.12);
+  --card-inset-light: rgba(0, 0, 0, 0.04);
   --safe-subtle: rgba(5, 150, 105, 0.08);
   --safe-border: rgba(5, 150, 105, 0.25);
 
@@ -510,6 +542,14 @@ body {
   --on-error-container: #7f1d1d;
 
   --safe: #047857;
+  --card-highlight: rgba(0, 0, 0, 0.06);
+  --card-gradient-start: rgba(0, 0, 0, 0.02);
+  --card-gradient-end: rgba(0, 0, 0, 0.005);
+  --card-gradient-start-hover: rgba(0, 0, 0, 0.03);
+  --card-gradient-end-hover: rgba(0, 0, 0, 0.01);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-border-top: rgba(0, 0, 0, 0.12);
+  --card-inset-light: rgba(0, 0, 0, 0.04);
   --safe-subtle: rgba(4, 120, 87, 0.08);
   --safe-border: rgba(4, 120, 87, 0.25);
 
@@ -571,6 +611,14 @@ body {
   --on-error-container: #5c0010;
 
   --safe: #00a87e;
+  --card-highlight: rgba(0, 0, 0, 0.06);
+  --card-gradient-start: rgba(0, 0, 0, 0.02);
+  --card-gradient-end: rgba(0, 0, 0, 0.005);
+  --card-gradient-start-hover: rgba(0, 0, 0, 0.03);
+  --card-gradient-end-hover: rgba(0, 0, 0, 0.01);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-border-top: rgba(0, 0, 0, 0.12);
+  --card-inset-light: rgba(0, 0, 0, 0.04);
   --safe-subtle: rgba(0, 168, 126, 0.08);
   --safe-border: rgba(0, 168, 126, 0.25);
 
@@ -632,6 +680,14 @@ body {
   --on-error-container: #4c0519;
 
   --safe: #065f46;
+  --card-highlight: rgba(0, 0, 0, 0.06);
+  --card-gradient-start: rgba(0, 0, 0, 0.02);
+  --card-gradient-end: rgba(0, 0, 0, 0.005);
+  --card-gradient-start-hover: rgba(0, 0, 0, 0.03);
+  --card-gradient-end-hover: rgba(0, 0, 0, 0.01);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-border-top: rgba(0, 0, 0, 0.12);
+  --card-inset-light: rgba(0, 0, 0, 0.04);
   --safe-subtle: rgba(6, 95, 70, 0.08);
   --safe-border: rgba(6, 95, 70, 0.25);
 
@@ -712,7 +768,7 @@ body {
 
 /* ═══════════════════════════════════════════════════════════════
    SUBTLE TINT BACKGROUNDS — Token-driven, theme-adaptive
-═══════════════════════════════════════════════════════════════ */
+══════════════════════════════════════════════════════════���════ */
 .bg-primary-subtle {
   background: color-mix(in srgb, var(--primary-container) 12%, transparent);
 }
@@ -1088,8 +1144,8 @@ body {
   box-shadow: 
     0 1px 2px rgba(0, 0, 0, 0.06),
     0 1px 3px rgba(0, 0, 0, 0.04);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border-top: 1px solid var(--card-highlight, rgba(255, 255, 255, 0.08));
+  background: linear-gradient(180deg, var(--card-gradient-start, rgba(255, 255, 255, 0.04)) 0%, var(--card-gradient-end, rgba(255, 255, 255, 0.01)) 100%);
   transition: box-shadow 0.2s ease-out, transform 0.2s ease-out, background 0.2s ease-out;
 }
 
@@ -1098,17 +1154,17 @@ body {
     0 4px 8px rgba(0, 0, 0, 0.08),
     0 12px 24px rgba(0, 0, 0, 0.10);
   transform: translateY(-2px);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  background: linear-gradient(180deg, var(--card-gradient-start-hover, rgba(255, 255, 255, 0.06)) 0%, var(--card-gradient-end-hover, rgba(255, 255, 255, 0.02)) 100%);
 }
 
 /* Premium card style — For high-importance sections like Total Assets */
 .card-premium {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, var(--card-gradient-start, rgba(255, 255, 255, 0.06)) 0%, var(--card-gradient-end, rgba(255, 255, 255, 0.02)) 100%);
+  border: 1px solid var(--card-border, rgba(255, 255, 255, 0.12));
+  border-top: 1px solid var(--card-border-top, rgba(255, 255, 255, 0.16));
   box-shadow: 
     0 2px 4px rgba(0, 0, 0, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    inset 0 1px 0 var(--card-inset-light, rgba(255, 255, 255, 0.10));
 }
 
 /* Button with subtle depth */
