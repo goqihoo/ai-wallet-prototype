@@ -133,6 +133,7 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
     // Apply new theme class (obsidian has no class — uses :root defaults)
     if (def.className) {
       body.classList.add(def.className)
+      console.log('[v0] Theme applied:', def.id, 'className:', def.className, 'primary-container:', def.swatches[1])
     }
 
     // Update html background color and body box-shadow for light themes
