@@ -13,7 +13,7 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
   const [open, setOpen] = useState(false)
 
   return (
-    <div onClick={() => setOpen(true)} className="w-full h-full cursor-pointer">
+    <div onClick={() => setOpen(true)} className="flex-1 cursor-pointer">
       {children}
       
       <BottomSheet open={open} onOpenChange={setOpen} title="选择导入方式">
