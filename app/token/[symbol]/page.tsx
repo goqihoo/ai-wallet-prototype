@@ -240,22 +240,9 @@ export default function TokenDetailPage() {
         <div className="mb-3">
           <div className="h-[200px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={chartData} margin={{ top: 10, right: 16, bottom: 0, left: 0 }}>
-                <XAxis
-                  dataKey="time"
-                  tick={{ fill: "#958ea0", fontSize: 10 }}
-                  axisLine={false}
-                  tickLine={false}
-                  interval="preserveEnd"
-                />
-                <YAxis
-                  domain={["auto", "auto"]}
-                  tick={{ fill: "#958ea0", fontSize: 10 }}
-                  axisLine={false}
-                  tickLine={false}
-                  width={50}
-                  tickFormatter={(v) => `$${v.toFixed(0)}`}
-                />
+              <ComposedChart data={chartData} margin={{ top: 10, right: 8, bottom: 0, left: 8 }}>
+                <XAxis dataKey="time" hide />
+                <YAxis domain={["auto", "auto"]} hide />
                 <Tooltip
                   contentStyle={{ background: "#2c2832", border: "1px solid #494454", borderRadius: 8 }}
                   labelStyle={{ color: "#958ea0", fontSize: 12 }}
