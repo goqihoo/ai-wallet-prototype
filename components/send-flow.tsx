@@ -294,8 +294,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   <Shield className="w-5 h-5 text-[#a078ff]" />
                 </div>
                 <div>
-                  <p className="text-[14px] font-medium text-[#e7e0ed] mb-1">安全支付提示</p>
-                  <p className="text-[13px] text-[#cbc3d7] leading-relaxed">转账前请务必仔细核对收款地址。Omniporta AI 会���下一步自��为您检查交易安全性。</p>
+                  <p className="text-[14px] font-medium text-[#e7e0ed] mb-1">{t("send.securityTipTitle")}</p>
+                  <p className="text-[13px] text-[#cbc3d7] leading-relaxed">{t("send.securityTipDesc")}</p>
                 </div>
               </div>
             </div>
