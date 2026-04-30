@@ -44,7 +44,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           />
 
           {/* Backup prompt sheet */}
-          <div className="relative ${isLightMode ? "bg-background" : "bg-[#1a1721]"} rounded-t-[24px] w-full max-w-[430px] overflow-hidden">
+          <div className={`relative ${isLightMode ? "bg-background" : "bg-[#1a1721]"} rounded-t-[24px] w-full max-w-[430px] overflow-hidden`}>
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
               <div className="w-10 h-1 rounded-lg bg-surface-container-high" />
@@ -93,7 +93,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
       />
 
       {/* Sheet */}
-      <div className="relative ${isLightMode ? "bg-background" : "bg-[#1a1721]"} rounded-t-[24px] w-full max-w-[430px] overflow-hidden h-[92vh]">
+      <div className={`relative ${isLightMode ? "bg-background" : "bg-[#1a1721]"} rounded-t-[24px] w-full max-w-[430px] overflow-hidden h-[92vh]`}>
         {/* Drag handle */}
         <div className="flex justify-center pt-3 pb-1">
           <div className="w-10 h-1 rounded-lg bg-surface-container-high" />

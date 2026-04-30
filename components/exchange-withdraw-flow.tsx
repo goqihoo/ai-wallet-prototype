@@ -70,7 +70,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
   if (step === "backup" && !showBackupFlow) {
     return (
       <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className="h-[92vh] {isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
+      <SheetContent side="bottom" className={`h-[92vh] ${isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none flex flex-col`}>
           <div className="flex-1 flex flex-col items-center justify-center px-6">
             <div className="w-16 h-16 rounded-full bg-[#f97316]/10 flex items-center justify-center mb-4">
               <Info className="w-8 h-8 text-[#f97316]" />
@@ -121,7 +121,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className="h-[92vh] {isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none flex flex-col">
+      <SheetContent side="bottom" className={`h-[92vh] ${isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none flex flex-col`}>
         
         {/* Header */}
         <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant shrink-0">

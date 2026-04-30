@@ -131,7 +131,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className="h-[92vh] {isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none flex flex-col" onOpenAutoFocus={(e) => e.preventDefault()}>
+      <SheetContent side="bottom" className={`h-[92vh] ${isLightMode ? "bg-background" : "bg-surface-container"} rounded-t-[24px] p-0 border-0 outline-none flex flex-col`} onOpenAutoFocus={(e) => e.preventDefault()}>
 
         {/* Shared header — system default close button on Sheet */}
         {step < 4 && (
