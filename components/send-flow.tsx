@@ -325,35 +325,33 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   @keyframes scanLine { 0% { top: 0%; } 100% { top: 100%; } }
                   .scan-line { animation: scanLine 1s linear infinite; }
                 `}</style>
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className={`w-10 h-10 rounded-[12px] shrink-0 flex items-center justify-center ${addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-[#a078ff]/20"}`}>
-                      <Wallet className={`w-5 h-5 ${addressRisk === "dangerous" ? "text-[#ef4444]" : addressRisk === "risky" ? "text-[#f59e0b]" : "text-[#a078ff]"}`} />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[12px] text-[#958ea0] mb-0.5">收款方地址</p>
-                      <p className="text-[15px] font-medium text-[#e7e0ed] truncate">{address}</p>
-                    </div>
+                <div className="flex items-start gap-4 flex-1">
+                  <div className={`w-14 h-14 rounded-[14px] shrink-0 flex items-center justify-center ${addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-[#a078ff]/20"}`}>
+                    <Wallet className={`w-7 h-7 ${addressRisk === "dangerous" ? "text-[#ef4444]" : addressRisk === "risky" ? "text-[#f59e0b]" : "text-[#a078ff]"}`} />
                   </div>
-                  <div className="shrink-0">
+                  <div className="flex-1 min-w-0 py-1">
+                    <p className="text-[13px] text-[#958ea0] mb-1">收款方地址</p>
+                    <p className="text-[17px] font-semibold text-[#e7e0ed] break-all leading-relaxed">{address}</p>
+                  </div>
+                  <div className="shrink-0 text-center">
                     {addressChecking ? (
-                      <div className="flex items-center gap-1 text-[#a078ff]">
-                        <Loader2 className="w-4 h-4 animate-spin" />
+                      <div className="flex flex-col items-center gap-1 text-[#a078ff]">
+                        <Loader2 className="w-5 h-5 animate-spin" />
                         <span className="text-[12px]">检测中</span>
                       </div>
                     ) : addressChecked && addressRisk === "safe" ? (
-                      <div className="flex items-center gap-1 text-[#22c55e]">
-                        <Shield className="w-4 h-4" />
+                      <div className="flex flex-col items-center gap-1 text-[#22c55e]">
+                        <Shield className="w-5 h-5" />
                         <span className="text-[12px]">未发现风险</span>
                       </div>
                     ) : addressChecked && addressRisk === "risky" ? (
-                      <div className="flex items-center gap-1 text-[#f59e0b]">
-                        <AlertTriangle className="w-4 h-4" />
+                      <div className="flex flex-col items-center gap-1 text-[#f59e0b]">
+                        <AlertTriangle className="w-5 h-5" />
                         <span className="text-[12px]">存在风险</span>
                       </div>
                     ) : addressChecked && addressRisk === "dangerous" ? (
-                      <div className="flex items-center gap-1 text-[#ef4444]">
-                        <XCircle className="w-4 h-4" />
+                      <div className="flex flex-col items-center gap-1 text-[#ef4444]">
+                        <XCircle className="w-5 h-5" />
                         <span className="text-[12px]">危险地址</span>
                       </div>
                     ) : null}
