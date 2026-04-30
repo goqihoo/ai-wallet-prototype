@@ -245,13 +245,13 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           <h3 className="text-base font-semibold text-foreground">{t("home.myAssets")}</h3>
           <HelpCircle className="w-4 h-4 text-on-surface-variant" />
         </div>
-        <div className="space-y-2">
+        <div className="space-y-0">
           {tokens.map((token) => (
             <Link
               key={token.symbol}
               href={`/token/${token.symbol}`}
               prefetch={true}
-              className="w-full flex items-center gap-3 p-4 rounded-xl bg-surface-container border border-outline-variant card-elevated"
+              className="w-full flex items-center gap-3 p-4 border-b border-outline-variant/30 last:border-b-0 transition-colors hover:bg-surface-container-high/30"
             >
               <div className="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high shrink-0">
                 <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
