@@ -32,8 +32,8 @@ function TokenIcon({ symbol, logo }: { symbol: string; logo: string }) {
 
 
 
-// Preset a few starred tokens for demo purposes
-const DEFAULT_STARRED = ["ETH", "SOL"]
+// No preset starred tokens - start empty
+const DEFAULT_STARRED: string[] = []
 
 export default function MarketsPage() {
   const { t } = useTranslation()
