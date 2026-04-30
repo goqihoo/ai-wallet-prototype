@@ -324,7 +324,7 @@ export default function HomePage() {
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance, isBackedUp } = useWallet()
   const { currentDef } = useAppTheme()
-  const isLightMode = currentDef.mode === 'light'
+  const isLightMode = currentDef?.mode === 'light'
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
