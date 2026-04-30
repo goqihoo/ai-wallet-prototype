@@ -5,7 +5,6 @@ import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet, Search, ShieldC
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
-import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 interface BuyFlowProps {
@@ -43,8 +42,6 @@ const keypadKeys = [
 
 export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   const { t } = useTranslation()
-  const { currentDef } = useAppTheme()
-  const isLightMode = currentDef?.mode === 'light'
   const allTokens = [...recommendedTokens, ...popularTokens]
   
   // If preselectedToken provided, skip step 1 (token selection)
@@ -190,16 +187,12 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               {/* Popular */}
               <div>
                 <p className="text-xs text-on-surface-variant mb-3">热门</p>
-                <div className={isLightMode ? "space-y-0" : "space-y-2"}>
+                <div className="space-y-2">
                   {filteredPopular.map((token) => (
                     <button
                       key={token.symbol}
                       onClick={() => handleSelectToken(token)}
-                      className={
-                        isLightMode
-                          ? "w-full flex items-center gap-3 px-1 py-3.5 border-b border-outline-variant/30 last:border-b-0 transition-colors text-left hover:bg-surface-container/40"
-                          : "phantom-row w-full flex items-center gap-3 text-left"
-                      }
+                      className="phantom-row w-full flex items-center gap-3 text-left"
                     >
                       <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
                         <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
@@ -246,7 +239,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                       <span className="text-[11px] text-primary-container bg-primary-container glow-primary/10 px-2 py-0.5 rounded-lg">最佳汇率</span>
                     </div>
                   </div>
-                  <ChevronRight className="w-5 h-5 text-[#494454]" />
+                  <ChevronRight className="w-5 h-5 text-on-surface-variant" />
                 </button>
               </div>
             </div>
@@ -327,7 +320,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               </div>
 
               {/* Order summary */}
-              <div className="phantom-card mb-4">
+              <div className="bg-surface-container-high rounded-2xl p-4 mb-4">
                 <p className="text-xs text-on-surface-variant mb-3">订单摘要</p>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm text-on-surface-variant">购买数量</span>
@@ -358,7 +351,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                       </div>
                     ))}
                   </div>
-                  <span className="ml-auto text-xs text-[#494454]">•••• 4242</span>
+                  <span className="ml-auto text-xs text-on-surface-variant">•••• 4242</span>
                 </div>
               </div>
 
@@ -379,7 +372,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
               {/* Security note */}
               <div className="flex items-center gap-2 px-3 py-2.5 bg-primary-weak rounded-2xl">
-                <Wallet className="w-4 h-4 text-primary-container shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-primary-container shrink-0" />
                 <p className="text-xs text-on-surface-variant leading-relaxed">您的支付信息通过 256 位 SSL 加密保护，MoonPay 持有合规金融牌照</p>
               </div>
             </div>
@@ -401,16 +394,14 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
           <div className="flex flex-col flex-1 min-h-0 bg-background">
             <div className="flex-1 flex flex-col items-center px-4 py-8 overflow-y-auto">
               {/* Success Icon */}
-              <div className="w-16 h-16 rounded-full bg-[#22c55e]/20 flex items-center justify-center mb-4">
-                <div className="w-12 h-12 rounded-full bg-[#22c55e]/30 flex items-center justify-center">
-                  <Check className="w-6 h-6 text-[#22c55e]" />
-                </div>
+              <div className="w-16 h-16 rounded-full bg-primary-weak flex items-center justify-center mb-4">
+                <Check className="w-8 h-8 text-primary-container" />
               </div>
 
               <p className="text-sm text-on-surface-variant mb-8">{t("buy.buySuccessDesc", { symbol: selectedToken?.symbol || "ETH" })}</p>
 
               {/* Receipt Card */}
-              <div className="w-full phantom-card">
+              <div className="w-full bg-surface-container-high rounded-2xl p-4">
                 {/* Amount Received */}
                 <div className="text-center pb-5 border-b border-outline-variant/30">
                   <p className="text-xs text-on-surface-variant mb-2">获得数量</p>
@@ -430,7 +421,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium text-foreground">{orderNumber}</span>
                       <button onClick={handleCopyOrder} className="p-1 rounded-full hover:bg-surface-container-highest">
-                        <Copy className={`w-4 h-4 ${copied ? "text-[#22c55e]" : "text-on-surface-variant"}`} />
+                        <Copy className={`w-4 h-4 ${copied ? "text-primary-container" : "text-on-surface-variant"}`} />
                       </button>
                     </div>
                   </div>
