@@ -14,7 +14,7 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
 
   return (
     <>
-      <div onClick={() => setOpen(true)} className="w-full h-full">
+      <div onClick={() => setOpen(true)} className="w-full h-full cursor-pointer">
         {children}
       </div>
       
