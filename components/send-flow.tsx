@@ -273,7 +273,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 <div className="space-y-2">
                   {contacts.map((contact, i) => (
                     <button key={i} onClick={() => handleSelectContact(contact)}
-                      className="phantom-row w-full flex items-center gap-3 rounded-2xl">
+                      className="phantom-row w-full flex items-center gap-3 rounded-2xl px-4 py-3">
                       <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${contact.risk === "dangerous" ? "bg-[#ef4444]/20" : contact.risk === "risky" ? "bg-[#f59e0b]/20" : "bg-primary-weak"}`}>
                         {contact.risk === "dangerous"
                           ? <XCircle className="w-5 h-5 text-[#ef4444]" />
@@ -286,7 +286,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         <p className="text-sm font-medium text-foreground truncate">{contact.name}</p>
                         <p className="text-xs text-on-surface-variant truncate">{contact.shortAddr}</p>
                       </div>
-                      <ChevronLeft className="w-5 h-5 text-on-surface-variant rotate-180 shrink-0" />
                     </button>
                   ))}
                 </div>
@@ -509,7 +508,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${riskAcknowledged ? "bg-[#f59e0b] border-[#f59e0b]" : "border-[#f59e0b]/50"}`}>
                         {riskAcknowledged && <Check className="w-3 h-3 text-white" />}
                       </div>
-                      <span className="text-xs text-[#f59e0b]">我知晓风险，仍要继续</span>
+                      <span className="text-xs text-[#f59e0b]">我知���风险，仍要继续</span>
                     </label>
                   </div>
                 )}
