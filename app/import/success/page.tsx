@@ -21,7 +21,7 @@ function Confetti() {
   }>>([])
 
   useEffect(() => {
-    const colors = ["#10B981", "#a078ff", "#d0bcff", "#ffb869", "#60a5fa", "#f472b6"]
+    const colors = ["var(--primary-accent)", "var(--primary-container)", "var(--tertiary)", "var(--secondary)"]
     const newParticles = Array.from({ length: 50 }, (_, i) => ({
       id: i,
       left: Math.random() * 100,
@@ -61,9 +61,9 @@ function Confetti() {
 function ExpandingRings() {
   return (
     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-      <div className="absolute w-32 h-32 rounded-full border-2 border-[#10B981]/40 animate-ring-expand-1" />
-      <div className="absolute w-32 h-32 rounded-full border-2 border-[#10B981]/30 animate-ring-expand-2" />
-      <div className="absolute w-32 h-32 rounded-full border border-[#10B981]/20 animate-ring-expand-3" />
+      <div className="absolute w-32 h-32 rounded-full border-2 border-primary-accent/40 animate-ring-expand-1" />
+      <div className="absolute w-32 h-32 rounded-full border-2 border-primary-accent/30 animate-ring-expand-2" />
+      <div className="absolute w-32 h-32 rounded-full border border-primary-accent/20 animate-ring-expand-3" />
     </div>
   )
 }
@@ -91,20 +91,20 @@ function ImportSuccessContent() {
           <ExpandingRings />
 
           {/* Glow effect */}
-          <div className="absolute inset-0 w-32 h-32 -m-2 rounded-full bg-[#10B981] opacity-25 blur-3xl animate-glow-pulse" />
+          <div className="absolute inset-0 w-32 h-32 -m-2 rounded-full bg-primary-accent opacity-25 blur-3xl animate-glow-pulse" style={{ boxShadow: '0 0 60px var(--primary-accent)' }} />
 
           {/* Main icon container */}
-          <div className="relative flex items-center justify-center w-28 h-28 rounded-full bg-[rgba(16,185,129,0.12)] border-2 border-[rgba(16,185,129,0.35)] animate-scale-in shadow-[0_0_60px_rgba(16,185,129,0.3)]">
-            <div className="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-[#10B981] to-[#059669] shadow-lg">
+          <div className="relative flex items-center justify-center w-28 h-28 rounded-full bg-primary-accent/12 border-2 border-primary-accent/35 animate-scale-in" style={{ boxShadow: '0 0 60px var(--primary-accent)' }}>
+            <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary-accent shadow-lg">
               <Check className="w-8 h-8 text-white animate-check-draw" strokeWidth={3} />
             </div>
           </div>
 
           {/* Decorative sparkles */}
-          <Sparkles className="absolute -top-3 -right-3 w-7 h-7 text-[#d0bcff] animate-sparkle-1" />
-          <Sparkles className="absolute -bottom-2 -left-4 w-5 h-5 text-[#ffb869] animate-sparkle-2" />
-          <Sparkles className="absolute top-1/2 -right-6 w-4 h-4 text-[#60a5fa] animate-sparkle-3" />
-          <Sparkles className="absolute -top-1 -left-5 w-5 h-5 text-[#f472b6] animate-sparkle-4" />
+          <Sparkles className="absolute -top-3 -right-3 w-7 h-7 text-secondary animate-sparkle-1" />
+          <Sparkles className="absolute -bottom-2 -left-4 w-5 h-5 text-tertiary animate-sparkle-2" />
+          <Sparkles className="absolute top-1/2 -right-6 w-4 h-4 text-primary-container animate-sparkle-3" />
+          <Sparkles className="absolute -top-1 -left-5 w-5 h-5 text-primary-accent animate-sparkle-4" />
         </div>
 
         {/* Title and description */}
