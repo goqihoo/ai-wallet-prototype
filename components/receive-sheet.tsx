@@ -92,7 +92,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
       />
 
       {/* Sheet */}
-      <div className="relative bg-background rounded-t-3xl w-full max-w-[430px] overflow-hidden max-h-[90vh] flex flex-col">
+      <div className="relative bg-background rounded-t-3xl w-full max-w-[430px] h-[92vh] overflow-hidden flex flex-col">
         {/* Drag handle + Header */}
         <div className="shrink-0 pt-3 pb-4 px-5">
           <div className="flex justify-center mb-4">
