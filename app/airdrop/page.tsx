@@ -36,11 +36,6 @@ export default function AirdropPage() {
       <WalletHeader />
 
       <div className="flex-1 overflow-y-auto pb-24">
-        {/* Page title */}
-        <div className="px-5 pt-1 pb-4">
-          <h1 className="text-[22px] font-bold text-foreground">{t("nav.airdrop")}</h1>
-        </div>
-
         {/* Hero card */}
         <div className={`mx-5 mb-5 rounded-2xl overflow-hidden ${isLightMode ? 'bg-surface-container-high border border-outline-variant/50' : 'card-premium'}`}>
           {/* Top accent strip */}
