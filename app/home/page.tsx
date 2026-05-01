@@ -76,9 +76,9 @@ function EmptyWalletHome({
           <p className="text-5xl font-bold text-foreground text-center tracking-tighter">$0.00</p>
         </div>
         <div className="flex items-center justify-center gap-2">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-color-positive-bg">
-            <ArrowUpRight className="w-3.5 h-3.5 text-color-positive" strokeWidth={2.5} />
-            <span className="text-xs font-semibold text-color-positive">+8.24%</span>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg" style={{ backgroundColor: 'var(--color-positive-bg)' }}>
+            <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.5} style={{ color: 'var(--color-positive)' }} />
+            <span className="text-xs font-semibold" style={{ color: 'var(--color-positive)' }}>+8.24%</span>
           </div>
         </div>
       </div>
@@ -169,8 +169,8 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           {showBalance ? balance : "••••••"}
         </p>
         {hasAssets && (
-          <p className="text-sm text-center">
-            <span className="text-color-positive">+$245 (+5.05%)</span>
+          <p className="text-sm text-center" style={{ color: 'var(--color-positive)' }}>
+            +$245 (+5.05%)
           </p>
         )}
       </div>
