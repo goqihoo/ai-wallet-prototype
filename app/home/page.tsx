@@ -336,6 +336,7 @@ export default function HomePage() {
   const [showHistory, setShowHistory] = useState(false)
   const [showBackupReminder, setShowBackupReminder] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
+  const [pendingActionAfterBackup, setPendingActionAfterBackup] = useState<"buy" | "withdraw" | null>(null)
   const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance, isBackedUp } = useWallet()
   const { formatCurrency } = useCurrency()
 
@@ -372,12 +373,21 @@ export default function HomePage() {
       <ImportedWalletHome
         onSendClick={() => setShowSendFlow(true)}
         onReceiveClick={() => setShowReceive(true)}
-        onBuyClick={() => setShowBuyFlow(true)}
+        onBuyClick={() => {
+          // Show backup reminder if not backed up
+          if (!isBackedUp) {
+            setPendingActionAfterBackup("buy")
+            setShowBackupReminder(true)
+          } else {
+            setShowBuyFlow(true)
+          }
+        }}
         onHistoryClick={() => setShowHistory(true)}
         balance={totalBalanceUSD}
         onExchangeWithdrawClick={() => {
           // Show backup reminder if not backed up and coming from exchange
           if (entryType === "exchange" && !isBackedUp) {
+            setPendingActionAfterBackup("withdraw")
             setShowBackupReminder(true)
           } else {
             setShowExchangeWithdraw(true)
@@ -402,7 +412,16 @@ export default function HomePage() {
       />
       <BackupFlow 
         open={showBackupFlow} 
-        onClose={() => setShowBackupFlow(false)}
+        onClose={() => {
+          setShowBackupFlow(false)
+          // After backup completes, open the pending action flow
+          if (pendingActionAfterBackup === "buy") {
+            setShowBuyFlow(true)
+          } else if (pendingActionAfterBackup === "withdraw") {
+            setShowExchangeWithdraw(true)
+          }
+          setPendingActionAfterBackup(null)
+        }}
         showWarning={true}
       />
     </div>
