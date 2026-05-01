@@ -192,7 +192,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
       {!hasAssets && (
         <>
           {/* Main guidance card */}
-          <div className="mx-5 mb-4 p-5 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 transition-shadow">
+          <div className={`mx-5 mb-4 p-5 rounded-2xl ${isLightMode ? "bg-surface-container border border-outline-variant/50 shadow-elevation-1" : "phantom-card"}`}>
             <h3 className="text-base font-semibold text-foreground mb-2">
               {entryType === "exchange" ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
             </h3>
@@ -203,33 +203,33 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             </p>
             <button
               onClick={entryType === "exchange" ? onExchangeWithdrawClick : onReceiveClick}
-              className="inline-flex items-center gap-1 px-5 py-3 rounded-lg bg-primary-container glow-primary text-primary-foreground text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all btn-elevated"
+              className="inline-flex items-center gap-1 px-5 py-3 rounded-xl bg-primary-container glow-primary text-primary-foreground text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all btn-elevated"
             >
               {entryType === "exchange" ? t("home.startTransfer") : t("home.receiveTransfer")}
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
           {/* Secondary entries */}
-          <div className="mx-5 space-y-3 mb-4">
+          <div className="mx-5 space-y-2 mb-4">
             <button
               onClick={onBuyClick}
-              className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-[0.98] transition-all"
+              className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
             >
-              <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+              <div className="icon-container bg-surface-container-highest">
                 <DollarSign className="w-5 h-5 text-primary-container" />
               </div>
-              <span className="flex-1 text-left text-sm text-foreground">{t("home.cashBuy")}</span>
+              <span className="flex-1 text-left text-sm font-medium text-foreground">{t("home.cashBuy")}</span>
               <ChevronRight className="w-5 h-5 text-on-surface-variant" />
             </button>
             {entryType === "exchange" && (
               <button
                 onClick={onReceiveClick}
-                className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-[0.98] transition-all"
+                className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
               >
-                <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+                <div className="icon-container bg-surface-container-highest">
                   <QrCode className="w-5 h-5 text-primary-container" />
                 </div>
-                <span className="flex-1 text-left text-sm text-foreground">{t("home.receiveQR")}</span>
+                <span className="flex-1 text-left text-sm font-medium text-foreground">{t("home.receiveQR")}</span>
                 <ChevronRight className="w-5 h-5 text-on-surface-variant" />
               </button>
             )}
