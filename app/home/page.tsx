@@ -384,6 +384,8 @@ export default function HomePage() {
         }}
         onHistoryClick={() => setShowHistory(true)}
         balance={totalBalanceUSD}
+        hasAssets={hasAssets}
+        entryType={entryType}
         onExchangeWithdrawClick={() => {
           // Show backup reminder if not backed up and coming from exchange
           if (entryType === "exchange" && !isBackedUp) {
