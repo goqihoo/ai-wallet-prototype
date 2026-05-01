@@ -215,20 +215,20 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
         {/* Step 2: Input Amount */}
         {step === 2 && (
           <div className="flex flex-col flex-1 min-h-0">
-            {/* Top: Amount Display + Payment Channel */}
-            <div className="px-4 pt-6">
-              {/* Amount Display */}
-              <div className="flex flex-col items-center mb-4">
-                <div className="flex items-baseline gap-1 mb-1">
-                  <span className="text-[40px] font-semibold text-on-surface-variant">$</span>
-                  <span className="text-[48px] font-semibold text-foreground leading-none">{amount || "0"}</span>
-                </div>
-                <p className="text-sm text-on-surface-variant">{tokenAmount} {selectedToken?.symbol || "ETH"}</p>
+            {/* Amount Display — vertically centered in upper half */}
+            <div className="flex-1 flex flex-col items-center justify-center px-4">
+              <div className="flex items-baseline gap-1 mb-1">
+                <span className="text-[40px] font-semibold text-on-surface-variant">$</span>
+                <span className="text-[56px] font-semibold text-foreground leading-none">{amount || "0"}</span>
               </div>
+              <p className="text-sm text-on-surface-variant">{tokenAmount} {selectedToken?.symbol || "ETH"}</p>
+            </div>
 
+            {/* Bottom: Payment Channel + Preset + Keypad + CTA */}
+            <div className="px-4">
               {/* Payment Channel */}
-              <div className="mb-4">
-                <p className="text-xs text-on-surface-variant mb-2">支付渠道</p>
+              <div className="mb-3">
+                <p className="text-xs text-on-surface-variant mb-2">{t("buy.paymentChannel")}</p>
                 <button className="w-full flex items-center justify-between p-3 bg-surface-container-high hover:bg-surface-container-highest rounded-2xl transition-colors">
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-full flex items-center justify-center">
@@ -242,13 +242,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                   <ChevronRight className="w-5 h-5 text-on-surface-variant" />
                 </button>
               </div>
-            </div>
 
-            {/* Middle spacer */}
-            <div className="flex-1" />
-
-            {/* Bottom: Preset + Keypad + CTA */}
-            <div className="px-4">
               {/* Preset Amounts */}
               <div className="flex gap-2 mb-4">
                 {presetAmounts.map((preset) => (
@@ -297,7 +291,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                       : "bg-surface-container-highest text-on-surface-variant"
                   }`}
                 >
-                  继续
+                  {t("common.continue")}
                 </button>
               </div>
             </div>
