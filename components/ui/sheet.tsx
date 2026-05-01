@@ -83,13 +83,6 @@ function SheetContent({
           </div>
         )}
         {children}
-        <SheetPrimitive.Close className={cn(
-          'ring-offset-background focus:ring-ring absolute top-4 right-4 rounded-md p-2 opacity-70 transition-opacity hover:opacity-100 focus:outline-hidden disabled:pointer-events-none hover:bg-[rgba(255,255,255,0.1)]',
-          side === 'bottom' && 'text-foreground'
-        )}>
-          <XIcon className={cn('size-6', side === 'bottom' ? 'text-foreground' : 'text-white')} />
-          <span className="sr-only">Close</span>
-        </SheetPrimitive.Close>
       </SheetPrimitive.Content>
     </SheetPortal>
   )

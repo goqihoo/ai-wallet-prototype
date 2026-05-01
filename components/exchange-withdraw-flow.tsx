@@ -99,7 +99,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
       <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
 
         {/* Header */}
-        <header className="flex items-center gap-3 px-4 py-4 border-b border-outline-variant/30 shrink-0">
+        <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
           {step !== "guide" && step !== "backup" ? (
             <button onClick={() => setStep("guide")} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
               <ChevronLeft className="w-6 h-6 text-foreground" />
@@ -107,7 +107,10 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
           ) : (
             <div className="w-8" />
           )}
-          <h1 className="text-base font-semibold text-foreground flex-1">{getTitle()}</h1>
+          <h1 className="text-base font-semibold text-foreground flex-1 text-center">{getTitle()}</h1>
+          <button onClick={onClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+            <X className="w-6 h-6 text-foreground" />
+          </button>
         </header>
 
         {/* Step: Backup prompt */}

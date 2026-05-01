@@ -103,7 +103,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
         
         {/* Header — hidden on success step */}
         {step < 3 && (
-          <header className="flex items-center gap-3 px-4 py-4 border-b border-outline-variant shrink-0">
+          <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant shrink-0">
             {step > 1 ? (
               <button onClick={() => setStep(step - 1)} className="p-1">
                 <ChevronLeft className="w-6 h-6 text-foreground" />
@@ -112,7 +112,9 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
               <div className="w-8" />
             )}
             <h1 className="text-base font-semibold text-foreground flex-1 text-center">{getTitle()}</h1>
-            <div className="w-8" />
+            <button onClick={onClose} className="p-1">
+              <X className="w-6 h-6 text-foreground" />
+            </button>
           </header>
         )}
 
