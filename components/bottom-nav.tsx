@@ -25,6 +25,7 @@ export function BottomNav({ active }: { active: NavTab }) {
       <div className="flex items-center justify-around">
         {tabs.map(({ id, icon: Icon, labelKey, href }) => {
           const isActive = id === active
+          const isAirdrop = id === "airdrop"
           return (
             <Link
               key={id}
@@ -36,13 +37,27 @@ export function BottomNav({ active }: { active: NavTab }) {
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-14 rounded-2xl bg-primary-weak pointer-events-none" />
               )}
 
+              {/* Airdrop glow effect */}
+              {isAirdrop && !isActive && (
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[60%] w-8 h-8 rounded-full bg-primary-container/30 blur-md animate-pulse pointer-events-none" />
+              )}
+
               {/* Content */}
               <div className="relative z-10 flex flex-col items-center gap-1">
-                <Icon
-                  className={`w-6 h-6 transition-colors ${isActive ? "text-primary-strong" : "text-outline"}`}
-                  strokeWidth={isActive ? 2.5 : 1.5}
-                />
-                <span className={`text-[10px] font-medium transition-colors ${isActive ? "text-primary-strong" : "text-outline"}`}>
+                <div className="relative">
+                  <Icon
+                    className={`w-6 h-6 transition-colors ${isAirdrop && !isActive ? "text-primary-container" : isActive ? "text-primary-strong" : "text-outline"}`}
+                    strokeWidth={isActive ? 2.5 : isAirdrop ? 2 : 1.5}
+                  />
+                  {/* Notification dot with pulse */}
+                  {isAirdrop && (
+                    <span className="absolute -top-0.5 -right-0.5 flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-color-negative opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-color-negative" />
+                    </span>
+                  )}
+                </div>
+                <span className={`text-[10px] font-medium transition-colors ${isAirdrop && !isActive ? "text-primary-container" : isActive ? "text-primary-strong" : "text-outline"}`}>
                   {t(labelKey)}
                 </span>
               </div>

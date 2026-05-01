@@ -256,16 +256,6 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         ))}
       </div>}
 
-      {/* Airdrop entry — compact but prominent for new users */}
-      <Link
-        href="/airdrop"
-        className="mx-5 mb-3 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container/15 hover:bg-primary-container/25 active:scale-[0.97] transition-all"
-      >
-        <Gift className="w-3.5 h-3.5 text-primary-container shrink-0" strokeWidth={2} />
-        <span className="text-xs font-medium text-primary-container">{t("home.airdropBannerText")}</span>
-        <ChevronRight className="w-3 h-3 text-primary-container/70 shrink-0" strokeWidth={2} />
-      </Link>
-
       {hasAssets && <div className="mx-5 mb-4">
         <div className="flex items-center gap-2 mb-4">
           <h3 className="text-base font-semibold text-foreground">{t("home.myAssets")}</h3>
