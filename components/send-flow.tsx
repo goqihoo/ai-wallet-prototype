@@ -379,11 +379,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         <Shield className="w-5 h-5" />
                         <span className="text-xs">{t("send.noRisk")}</span>
                       </div>
-                    ) : addressChecked && addressRisk === "risky" ? (
-                      <div className="flex flex-col items-center gap-1 text-[#f59e0b]">
-                        <AlertTriangle className="w-5 h-5" />
-                        <span className="text-xs">{t("send.hasRisk")}</span>
-                      </div>
                     ) : null}
                   </div>
                 </div>
