@@ -412,22 +412,24 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   {/* Amount title */}
                   <p className="text-xs text-on-surface-variant mt-4 mb-2">{t("send.sendAmount")}</p>
                   {/* Amount input card */}
-                  <div className="bg-surface-container-high rounded-2xl p-5 flex flex-col">
-                    <div className="flex items-center gap-3 w-full">
-                      <p className={`flex-1 min-w-0 text-[36px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-on-surface-variant/30" : "text-foreground"}`}>
+                  <div className="bg-surface-container-high rounded-2xl p-5 flex items-center gap-3">
+                    {/* Left: amount + secondary label stacked */}
+                    <div className="flex-1 min-w-0 flex flex-col justify-center">
+                      <p className={`text-[36px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-on-surface-variant/30" : "text-foreground"}`}>
                         {getDisplayAmount()}
                       </p>
-                      {!isStablecoin(selectedToken.symbol) && (
-                        <button
-                          onClick={() => { setShowInFiat(v => !v); setAmount("") }}
-                          className="shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-highest active:scale-95 transition-all"
-                        >
-                          <span className="text-sm font-semibold text-foreground">{getUnitLabel()}</span>
-                          <ArrowUpDown className="w-4 h-4 text-on-surface-variant" />
-                        </button>
-                      )}
+                      <p className="text-sm text-on-surface-variant mt-1.5 leading-none">{getSecondaryAmount()}</p>
                     </div>
-                    <p className="text-sm text-on-surface-variant mt-2">{getSecondaryAmount()}</p>
+                    {/* Right: toggle button vertically centered */}
+                    {!isStablecoin(selectedToken.symbol) && (
+                      <button
+                        onClick={() => { setShowInFiat(v => !v); setAmount("") }}
+                        className="shrink-0 flex flex-col items-center justify-center gap-1 px-3 py-2.5 rounded-xl bg-surface-container-highest active:scale-95 transition-all"
+                      >
+                        <span className="text-sm font-semibold text-foreground leading-none">{getUnitLabel()}</span>
+                        <ArrowUpDown className="w-4 h-4 text-on-surface-variant" />
+                      </button>
+                    )}
                   </div>
                 </>
               )}
