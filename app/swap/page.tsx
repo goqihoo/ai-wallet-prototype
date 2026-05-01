@@ -18,7 +18,7 @@ const ALL_TOKENS = WHITELIST_TOKENS.map((t) => ({
   verified: true,
 }))
 
-const PAY_TOKENS = ALL_TOKENS.filter(t => ["USDT", "USDC"].includes(t.symbol))
+const PAY_TOKENS = ALL_TOKENS.slice(0, 5)
 const DEFAULT_RECEIVE_TOKENS = ALL_TOKENS.slice(0, 5)
 
 function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: string; size?: string }) {
@@ -36,6 +36,7 @@ export default function SwapPage() {
 
   const [payAmount, setPayAmount] = useState("1208.43")
   const [payToken, setPayToken] = useState(ALL_TOKENS.find(t => t.symbol === "USDT") || ALL_TOKENS[0])
+  const [paySearch, setPaySearch] = useState("")
   const [receiveToken, setReceiveToken] = useState(ALL_TOKENS.find(t => t.symbol === "ETH") || ALL_TOKENS[1])
   const [showPayDropdown, setShowPayDropdown] = useState(false)
   const [showReceiveDropdown, setShowReceiveDropdown] = useState(false)
@@ -52,15 +53,23 @@ export default function SwapPage() {
     function handleClick(e: MouseEvent) {
       if (payDropdownRef.current && !payDropdownRef.current.contains(e.target as Node)) {
         setShowPayDropdown(false)
-      }
-      if (receiveDropdownRef.current && !receiveDropdownRef.current.contains(e.target as Node)) {
-        setShowReceiveDropdown(false)
-        setReceiveSearch("")
-      }
     }
-    document.addEventListener("mousedown", handleClick)
-    return () => document.removeEventListener("mousedown", handleClick)
-  }, [])
+    if (receiveDropdownRef.current && !receiveDropdownRef.current.contains(e.target as Node)) {
+      setShowReceiveDropdown(false)
+      setReceiveSearch("")
+      setPaySearch("")
+    }
+  }
+  document.addEventListener("mousedown", handleClick)
+  return () => document.removeEventListener("mousedown", handleClick)
+}, [])
+
+  const filteredPayTokens = paySearch.trim()
+    ? ALL_TOKENS.filter(t =>
+        t.symbol.toLowerCase().includes(paySearch.toLowerCase()) ||
+        t.name.toLowerCase().includes(paySearch.toLowerCase())
+      )
+    : PAY_TOKENS
 
   const filteredReceive = receiveSearch.trim()
     ? ALL_TOKENS.filter(t =>
@@ -122,24 +131,52 @@ export default function SwapPage() {
                 </button>
 
                 {showPayDropdown && (
-                  <div className={`absolute right-0 top-full mt-2 w-52 rounded-2xl shadow-xl z-50 overflow-hidden border ${isLightMode ? "bg-background border-outline-variant/50" : "bg-surface-container-high border-outline-variant/20"}`}>
-                    {PAY_TOKENS.map((token) => (
-                      <button
-                        key={token.symbol}
-                        onClick={() => { setPayToken(token); setShowPayDropdown(false) }}
-                        className={`w-full flex items-center gap-3 px-4 py-3 transition-colors text-left ${
-                          payToken.symbol === token.symbol
-                            ? "bg-primary-container/15"
-                            : isLightMode ? "hover:bg-surface-container" : "hover:bg-surface-container-highest"
-                        }`}
-                      >
-                        <TokenIcon symbol={token.symbol} logo={token.logo} size="w-8 h-8" />
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-1">
-                            <span className="text-sm font-semibold text-foreground">{token.symbol}</span>
-                            {token.verified && (
-                              <ShieldCheck className="w-3 h-3 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
-                            )}
+                  <div className={`absolute top-full left-0 mt-2 w-80 rounded-xl border ${isLightMode ? "bg-surface-container-high border-outline-variant" : "bg-surface-container-highest border-outline-variant/50"} shadow-lg z-20 max-h-80 overflow-y-auto`}>
+                    {/* Search box */}
+                    <div className="sticky top-0 p-3 border-b border-outline-variant/50">
+                      <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container">
+                        <Search className="w-4 h-4 text-on-surface-variant" />
+                        <input
+                          type="text"
+                          placeholder={t("send.searchToken")}
+                          value={paySearch}
+                          onChange={(e) => setPaySearch(e.target.value)}
+                          className="flex-1 bg-transparent text-sm outline-none text-foreground placeholder:text-on-surface-variant/50"
+                          onClick={(e) => e.stopPropagation()}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Token list */}
+                    <div>
+                      {filteredPayTokens.map((token) => (
+                        <button
+                          key={token.symbol}
+                          onClick={() => { setPayToken(token); setShowPayDropdown(false); setPaySearch("") }}
+                          className={`w-full flex items-center gap-3 px-4 py-3 transition-colors text-left ${
+                            payToken.symbol === token.symbol
+                              ? "bg-primary-container/15"
+                              : isLightMode ? "hover:bg-surface-container" : "hover:bg-surface-container-highest"
+                          }`}
+                        >
+                          <TokenIcon symbol={token.symbol} logo={token.logo} size="w-8 h-8" />
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-1">
+                              <span className="text-sm font-semibold text-foreground">{token.symbol}</span>
+                              {token.verified && (
+                                <ShieldCheck className="w-3 h-3 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
+                              )}
+                            </div>
+                            <span className="text-xs text-on-surface-variant truncate block">{token.name}</span>
+                          </div>
+                          {payToken.symbol === token.symbol && (
+                            <Check className="w-4 h-4 text-primary-container shrink-0" strokeWidth={2.5} />
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
                           </div>
                           <span className="text-xs text-on-surface-variant truncate block">{token.name}</span>
                         </div>
