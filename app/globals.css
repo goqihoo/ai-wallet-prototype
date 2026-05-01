@@ -587,19 +587,6 @@ body {
   --onboarding-cube-shadow: rgba(28, 96, 212, 0.18);
   --onboarding-star-shadow: rgba(60, 130, 240, 0.35);
   --onboarding-bottom-gradient: rgba(28, 96, 212, 0.06);
-
-  /* Onboarding effects - Frost (Blue, light fallback) */
-  --onboarding-glow-light: rgba(109, 40, 217, 0.25);
-  --onboarding-glow-dark: rgba(70, 20, 150, 0.10);
-  --onboarding-glow-bright: rgba(140, 70, 240, 0.35);
-  --onboarding-ripple-1: rgba(109, 40, 217, 0.4);
-  --onboarding-ripple-2: rgba(80, 30, 180, 0.25);
-  --onboarding-ripple-3: rgba(100, 50, 200, 0.2);
-  --onboarding-cube-border: rgba(130, 80, 240, 0.5);
-  --onboarding-cube-bg: rgba(90, 50, 200, 0.1);
-  --onboarding-cube-shadow: rgba(109, 40, 217, 0.2);
-  --onboarding-star-shadow: rgba(150, 100, 250, 0.4);
-  --onboarding-bottom-gradient: rgba(109, 40, 217, 0.08);
 }
 
 /* THEME: Sage (Emerald × Warm White)
