@@ -452,8 +452,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         <Loader2 className="w-7 h-7 text-primary-container animate-spin" />
                       </div>
                     </div>
-                    <p className="text-lg font-bold text-foreground mb-1">AI 安全检测中</p>
-                    <p className="text-sm text-on-surface-variant">正在分析交易风险...</p>
+                    <p className="text-lg font-bold text-foreground mb-1">{t("send.aiChecking")}</p>
+                    <p className="text-sm text-on-surface-variant">{t("send.aiCheckingDesc")}</p>
                   </>
                 )}
                 {aiResult === "safe" && (
@@ -463,8 +463,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         <ShieldCheck className="w-7 h-7 text-[#22c55e]" />
                       </div>
                     </div>
-                    <p className="text-lg font-bold text-foreground mb-1">交易安全</p>
-                    <p className="text-sm text-on-surface-variant">未检测到风险，可放心发送</p>
+                    <p className="text-lg font-bold text-foreground mb-1">{t("send.aiSafe")}</p>
+                    <p className="text-sm text-on-surface-variant">{t("send.aiSafeDesc")}</p>
                   </>
                 )}
                 {aiResult === "risky" && (
@@ -474,8 +474,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         <AlertTriangle className="w-7 h-7 text-[#f59e0b]" />
                       </div>
                     </div>
-                    <p className="text-lg font-bold text-foreground mb-1">检测到风险</p>
-                    <p className="text-sm text-on-surface-variant">请仔细核对后再操作</p>
+                    <p className="text-lg font-bold text-foreground mb-1">{t("send.aiRisky")}</p>
+                    <p className="text-sm text-on-surface-variant">{t("send.aiRiskyDesc")}</p>
                   </>
                 )}
                 {aiResult === "dangerous" && (
@@ -485,8 +485,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         <XCircle className="w-7 h-7 text-[#ef4444]" />
                       </div>
                     </div>
-                    <p className="text-lg font-bold text-foreground mb-1">高危交易</p>
-                    <p className="text-sm text-on-surface-variant">已阻止此交易</p>
+                    <p className="text-lg font-bold text-foreground mb-1">{t("send.aiDangerous")}</p>
+                    <p className="text-sm text-on-surface-variant">{t("send.aiDangerousDesc")}</p>
                   </>
                 )}
               </div>
@@ -500,18 +500,18 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                     </div>
                   )}
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs text-on-surface-variant">发送金额</p>
+                    <p className="text-xs text-on-surface-variant">{t("send.sendingAmount")}</p>
                     <p className="text-xl font-bold text-foreground">{amount} {selectedToken?.symbol}</p>
                   </div>
                 </div>
                 <div className="h-px bg-outline-variant/30 mb-3" />
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-3">
-                    <span className="text-xs text-on-surface-variant shrink-0">收款地址</span>
+                    <span className="text-xs text-on-surface-variant shrink-0">{t("send.recipientShort")}</span>
                     <span className="text-xs text-foreground text-right break-all">{address}</span>
                   </div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs text-on-surface-variant">预估手续费</span>
+                    <span className="text-xs text-on-surface-variant">{t("send.estimatedFee")}</span>
                     <span className="text-xs text-foreground">~0.00042 ETH</span>
                   </div>
                 </div>
@@ -526,8 +526,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         <AlertTriangle className="w-4 h-4 text-[#f59e0b]" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold text-[#f59e0b] mb-1">收款地址存在风险</p>
-                        <p className="text-xs text-[#f59e0b]/80 leading-relaxed">该地址近期有可疑交易记录，继续转账将由您自行承担风险。</p>
+                        <p className="text-sm font-semibold text-[#f59e0b] mb-1">{t("send.riskWarningTitle")}</p>
+                        <p className="text-xs text-[#f59e0b]/80 leading-relaxed">{t("send.riskWarningDesc")}</p>
                       </div>
                     </div>
                   </div>
@@ -538,7 +538,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                     <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${riskAcknowledged ? "bg-[#f59e0b] border-[#f59e0b]" : "border-outline-variant"}`}>
                       {riskAcknowledged && <Check className="w-3 h-3 text-white" strokeWidth={3} />}
                     </div>
-                    <span className="text-sm text-foreground">我已了解风险，仍要继续</span>
+                    <span className="text-sm text-foreground">{t("send.riskAcknowledge")}</span>
                   </button>
                 </div>
               )}
@@ -552,8 +552,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         <AlertTriangle className="w-4 h-4 text-[#ef4444]" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold text-[#ef4444] mb-1">收款地址高度危险</p>
-                        <p className="text-xs text-[#ef4444]/80 leading-relaxed">检测到异常交易模式，与已知诈骗行为高度吻合。为保障您的资产安全，系统已自动拦截此交易。</p>
+                        <p className="text-sm font-semibold text-[#ef4444] mb-1">{t("send.dangerousTitle")}</p>
+                        <p className="text-xs text-[#ef4444]/80 leading-relaxed">{t("send.dangerousDesc")}</p>
                       </div>
                     </div>
                   </div>
@@ -567,7 +567,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 <button
                   onClick={handleBack}
                   className="w-full py-4 rounded-2xl text-base font-semibold bg-surface-container-high text-foreground">
-                  返回
+                  {t("send.goBack")}
                 </button>
               ) : (
                 <button
@@ -578,7 +578,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                       ? "bg-primary-container glow-primary text-on-primary-container"
                       : "bg-surface-container-highest text-on-surface-variant cursor-not-allowed"
                   }`}>
-                  确认发送
+                  {t("send.confirmSend2")}
                 </button>
               )}
             </div>
