@@ -73,7 +73,6 @@ export default function SettingsPage() {
   }
   const currentOnboardingLabel = onboardingMethod ? onboardingLabelMap[onboardingMethod] ?? t("settings.notSet") : t("settings.notSet")
   const { theme, setTheme, currentDef } = useAppTheme()
-  const [aiDetection, setAiDetection] = useState(true)
   const [activityConfig, setActivityConfig] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const [showUserLevelSheet, setShowUserLevelSheet] = useState(false)
@@ -81,6 +80,8 @@ export default function SettingsPage() {
   const [showLanguageSheet, setShowLanguageSheet] = useState(false)
   const [showThemeSheet, setShowThemeSheet] = useState(false)
   const [showCurrencySheet, setShowCurrencySheet] = useState(false)
+  const [showClearCacheConfirm, setShowClearCacheConfirm] = useState(false)
+  const [cacheCleared, setCacheCleared] = useState(false)
 
   const chevron = <ChevronRight className="w-5 h-5 text-outline-variant shrink-0" strokeWidth={1.5} />
   const extLink = <ExternalLink className="w-4 h-4 text-outline-variant shrink-0" strokeWidth={1.5} />
@@ -159,20 +160,13 @@ export default function SettingsPage() {
                 right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{currentOnboardingLabel} {chevron}</span>}
               />
             </button>
-            <div className="hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow
-                icon={ScanFace}
-                label={t("settings.aiDetection")}
-                right={<Toggle value={aiDetection} onChange={() => setAiDetection(v => !v)} />}
-              />
-            </div>
-            <div className="hover:bg-surface-container-highest/50 transition-colors">
+            <button onClick={() => setShowClearCacheConfirm(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
               <SettingRow
                 icon={Trash2}
                 label={t("settings.clearCache")}
-                right={<span className="text-xs font-medium text-primary-container">{t("common.done")}</span>}
+                right={<span className="text-xs font-medium text-primary-container">{cacheCleared ? t("common.done") : t("common.clear")}</span>}
               />
-            </div>
+            </button>
             <div className="hover:bg-surface-container-highest/50 transition-colors">
               <SettingRow
                 icon={LayoutGrid}
@@ -569,6 +563,57 @@ export default function SettingsPage() {
               ))}
             </div>
             <div className="h-8" />
+          </div>
+        </div>
+      )}
+
+      {/* Clear Cache Confirmation Dialog */}
+      {showClearCacheConfirm && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowClearCacheConfirm(false)} />
+          <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden">
+            {/* Drag handle */}
+            <div className="flex justify-center pt-3 pb-1">
+              <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
+            </div>
+            
+            {/* Header */}
+            <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
+              <div className="w-8" />
+              <h2 className="text-base font-semibold text-foreground">{t("settings.clearCache")}</h2>
+              <button onClick={() => setShowClearCacheConfirm(false)} className="p-1">
+                <X className="w-6 h-6 text-foreground" />
+              </button>
+            </div>
+
+            {/* Content */}
+            <div className="px-5 py-6">
+              <p className="text-sm text-on-surface-variant mb-6">{t("settings.clearCacheDesc") || "This will clear all temporary files and cache data. This action cannot be undone."}</p>
+              
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setShowClearCacheConfirm(false)}
+                  className="flex-1 py-3 rounded-2xl bg-surface-container-high text-foreground font-medium transition-all active:scale-95"
+                >
+                  {t("common.cancel")}
+                </button>
+                <button
+                  onClick={() => {
+                    // Clear cache
+                    localStorage.clear()
+                    sessionStorage.clear()
+                    setCacheCleared(true)
+                    setShowClearCacheConfirm(false)
+                    // Reset status after 2 seconds
+                    setTimeout(() => setCacheCleared(false), 2000)
+                  }}
+                  className="flex-1 py-3 rounded-2xl bg-destructive/15 text-destructive font-medium transition-all active:scale-95"
+                >
+                  {t("common.clear")}
+                </button>
+              </div>
+            </div>
+            <div className="h-6" />
           </div>
         </div>
       )}
