@@ -236,12 +236,12 @@ body {
    DARK THEMES
 ═══════════════════════════════════════════════════════════════ */
 
-/* THEME: Obsidian (Indigo × Charcoal) — Default
+/* THEME: Violet (Indigo × Charcoal) — Default
    className: '' — uses :root variables above directly.
    AI-native deep space aesthetic. */
 
-/* THEME: Vault (Purple × Charcoal) */
-.theme-vault {
+/* THEME: Lavender (Purple × Charcoal) */
+.theme-lavender {
   --background: #0B0F14;
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
@@ -255,7 +255,7 @@ body {
   --outline: #6b7280;
   --outline-variant: #374151;
 
-  /* Primary tier system - Vault Purple */
+  /* Primary tier system - Lavender Purple */
   --primary: #d8b4fe;
   --on-primary: #3f1f60;
   --primary-container: #A78BFA !important;
@@ -326,9 +326,9 @@ body {
   --ring: var(--primary-container);
 }
 
-/* THEME: Ledger (Cool Blue × Charcoal)
+/* THEME: Azure (Cool Blue × Charcoal)
    Professional banking aesthetic with cool sky blue accents */
-.theme-ledger {
+.theme-azure {
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
   --surface-container: #121821;
@@ -409,10 +409,10 @@ body {
   --ring: var(--primary-container);
 }
 
-/* THEME: Onyx (Emerald × Charcoal)
+/* THEME: Cyan (Emerald × Charcoal)
    "Secure Greens" — the emerging trend in 2026 fintech.
    "Green bridges emotional reassurance that blue can't reach." */
-.theme-onyx {
+.theme-cyan {
   --background: #0B0F14;
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;

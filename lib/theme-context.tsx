@@ -3,10 +3,10 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 
 export type AppTheme =
-  | 'obsidian'
-  | 'vault'
-  | 'ledger'
-  | 'onyx'
+  | 'violet'
+  | 'lavender'
+  | 'azure'
+  | 'cyan'
   | 'frost'
   | 'sage'
   | 'pearl'
@@ -26,39 +26,39 @@ export interface ThemeDefinition {
 export const THEMES: ThemeDefinition[] = [
   // ── Dark themes ──────────────────────────────────────────────
   {
-    id: 'obsidian',
-    nameKey: 'theme.obsidian',
-    descKey: 'theme.obsidianDesc',
+    id: 'violet',
+    nameKey: 'theme.violet',
+    descKey: 'theme.violetDesc',
     mode: 'dark',
     swatches: ['#0B0F14', '#4F46E5', '#0CA678'],
     className: '',
     htmlBg: '#0B0F14',
   },
   {
-    id: 'vault',
-    nameKey: 'theme.vault',
-    descKey: 'theme.vaultDesc',
+    id: 'lavender',
+    nameKey: 'theme.lavender',
+    descKey: 'theme.lavenderDesc',
     mode: 'dark',
     swatches: ['#0B0F14', '#A78BFA', '#0CA678'],
-    className: 'theme-vault',
+    className: 'theme-lavender',
     htmlBg: '#0B0F14',
   },
   {
-    id: 'ledger',
-    nameKey: 'theme.ledger',
-    descKey: 'theme.ledgerDesc',
+    id: 'azure',
+    nameKey: 'theme.azure',
+    descKey: 'theme.azureDesc',
     mode: 'dark',
     swatches: ['#0B0F14', '#60A5FA', '#0CA678'],
-    className: 'theme-ledger',
+    className: 'theme-azure',
     htmlBg: '#0B0F14',
   },
   {
-    id: 'onyx',
-    nameKey: 'theme.onyx',
-    descKey: 'theme.onyxDesc',
+    id: 'cyan',
+    nameKey: 'theme.cyan',
+    descKey: 'theme.cyanDesc',
     mode: 'dark',
     swatches: ['#0B0F14', '#38BDF8', '#0CA678'],
-    className: 'theme-onyx',
+    className: 'theme-cyan',
     htmlBg: '#0B0F14',
   },
   // ── Light themes ─────────────────────────────────────────────
@@ -111,12 +111,12 @@ const ThemeContext = createContext<ThemeContextValue | null>(null)
 const STORAGE_KEY = 'app-theme'
 
 export function AppThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<AppTheme>('obsidian')
+  const [theme, setThemeState] = useState<AppTheme>('violet')
 
   useEffect(() => {
     // Apply initial theme on mount
     const stored = localStorage.getItem(STORAGE_KEY) as AppTheme | null
-    const themeToApply = (stored && THEMES.find(t => t.id === stored)) ? stored : 'obsidian'
+    const themeToApply = (stored && THEMES.find(t => t.id === stored)) ? stored : 'violet'
     applyTheme(themeToApply)
     setThemeState(themeToApply)
   }, [])
@@ -130,7 +130,7 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
       if (t.className) body.classList.remove(t.className)
     })
 
-    // Apply new theme class (obsidian has no class — uses :root defaults)
+    // Apply new theme class (violet has no class — uses :root defaults)
     if (def.className) {
       body.classList.add(def.className)
     }
