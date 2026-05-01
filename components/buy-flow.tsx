@@ -386,54 +386,72 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
         {/* Step 4: Success */}
         {step === 4 && (
           <div className="flex flex-col flex-1 min-h-0 bg-background">
-            <div className="flex-1 flex flex-col items-center px-4 py-8 overflow-y-auto">
-              {/* Success Icon */}
-              <div className="w-16 h-16 rounded-full bg-primary-weak flex items-center justify-center mb-4">
-                <Check className="w-8 h-8 text-primary-container" />
-              </div>
+            <div className="flex-1 flex flex-col items-center justify-between px-5 py-6 overflow-y-auto">
 
-              <p className="text-sm text-on-surface-variant mb-8">{t("buy.buySuccessDesc", { symbol: selectedToken?.symbol || "ETH" })}</p>
-
-              {/* Receipt Card */}
-              <div className="w-full bg-surface-container-high rounded-2xl p-4">
-                {/* Amount Received */}
-                <div className="text-center pb-5 border-b border-outline-variant/30">
-                  <p className="text-xs text-on-surface-variant mb-2">获得数量</p>
-                  <p className="text-[32px] font-bold text-foreground">
-                    +{tokenAmount} <span className="text-[18px] font-medium text-on-surface-variant">{selectedToken?.symbol || "ETH"}</span>
-                  </p>
-                </div>
-
-                {/* Details */}
-                <div className="pt-5 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-on-surface-variant">支付法币</span>
-                    <span className="text-sm font-medium text-foreground">${amount}.00</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-on-surface-variant">订单编号</span>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-foreground">{orderNumber}</span>
-                      <button onClick={handleCopyOrder} className="p-1 rounded-full hover:bg-surface-container-highest">
-                        <Copy className={`w-4 h-4 ${copied ? "text-primary-container" : "text-on-surface-variant"}`} />
-                      </button>
+              {/* Top: icon + title + subtitle */}
+              <div className="flex flex-col items-center text-center pt-4">
+                {/* Animated success ring */}
+                <div className="relative mb-6">
+                  <div className="w-24 h-24 rounded-full bg-primary-weak flex items-center justify-center">
+                    <div className="w-16 h-16 rounded-full bg-primary-container/20 flex items-center justify-center">
+                      <Check className="w-9 h-9 text-primary-container" strokeWidth={2.5} />
                     </div>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-on-surface-variant">交易时间</span>
-                    <span className="text-sm font-medium text-foreground">{transactionTime}</span>
+                  {/* Token badge */}
+                  {selectedToken && (
+                    <div className="absolute -bottom-2 -right-2 w-9 h-9 rounded-full border-2 border-background overflow-hidden">
+                      <Image src={selectedToken.logo} alt={selectedToken.symbol} width={36} height={36} className="w-full h-full object-cover" />
+                    </div>
+                  )}
+                </div>
+
+                <h2 className="text-2xl font-bold text-foreground mb-1">{t("buy.buySuccess")}</h2>
+                <p className="text-sm text-on-surface-variant leading-relaxed max-w-[260px]">
+                  {t("buy.buySuccessDesc", { symbol: selectedToken?.symbol || "ETH" })}
+                </p>
+              </div>
+
+              {/* Middle: amount hero */}
+              <div className="flex flex-col items-center py-6">
+                <p className="text-[44px] font-bold text-foreground leading-none">
+                  +{tokenAmount}
+                </p>
+                <p className="text-lg font-medium text-on-surface-variant mt-1">{selectedToken?.symbol || "ETH"}</p>
+                <p className="text-sm text-on-surface-variant mt-0.5">≈ ${amount}.00</p>
+              </div>
+
+              {/* Bottom: receipt card */}
+              <div className="w-full bg-surface-container-high rounded-3xl p-5 space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-on-surface-variant">支付渠道</span>
+                  <span className="text-sm font-medium text-foreground">MoonPay</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-on-surface-variant">交易时间</span>
+                  <span className="text-sm font-medium text-foreground">{transactionTime}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-on-surface-variant">订单编号</span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-sm font-medium text-foreground truncate max-w-[120px]">{orderNumber}</span>
+                    <button
+                      onClick={handleCopyOrder}
+                      className="shrink-0 p-1 rounded-lg hover:bg-surface-container-highest transition-colors"
+                    >
+                      <Copy className={`w-3.5 h-3.5 ${copied ? "text-primary-container" : "text-on-surface-variant"}`} />
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* CTA */}
-            <div className="px-4 pb-8 pt-4">
+            <div className="px-5 pb-8 pt-3 shrink-0">
               <button
                 onClick={onClose}
-                className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container"
+                className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container active:scale-[0.98] transition-all"
               >
-                完成
+                {t("common.done")}
               </button>
             </div>
           </div>
