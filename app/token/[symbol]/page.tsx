@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, HelpCircle, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, ArrowDownLeft, ArrowDownUp, Info, X } from "lucide-react"
+import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, HelpCircle, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, ArrowDownLeft, Info, X } from "lucide-react"
 import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
@@ -12,6 +12,7 @@ import { useTranslation } from "@/lib/language-context"
 import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
 import { WHITELIST_TOKENS, isWhitelisted } from "@/lib/whitelist-tokens"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
+import { AmountInput } from "@/components/amount-input"
 import Image from "next/image"
 
 // Build a lookup map from the whitelist
@@ -158,6 +159,26 @@ export default function TokenDetailPage() {
     setShowBuyConfirm(true)
   }
   
+  function handleBuyKeyPress(key: string) {
+    if (key === "delete") {
+      setBuyAmount(prev => prev.slice(0, -1) || "")
+    } else if (key === ".") {
+      if (!buyAmount.includes(".")) setBuyAmount(prev => (prev || "0") + ".")
+    } else {
+      setBuyAmount(prev => (prev === "0" ? key : prev + key))
+    }
+  }
+
+  function handleSellKeyPress(key: string) {
+    if (key === "delete") {
+      setSellAmount(prev => prev.slice(0, -1) || "")
+    } else if (key === ".") {
+      if (!sellAmount.includes(".")) setSellAmount(prev => (prev || "0") + ".")
+    } else {
+      setSellAmount(prev => (prev === "0" ? key : prev + key))
+    }
+  }
+
   function handleBuyAmountPercent(percent: number) {
     // When in fiat mode, convert available USD balance to the user's currency first
     const availableFiat = availableUsdt * (EXCHANGE_RATES[currency] || 1)
@@ -450,42 +471,30 @@ export default function TokenDetailPage() {
 
           {buyStep === "input" ? (
             <div className="flex flex-col flex-1 min-h-0">
-              {/* Amount display - centered */}
-              <div className="flex-1 flex flex-col items-center justify-center px-6">
-                <input
-                  type="text"
-                  inputMode="decimal"
-                  value={buyAmount}
-                  onChange={(e) => {
-                    const val = e.target.value.replace(/[^0-9.]/g, "")
-                    if (val === "" || /^\d*\.?\d*$/.test(val)) setBuyAmount(val)
-                  }}
-                  placeholder="0"
-                  className="w-full text-center text-[48px] font-bold text-foreground bg-transparent outline-none placeholder:text-on-surface-variant/30 leading-none mb-2"
-                />
-                {/* Unit + toggle */}
-                <button
-                  onClick={() => { setBuyInputMode(m => m === "usdt" ? "token" : "usdt"); setBuyAmount("") }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high active:scale-95 transition-all"
-                >
-                  <span className="text-sm font-medium text-on-surface-variant">
-                    {buyInputMode === "usdt" ? currency : token.symbol}
-                  </span>
-                  <ArrowDownUp className="w-3.5 h-3.5 text-primary-container" />
-                </button>
-                {/* Converted equivalent */}
-                <p className="text-sm text-primary-container mt-3">
-                  {buyInputMode === "usdt"
+              {/* Amount Input Card */}
+              <div className="px-5 pt-5">
+                <AmountInput
+                  amount={buyAmount}
+                  displayAmount={buyInputMode === "usdt" ? `${currency}${buyAmount || "0"}` : `${buyAmount || "0"} ${token.symbol}`}
+                  secondaryAmount={buyInputMode === "usdt"
                     ? `≈ ${buyAmountNum > 0 ? buyTokenReceive : "0"} ${token.symbol}`
-                    : `≈ ${buyAmountNum > 0 ? formatCurrency(buyUsdtSpent) : formatCurrency(0)}`
-                  }
-                </p>
+                    : `≈ ${buyAmountNum > 0 ? formatCurrency(buyUsdtSpent) : formatCurrency(0)}`}
+                  unitLabel={buyInputMode === "usdt" ? currency : token.symbol}
+                  onKeyPress={handleBuyKeyPress}
+                  onToggleUnit={() => { setBuyInputMode(m => m === "usdt" ? "token" : "usdt"); setBuyAmount("") }}
+                  showToggle={true}
+                  hideAvailableBalance={true}
+                  showKeypad={false}
+                  size="small"
+                  t={t}
+                />
               </div>
 
               {/* Bottom section */}
-              <div className="px-6 pb-8">
+              <div className="flex-1" />
+              <div className="px-5 pb-6 flex flex-col gap-3">
                 {/* Percentage Buttons */}
-                <div className="flex items-center gap-2 mb-5">
+                <div className="flex items-center gap-2">
                   {[25, 50, 75, 100].map((pct) => (
                     <button
                       key={pct}
@@ -497,8 +506,24 @@ export default function TokenDetailPage() {
                   ))}
                 </div>
 
+                {/* Keypad */}
+                <div className="grid grid-cols-3 gap-1.5">
+                  {["1","2","3","4","5","6","7","8","9",".","0","delete"].map((key) => (
+                    <button
+                      key={key}
+                      onClick={() => handleBuyKeyPress(key)}
+                      className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
+                    >
+                      {key === "delete"
+                        ? <span className="text-on-surface-variant text-lg">⌫</span>
+                        : <span className="text-lg font-semibold text-foreground">{key}</span>
+                      }
+                    </button>
+                  ))}
+                </div>
+
                 {/* Info Rows */}
-                <div className="bg-surface-container-high rounded-2xl p-4 mb-5">
+                <div className="bg-surface-container-high rounded-2xl p-4">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-sm text-on-surface-variant">{t("token.availableBalance")}</span>
                     <span className="text-sm font-medium text-foreground">{formatCurrency(availableUsdt)}</span>
@@ -593,42 +618,30 @@ export default function TokenDetailPage() {
 
           {sellStep === "input" ? (
             <div className="flex flex-col flex-1 min-h-0">
-              {/* Amount display - centered */}
-              <div className="flex-1 flex flex-col items-center justify-center px-6">
-                <input
-                  type="text"
-                  inputMode="decimal"
-                  value={sellAmount}
-                  onChange={(e) => {
-                    const val = e.target.value.replace(/[^0-9.]/g, "")
-                    if (val === "" || /^\d*\.?\d*$/.test(val)) setSellAmount(val)
-                  }}
-                  placeholder="0.00"
-                  className="w-full text-center text-[48px] font-bold text-foreground bg-transparent outline-none placeholder:text-on-surface-variant/30 leading-none mb-2"
-                />
-                {/* Unit + toggle */}
-                <button
-                  onClick={() => { setSellInputMode(m => m === "token" ? "usdt" : "token"); setSellAmount("") }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high active:scale-95 transition-all"
-                >
-                  <span className="text-sm font-medium text-on-surface-variant">
-                    {sellInputMode === "token" ? token.symbol : currency}
-                  </span>
-                  <ArrowDownUp className="w-3.5 h-3.5 text-primary-container" />
-                </button>
-                {/* Converted equivalent */}
-                <p className="text-sm text-primary-container mt-3">
-                  {sellInputMode === "token"
+              {/* Amount Input Card */}
+              <div className="px-5 pt-5">
+                <AmountInput
+                  amount={sellAmount}
+                  displayAmount={sellInputMode === "token" ? `${sellAmount || "0"} ${token.symbol}` : `${currency}${sellAmount || "0"}`}
+                  secondaryAmount={sellInputMode === "token"
                     ? `≈ ${sellAmountNum > 0 ? formatCurrency(parseFloat(sellUsdtAmount)) : formatCurrency(0)}`
-                    : `≈ ${sellAmountNum > 0 ? sellTokenAmount.toFixed(6) : "0"} ${token.symbol}`
-                  }
-                </p>
+                    : `≈ ${sellAmountNum > 0 ? sellTokenAmount.toFixed(6) : "0"} ${token.symbol}`}
+                  unitLabel={sellInputMode === "token" ? token.symbol : currency}
+                  onKeyPress={handleSellKeyPress}
+                  onToggleUnit={() => { setSellInputMode(m => m === "token" ? "usdt" : "token"); setSellAmount("") }}
+                  showToggle={true}
+                  hideAvailableBalance={true}
+                  showKeypad={false}
+                  size="small"
+                  t={t}
+                />
               </div>
 
               {/* Bottom section */}
-              <div className="px-6 pb-8">
+              <div className="flex-1" />
+              <div className="px-5 pb-6 flex flex-col gap-3">
                 {/* Percentage Buttons */}
-                <div className="flex items-center gap-2 mb-5">
+                <div className="flex items-center gap-2">
                   {[25, 50, 75, 100].map((pct) => (
                     <button
                       key={pct}
@@ -640,8 +653,24 @@ export default function TokenDetailPage() {
                   ))}
                 </div>
 
+                {/* Keypad */}
+                <div className="grid grid-cols-3 gap-1.5">
+                  {["1","2","3","4","5","6","7","8","9",".","0","delete"].map((key) => (
+                    <button
+                      key={key}
+                      onClick={() => handleSellKeyPress(key)}
+                      className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
+                    >
+                      {key === "delete"
+                        ? <span className="text-on-surface-variant text-lg">⌫</span>
+                        : <span className="text-lg font-semibold text-foreground">{key}</span>
+                      }
+                    </button>
+                  ))}
+                </div>
+
                 {/* Info Rows */}
-                <div className="bg-surface-container-high rounded-2xl p-4 mb-5">
+                <div className="bg-surface-container-high rounded-2xl p-4">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-sm text-on-surface-variant">{t("token.availableBalance")}</span>
                     <span className="text-sm font-medium text-foreground">{availableToken.toFixed(4)} {token.symbol}</span>
