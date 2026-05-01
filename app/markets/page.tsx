@@ -130,19 +130,41 @@ export default function MarketsPage() {
       <div className="flex-1 overflow-y-auto px-5 pb-24 min-h-0">
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center pt-16 gap-3">
-            <Star className="w-10 h-10 text-[#2c2832]" />
-            <p className="text-sm text-[#494454]">
-              {activeTab === "favorites" ? t("markets.noFavorites") : t("markets.noResults")}
-            </p>
-          </div>
-        ) : (
-          <div className="flex flex-col items-center justify-center pt-16 gap-3">
             <Star className="w-10 h-10 text-on-surface-variant" />
             <p className="text-sm text-on-surface-variant">
               {activeTab === "favorites" ? t("markets.noFavorites") : t("markets.noResults")}
             </p>
           </div>
-        )}
+        ) : (
+          <div className={isLightMode ? "space-y-0" : "space-y-2"}>
+            {filtered.map((token) => {
+              const isUp = token.change >= 0
+              const isStarred = starred.includes(token.symbol)
+              return (
+                <div
+                  key={token.symbol}
+                  className={
+                    isLightMode
+                      ? "flex items-center gap-3 px-1 py-3.5 border-b border-outline-variant/30 last:border-b-0 transition-colors hover:bg-surface-container/40"
+                      : "phantom-row flex items-center gap-3"
+                  }
+                >
+                  {/* Star */}
+                  {showStars && (
+                    <button
+                      onClick={() => toggleStar(token.symbol)}
+                      className="w-8 h-8 flex items-center justify-center shrink-0 active:scale-90 transition-transform"
+                    >
+                      <Star
+                        className="w-4 h-4 transition-colors"
+                        fill={isStarred ? "currentColor" : "none"}
+                        stroke="currentColor"
+                        style={{
+                          color: isStarred ? "var(--primary-container)" : "var(--on-surface-variant)"
+                        }}
+                      />
+                    </button>
+                  )}
 
                   {/* Row (tappable) */}
                   <Link
