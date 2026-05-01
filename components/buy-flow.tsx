@@ -216,6 +216,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                 showToggle={true}
                 hideAvailableBalance={true}
                 showKeypad={false}
+                size="large"
                 t={t}
               />
             </div>

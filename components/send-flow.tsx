@@ -425,6 +425,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                     onMaxClick={() => { if (selectedToken) setAmount(selectedToken.balance) }}
                     hideAvailableBalance={true}
                     showKeypad={false}
+                    size="small"
                     t={t}
                   />
                 </>
