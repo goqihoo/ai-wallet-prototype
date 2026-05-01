@@ -101,12 +101,18 @@ body {
   ═══════════════════════════════════════════════════════════════ */
   --color-positive: #0CA678;
   --color-positive-bg: #0CA67814;
-  --color-negative: #E24B4A;
-  --color-negative-bg: #E24B4A14;
+  --color-negative: #ef4444;
+  --color-negative-bg: #ef444414;
   --color-warning: #EF9F27;
   --color-warning-bg: #EF9F2714;
   --color-info: #1A56DB;
   --color-info-bg: #1A56DB14;
+  
+  /* Error colors - Material Design 3 Dark Theme */
+  --error: #f87171;
+  --on-error: #450a0a;
+  --error-container: #3b1214;
+  --on-error-container: #fecaca;
   
   /* ═══════════════════════════════════════════════════════════════
      ELEVATIONS — Shadow system for depth
@@ -130,7 +136,7 @@ body {
   --muted-foreground: var(--on-surface-variant);
   --accent: var(--surface-container-high);
   --accent-foreground: var(--on-surface);
-  --destructive: #E24B4A;
+  --destructive: var(--error);
   --destructive-foreground: #ffffff;
   --border: var(--outline-variant);
   --input: var(--surface-container-lowest);
@@ -290,10 +296,10 @@ body {
   --tertiary-container: #1a2434;
   --on-tertiary-container: #c8d4e0;
 
-  --error: #ff6b81;
-  --on-error: #5c0010;
-  --error-container: #cc0020;
-  --on-error-container: #ffeaee;
+  --error: #f87171;
+  --on-error: #450a0a;
+  --error-container: #3b1214;
+  --on-error-container: #fecaca;
 
   --safe: #40c4be;
   --card-highlight: rgba(255, 255, 255, 0.08);
@@ -316,8 +322,8 @@ body {
   --muted-foreground: var(--on-surface-variant);
   --accent: var(--surface-container-high);
   --accent-foreground: var(--on-surface);
-  --destructive: var(--error-container);
-  --destructive-foreground: var(--on-error-container);
+  --destructive: var(--error);
+  --destructive-foreground: #ffffff;
   --border: var(--outline-variant);
   --input: var(--surface-container-lowest);
   --ring: var(--primary-container);
@@ -374,10 +380,10 @@ body {
   --tertiary-container: #1a2434;
   --on-tertiary-container: #c8d4e0;
 
-  --error: #ff6b81;
-  --on-error: #5c0010;
-  --error-container: #cc0020;
-  --on-error-container: #ffeaee;
+  --error: #f87171;
+  --on-error: #450a0a;
+  --error-container: #3b1214;
+  --on-error-container: #fecaca;
 
   --safe: #40c4be;
   --card-highlight: rgba(255, 255, 255, 0.08);
@@ -400,8 +406,8 @@ body {
   --muted-foreground: var(--on-surface-variant);
   --accent: var(--surface-container-high);
   --accent-foreground: var(--on-surface);
-  --destructive: var(--error-container);
-  --destructive-foreground: var(--on-error-container);
+  --destructive: var(--error);
+  --destructive-foreground: #ffffff;
   --border: var(--outline-variant);
   --input: var(--surface-container-lowest);
   --ring: var(--primary-container);
@@ -461,10 +467,10 @@ body {
   --tertiary-container: #1e293b;
   --on-tertiary-container: #e2e8f0;
 
-  --error: #fca5a5;
-  --on-error: #7f1d1d;
-  --error-container: #dc2626;
-  --on-error-container: #fef2f2;
+  --error: #f87171;
+  --on-error: #450a0a;
+  --error-container: #3b1214;
+  --on-error-container: #fecaca;
 
   --safe: #34d399;
   --card-highlight: rgba(255, 255, 255, 0.08);
@@ -487,8 +493,8 @@ body {
   --muted-foreground: var(--on-surface-variant);
   --accent: var(--surface-container-high);
   --accent-foreground: var(--on-surface);
-  --destructive: var(--error-container);
-  --destructive-foreground: var(--on-error-container);
+  --destructive: var(--error);
+  --destructive-foreground: #ffffff;
   --border: var(--outline-variant);
   --input: var(--surface-container-lowest);
   --ring: var(--primary-container);
