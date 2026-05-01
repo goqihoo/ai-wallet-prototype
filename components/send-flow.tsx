@@ -347,7 +347,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         {/* ── Step 3: Input Amount ── */}
         {step === 3 && (
           <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
-            <div className="flex-1 px-4 py-2 flex flex-col min-h-0 overflow-y-auto">
+            <div className="px-4 py-2 flex flex-col overflow-y-auto">
 
               {/* Recipient address card */}
               <div className={`px-4 py-4 bg-surface-container-high rounded-[18px] mb-3 relative overflow-hidden transition-all ${scanBorderClass()}`}>
@@ -424,6 +424,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                     selectedSymbol={selectedToken?.symbol}
                     onMaxClick={() => { if (selectedToken) setAmount(selectedToken.balance) }}
                     hideAvailableBalance={false}
+                    showKeypad={false}
                     t={t}
                   />
                 </>
@@ -431,21 +432,34 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             </div>
 
             {/* Bottom section */}
-            <div className="px-4 pb-6 shrink-0">
+            <div className="px-4 pb-6 shrink-0 flex flex-col gap-3">
+              {!(addressChecked && addressRisk === "dangerous") && (
+                <div className="grid grid-cols-3 gap-1.5">
+                  {["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "delete"].map((key) => (
+                    <button
+                      key={key}
+                      onClick={() => handleKeyPress(key)}
+                      className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
+                    >
+                      {key === "delete"
+                        ? <Delete className="w-4 h-4 text-on-surface-variant" />
+                        : <span className="text-lg font-semibold text-foreground">{key}</span>
+                      }
+                    </button>
+                  ))}
+                </div>
+              )}
               {addressChecked && addressRisk === "dangerous" ? (
                 <button onClick={handleBack}
                   className="w-full py-4 rounded-2xl text-base font-semibold bg-surface-container-high text-foreground">
                   {t("send.cancelTransfer")}
                 </button>
               ) : (
-                <>
-                  {/* CTA */}
-                  <button onClick={handleAmountSubmit}
-                    disabled={!amount || parseFloat(amount) <= 0}
-                    className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${amount && parseFloat(amount) > 0 ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
-                    {t("send.continue")}
-                  </button>
-                </>
+                <button onClick={handleAmountSubmit}
+                  disabled={!amount || parseFloat(amount) <= 0}
+                  className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${amount && parseFloat(amount) > 0 ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
+                  {t("send.continue")}
+                </button>
               )}
             </div>
           </div>
