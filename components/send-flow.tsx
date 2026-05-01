@@ -255,11 +255,11 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 <button onClick={() => { setAddress("0x742d...f44e1A"); setAddressRisk("safe") }}
                   className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest active:scale-95 transition-all">
                   <Clipboard className="w-4 h-4 text-primary-container" />
-                  <span className="text-sm text-foreground">粘贴地址</span>
+                  <span className="text-sm text-foreground">{t("send.paste")}</span>
                 </button>
                 <button className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest active:scale-95 transition-all">
                   <QrCode className="w-4 h-4 text-primary-container" />
-                  <span className="text-sm text-foreground">扫码识别</span>
+                  <span className="text-sm text-foreground">{t("send.scan")}</span>
                 </button>
               </div>
 
@@ -267,7 +267,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               <div className="mb-4">
                 <div className="flex items-center gap-2 mb-3">
                   <Clock className="w-4 h-4 text-on-surface-variant" />
-                  <span className="text-sm text-on-surface-variant">常用联系人</span>
+                  <span className="text-sm text-on-surface-variant">{t("send.frequentContacts")}</span>
                 </div>
                 <div className="space-y-2">
                   {contacts.map((contact, i) => (
@@ -303,7 +303,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             <div className="px-4 pb-8 pt-4">
               <button onClick={handleAddressSubmit} disabled={!address}
                 className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${address ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
-                继续
+                {t("send.continue")}
               </button>
             </div>
           </div>
@@ -330,24 +330,24 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                     <Wallet className={`w-7 h-7 ${addressChecked && addressRisk === "dangerous" ? "text-[#ef4444]" : addressChecked && addressRisk === "risky" ? "text-[#f59e0b]" : "text-primary-container"}`} />
                   </div>
                   <div className="flex-1 min-w-0 py-1">
-                    <p className="text-xs text-on-surface-variant mb-1">收款方地址</p>
+                    <p className="text-xs text-on-surface-variant mb-1">{t("send.recipientAddress")}</p>
                     <p className="text-base font-semibold text-foreground break-all leading-relaxed">{address}</p>
                   </div>
                   <div className="shrink-0 text-center">
                     {addressChecking ? (
                       <div className="flex flex-col items-center gap-1 text-primary-container">
                         <Loader2 className="w-5 h-5 animate-spin" />
-                        <span className="text-xs">检测中</span>
+                        <span className="text-xs">{t("send.checking")}</span>
                       </div>
                     ) : addressChecked && addressRisk === "safe" ? (
                       <div className="flex flex-col items-center gap-1 text-[#22c55e]">
                         <Shield className="w-5 h-5" />
-                        <span className="text-xs">未发现风险</span>
+                        <span className="text-xs">{t("send.noRisk")}</span>
                       </div>
                     ) : addressChecked && addressRisk === "risky" ? (
                       <div className="flex flex-col items-center gap-1 text-[#f59e0b]">
                         <AlertTriangle className="w-5 h-5" />
-                        <span className="text-xs">存在风险</span>
+                        <span className="text-xs">{t("send.hasRisk")}</span>
                       </div>
                     ) : null}
                   </div>
@@ -376,7 +376,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               ) : (
                 <>
                   {/* Amount title */}
-                  <p className="text-xs text-on-surface-variant mt-4 mb-2">发送数量</p>
+                  <p className="text-xs text-on-surface-variant mt-4 mb-2">{t("send.sendAmount")}</p>
                   {/* Amount input card */}
                   <div className="bg-surface-container-high rounded-2xl p-5 flex flex-col">
                     <div className="flex items-center gap-3 w-full">
@@ -400,20 +400,20 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               {addressChecked && addressRisk === "dangerous" ? (
                 <button onClick={handleBack}
                   className="w-full py-4 rounded-2xl text-base font-semibold bg-surface-container-high text-foreground">
-                  取消转帐
+                  {t("send.cancelTransfer")}
                 </button>
               ) : (
                 <>
                   {/* Available balance above keypad */}
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-xs text-on-surface-variant">
-                      {selectedToken?.balance} {selectedToken?.symbol} 可用
+                      {selectedToken?.balance} {selectedToken?.symbol} {t("send.available")}
                     </span>
                     <button
                       onClick={() => { if (selectedToken) setAmount(selectedToken.balance) }}
                       className="text-xs text-primary-container font-medium"
                     >
-                      全部
+                      {t("send.max")}
                     </button>
                   </div>
 
@@ -431,7 +431,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   <button onClick={handleAmountSubmit}
                     disabled={!amount || parseFloat(amount) <= 0}
                     className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${amount && parseFloat(amount) > 0 ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
-                    继续
+                    {t("send.continue")}
                   </button>
                 </>
               )}
