@@ -167,7 +167,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                       <div className="text-center">
                         <div className="flex items-center gap-1 justify-center mb-0.5">
                           <p className="text-sm font-semibold text-foreground">{token.name}</p>
-                          <ShieldCheck className="w-3.5 h-3.5 text-primary-container shrink-0" strokeWidth={2} />
+                          <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
                         </div>
                         <p className="text-xs text-on-surface-variant">{token.symbol}</p>
                       </div>
@@ -192,7 +192,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                       <div>
                         <div className="flex items-center gap-1.5">
                           <p className="text-sm font-medium text-foreground">{token.name}</p>
-                          <ShieldCheck className="w-3.5 h-3.5 text-primary-container shrink-0" strokeWidth={2} />
+                          <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
                         </div>
                         <p className="text-xs text-on-surface-variant">{token.symbol}</p>
                       </div>

@@ -259,7 +259,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   <div className="flex-1 text-left">
                     <div className="flex items-center gap-1.5">
                       <p className="text-sm font-medium text-foreground">{token.name}</p>
-                      <ShieldCheck className="w-3.5 h-3.5 text-primary-container shrink-0" strokeWidth={2} />
+                      <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
                     </div>
                     <p className="text-xs text-on-surface-variant">{token.symbol}</p>
                   </div>
