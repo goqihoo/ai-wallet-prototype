@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import { Search, Star, ChevronUp, ChevronDown, ChevronsUpDown } from "lucide-react"
+import { Search, Star, ChevronUp, ChevronDown, ChevronsUpDown, ShieldCheck } from "lucide-react"
 import Link from "next/link"
 
 import Image from "next/image"
@@ -12,17 +12,19 @@ import { useCurrency } from "@/lib/currency-context"
 import { useAppTheme } from "@/lib/theme-context"
 import { formatVolume } from "@/lib/format-volume"
 import { truncateMiddle } from "@/lib/truncate-middle"
-import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
+import { WHITELIST_TOKENS, isStablecoin } from "@/lib/whitelist-tokens"
 
-const tokens = WHITELIST_TOKENS.map((t, i) => ({
-  rank: i + 1,
-  symbol: t.symbol,
-  name: t.name,
-  volume: t.volume,
-  priceUSD: t.priceNum,
-  change: t.change,
-  verified: true,
-}))
+const tokens = WHITELIST_TOKENS
+  .filter(t => !isStablecoin(t.symbol))
+  .map((t, i) => ({
+    rank: i + 1,
+    symbol: t.symbol,
+    name: t.name,
+    volume: t.volume,
+    priceUSD: t.priceNum,
+    change: t.change,
+    verified: true,
+  }))
 
 type SortField = "name" | "volume" | "price" | "change"
 type SortDir = "asc" | "desc" | "none"
@@ -210,7 +212,12 @@ export default function MarketsPage() {
 
                     {/* Name + Full Name */}
                     <div className="flex-1 min-w-0">
-                      <span className="text-[15px] font-bold text-foreground tracking-tight">{token.symbol}</span>
+                      <div className="flex items-center gap-1.5 mb-1">
+                        <span className="text-[15px] font-bold text-foreground tracking-tight">{token.symbol}</span>
+                        {token.verified && (
+                          <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 flex-shrink-0" strokeWidth={1.5} />
+                        )}
+                      </div>
                       <span className="text-xs text-on-surface-variant block truncate" title={token.name}>
                         {truncateMiddle(token.name, 28)}
                       </span>

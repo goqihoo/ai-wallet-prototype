@@ -1,8 +1,9 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet, Search, ShieldCheck, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Copy, Wallet, Search, ShieldCheck, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
+import { AmountInput } from "@/components/amount-input"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
@@ -14,7 +15,7 @@ interface BuyFlowProps {
   preselectedToken?: string // Skip token selection if provided
 }
 
-const presetAmounts = [10, 100, 200, 500]
+const presetAmounts = [50, 100, 500, 1000]
 
 // First 2 whitelist tokens as recommended, rest as popular
 const allWhitelistTokens = WHITELIST_TOKENS.map((t) => ({
@@ -25,8 +26,6 @@ const allWhitelistTokens = WHITELIST_TOKENS.map((t) => ({
 }))
 const recommendedTokens = allWhitelistTokens.slice(0, 2)
 const popularTokens = allWhitelistTokens.slice(2)
-
-const keypadKeys = ["1","2","3","4","5","6","7","8","9",".","0","delete"]
 
 export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   const { t } = useTranslation()
@@ -40,6 +39,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   const [step, setStep] = useState(initialStep)
   const [selectedToken, setSelectedToken] = useState<typeof recommendedTokens[0] | null>(initialToken)
   const [amount, setAmount] = useState("100")
+  const [showInFiat, setShowInFiat] = useState(true)
   const [copied, setCopied] = useState(false)
   const [searchToken, setSearchToken] = useState("")
 
@@ -89,8 +89,8 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
     }
   }
 
-  const handlePresetClick = (value: number) => {
-    setAmount(value.toString())
+  const handlePresetClick = (value: string) => {
+    setAmount(value)
   }
 
   const handleContinue = () => {
@@ -165,10 +165,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                         <Image src={token.logo} alt={token.name} width={48} height={48} className="w-full h-full object-cover" />
                       </div>
                       <div className="text-center">
-                        <div className="flex items-center gap-1 justify-center mb-0.5">
-                          <p className="text-sm font-semibold text-foreground">{token.name}</p>
-                          <ShieldCheck className="w-3.5 h-3.5 text-primary-container shrink-0" strokeWidth={2} />
-                        </div>
+                        <p className="text-sm font-semibold text-foreground mb-0.5">{token.name}</p>
                         <p className="text-xs text-on-surface-variant">{token.symbol}</p>
                       </div>
                     </button>
@@ -192,7 +189,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                       <div>
                         <div className="flex items-center gap-1.5">
                           <p className="text-sm font-medium text-foreground">{token.name}</p>
-                          <ShieldCheck className="w-3.5 h-3.5 text-primary-container shrink-0" strokeWidth={2} />
+                          <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
                         </div>
                         <p className="text-xs text-on-surface-variant">{token.symbol}</p>
                       </div>
@@ -206,20 +203,31 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
         {/* Step 2: Input Amount */}
         {step === 2 && (
-          <div className="flex flex-col flex-1 min-h-0">
-            {/* Amount Display — vertically centered in upper half */}
-            <div className="flex-1 flex flex-col items-center justify-center px-4">
-              <div className="flex items-baseline gap-1 mb-1">
-                <span className="text-[40px] font-semibold text-on-surface-variant">{getCurrencySymbol()}</span>
-                <span className="text-[56px] font-semibold text-foreground leading-none">{amount || "0"}</span>
-              </div>
-              <p className="text-sm text-on-surface-variant">{getCurrencySymbol()}{tokenAmount} {selectedToken?.symbol || "ETH"}</p>
+          <div className="flex flex-col flex-1 px-4 pt-6 pb-6">
+            {/* Amount Input Card — unified component */}
+            <div className="mb-8">
+              <AmountInput
+                amount={amount}
+                displayAmount={showInFiat ? `${getCurrencySymbol()}${amount || "0"}` : `${amount || "0"} ${selectedToken?.symbol || "ETH"}`}
+                secondaryAmount={showInFiat ? `≈ ${tokenAmount} ${selectedToken?.symbol || "ETH"}` : `≈ ${getCurrencySymbol()}${tokenAmount}`}
+                unitLabel={showInFiat ? getCurrencySymbol() : selectedToken?.symbol || "ETH"}
+                onKeyPress={handleKeyPress}
+                onToggleUnit={() => { setShowInFiat(v => !v); setAmount("100") }}
+                showToggle={true}
+                hideAvailableBalance={true}
+                showKeypad={false}
+                size="large"
+                t={t}
+              />
             </div>
 
-            {/* Bottom: Payment Channel + Preset + Keypad + CTA */}
-            <div className="px-4">
+            {/* Spacer */}
+            <div className="flex-1" />
+
+            {/* Bottom group: payment channel + presets + keypad + CTA */}
+            <div className="flex flex-col gap-3">
               {/* Payment Channel */}
-              <div className="mb-3">
+              <div>
                 <p className="text-xs text-on-surface-variant mb-2">{t("buy.paymentChannel")}</p>
                 <button className="w-full flex items-center justify-between p-3 bg-surface-container-high hover:bg-surface-container-highest rounded-2xl transition-colors">
                   <div className="flex items-center gap-3">
@@ -236,7 +244,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               </div>
 
               {/* Preset Amounts */}
-              <div className="flex gap-2 mb-4">
+              <div className="flex gap-2">
                 {presetAmounts.map((preset) => {
                   const convertedAmount = convertFromUSD(preset)
                   return (
@@ -256,35 +264,33 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               </div>
 
               {/* Keypad */}
-              <div className="grid grid-cols-3 gap-2 mb-4">
-                {keypadKeys.map((key) => (
+              <div className="grid grid-cols-3 gap-1.5">
+                {["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "delete"].map((key) => (
                   <button
                     key={key}
                     onClick={() => handleKeyPress(key)}
-                    className="h-14 rounded-2xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
+                    className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
                   >
                     {key === "delete"
-                      ? <Delete className="w-5 h-5 text-on-surface-variant" />
-                      : <span className="text-xl font-semibold text-foreground">{key}</span>
+                      ? <X className="w-4 h-4 text-on-surface-variant" />
+                      : <span className="text-lg font-semibold text-foreground">{key}</span>
                     }
                   </button>
                 ))}
               </div>
 
               {/* CTA */}
-              <div className="pb-6">
-                <button
-                  onClick={handleContinue}
-                  disabled={!amount || parseFloat(amount) <= 0}
-                  className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
-                    amount && parseFloat(amount) > 0
-                      ? "bg-primary-container glow-primary text-on-primary-container"
-                      : "bg-surface-container-highest text-on-surface-variant"
-                  }`}
-                >
-                  {t("common.continue")}
-                </button>
-              </div>
+              <button
+                onClick={handleContinue}
+                disabled={!amount || parseFloat(amount) <= 0}
+                className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
+                  amount && parseFloat(amount) > 0
+                    ? "bg-primary-container glow-primary text-on-primary-container"
+                    : "bg-surface-container-highest text-on-surface-variant"
+                }`}
+              >
+                {t("common.continue")}
+              </button>
             </div>
           </div>
         )}
