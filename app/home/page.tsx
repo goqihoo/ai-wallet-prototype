@@ -346,7 +346,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
 
                   {/* Right: placeholder height to align with asset list */}
                   <div className="text-right shrink-0">
-                    <p className="text-sm font-semibold text-on-surface-variant mb-1">--</p>
+                    <p className="text-sm font-semibold mb-1 h-5" />
                     <p className="h-4" />
                   </div>
                 </div>
