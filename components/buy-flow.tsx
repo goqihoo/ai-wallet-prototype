@@ -236,7 +236,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium text-foreground">MoonPay</span>
-                      <span className="text-[11px] text-primary-container bg-primary-container glow-primary/10 px-2 py-0.5 rounded-lg">最佳汇率</span>
+                      <span className="text-[11px] text-primary-container bg-primary-container/10 px-2 py-0.5 rounded-lg">{t("buy.recommended")}</span>
                     </div>
                   </div>
                   <ChevronRight className="w-5 h-5 text-on-surface-variant" />
