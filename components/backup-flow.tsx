@@ -119,102 +119,94 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
         {/* Step 0: Security Warning */}
         {step === 0 && (
           <div className="flex flex-col flex-1 min-h-0">
-            <div className="flex-1 overflow-auto">
-              {/* Top icon + title */}
-              <div className="flex flex-col items-center px-6 pt-6 pb-4 mx-auto max-w-xs">
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-3"
-                  style={{ backgroundColor: 'var(--primary-accent, rgba(160,120,255,0.15))' }}>
-                  <ShieldAlert className="w-8 h-8" style={{ color: 'var(--primary-container)' }} />
+            {/* Scrollable content - centered */}
+            <div className="flex-1 overflow-auto flex flex-col items-center justify-center px-6 py-6">
+              {/* Hero icon */}
+              <div className="w-20 h-20 rounded-full bg-primary-container/10 flex items-center justify-center mb-5">
+                <div className="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center">
+                  <ShieldAlert className="w-7 h-7 text-primary-container" strokeWidth={1.5} />
                 </div>
-                <p className="text-xs font-medium mb-1" style={{ color: 'var(--primary-container)' }}>
-                  {t("backup.securityRisk")}
-                </p>
-                <h2 className="text-xl font-bold text-foreground text-center text-balance">
-                  {t("backup.warningTitle1")}
-                  <span style={{ color: 'var(--primary-container)' }}>{t("backup.warningTitle2")}</span>
-                </h2>
               </div>
 
-              {/* Warning items — constrained width card */}
-              <div className="mx-auto max-w-xs rounded-2xl overflow-hidden mb-6"
-                style={{ backgroundColor: 'var(--surface-container-high)' }}>
+              {/* Title */}
+              <p className="text-xs font-medium text-primary-container tracking-wide uppercase mb-2">
+                {t("backup.securityRisk")}
+              </p>
+              <h2 className="text-xl font-bold text-foreground text-center mb-6 leading-tight text-balance">
+                {t("backup.warningTitle1")}
+                <span className="text-primary-container">{t("backup.warningTitle2")}</span>
+              </h2>
 
+              {/* Risk items - simple vertical list */}
+              <div className="w-full max-w-[260px] space-y-5">
                 {/* Item 1 */}
-                <div className="flex items-start gap-3 p-4">
-                  <div className="w-9 h-9 rounded-xl shrink-0 flex items-center justify-center"
-                    style={{ backgroundColor: 'var(--primary-accent, rgba(160,120,255,0.15))' }}>
-                    <KeySquare className="w-4 h-4" style={{ color: 'var(--primary-container)' }} />
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-full bg-primary-container/10 flex items-center justify-center shrink-0">
+                    <KeySquare className="w-[18px] h-[18px] text-primary-container" strokeWidth={1.5} />
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-foreground mb-0.5">{t("backup.risk1Title")}</p>
+                  <div className="flex-1 min-w-0 pt-0.5">
+                    <p className="text-[13px] font-semibold text-foreground mb-0.5">{t("backup.risk1Title")}</p>
                     <p className="text-xs text-on-surface-variant leading-relaxed">
-                      {t("backup.risk1Desc1")}<span style={{ color: 'var(--primary-container)' }}>{t("backup.risk1Link")}</span>
+                      {t("backup.risk1Desc1")}<span className="text-primary-container">{t("backup.risk1Link")}</span>
                     </p>
                   </div>
                 </div>
-
-                <div className="h-px mx-4" style={{ backgroundColor: 'var(--outline-variant)', opacity: 0.3 }} />
 
                 {/* Item 2 */}
-                <div className="flex items-start gap-3 p-4">
-                  <div className="w-9 h-9 rounded-xl shrink-0 flex items-center justify-center"
-                    style={{ backgroundColor: 'var(--primary-accent, rgba(160,120,255,0.15))' }}>
-                    <EyeOff className="w-4 h-4" style={{ color: 'var(--primary-container)' }} />
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-full bg-primary-container/10 flex items-center justify-center shrink-0">
+                    <EyeOff className="w-[18px] h-[18px] text-primary-container" strokeWidth={1.5} />
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-foreground mb-0.5">{t("backup.risk2Title")}</p>
+                  <div className="flex-1 min-w-0 pt-0.5">
+                    <p className="text-[13px] font-semibold text-foreground mb-0.5">{t("backup.risk2Title")}</p>
                     <p className="text-xs text-on-surface-variant leading-relaxed">
-                      {t("backup.risk2Desc1")}<span style={{ color: 'var(--primary-container)' }}>{t("backup.risk2Link")}</span>
+                      {t("backup.risk2Desc1")}<span className="text-primary-container">{t("backup.risk2Link")}</span>
                     </p>
                   </div>
                 </div>
 
-                <div className="h-px mx-4" style={{ backgroundColor: 'var(--outline-variant)', opacity: 0.3 }} />
-
                 {/* Item 3 */}
-                <div className="flex items-start gap-3 p-4">
-                  <div className="w-9 h-9 rounded-xl shrink-0 flex items-center justify-center"
-                    style={{ backgroundColor: 'var(--primary-accent, rgba(160,120,255,0.15))' }}>
-                    <Shield className="w-4 h-4" style={{ color: 'var(--primary-container)' }} />
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-full bg-primary-container/10 flex items-center justify-center shrink-0">
+                    <Shield className="w-[18px] h-[18px] text-primary-container" strokeWidth={1.5} />
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-foreground mb-0.5">{t("backup.risk3Title")}</p>
+                  <div className="flex-1 min-w-0 pt-0.5">
+                    <p className="text-[13px] font-semibold text-foreground mb-0.5">{t("backup.risk3Title")}</p>
                     <p className="text-xs text-on-surface-variant leading-relaxed">
-                      {t("backup.risk3Desc1")}<span style={{ color: 'var(--primary-container)' }}>{t("backup.risk3Link")}</span>
+                      {t("backup.risk3Desc1")}<span className="text-primary-container">{t("backup.risk3Link")}</span>
                     </p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Checkbox + CTA section */}
-            <div className="px-4 pb-8 pt-4 shrink-0">
-              {/* Checkbox acknowledgement */}
+            {/* Fixed bottom: Checkbox + CTA */}
+            <div className="px-5 pb-8 pt-5 shrink-0 border-t border-outline-variant/20">
+              {/* Checkbox */}
               <button
                 onClick={() => setUnderstood(v => !v)}
-                className="flex items-start gap-3 w-full text-left mb-4"
+                className="flex items-start gap-3 w-full text-left mb-5"
               >
-                <div className={`w-5 h-5 rounded-[5px] border-2 shrink-0 mt-0.5 flex items-center justify-center transition-all ${
-                  understood ? "border-primary-container" : "border-outline"
-                }`}
-                  style={understood ? { backgroundColor: 'var(--primary-container)' } : {}}>
+                <div className={`w-5 h-5 rounded border-2 shrink-0 mt-0.5 flex items-center justify-center transition-all ${
+                  understood ? "bg-primary-container border-primary-container" : "border-outline-variant"
+                }`}>
                   {understood && <Check className="w-3 h-3 text-on-primary-container" strokeWidth={3} />}
                 </div>
-                <p className="text-xs text-on-surface-variant leading-relaxed">
+                <p className="text-[13px] text-on-surface-variant leading-snug">
                   {t("backup.checkboxText1")}
-                  <span className="text-foreground font-semibold">{t("backup.checkboxHighlight")}</span>
+                  <span className="text-foreground font-medium">{t("backup.checkboxHighlight")}</span>
                   {t("backup.checkboxText2")}
                 </p>
               </button>
 
-              {/* CTA Button */}
+              {/* CTA */}
               <button
                 onClick={handleContinue}
                 disabled={!understood}
-                className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
+                className={`w-full py-4 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
                   understood
                     ? "bg-primary-container text-on-primary-container glow-primary"
-                    : "bg-surface-container-highest text-on-surface-variant"
+                    : "bg-surface-container-highest text-on-surface-variant cursor-not-allowed"
                 }`}
               >
                 {t("backup.continueCta")}
