@@ -32,19 +32,20 @@ import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
+import { useCurrency } from "@/lib/currency-context"
 import { useAppTheme } from "@/lib/theme-context"
 import { isWhitelisted } from "@/lib/whitelist-tokens"
 import Image from "next/image"
 
 type WalletEntryType = "new" | "exchange" | "import"
 
-// Whitelisted tokens shown in the main asset list
+// Whitelisted tokens shown in the main asset list - values in USD
 const tokens = [
-  { symbol: "USDC",    name: "USD Coin",             amount: "542.00", value: "$542.00",    logo: "/tokens/usdc.png" },
-  { symbol: "WETH",    name: "Wrapped Ether",         amount: "2.14",   value: "$4,461.41",  logo: "/tokens/weth.png" },
-  { symbol: "cbBTC",   name: "Coinbase Wrapped BTC",  amount: "0.024",  value: "$1,707.07",  logo: "/tokens/cbbtc.png" },
-  { symbol: "AERO",    name: "Aerodrome Finance",     amount: "98.00",  value: "$85.46",     logo: "/tokens/aero.png" },
-  { symbol: "VIRTUAL", name: "Virtuals Protocol",     amount: "31.00",  value: "$56.73",     logo: "/tokens/virtual.png" },
+  { symbol: "USDC",    name: "USD Coin",             amount: "542.00", valueUSD: 542.00,     logo: "/tokens/usdc.png" },
+  { symbol: "WETH",    name: "Wrapped Ether",         amount: "2.14",   valueUSD: 4461.41,   logo: "/tokens/weth.png" },
+  { symbol: "cbBTC",   name: "Coinbase Wrapped BTC",  amount: "0.024",  valueUSD: 1707.07,   logo: "/tokens/cbbtc.png" },
+  { symbol: "AERO",    name: "Aerodrome Finance",     amount: "98.00",  valueUSD: 85.46,     logo: "/tokens/aero.png" },
+  { symbol: "VIRTUAL", name: "Virtuals Protocol",     amount: "31.00",  valueUSD: 56.73,     logo: "/tokens/virtual.png" },
 ]
 
 // Non-whitelisted tokens shown in the hidden section
@@ -67,13 +68,14 @@ function EmptyWalletHome({
   onExchangeWithdrawClick: () => void
 }) {
   const { t } = useTranslation()
+  const { convertFromUSD, formatCurrency } = useCurrency()
   const isFromExchange = entryType === "exchange"
   return (
     <>
       <div className="mx-5 mb-4 p-6 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 transition-shadow">
         <p className="text-xs text-on-surface-variant uppercase tracking-wider font-medium mb-3 text-center">{t("home.totalAssets")}</p>
         <div className="mb-3">
-          <p className="text-5xl font-bold text-foreground text-center tracking-tighter">$0.00</p>
+          <p className="text-5xl font-bold text-foreground text-center tracking-tighter">{formatCurrency(0)}</p>
         </div>
         <div className="flex items-center justify-center gap-2">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg" style={{ backgroundColor: 'var(--color-positive-bg)' }}>
@@ -149,8 +151,9 @@ function EmptyWalletHome({
   )
 }
 
-function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, onHistoryClick, balance = "$4,852.35", hasAssets = true, entryType = "import" }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; onHistoryClick: () => void; balance?: string; hasAssets?: boolean; entryType?: WalletEntryType }) {
+function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, onHistoryClick, balance = 4852.35, hasAssets = true, entryType = "import" }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; onHistoryClick: () => void; balance?: number; hasAssets?: boolean; entryType?: WalletEntryType }) {
   const { currentDef } = useAppTheme()
+  const { formatCurrency } = useCurrency()
   const isLightMode = currentDef?.mode === 'light'
   const { t } = useTranslation()
   const [showBalance, setShowBalance] = useState(true)
@@ -166,11 +169,11 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           </button>
         </div>
         <p className="text-4xl font-bold text-foreground text-center tracking-tight mb-1">
-          {showBalance ? balance : "••••••"}
+          {showBalance ? formatCurrency(balance) : "••••••"}
         </p>
         {hasAssets && (
           <p className="text-sm text-center" style={{ color: 'var(--color-positive)' }}>
-            +$245 (+5.05%)
+            {formatCurrency(245)} (+5.05%)
           </p>
         )}
       </div>
@@ -283,7 +286,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               </div>
               <div className="text-right shrink-0">
                 <p className="text-sm font-semibold text-foreground">{token.amount}</p>
-                <p className="text-xs text-on-surface-variant leading-tight mt-0.5">{token.value}</p>
+                <p className="text-xs text-on-surface-variant leading-tight mt-0.5">{formatCurrency(token.valueUSD)}</p>
               </div>
             </Link>
           ))}
@@ -334,6 +337,10 @@ export default function HomePage() {
   const [showBackupReminder, setShowBackupReminder] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance, isBackedUp } = useWallet()
+  const { formatCurrency } = useCurrency()
+
+  // Calculate total balance from tokens
+  const totalBalanceUSD = tokens.reduce((sum, token) => sum + token.valueUSD, 0)
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -367,6 +374,7 @@ export default function HomePage() {
         onReceiveClick={() => setShowReceive(true)}
         onBuyClick={() => setShowBuyFlow(true)}
         onHistoryClick={() => setShowHistory(true)}
+        balance={totalBalanceUSD}
         onExchangeWithdrawClick={() => {
           // Show backup reminder if not backed up and coming from exchange
           if (entryType === "exchange" && !isBackedUp) {

@@ -9,6 +9,7 @@ import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
 import { TransactionHistorySheet } from "@/components/transaction-history-sheet"
 import { useTranslation } from "@/lib/language-context"
+import { useCurrency } from "@/lib/currency-context"
 import { WHITELIST_TOKENS, isWhitelisted } from "@/lib/whitelist-tokens"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import Image from "next/image"
@@ -40,15 +41,19 @@ const tokenData = Object.fromEntries(
 )
 
 // Merge hard-coded holdings for tokens the user holds
-const holdings: Record<string, { holding: string; holdingNum: number; holdingValue: string }> = {
-  USDC:    { holding: "542.00 USDC",   holdingNum: 542.00,  holdingValue: "$542.00 USDT" },
-  WETH:    { holding: "2.14 WETH",     holdingNum: 2.14,    holdingValue: "$4,461.41 USDT" },
-  cbBTC:   { holding: "0.024 cbBTC",   holdingNum: 0.024,   holdingValue: "$1,707.07 USDT" },
-  AERO:    { holding: "98.00 AERO",    holdingNum: 98.00,   holdingValue: "$85.46 USDT" },
-  VIRTUAL: { holding: "31.00 VIRTUAL", holdingNum: 31.00,   holdingValue: "$56.73 USDT" },
+// All values stored in USD for conversion
+const holdings: Record<string, { holding: string; holdingNum: number; holdingValueUSD: number }> = {
+  USDC:    { holding: "542.00 USDC",   holdingNum: 542.00,  holdingValueUSD: 542.00 },
+  WETH:    { holding: "2.14 WETH",     holdingNum: 2.14,    holdingValueUSD: 4461.41 },
+  cbBTC:   { holding: "0.024 cbBTC",   holdingNum: 0.024,   holdingValueUSD: 1707.07 },
+  AERO:    { holding: "98.00 AERO",    holdingNum: 98.00,   holdingValueUSD: 85.46 },
+  VIRTUAL: { holding: "31.00 VIRTUAL", holdingNum: 31.00,   holdingValueUSD: 56.73 },
 }
 Object.entries(holdings).forEach(([sym, h]) => {
-  if (tokenData[sym]) Object.assign(tokenData[sym], h)
+  const holding = tokenData[sym]
+  if (holding) {
+    holding.holdingValue = h.holdingValueUSD
+  }
 })
 
 function generateCandlestickData(basePrice: number, period: string) {
@@ -85,6 +90,7 @@ export default function TokenDetailPage() {
   const params = useParams()
   const router = useRouter()
   const { t } = useTranslation()
+  const { formatCurrency } = useCurrency()
   const symbol = (params.symbol as string).toUpperCase()
   const token = tokenData[symbol] || tokenData["USDC"]
   
@@ -328,7 +334,7 @@ export default function TokenDetailPage() {
             </div>
             <div className="phantom-card">
               <p className="text-xs text-on-surface-variant mb-1.5">{t("token.holdingsValue")}</p>
-              <p className="text-base font-semibold text-foreground">{token.holdingValue}</p>
+              <p className="text-base font-semibold text-foreground">{formatCurrency(typeof token.holdingValue === 'number' ? token.holdingValue : 0)}</p>
             </div>
           </div>
         </div>
@@ -488,7 +494,7 @@ export default function TokenDetailPage() {
                 <div className="bg-surface-container-high rounded-2xl p-4 mb-5">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-sm text-on-surface-variant">{t("token.availableBalance")}</span>
-                    <span className="text-sm font-medium text-foreground">{availableUsdt.toLocaleString()}.00 USDT</span>
+                    <span className="text-sm font-medium text-foreground">{formatCurrency(availableUsdt)}</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-on-surface-variant">{t("token.estimatedFee")}</span>
@@ -526,11 +532,11 @@ export default function TokenDetailPage() {
                 <div className="bg-surface-container-high rounded-2xl overflow-hidden">
                   <div className="flex items-center justify-between px-4 py-3.5 border-b border-outline-variant/30">
                     <span className="text-sm text-on-surface-variant">{t("token.payAmount")}</span>
-                    <span className="text-sm font-medium text-foreground">{buyUsdtSpent.toFixed(2)} USDT</span>
+                    <span className="text-sm font-medium text-foreground">{formatCurrency(buyUsdtSpent)}</span>
                   </div>
                   <div className="flex items-center justify-between px-4 py-3.5 border-b border-outline-variant/30">
                     <span className="text-sm text-on-surface-variant">{t("token.networkFee")}</span>
-                    <span className="text-sm text-foreground">0.0005 USDT</span>
+                    <span className="text-sm text-foreground">{formatCurrency(0.0005)}</span>
                   </div>
                   <div className="flex items-center justify-between px-4 py-3.5">
                     <span className="text-sm text-on-surface-variant">{t("token.maxSlippage")}</span>
@@ -658,8 +664,8 @@ export default function TokenDetailPage() {
                 {/* Expected receive */}
                 <div className="flex flex-col items-center py-8">
                   <p className="text-sm text-on-surface-variant mb-2">{t("token.estimatedReceive")}</p>
-                  <p className="text-[36px] font-bold text-primary-container leading-tight">{sellUsdtAmount}</p>
-                  <p className="text-lg text-on-surface-variant mt-1">USDT</p>
+                  <p className="text-[36px] font-bold text-primary-container leading-tight">{formatCurrency(sellUsdtAmount, { showSymbol: false })}</p>
+                  <p className="text-lg text-on-surface-variant mt-1">({formatCurrency(0, { showSymbol: true, decimals: 0 }).split(/\d/)[0]})</p>
                   <div className="mt-4 px-4 py-1.5 rounded-full bg-primary-weak">
                     <span className="text-xs text-primary-container">1 {token.symbol} = {token.usdtRate.toLocaleString()} USDT</span>
                   </div>
@@ -673,7 +679,7 @@ export default function TokenDetailPage() {
                   </div>
                   <div className="flex items-center justify-between px-4 py-3.5 border-b border-outline-variant/30">
                     <span className="text-sm text-on-surface-variant">{t("token.networkFee")}</span>
-                    <span className="text-sm text-foreground">0.0005 {token.symbol}</span>
+                    <span className="text-sm text-foreground">{formatCurrency(0.0005)}</span>
                   </div>
                   <div className="flex items-center justify-between px-4 py-3.5">
                     <span className="text-sm text-on-surface-variant">{t("token.maxSlippage")}</span>
@@ -731,16 +737,16 @@ export default function TokenDetailPage() {
                   {tradeType === "buy" ? t("token.payAmount") : t("token.sellAmount")}
                 </span>
                 <span className="text-sm font-medium text-foreground">
-                  {tradeType === "buy" ? `${buyUsdtAmount} USDT` : `${sellTokenAmount} ${token.symbol}`}
+                  {tradeType === "buy" ? formatCurrency(buyUsdtAmount) : `${sellTokenAmount} ${token.symbol}`}
                 </span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-on-surface-variant">{t("token.rate")}</span>
-                <span className="text-sm text-foreground">1 {token.symbol} = {token.usdtRate.toLocaleString()} USDT</span>
+                <span className="text-sm text-foreground">1 {token.symbol} = {formatCurrency(token.usdtRate)}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-on-surface-variant">{t("token.fee")}</span>
-                <span className="text-sm text-foreground">0.0005 USDT</span>
+                <span className="text-sm text-foreground">{formatCurrency(0.0005)}</span>
               </div>
             </div>
 
