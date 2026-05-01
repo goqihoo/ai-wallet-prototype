@@ -497,6 +497,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // token
     "token.balance": "Balance",
     "token.buy": "Buy",
+    "token.swap": "Buy",
     "token.change24h": "24h Change",
     "token.high24h": "24h High",
     "token.low24h": "24h Low",
@@ -603,7 +604,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "backup.risk3Desc1": "หากสูญหาย ไม่มีใครกู้คืนให้คุณได้ —",
     "backup.risk3Link": "เก็บออฟไลน์อย่างปลอดภัย",
     "backup.risk3Title": "ไม่สามารถย้อนกลับได้",
-    "backup.securityRisk": "คำเตือนความเสี่ยงด้านความปลอดภัย",
+    "backup.securityRisk": "คำเตือนความเส��่ยงด้านความปลอดภัย",
     "backup.showMnemonic": "แสดงวลีกู้คืน",
     "backup.title": "สำร���งกระเป๋า",
     "backup.warning": "ห้ามแชร์วลีกู้คืนกับใครทั้งนั้น",
@@ -800,7 +801,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "receive.shareAddress": "แชร์ที่อยู่",
     "receive.title": "รับ",
     "receive.backupFirst": "กรุณาสำรองกระเป๋าก่อน",
-    "receive.backupFirstDesc": "เพื่อปกป้องทรัพย์สินของคุณ กรุณาสำรองวลีกู้คืนก่อน คุณสามารถดูที่อยู่รับเงินได้หลังจากสำรอง",
+    "receive.backupFirstDesc": "เพื่อปกป้องทรัพย์สินของคุ��� กรุณาสำรองวลีกู้คืนก่อน คุณสามารถดูที่อยู่รับเงินได้หลังจากสำรอง",
     "receive.backupNow": "สำรองเดี๋ยวนี้",
     "receive.later": "ไว้ทีหลัง",
     "receive.receiveToken": "รับโทเค็น",
@@ -1004,7 +1005,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "swap.confirm": "ยืนยัน",
     "swap.confirmSwap": "ยืนยันการแลก",
     "swap.enterAmount": "ใส่จำนวน",
-    "swap.estimatedFee": "ค่าธรรมเนียมโดยประมาณ",
+    "swap.estimatedFee": "ค่าธรรมเนียมโ���ยประมาณ",
     "swap.from": "จาก",
     "swap.insufficientBalance": "ยอดไม่เพียงพอ",
     "swap.minimumReceived": "ได้รับขั้นต่ำ",
@@ -1025,6 +1026,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // token
     "token.balance": "ยอดคงเหลือ",
     "token.buy": "ซื้อ",
+    "token.swap": "ซื้อ",
     "token.change24h": "เปลี่ยนแปลง 24 ชม.",
     "token.high24h": "สูงสุด 24 ชม.",
     "token.low24h": "ต่���สุด 24 ชม.",
@@ -1272,7 +1274,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "home.send": "Gửi",
     "home.startTransfer": "Bắt đầu chuyển",
     "home.totalAssets": "Tổng tài sản",
-    "home.walletTransferDesc": "Chia sẻ link hoặc QR qua ứng dụng, bạn bè có thể chuyển thẳng cho bạn.",
+    "home.walletTransferDesc": "Chia sẻ link hoặc QR qua ��ng dụng, bạn bè có thể chuyển thẳng cho bạn.",
     "home.walletTransferTitle": "Nhận chuyển khoản ví",
     // import
     "import.mnemonicPlaceholder": "vd: abandon ability able about above absent absorb abstract absurd abuse access accident...",
@@ -1362,7 +1364,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.total": "Tổng",
     "send.paste": "Dán",
     "send.scan": "Quét QR",
-    "send.frequentContacts": "Liên hệ thường dùng",
+    "send.frequentContacts": "Liên hệ thường d��ng",
     "send.checking": "Đang kiểm tra",
     "send.noRisk": "Không có rủi ro",
     "send.hasRisk": "Có rủi ro",
@@ -1554,6 +1556,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // token
     "token.balance": "Số dư",
     "token.buy": "Mua",
+    "token.swap": "Mua",
     "token.change24h": "Thay đổi 24h",
     "token.high24h": "Cao nhất 24h",
     "token.low24h": "Thấp nhất 24h",
@@ -2079,6 +2082,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // token
     "token.balance": "Saldo",
     "token.buy": "Beli",
+    "token.swap": "Beli",
     "token.change24h": "Perubahan 24j",
     "token.high24h": "Tertinggi 24j",
     "token.low24h": "Terendah 24j",
@@ -2604,6 +2608,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // token
     "token.balance": "Baki",
     "token.buy": "Beli",
+    "token.swap": "Beli",
     "token.change24h": "Perubahan 24j",
     "token.high24h": "Tertinggi 24j",
     "token.low24h": "Terendah 24j",
@@ -3131,6 +3136,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // token
     "token.balance": "余额",
     "token.buy": "买入",
+    "token.swap": "购买",
     "token.change24h": "24小时涨跌",
     "token.high24h": "24小时最高",
     "token.low24h": "24小时最低",
