@@ -44,15 +44,58 @@ interface CurrencyContextType {
 
 const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined)
 
+function getSystemCurrency(): Currency {
+  if (typeof navigator === "undefined") return "USD"
+  
+  const lang = navigator.language || navigator.languages?.[0] || "en"
+  const langLower = lang.toLowerCase()
+  
+  // 根据语言/地区映射到货币
+  const languageToCurrency: Record<string, Currency> = {
+    "en": "USD",
+    "en-us": "USD",
+    "en-gb": "USD",
+    "zh": "CNY",
+    "zh-cn": "CNY",
+    "zh-hans": "CNY",
+    "th": "THB",
+    "th-th": "THB",
+    "vi": "VND",
+    "vi-vn": "VND",
+    "id": "IDR",
+    "id-id": "IDR",
+    "ms": "MYR",
+    "ms-my": "MYR",
+  }
+  
+  // 精确匹配
+  if (languageToCurrency[langLower]) {
+    return languageToCurrency[langLower]
+  }
+  
+  // 前两位匹配（如 "en-AU" 匹配 "en"）
+  const langPrefix = langLower.split("-")[0]
+  if (languageToCurrency[langPrefix]) {
+    return languageToCurrency[langPrefix]
+  }
+  
+  return "USD" // 默认回退到美元
+}
+
 export function CurrencyProvider({ children }: { children: React.ReactNode }) {
   const [currency, setCurrencyState] = useState<Currency>('USD')
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    // Load from localStorage
+    // 优先从 localStorage 读取用户之前选择的货币
     const saved = localStorage.getItem('currency_preference') as Currency | null
     if (saved && saved in CURRENCIES) {
       setCurrencyState(saved)
+    } else {
+      // 根据系统语言设置默认货币
+      const systemCurrency = getSystemCurrency()
+      setCurrencyState(systemCurrency)
+      localStorage.setItem('currency_preference', systemCurrency)
     }
     setMounted(true)
   }, [])
