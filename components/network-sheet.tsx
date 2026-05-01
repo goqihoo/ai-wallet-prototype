@@ -5,6 +5,7 @@ import { X, Check } from "lucide-react"
 import Image from "next/image"
 import { useWallet, ChainType } from "@/lib/wallet-context"
 import { NETWORKS } from "@/lib/networks"
+import { useTranslation } from "@/lib/language-context"
 
 interface NetworkSheetProps {
   open: boolean
@@ -12,6 +13,7 @@ interface NetworkSheetProps {
 }
 
 export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
+  const { t } = useTranslation()
   const { currentChain, setCurrentChain } = useWallet()
   const [selectedNetwork, setSelectedNetwork] = useState<ChainType>(currentChain)
 
