@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import { useSearchParams } from "next/navigation"
 import {
   ChevronRight,
   DollarSign,
@@ -328,6 +329,8 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
 }
 
 export default function HomePage() {
+  const searchParams = useSearchParams()
+  const fromParam = searchParams.get("from")
   const [entryType, setEntryType] = useState<WalletEntryType>("import")
   const [showSendFlow, setShowSendFlow] = useState(false)
   const [showReceive, setShowReceive] = useState(false)
@@ -344,25 +347,22 @@ export default function HomePage() {
   const totalBalanceUSD = tokens.reduce((sum, token) => sum + token.valueUSD, 0)
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    const type = params.get("from")
-    if (type === "exchange") {
+    if (fromParam === "exchange") {
       setEntryType("exchange")
       setOnboardingMethod("exchange")
-      // Only set initial userType if coming from a different source (first visit)
       if (onboardingMethod !== "exchange") setUserType("beginner")
-    } else if (type === "new") {
+    } else if (fromParam === "new") {
       setEntryType("new")
       setOnboardingMethod("new")
       if (onboardingMethod !== "new") setUserType("beginner")
-    } else {
+    } else if (fromParam === "import") {
       setEntryType("import")
       setOnboardingMethod("import")
       setIsBackedUp(true)
-      // Import users can switch accounts and networks by default
       if (onboardingMethod !== "import") setUserType("normal")
     }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+    // If no fromParam, keep the current entryType (e.g. navigating back from settings)
+  }, [fromParam]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const hasAssets = entryType === "import" || contextHasBalance
 

@@ -614,7 +614,7 @@ export default function SettingsPage() {
             <button onClick={() => setShowHomeSwitchSheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
               <SettingRow
                 icon={LayoutGrid}
-                label={t("settings.userSource")}
+                label={t("settings.walletState")}
                 right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{currentOnboardingLabel} {chevron}</span>}
               />
             </button>
@@ -767,7 +767,7 @@ export default function SettingsPage() {
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
               <div className="w-8" />
-              <h2 className="text-base font-semibold text-foreground">{t("settings.userSource")}</h2>
+              <h2 className="text-base font-semibold text-foreground">{t("settings.walletState")}</h2>
               <button onClick={() => setShowHomeSwitchSheet(false)} className="p-1">
                 <X className="w-6 h-6 text-foreground" />
               </button>
