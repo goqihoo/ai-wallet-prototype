@@ -159,11 +159,6 @@ export default function TokenDetailPage() {
     if (!buyAmount || parseFloat(buyAmount) <= 0) return
     setBuyStep("confirm")
   }
-  
-  // Computed buy values
-  const buyAmountNum = parseFloat(buyAmount) || 0
-  const buyTokenReceive = buyAmountNum > 0 ? (buyAmountNum / token.usdtRate).toFixed(6) : "0"
-  const buyUsdtEquivalent = buyAmountNum.toFixed(2)
 
   function handleSellClick() {
     setTradeType("sell")
