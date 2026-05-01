@@ -41,11 +41,11 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
 
   if (!isAuthenticated) {
     return (
-      <div className="fixed inset-0 bg-[#0a0810] flex items-center justify-center z-50">
+      <div className="fixed inset-0 bg-background flex items-center justify-center z-50">
         <div className="w-full max-w-sm px-6">
           {/* Logo */}
           <div className="flex flex-col items-center gap-2 mb-12">
-            <div className="w-16 h-16 rounded-full bg-[#a078ff]/10 flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
               <Logo className="w-8 h-8" />
             </div>
             <h1 className="text-[24px] font-bold text-foreground">Omniporta</h1>
@@ -54,7 +54,7 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
           {/* Password Form */}
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div>
-              <label className="block text-sm text-on-surface-variant mb-2">输入访问密码</label>
+              <label className="block text-sm text-muted-foreground mb-2">输入访问密码</label>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -64,13 +64,13 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
                     setError('')
                   }}
                   placeholder="请输入密码"
-                  className="w-full px-4 py-3 bg-[#1a1720] border border-outline-variant rounded-[12px] text-foreground placeholder:text-[#494454] outline-none focus:border-[#a078ff] transition-colors"
+                  className="w-full px-4 py-3 bg-surface-container border border-outline-variant rounded-[12px] text-foreground placeholder:text-muted-foreground outline-none focus:border-primary transition-colors"
                   autoFocus
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary-container transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary transition-colors"
                 >
                   {showPassword ? (
                     <EyeOff className="w-5 h-5" />
@@ -83,8 +83,8 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
 
             {/* Error Message */}
             {error && (
-              <div className="px-3 py-2 rounded-lg bg-[#ef4444]/10 border border-[#ef4444]/30">
-                <p className="text-xs text-[#ef4444]">{error}</p>
+              <div className="px-3 py-2 rounded-lg bg-destructive/10 border border-destructive/30">
+                <p className="text-xs text-destructive">{error}</p>
               </div>
             )}
 
@@ -94,10 +94,10 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
               disabled={!password}
               className={`w-full h-12 rounded-[12px] text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
                 password
-                  ? 'bg-[#a078ff] text-[#1a1425] active:scale-[0.98]'
-                  : 'bg-surface-container-highest text-on-surface-variant'
+                  ? 'bg-primary-container text-on-primary-container active:scale-[0.98]'
+                  : 'bg-surface-container-highest text-muted-foreground cursor-not-allowed'
               }`}
-              style={password ? { boxShadow: '0 0 20px rgba(160,120,255,0.25)' } : {}}
+              style={password ? { boxShadow: '0 0 20px var(--primary-accent)' } : {}}
             >
               <Lock className="w-4 h-4" />
               进入应用
@@ -105,7 +105,7 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
           </form>
 
           {/* Footer */}
-          <p className="text-center text-xs text-[#494454] mt-8">
+          <p className="text-center text-xs text-muted-foreground mt-8">
             这是一个私密项目，请输入密码访问
           </p>
         </div>
