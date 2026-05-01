@@ -423,7 +423,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                     availableBalance={selectedToken?.balance}
                     selectedSymbol={selectedToken?.symbol}
                     onMaxClick={() => { if (selectedToken) setAmount(selectedToken.balance) }}
-                    hideAvailableBalance={false}
+                    hideAvailableBalance={true}
                     showKeypad={false}
                     t={t}
                   />
@@ -433,6 +433,18 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
             {/* Bottom section */}
             <div className="px-4 pb-6 shrink-0 flex flex-col gap-3">
+              {/* Available balance - at the top of bottom section */}
+              {selectedToken && (
+                <div className="flex items-center justify-between px-1">
+                  <span className="text-xs text-on-surface-variant">
+                    {selectedToken.balance} {selectedToken.symbol} {t("send.available")}
+                  </span>
+                  <button onClick={() => { if (selectedToken) setAmount(selectedToken.balance) }} className="text-xs text-primary-container font-medium">
+                    {t("send.max")}
+                  </button>
+                </div>
+              )}
+
               {!(addressChecked && addressRisk === "dangerous") && (
                 <div className="grid grid-cols-3 gap-1.5">
                   {["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "delete"].map((key) => (
