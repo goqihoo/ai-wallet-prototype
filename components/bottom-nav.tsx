@@ -27,14 +27,17 @@ export function BottomNav({ active }: { active: NavTab }) {
       <Link
         key={id}
         href={href}
-        className="flex flex-col items-center justify-center gap-1.5 w-14 py-2 transition-all active:scale-90"
+        className="flex flex-col items-center justify-center gap-1 py-2 transition-all active:scale-90 min-w-[52px]"
       >
         <Icon
           className={`w-6 h-6 transition-colors ${isActive ? "text-primary-strong" : "text-outline/60"}`}
           strokeWidth={isActive ? 2.2 : 1.5}
         />
-        {/* Active indicator dot */}
-        <span className={`w-1 h-1 rounded-full transition-all ${isActive ? "bg-primary-strong opacity-100" : "opacity-0"}`} />
+        {isActive && (
+          <span className="text-[10px] font-semibold text-primary-strong leading-none">
+            {t(labelKey)}
+          </span>
+        )}
       </Link>
     )
   }
