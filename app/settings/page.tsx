@@ -446,41 +446,38 @@ export default function SettingsPage() {
                 <X className="w-6 h-6 text-foreground" />
               </button>
             </div>
-            <div className="px-4 pt-3 pb-10 overflow-y-auto max-h-[72vh]">
+            <div className="px-4 pt-3 pb-10">
               {/* Dark themes */}
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-on-surface-variant px-1 mb-2.5">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-on-surface-variant px-1 mb-3">
                 {t("theme.groupDark")}
               </p>
-              <div className="space-y-2 mb-5">
+              <div className="grid grid-cols-3 gap-2.5 mb-5">
                 {THEMES.filter(d => d.mode === 'dark').map((def) => {
                   const isActive = theme === def.id
                   return (
                     <button
                       key={def.id}
                       onClick={() => { setTheme(def.id); setShowThemeSheet(false) }}
-                      className={`w-full flex items-center gap-3.5 p-3.5 rounded-2xl transition-all active:scale-[0.98] ${
+                      className={`relative flex flex-col items-center rounded-2xl overflow-hidden transition-all active:scale-[0.96] ${
                         isActive
-                          ? 'bg-primary-subtle border-2 border-primary-container'
-                          : 'bg-surface-container-high hover:bg-surface-container-highest'
+                          ? 'ring-2 ring-primary-container'
+                          : 'ring-1 ring-outline-variant/30'
                       }`}
                     >
-                      {/* Color swatch icon — the only theme-specific visual */}
-                      <div className="w-10 h-10 rounded-full shrink-0 overflow-hidden flex flex-col">
-                        <div className="flex-1" style={{ background: def.swatches[0] }} />
-                        <div className="h-3 flex">
-                          <div className="flex-1" style={{ background: def.swatches[1] }} />
-                          <div className="flex-1" style={{ background: def.swatches[2] }} />
-                        </div>
+                      {/* Swatch preview */}
+                      <div className="w-full h-14 flex" style={{ background: def.swatches[0] }}>
+                        <div className="flex-1 h-full" style={{ background: def.swatches[1], opacity: 0.8 }} />
+                        <div className="flex-1 h-full" style={{ background: def.swatches[2], opacity: 0.6 }} />
                       </div>
-                      <div className="flex-1 text-left">
-                        <p className="text-sm font-semibold text-foreground">{t(def.nameKey)}</p>
+                      {/* Label */}
+                      <div className={`w-full px-2 py-2 ${isActive ? 'bg-primary-subtle' : 'bg-surface-container-high'}`}>
+                        <p className="text-xs font-semibold text-foreground text-center leading-tight">{t(def.nameKey)}</p>
                       </div>
-                      {isActive ? (
-                        <div className="w-5 h-5 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
+                      {/* Check badge */}
+                      {isActive && (
+                        <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-primary-container flex items-center justify-center">
                           <Check className="w-3 h-3 text-white" strokeWidth={3} />
                         </div>
-                      ) : (
-                        <div className="w-5 h-5 rounded-full border-2 border-outline-variant shrink-0" />
                       )}
                     </button>
                   )
@@ -488,39 +485,36 @@ export default function SettingsPage() {
               </div>
 
               {/* Light themes */}
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-on-surface-variant px-1 mb-2.5">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-on-surface-variant px-1 mb-3">
                 {t("theme.groupLight")}
               </p>
-              <div className="space-y-2">
+              <div className="grid grid-cols-3 gap-2.5">
                 {THEMES.filter(d => d.mode === 'light').map((def) => {
                   const isActive = theme === def.id
                   return (
                     <button
                       key={def.id}
                       onClick={() => { setTheme(def.id); setShowThemeSheet(false) }}
-                      className={`w-full flex items-center gap-3.5 p-3.5 rounded-2xl transition-all active:scale-[0.98] ${
+                      className={`relative flex flex-col items-center rounded-2xl overflow-hidden transition-all active:scale-[0.96] ${
                         isActive
-                          ? 'bg-primary-subtle border-2 border-primary-container'
-                          : 'bg-surface-container-high hover:bg-surface-container-highest'
+                          ? 'ring-2 ring-primary-container'
+                          : 'ring-1 ring-outline-variant/30'
                       }`}
                     >
-                      {/* Color swatch icon */}
-                      <div className="w-10 h-10 rounded-full shrink-0 overflow-hidden flex flex-col border border-outline-variant/30">
-                        <div className="flex-1" style={{ background: def.swatches[0] }} />
-                        <div className="h-3 flex">
-                          <div className="flex-1" style={{ background: def.swatches[1] }} />
-                          <div className="flex-1" style={{ background: def.swatches[2] }} />
-                        </div>
+                      {/* Swatch preview */}
+                      <div className="w-full h-14 flex" style={{ background: def.swatches[0] }}>
+                        <div className="flex-1 h-full" style={{ background: def.swatches[1], opacity: 0.8 }} />
+                        <div className="flex-1 h-full" style={{ background: def.swatches[2], opacity: 0.6 }} />
                       </div>
-                      <div className="flex-1 text-left">
-                        <p className="text-sm font-semibold text-foreground">{t(def.nameKey)}</p>
+                      {/* Label */}
+                      <div className={`w-full px-2 py-2 ${isActive ? 'bg-primary-subtle' : 'bg-surface-container-high'}`}>
+                        <p className="text-xs font-semibold text-foreground text-center leading-tight">{t(def.nameKey)}</p>
                       </div>
-                      {isActive ? (
-                        <div className="w-5 h-5 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
+                      {/* Check badge */}
+                      {isActive && (
+                        <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-primary-container flex items-center justify-center">
                           <Check className="w-3 h-3 text-white" strokeWidth={3} />
                         </div>
-                      ) : (
-                        <div className="w-5 h-5 rounded-full border-2 border-outline-variant shrink-0" />
                       )}
                     </button>
                   )
