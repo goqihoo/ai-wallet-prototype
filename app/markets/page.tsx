@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Search, TrendingUp, TrendingDown, ShieldCheck, Star } from "lucide-react"
+import { Search, TrendingUp, TrendingDown, ShieldCheck, Star, Bookmark } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 
@@ -42,6 +42,7 @@ export default function MarketsPage() {
   const isLightMode = currentDef?.mode === 'light'
   const [search, setSearch] = useState("")
   const [starred, setStarred] = useState<string[]>(DEFAULT_STARRED)
+  const [showStars, setShowStars] = useState(false)
 
   // Default to "favorites" tab if there are starred tokens, else "hot"
   const [activeTab, setActiveTab] = useState<"hot" | "favorites">(
@@ -91,8 +92,8 @@ export default function MarketsPage() {
       </div>
 
       {/* Search */}
-      <div className="px-5 pb-3 shrink-0">
-        <div className={`flex items-center gap-3 px-4 h-11 rounded-2xl ${isLightMode ? "bg-surface-container-high border border-outline-variant" : "bg-surface-container-high"}`}>
+      <div className="px-5 pb-3 shrink-0 flex items-center gap-2">
+        <div className={`flex-1 flex items-center gap-3 px-4 h-11 rounded-2xl ${isLightMode ? "bg-surface-container-high border border-outline-variant" : "bg-surface-container-high"}`}>
           <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
           <input
             type="text"
@@ -102,12 +103,22 @@ export default function MarketsPage() {
             className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant/50 outline-none"
           />
         </div>
+        <button
+          onClick={() => setShowStars(v => !v)}
+          className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-colors ${
+            showStars
+              ? "bg-primary-container/15 text-primary-container"
+              : "bg-surface-container-high text-on-surface-variant"
+          }`}
+        >
+          <Star className="w-4 h-4" fill={showStars ? "currentColor" : "none"} />
+        </button>
       </div>
 
       {/* Column headers */}
       <div className="px-5 pb-2 shrink-0">
         <div className="flex items-center gap-3">
-          <div className="w-8 shrink-0" />
+          {showStars && <div className="w-8 shrink-0" />}
           <span className="flex-1 text-xs text-[#494454]">{t("markets.name")} / {t("markets.volume")}</span>
           <span className="text-right text-xs text-[#494454]">{t("markets.price")} / {t("markets.change")}</span>
         </div>
@@ -137,16 +148,18 @@ export default function MarketsPage() {
                   }
                 >
                   {/* Star */}
-                  <button
-                    onClick={() => toggleStar(token.symbol)}
-                    className="w-8 h-8 flex items-center justify-center shrink-0 active:scale-90 transition-transform"
-                  >
-                    <Star
-                      className="w-4 h-4 transition-colors"
-                      fill={isStarred ? "#a078ff" : "none"}
-                      stroke={isStarred ? "#a078ff" : "#494454"}
-                    />
-                  </button>
+                  {showStars && (
+                    <button
+                      onClick={() => toggleStar(token.symbol)}
+                      className="w-8 h-8 flex items-center justify-center shrink-0 active:scale-90 transition-transform"
+                    >
+                      <Star
+                        className="w-4 h-4 transition-colors"
+                        fill={isStarred ? "#a078ff" : "none"}
+                        stroke={isStarred ? "#a078ff" : "#494454"}
+                      />
+                    </button>
+                  )}
 
                   {/* Row (tappable) */}
                   <Link
