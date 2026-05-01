@@ -111,12 +111,12 @@ const ThemeContext = createContext<ThemeContextValue | null>(null)
 const STORAGE_KEY = 'app-theme'
 
 export function AppThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<AppTheme>('vault')
+  const [theme, setThemeState] = useState<AppTheme>('obsidian')
 
   useEffect(() => {
     // Apply initial theme on mount
     const stored = localStorage.getItem(STORAGE_KEY) as AppTheme | null
-    const themeToApply = (stored && THEMES.find(t => t.id === stored)) ? stored : 'vault'
+    const themeToApply = (stored && THEMES.find(t => t.id === stored)) ? stored : 'obsidian'
     applyTheme(themeToApply)
     setThemeState(themeToApply)
   }, [])
@@ -133,7 +133,6 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
     // Apply new theme class (obsidian has no class — uses :root defaults)
     if (def.className) {
       body.classList.add(def.className)
-      console.log('[v0] Theme applied:', def.id, 'className:', def.className, 'primary-container:', def.swatches[1])
     }
 
     // Update html background color and body box-shadow for light themes
