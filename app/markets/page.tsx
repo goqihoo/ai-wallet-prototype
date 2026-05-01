@@ -121,8 +121,8 @@ export default function MarketsPage() {
       <div className="px-5 pb-2 shrink-0">
         <div className="flex items-center gap-3">
           {showStars && <div className="w-8 shrink-0" />}
-          <span className="flex-1 text-xs text-[#494454]">{t("markets.name")} / {t("markets.volume")}</span>
-          <span className="text-right text-xs text-[#494454]">{t("markets.price")} / {t("markets.change")}</span>
+          <span className="flex-1 text-xs text-on-surface-variant">{t("markets.name")} / {t("markets.volume")}</span>
+          <span className="text-right text-xs text-on-surface-variant">{t("markets.price")} / {t("markets.change")}</span>
         </div>
       </div>
 
@@ -136,32 +136,13 @@ export default function MarketsPage() {
             </p>
           </div>
         ) : (
-          <div className={isLightMode ? "space-y-0" : "space-y-2"}>
-            {filtered.map((token) => {
-              const isUp = token.change >= 0
-              const isStarred = starred.includes(token.symbol)
-              return (
-                <div
-                  key={token.symbol}
-                  className={
-                    isLightMode
-                      ? "flex items-center gap-3 px-1 py-3.5 border-b border-outline-variant/30 last:border-b-0 transition-colors hover:bg-surface-container/40"
-                      : "phantom-row flex items-center gap-3"
-                  }
-                >
-                  {/* Star */}
-                  {showStars && (
-                    <button
-                      onClick={() => toggleStar(token.symbol)}
-                      className="w-8 h-8 flex items-center justify-center shrink-0 active:scale-90 transition-transform"
-                    >
-                      <Star
-                        className="w-4 h-4 transition-colors"
-                        fill={isStarred ? "#a078ff" : "none"}
-                        stroke={isStarred ? "#a078ff" : "#494454"}
-                      />
-                    </button>
-                  )}
+          <div className="flex flex-col items-center justify-center pt-16 gap-3">
+            <Star className="w-10 h-10 text-on-surface-variant" />
+            <p className="text-sm text-on-surface-variant">
+              {activeTab === "favorites" ? t("markets.noFavorites") : t("markets.noResults")}
+            </p>
+          </div>
+        )}
 
                   {/* Row (tappable) */}
                   <Link
@@ -179,7 +160,7 @@ export default function MarketsPage() {
                           <ShieldCheck className="w-3.5 h-3.5 text-primary-container" strokeWidth={2} />
                         )}
                       </div>
-                      <span className="text-xs text-[#494454]">Vol {token.volume}</span>
+                      <span className="text-xs text-on-surface-variant">Vol {token.volume}</span>
                     </div>
 
                     {/* Price + change */}
