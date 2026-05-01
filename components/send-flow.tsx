@@ -355,7 +355,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 {addressChecked && addressRisk === "risky" && (
                   <p className="text-xs text-[#f59e0b] mt-2 flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                    该地址近期有可疑交易记录，请谨慎操作
+                    {t("send.riskyAddressWarning")}
                   </p>
                 )}
               </div>
@@ -368,8 +368,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                       <Shield className="w-5 h-5 text-[#ef4444]" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-[#ef4444] mb-1">该地址存在高风险，已阻止交易</p>
-                      <p className="text-xs text-[#ef4444]/80 leading-relaxed">安全库记录显示此地址近期涉及多起钓鱼和欺诈活动。为保障您的资金安全，系统已强制拦截此次转账。</p>
+                      <p className="text-sm font-semibold text-[#ef4444] mb-1">{t("send.dangerousBlockTitle")}</p>
+                      <p className="text-xs text-[#ef4444]/80 leading-relaxed">{t("send.dangerousBlockDesc")}</p>
                     </div>
                   </div>
                 </div>
@@ -592,7 +592,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center mb-4">
                 <Check className="w-10 h-10 text-primary-container" />
               </div>
-              <p className="text-[20px] font-semibold text-primary-container mb-6">转账成功</p>
+              <p className="text-[20px] font-semibold text-primary-container mb-6">{t("send.transferSuccess")}</p>
               <p className="text-[40px] font-bold text-foreground mb-2">
                 {amount} <span className="text-[24px] font-medium text-on-surface-variant">{selectedToken?.symbol}</span>
               </p>
@@ -600,7 +600,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 onClick={() => setShowTxDetails(v => !v)}
                 className="flex items-center gap-1 text-sm text-on-surface-variant mb-6"
               >
-                点击查看详情
+                {t("send.viewDetails")}
                 <ChevronDown className={`w-4 h-4 transition-transform ${showTxDetails ? "rotate-180" : ""}`} />
               </button>
 
@@ -608,7 +608,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               {showTxDetails && (
                 <div className="w-full bg-surface-container-high rounded-2xl p-4 space-y-3">
                   <div>
-                    <p className="text-xs text-primary-container mb-2">发款地址 (From)</p>
+                    <p className="text-xs text-primary-container mb-2">{t("send.fromAddress")}</p>
                     <div className="flex items-start justify-between gap-3">
                       <p className="text-xs text-foreground break-words flex-1">0x71C7656EC7ab88b098defB751B7401B5f6d8976F</p>
                       <button className="p-1.5 rounded-full hover:bg-surface-container-highest shrink-0">
@@ -618,7 +618,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </div>
                   <div className="border-t border-outline-variant/30" />
                   <div>
-                    <p className="text-xs text-primary-container mb-2">收款地址 (To)</p>
+                    <p className="text-xs text-primary-container mb-2">{t("send.toAddress")}</p>
                     <div className="flex items-start justify-between gap-3">
                       <p className="text-xs text-foreground break-words flex-1">0x3A12b456Eb7ab88b098defB751B7401B5f6d89123</p>
                       <button className="p-1.5 rounded-full hover:bg-surface-container-highest shrink-0">
@@ -628,12 +628,12 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </div>
                   <div className="border-t border-outline-variant/30" />
                   <div className="flex items-center justify-between gap-4">
-                    <p className="text-xs text-on-surface-variant shrink-0">交易时间</p>
+                    <p className="text-xs text-on-surface-variant shrink-0">{t("send.txTime")}</p>
                     <p className="text-xs font-medium text-foreground">2024-05-20 14:30:45</p>
                   </div>
                   <div className="border-t border-outline-variant/30" />
                   <div className="flex items-center justify-between gap-4">
-                    <p className="text-xs text-on-surface-variant shrink-0">网络手续费</p>
+                    <p className="text-xs text-on-surface-variant shrink-0">{t("send.networkFeeLabel")}</p>
                     <p className="text-xs font-medium text-foreground">0.00042 ETH</p>
                   </div>
                 </div>
@@ -642,7 +642,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             <div className="px-4 pb-8 pt-4 shrink-0">
               <button onClick={onClose}
                 className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container">
-                完成
+                {t("send.done")}
               </button>
             </div>
           </div>

@@ -164,7 +164,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
               {/* Recommended */}
               <div className="mb-5">
-                <p className="text-xs text-on-surface-variant mb-3">推荐</p>
+                <p className="text-xs text-on-surface-variant mb-3">{t("buy.recommended")}</p>
                 <div className="grid grid-cols-2 gap-3">
                   {recommendedTokens.map((token) => (
                     <button
@@ -189,7 +189,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
               {/* Popular */}
               <div>
-                <p className="text-xs text-on-surface-variant mb-3">热门</p>
+                <p className="text-xs text-on-surface-variant mb-3">{t("buy.popular")}</p>
                 <div className="space-y-2">
                   {filteredPopular.map((token) => (
                     <button
@@ -313,30 +313,30 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                 </div>
                 <span className="text-sm font-semibold text-foreground">MoonPay</span>
                 <span className="text-xs text-primary-container bg-primary-container/15 px-2 py-0.5 rounded-lg font-medium">{t("buy.recommended")}</span>
-                <span className="ml-auto text-xs text-[#22c55e] bg-[#22c55e]/10 px-2 py-0.5 rounded-lg">SSL 加密</span>
+                <span className="ml-auto text-xs text-[#22c55e] bg-[#22c55e]/10 px-2 py-0.5 rounded-lg">{t("buy.sslEncrypted")}</span>
               </div>
 
               {/* Order summary */}
               <div className="bg-surface-container-high rounded-2xl p-4 mb-4">
-                <p className="text-xs text-on-surface-variant mb-3">订单摘要</p>
+                <p className="text-xs text-on-surface-variant mb-3">{t("buy.orderSummary")}</p>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm text-on-surface-variant">购买数量</span>
+                  <span className="text-sm text-on-surface-variant">{t("buy.purchaseAmount")}</span>
                   <span className="text-sm font-semibold text-foreground">{tokenAmount} {selectedToken?.symbol || "ETH"}</span>
                 </div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm text-on-surface-variant">支付金额</span>
+                  <span className="text-sm text-on-surface-variant">{t("buy.payAmount")}</span>
                   <span className="text-sm font-semibold text-foreground">${amount}.00</span>
                 </div>
                 <div className="border-t border-outline-variant/30 my-3" />
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-on-surface-variant">手续费</span>
+                  <span className="text-sm text-on-surface-variant">{t("buy.fee")}</span>
                   <span className="text-sm text-on-surface-variant">~$2.00</span>
                 </div>
               </div>
 
               {/* Card input simulation */}
               <div className="mb-4">
-                <p className="text-xs text-on-surface-variant mb-2">卡号</p>
+                <p className="text-xs text-on-surface-variant mb-2">{t("buy.cardNumber")}</p>
                 <div className="flex items-center gap-3 px-4 py-3 bg-surface-container-high rounded-2xl">
                   <div className="flex gap-1">
                     {[0,1,2,3].map(i => (
@@ -354,13 +354,13 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
               <div className="flex gap-3 mb-5">
                 <div className="flex-1">
-                  <p className="text-xs text-on-surface-variant mb-2">有效期</p>
+                  <p className="text-xs text-on-surface-variant mb-2">{t("buy.expiry")}</p>
                   <div className="px-4 py-3 bg-surface-container-high rounded-2xl">
                     <span className="text-sm text-on-surface-variant">MM / YY</span>
                   </div>
                 </div>
                 <div className="flex-1">
-                  <p className="text-xs text-on-surface-variant mb-2">CVV</p>
+                  <p className="text-xs text-on-surface-variant mb-2">{t("buy.cvv")}</p>
                   <div className="px-4 py-3 bg-surface-container-high rounded-2xl">
                     <span className="text-sm text-on-surface-variant">•••</span>
                   </div>
@@ -370,7 +370,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               {/* Security note */}
               <div className="flex items-center gap-2 px-3 py-2.5 bg-primary-weak rounded-2xl">
                 <ShieldCheck className="w-4 h-4 text-primary-container shrink-0" />
-                <p className="text-xs text-on-surface-variant leading-relaxed">您的支付信息通过 256 位 SSL 加密保护，MoonPay 持有合规金融牌照</p>
+                <p className="text-xs text-on-surface-variant leading-relaxed">{t("buy.securityNote")}</p>
               </div>
             </div>
 
@@ -380,7 +380,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                 onClick={handleContinue}
                 className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container"
               >
-                确认支付 ${amount}.00
+                {t("buy.confirmPayment")} ${amount}.00
               </button>
             </div>
           </div>
@@ -426,15 +426,15 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               {/* Bottom: receipt card */}
               <div className="w-full bg-surface-container-high rounded-3xl p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-on-surface-variant">支付渠道</span>
+                  <span className="text-sm text-on-surface-variant">{t("buy.paymentChannel")}</span>
                   <span className="text-sm font-medium text-foreground">MoonPay</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-on-surface-variant">交易时间</span>
+                  <span className="text-sm text-on-surface-variant">{t("buy.txTime")}</span>
                   <span className="text-sm font-medium text-foreground">{transactionTime}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-on-surface-variant">订单编号</span>
+                  <span className="text-sm text-on-surface-variant">{t("buy.orderNumber")}</span>
                   <div className="flex items-center gap-1.5">
                     <span className="text-sm font-medium text-foreground truncate max-w-[120px]">{orderNumber}</span>
                     <button
