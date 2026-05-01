@@ -414,7 +414,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   {/* Amount input card */}
                   <div className="bg-surface-container-high rounded-2xl p-5 flex flex-col">
                     <div className="flex items-center gap-3 w-full">
-                      <p className={`flex-1 min-w-0 text-[48px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-on-surface-variant/30" : "text-foreground"}`}>
+                      <p className={`flex-1 min-w-0 text-[36px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-on-surface-variant/30" : "text-foreground"}`}>
                         {getDisplayAmount()}
                       </p>
                       <button
@@ -454,16 +454,16 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </div>
 
                   {/* Keypad */}
-                  <div className="grid grid-cols-3 gap-2 mb-4">
+                  <div className="grid grid-cols-3 gap-1.5 mb-3">
                     {["1","2","3","4","5","6","7","8","9",".","0","delete"].map((key) => (
                       <button
                         key={key}
                         onClick={() => handleKeyPress(key)}
-                        className="h-14 rounded-2xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
+                        className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
                       >
                         {key === "delete"
-                          ? <Delete className="w-5 h-5 text-on-surface-variant" />
-                          : <span className="text-xl font-semibold text-foreground">{key}</span>
+                          ? <Delete className="w-4 h-4 text-on-surface-variant" />
+                          : <span className="text-lg font-semibold text-foreground">{key}</span>
                         }
                       </button>
                     ))}
