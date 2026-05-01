@@ -208,12 +208,12 @@ export default function MarketsPage() {
                       )
                     })()}
 
-                    {/* Name + volume */}
+                    {/* Name + Full Name */}
                     <div className="flex-1 min-w-0">
-                      <span className="text-[15px] font-bold text-foreground tracking-tight truncate" title={token.name}>
+                      <span className="text-[15px] font-bold text-foreground tracking-tight">{token.symbol}</span>
+                      <span className="text-xs text-on-surface-variant block truncate" title={token.name}>
                         {truncateMiddle(token.name, 16)}
                       </span>
-                      <span className="text-xs text-on-surface-variant block truncate">{formatVolume(token.volume, language)}</span>
                     </div>
 
                     {/* Price */}
