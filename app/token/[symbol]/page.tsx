@@ -159,26 +159,6 @@ export default function TokenDetailPage() {
     setShowBuyConfirm(true)
   }
   
-  function handleBuyKeyPress(key: string) {
-    if (key === "delete") {
-      setBuyAmount(prev => prev.slice(0, -1) || "")
-    } else if (key === ".") {
-      if (!buyAmount.includes(".")) setBuyAmount(prev => (prev || "0") + ".")
-    } else {
-      setBuyAmount(prev => (prev === "0" ? key : prev + key))
-    }
-  }
-
-  function handleSellKeyPress(key: string) {
-    if (key === "delete") {
-      setSellAmount(prev => prev.slice(0, -1) || "")
-    } else if (key === ".") {
-      if (!sellAmount.includes(".")) setSellAmount(prev => (prev || "0") + ".")
-    } else {
-      setSellAmount(prev => (prev === "0" ? key : prev + key))
-    }
-  }
-
   function handleBuyAmountPercent(percent: number) {
     // When in fiat mode, convert available USD balance to the user's currency first
     const availableFiat = availableUsdt * (EXCHANGE_RATES[currency] || 1)
@@ -506,22 +486,6 @@ export default function TokenDetailPage() {
                   ))}
                 </div>
 
-                {/* Keypad */}
-                <div className="grid grid-cols-3 gap-1.5">
-                  {["1","2","3","4","5","6","7","8","9",".","0","delete"].map((key) => (
-                    <button
-                      key={key}
-                      onClick={() => handleBuyKeyPress(key)}
-                      className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
-                    >
-                      {key === "delete"
-                        ? <span className="text-on-surface-variant text-lg">⌫</span>
-                        : <span className="text-lg font-semibold text-foreground">{key}</span>
-                      }
-                    </button>
-                  ))}
-                </div>
-
                 {/* Info Rows */}
                 <div className="bg-surface-container-high rounded-2xl p-4">
                   <div className="flex items-center justify-between mb-3">
@@ -649,22 +613,6 @@ export default function TokenDetailPage() {
                       className="flex-1 py-2.5 rounded-xl text-sm font-medium transition-all bg-surface-container-high text-on-surface-variant"
                     >
                       {pct}%
-                    </button>
-                  ))}
-                </div>
-
-                {/* Keypad */}
-                <div className="grid grid-cols-3 gap-1.5">
-                  {["1","2","3","4","5","6","7","8","9",".","0","delete"].map((key) => (
-                    <button
-                      key={key}
-                      onClick={() => handleSellKeyPress(key)}
-                      className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
-                    >
-                      {key === "delete"
-                        ? <span className="text-on-surface-variant text-lg">⌫</span>
-                        : <span className="text-lg font-semibold text-foreground">{key}</span>
-                      }
                     </button>
                   ))}
                 </div>
