@@ -557,20 +557,15 @@ export default function SettingsPage() {
                     setCurrency(curr)
                     setShowCurrencySheet(false)
                   }}
-                  className={`w-full flex items-center gap-3 p-4 rounded-2xl transition-all ${
+                  className={`w-full flex items-center justify-between p-4 rounded-2xl transition-all ${
                     currency === curr
                       ? "bg-primary-subtle border-2 border-primary-container"
                       : "bg-surface-container-high hover:bg-surface-container-highest"
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-full flex items-center justify-center">
-                    <DollarSign className="w-5 h-5 text-primary-container" />
-                  </div>
-                  <div className="flex-1 text-left">
-                    <p className="text-sm font-medium text-foreground">{t(`currency.${curr}`)}</p>
-                  </div>
+                  <p className="text-sm font-medium text-foreground">{t(`currency.${curr}`)}</p>
                   {currency === curr ? (
-                    <div className="w-6 h-6 rounded-full bg-primary-container glow-primary flex items-center justify-center">
+                    <div className="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center">
                       <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
                     </div>
                   ) : (
