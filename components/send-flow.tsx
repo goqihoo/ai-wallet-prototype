@@ -419,7 +419,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                     unitLabel={getUnitLabel()}
                     onKeyPress={handleKeyPress}
                     onToggleUnit={() => { setShowInFiat(v => !v); setAmount("") }}
-                    showToggle={!isStablecoin(selectedToken.symbol)}
+                    showToggle={false}
                     availableBalance={selectedToken?.balance}
                     selectedSymbol={selectedToken?.symbol}
                     onMaxClick={() => { if (selectedToken) setAmount(selectedToken.balance) }}
