@@ -80,10 +80,10 @@ export function WalletHeader() {
         <button
           onClick={() => canSwitch && setShowNetworkSheet(true)}
           disabled={!canSwitch}
-          className={`w-10 h-10 rounded-full overflow-hidden transition-opacity ${canSwitch ? "active:opacity-70" : "cursor-default opacity-80"}`}
+          className={`w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center transition-opacity ${canSwitch ? "active:opacity-70" : "cursor-default opacity-80"}`}
           title={chain.name}
         >
-          <Image src={chain.logo} alt={chain.name} width={40} height={40} className="w-full h-full object-cover" />
+          <Image src={chain.logo} alt={chain.name} width={20} height={20} className="w-5 h-5 rounded-full object-cover" />
         </button>
       </header>
 
