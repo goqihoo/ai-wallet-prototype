@@ -290,7 +290,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
                   <div className="flex items-center gap-1.5 mb-1">
                     <span className="text-sm font-bold text-foreground truncate">{token.name}</span>
                     {isWhitelisted(token.symbol) && (
-                      <ShieldCheck className="w-3.5 h-3.5 text-primary-container flex-shrink-0" strokeWidth={2} />
+                      <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 flex-shrink-0" strokeWidth={1.5} />
                     )}
                   </div>
                   <span className="text-xs text-on-surface-variant">{token.amount} {token.symbol}</span>
