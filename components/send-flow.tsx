@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, ShieldCheck, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
+import { AmountInput } from "@/components/amount-input"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
@@ -411,26 +412,20 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 <>
                   {/* Amount title */}
                   <p className="text-xs text-on-surface-variant mt-4 mb-2">{t("send.sendAmount")}</p>
-                  {/* Amount input card */}
-                  <div className="bg-surface-container-high rounded-2xl p-5 flex items-center gap-3">
-                    {/* Left: amount + secondary label stacked */}
-                    <div className="flex-1 min-w-0 flex flex-col justify-center">
-                      <p className={`text-[36px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-on-surface-variant/30" : "text-foreground"}`}>
-                        {getDisplayAmount()}
-                      </p>
-                      <p className="text-sm text-on-surface-variant mt-1.5 leading-none">{getSecondaryAmount()}</p>
-                    </div>
-                    {/* Right: toggle button vertically centered */}
-                    {!isStablecoin(selectedToken.symbol) && (
-                      <button
-                        onClick={() => { setShowInFiat(v => !v); setAmount("") }}
-                        className="shrink-0 flex flex-col items-center justify-center gap-1 px-3 py-2.5 rounded-xl bg-surface-container-highest active:scale-95 transition-all"
-                      >
-                        <span className="text-sm font-semibold text-foreground leading-none">{getUnitLabel()}</span>
-                        <ArrowUpDown className="w-4 h-4 text-on-surface-variant" />
-                      </button>
-                    )}
-                  </div>
+                  <AmountInput
+                    amount={amount}
+                    displayAmount={getDisplayAmount()}
+                    secondaryAmount={getSecondaryAmount()}
+                    unitLabel={getUnitLabel()}
+                    onKeyPress={handleKeyPress}
+                    onToggleUnit={() => { setShowInFiat(v => !v); setAmount("") }}
+                    showToggle={!isStablecoin(selectedToken.symbol)}
+                    availableBalance={selectedToken?.balance}
+                    selectedSymbol={selectedToken?.symbol}
+                    onMaxClick={() => { if (selectedToken) setAmount(selectedToken.balance) }}
+                    hideAvailableBalance={false}
+                    t={t}
+                  />
                 </>
               )}
             </div>
@@ -444,35 +439,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 </button>
               ) : (
                 <>
-                  {/* Available balance above keypad */}
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs text-on-surface-variant">
-                      {selectedToken?.balance} {selectedToken?.symbol} {t("send.available")}
-                    </span>
-                    <button
-                      onClick={() => { if (selectedToken) setAmount(selectedToken.balance) }}
-                      className="text-xs text-primary-container font-medium"
-                    >
-                      {t("send.max")}
-                    </button>
-                  </div>
-
-                  {/* Keypad */}
-                  <div className="grid grid-cols-3 gap-1.5 mb-3">
-                    {["1","2","3","4","5","6","7","8","9",".","0","delete"].map((key) => (
-                      <button
-                        key={key}
-                        onClick={() => handleKeyPress(key)}
-                        className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
-                      >
-                        {key === "delete"
-                          ? <Delete className="w-4 h-4 text-on-surface-variant" />
-                          : <span className="text-lg font-semibold text-foreground">{key}</span>
-                        }
-                      </button>
-                    ))}
-                  </div>
-
                   {/* CTA */}
                   <button onClick={handleAmountSubmit}
                     disabled={!amount || parseFloat(amount) <= 0}
