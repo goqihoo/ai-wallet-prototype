@@ -534,14 +534,14 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         <AlertTriangle className="w-4 h-4 text-[#f59e0b]" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold text-[#f59e0b] mb-1">风险提示</p>
+                        <p className="text-sm font-semibold text-[#f59e0b] mb-1">收款地址存在风险</p>
                         <p className="text-xs text-[#f59e0b]/80 leading-relaxed">该地址近期有可疑交易记录，继续转账将由您自行承担风险。</p>
                       </div>
                     </div>
                   </div>
                   <button
                     onClick={() => setRiskAcknowledged(v => !v)}
-                    className="w-full flex items-center gap-3 p-4 bg-surface-container-high"
+                    className="w-full flex items-center gap-3 p-4 bg-surface-container-high border-t border-[#f59e0b]/20"
                   >
                     <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${riskAcknowledged ? "bg-[#f59e0b] border-[#f59e0b]" : "border-outline-variant"}`}>
                       {riskAcknowledged && <Check className="w-3 h-3 text-white" strokeWidth={3} />}
@@ -553,14 +553,16 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
               {/* Dangerous Reason Banner */}
               {aiResult === "dangerous" && (
-                <div className="p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-2xl mb-4">
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[#ef4444]/20 flex items-center justify-center shrink-0">
-                      <X className="w-4 h-4 text-[#ef4444]" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-[#ef4444] mb-1">交易已被阻止</p>
-                      <p className="text-xs text-[#ef4444]/80 leading-relaxed">检测到异常交易模式，与已知诈骗行为高度吻合。为保障您的资产安全，系统已自动拦截此交易。</p>
+                <div className="rounded-2xl border border-[#ef4444]/30 overflow-hidden mb-4">
+                  <div className="p-4 bg-[#ef4444]/10">
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full bg-[#ef4444]/20 flex items-center justify-center shrink-0">
+                        <AlertTriangle className="w-4 h-4 text-[#ef4444]" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-semibold text-[#ef4444] mb-1">收款地址高度危险</p>
+                        <p className="text-xs text-[#ef4444]/80 leading-relaxed">检测到异常交易模式，与已知诈骗行为高度吻合。为保障您的资产安全，系统已自动拦截此交易。</p>
+                      </div>
                     </div>
                   </div>
                 </div>
