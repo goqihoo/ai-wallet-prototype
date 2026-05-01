@@ -335,7 +335,7 @@ export default function OnboardingPage() {
       </header>
 
       {/* ── Hero text - overlaid on animation diffusion zone ── */}
-      <div className="absolute z-10 left-0 right-0 text-center px-5" style={{ top: "calc(34% + 35px)" }}>
+      <div className="absolute z-10 left-0 right-0 text-center px-5" style={{ top: "calc(24% + 35px)" }}>
         <h1
           className="text-[28px] font-semibold text-foreground leading-[1.25] tracking-[-0.01em] mb-2"
           style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
@@ -351,7 +351,7 @@ export default function OnboardingPage() {
       <div className="flex-1 relative z-0" />
 
       {/* ── Bottom content zone - options and footer ── */}
-      <div className="relative z-10 flex flex-col shrink-0">
+      <div className="relative z-10 flex flex-col shrink-0 pt-24">
         {/* 文字区域背景渐变 - 让文字更易读 */}
         <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent 0%, var(--background) 30%)" }} />
         
