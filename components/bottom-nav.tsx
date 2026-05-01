@@ -21,23 +21,20 @@ export function BottomNav({ active }: { active: NavTab }) {
     { id: "settings" as NavTab, icon: Settings,       labelKey: "nav.settings", href: "/settings" },
   ]
 
-  const renderTab = ({ id, icon: Icon, labelKey, href }: typeof leftTabs[0]) => {
+  const renderTab = ({ id, icon: Icon, href }: typeof leftTabs[0]) => {
     const isActive = id === active
     return (
       <Link
         key={id}
         href={href}
-        className="flex flex-col items-center justify-center gap-1 py-2 transition-all active:scale-90 min-w-[52px]"
+        className="flex flex-col items-center justify-center gap-1.5 py-2 w-14 transition-all active:scale-90"
       >
         <Icon
-          className={`w-6 h-6 transition-colors ${isActive ? "text-primary-strong" : "text-outline/60"}`}
+          className={`w-6 h-6 transition-colors ${isActive ? "text-primary-strong" : "text-outline/50"}`}
           strokeWidth={isActive ? 2.2 : 1.5}
         />
-        {isActive && (
-          <span className="text-[10px] font-semibold text-primary-strong leading-none">
-            {t(labelKey)}
-          </span>
-        )}
+        {/* Active dot indicator */}
+        <span className={`w-1 h-1 rounded-full transition-all duration-300 ${isActive ? "bg-primary-strong scale-100" : "scale-0 bg-transparent"}`} />
       </Link>
     )
   }
@@ -48,8 +45,10 @@ export function BottomNav({ active }: { active: NavTab }) {
         {/* Left tabs */}
         {leftTabs.map(renderTab)}
 
-        {/* Airdrop — center raised rounded-square FAB */}
+        {/* Airdrop — center raised rounded-square FAB with pulse ring */}
         <div className="relative flex flex-col items-center" style={{ marginTop: "-20px" }}>
+          {/* Expanding pulse rings */}
+          <span className="absolute top-0 left-1/2 -translate-x-1/2 w-14 h-14 rounded-[18px] bg-primary-container/40 animate-ping pointer-events-none" style={{ animationDuration: "2.5s" }} />
           <Link
             href="/airdrop"
             className="relative active:scale-90 transition-transform"
