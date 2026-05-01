@@ -15,8 +15,46 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 const STORAGE_KEY = "app_language"
 
+function getSystemLanguage(): Language {
+  if (typeof navigator === "undefined") return "en"
+  
+  const lang = navigator.language || navigator.languages?.[0] || "en"
+  const langLower = lang.toLowerCase()
+  
+  // 支持的语言映射
+  const supportedLanguages: Record<string, Language> = {
+    "en": "en",
+    "en-us": "en",
+    "en-gb": "en",
+    "zh": "zh-CN",
+    "zh-cn": "zh-CN",
+    "zh-hans": "zh-CN",
+    "th": "th",
+    "th-th": "th",
+    "vi": "vi",
+    "vi-vn": "vi",
+    "id": "id",
+    "id-id": "id",
+    "ms": "ms",
+    "ms-my": "ms",
+  }
+  
+  // 精确匹配
+  if (supportedLanguages[langLower]) {
+    return supportedLanguages[langLower]
+  }
+  
+  // 前两位匹配（如 "en-AU" 匹配 "en"）
+  const langPrefix = langLower.split("-")[0]
+  if (supportedLanguages[langPrefix]) {
+    return supportedLanguages[langPrefix]
+  }
+  
+  return "en" // 默认回退到英文
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("zh-CN")
+  const [language, setLanguageState] = useState<Language>("en")
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -25,9 +63,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (saved && translations[saved]) {
       setLanguageState(saved)
     } else {
-      // 默认中文，并保存到 localStorage
-      setLanguageState("zh-CN")
-      localStorage.setItem(STORAGE_KEY, "zh-CN")
+      // 获取系统语言，并保存到 localStorage
+      const systemLang = getSystemLanguage()
+      setLanguageState(systemLang)
+      localStorage.setItem(STORAGE_KEY, systemLang)
     }
     setMounted(true)
   }, [])
