@@ -79,11 +79,13 @@ export function TransactionHistorySheet({
     <Sheet open={isOpen} onOpenChange={(o) => !o && onClose()}>
       <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
-          <div className="w-9" />
-          <h2 className="text-base font-semibold text-foreground">{t("tx.history")}</h2>
-          <div className="w-9" />
-        </div>
+        <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
+          <div className="w-8" />
+          <h2 className="text-base font-semibold text-foreground flex-1 text-center">{t("tx.history")}</h2>
+          <button onClick={onClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+            <X className="w-6 h-6 text-foreground" />
+          </button>
+        </header>
 
         {/* Filter + Search */}
         <div className="flex items-center gap-3 px-5 py-4 shrink-0">
