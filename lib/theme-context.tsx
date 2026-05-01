@@ -31,7 +31,7 @@ export const THEMES: ThemeDefinition[] = [
     descKey: 'theme.violetDesc',
     mode: 'dark',
     swatches: ['#0B0F14', '#4F46E5', '#0CA678'],
-    className: '',
+    className: 'theme-violet',
     htmlBg: '#0B0F14',
   },
   {
@@ -40,7 +40,7 @@ export const THEMES: ThemeDefinition[] = [
     descKey: 'theme.lavenderDesc',
     mode: 'dark',
     swatches: ['#0B0F14', '#A78BFA', '#0CA678'],
-    className: 'theme-lavender',
+    className: '',
     htmlBg: '#0B0F14',
   },
   {
@@ -111,12 +111,12 @@ const ThemeContext = createContext<ThemeContextValue | null>(null)
 const STORAGE_KEY = 'app-theme'
 
 export function AppThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<AppTheme>('violet')
+  const [theme, setThemeState] = useState<AppTheme>('lavender')
 
   useEffect(() => {
     // Apply initial theme on mount
     const stored = localStorage.getItem(STORAGE_KEY) as AppTheme | null
-    const themeToApply = (stored && THEMES.find(t => t.id === stored)) ? stored : 'violet'
+    const themeToApply = (stored && THEMES.find(t => t.id === stored)) ? stored : 'lavender'
     applyTheme(themeToApply)
     setThemeState(themeToApply)
   }, [])
@@ -130,7 +130,7 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
       if (t.className) body.classList.remove(t.className)
     })
 
-    // Apply new theme class (violet has no class — uses :root defaults)
+    // Apply new theme class (lavender has no class — uses :root defaults)
     if (def.className) {
       body.classList.add(def.className)
     }

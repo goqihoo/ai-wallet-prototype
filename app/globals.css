@@ -53,39 +53,39 @@ body {
   --outline-variant: #374151;
   
   /* ═══════════════════════════════════════════════════════════════
-     PRIMARY — Vibrant Violet #7C3AED (Three-tier system)
+     PRIMARY — Vibrant Lavender #A78BFA (Three-tier system)
      Strong (action), Weak (selection), Accent (small elements)
   ═══════════════════════════════════════════════════════════════ */
-  --primary: #a78bfa;
-  --on-primary: #2e1065;
-  --primary-container: #7C3AED;
+  --primary: #d8b4fe;
+  --on-primary: #3f1f60;
+  --primary-container: #A78BFA;
   --on-primary-container: #ffffff;
-  --inverse-primary: #6d28d9;
-  --surface-tint: #c4b5fd;
+  --inverse-primary: #7c3aed;
+  --surface-tint: #d8b4fe;
   
   /* Primary tier system */
-  --primary-strong: #7C3AED !important;
-  --primary-weak: rgba(124, 58, 237, 0.12);
-  --primary-weak-hover: rgba(124, 58, 237, 0.08);
-  --primary-accent: rgba(124, 58, 237, 0.40);
+  --primary-strong: #A78BFA !important;
+  --primary-weak: rgba(167, 139, 250, 0.12);
+  --primary-weak-hover: rgba(167, 139, 250, 0.08);
+  --primary-accent: rgba(167, 139, 250, 0.40);
   
   /* Primary gradient endpoints for special elements */
-  --primary-gradient-start: #a78bfa;
-  --primary-gradient-end: #7C3AED;
+  --primary-gradient-start: #c084fc;
+  --primary-gradient-end: #A78BFA;
 
   /* ═══════════════════════════════════════════════════════════════
      ONBOARDING EFFECTS — Customizable glow for each theme
   ═══════════════════════════════════════════════════════════════ */
-  --onboarding-glow-light: rgba(160, 120, 255, 0.35);
-  --onboarding-glow-dark: rgba(100, 80, 220, 0.18);
-  --onboarding-glow-bright: rgba(200, 160, 255, 0.45);
-  --onboarding-ripple-1: rgba(160, 120, 255, 0.5);
-  --onboarding-ripple-2: rgba(120, 90, 255, 0.35);
-  --onboarding-ripple-3: rgba(140, 100, 255, 0.3);
-  --onboarding-cube-border: rgba(160, 140, 255, 0.6);
-  --onboarding-cube-bg: rgba(120, 100, 220, 0.2);
-  --onboarding-cube-shadow: rgba(160, 120, 255, 0.3);
-  --onboarding-star-shadow: rgba(160, 140, 255, 0.6);
+  --onboarding-glow-light: rgba(167, 139, 250, 0.35);
+  --onboarding-glow-dark: rgba(130, 100, 220, 0.18);
+  --onboarding-glow-bright: rgba(200, 170, 255, 0.45);
+  --onboarding-ripple-1: rgba(167, 139, 250, 0.5);
+  --onboarding-ripple-2: rgba(140, 110, 255, 0.35);
+  --onboarding-ripple-3: rgba(150, 120, 255, 0.3);
+  --onboarding-cube-border: rgba(180, 150, 255, 0.6);
+  --onboarding-cube-bg: rgba(150, 120, 220, 0.2);
+  --onboarding-cube-shadow: rgba(167, 139, 250, 0.3);
+  --onboarding-star-shadow: rgba(180, 160, 255, 0.6);
   --onboarding-bottom-gradient: #15121b;
   
   /* ═══════════════════════════════════════════════════════════════
@@ -236,12 +236,12 @@ body {
    DARK THEMES
 ═══════════════════════════════════════════════════════════════ */
 
-/* THEME: Violet (Indigo × Charcoal) — Default
+/* THEME: Lavender (Purple × Charcoal) — Default
    className: '' — uses :root variables above directly.
-   AI-native deep space aesthetic. */
+   Lavender purple aesthetic. */
 
-/* THEME: Lavender (Purple × Charcoal) */
-.theme-lavender {
+/* THEME: Violet (Indigo × Charcoal) */
+.theme-violet {
   --background: #0B0F14;
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
@@ -255,32 +255,32 @@ body {
   --outline: #6b7280;
   --outline-variant: #374151;
 
-  /* Primary tier system - Lavender Purple */
-  --primary: #d8b4fe;
-  --on-primary: #3f1f60;
-  --primary-container: #A78BFA !important;
+  /* Primary tier system - Violet Indigo */
+  --primary: #a78bfa;
+  --on-primary: #2e1065;
+  --primary-container: #7C3AED !important;
   --on-primary-container: #ffffff;
-  --primary-strong: #A78BFA !important;
-  --primary-weak: rgba(167, 139, 250, 0.12);
-  --primary-weak-hover: rgba(167, 139, 250, 0.08);
-  --primary-accent: rgba(167, 139, 250, 0.40);
-  --inverse-primary: #7c3aed;
-  --surface-tint: #d8b4fe;
-  --primary-gradient-start: #c084fc;
-  --primary-gradient-end: #A78BFA;
+  --primary-strong: #7C3AED !important;
+  --primary-weak: rgba(124, 58, 237, 0.12);
+  --primary-weak-hover: rgba(124, 58, 237, 0.08);
+  --primary-accent: rgba(124, 58, 237, 0.40);
+  --inverse-primary: #6d28d9;
+  --surface-tint: #c4b5fd;
+  --primary-gradient-start: #a78bfa;
+  --primary-gradient-end: #7C3AED;
   --icon-container-bg: #1A2230;
 
   /* Onboarding effects */
-  --onboarding-glow-light: rgba(167, 139, 250, 0.35);
-  --onboarding-glow-dark: rgba(130, 100, 220, 0.18);
-  --onboarding-glow-bright: rgba(200, 170, 255, 0.45);
-  --onboarding-ripple-1: rgba(167, 139, 250, 0.5);
-  --onboarding-ripple-2: rgba(140, 110, 255, 0.35);
-  --onboarding-ripple-3: rgba(150, 120, 255, 0.3);
-  --onboarding-cube-border: rgba(180, 150, 255, 0.6);
-  --onboarding-cube-bg: rgba(150, 120, 220, 0.2);
-  --onboarding-cube-shadow: rgba(167, 139, 250, 0.3);
-  --onboarding-star-shadow: rgba(180, 160, 255, 0.6);
+  --onboarding-glow-light: rgba(160, 120, 255, 0.35);
+  --onboarding-glow-dark: rgba(100, 80, 220, 0.18);
+  --onboarding-glow-bright: rgba(200, 160, 255, 0.45);
+  --onboarding-ripple-1: rgba(160, 120, 255, 0.5);
+  --onboarding-ripple-2: rgba(120, 90, 255, 0.35);
+  --onboarding-ripple-3: rgba(140, 100, 255, 0.3);
+  --onboarding-cube-border: rgba(160, 140, 255, 0.6);
+  --onboarding-cube-bg: rgba(120, 100, 220, 0.2);
+  --onboarding-cube-shadow: rgba(160, 120, 255, 0.3);
+  --onboarding-star-shadow: rgba(160, 140, 255, 0.6);
   --onboarding-bottom-gradient: #15121b;
 
   --secondary: #6a7a90;
