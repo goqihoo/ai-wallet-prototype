@@ -60,13 +60,6 @@ function HeroBg() {
   const stars = useStars(35)
   const cubes = useCubes(6)
 
-  // Debug: Check current theme color
-  if (typeof window !== 'undefined') {
-    const styles = getComputedStyle(document.documentElement)
-    console.log("[v0] Onboarding glow-bright:", styles.getPropertyValue('--onboarding-glow-bright'))
-    console.log("[v0] Primary color:", styles.getPropertyValue('--primary-strong'))
-  }
-
   return (
     <div className="absolute inset-0" aria-hidden="true">
       {/* 纯主题色背景 */}
