@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Wallet, Copy, Check, ShieldCheck } from "lucide-react"
+import { Wallet, Copy, Check } from "lucide-react"
 import Image from "next/image"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
@@ -44,15 +44,17 @@ export function WalletHeader() {
           tabIndex={canSwitch ? 0 : -1}
           onKeyDown={(e) => canSwitch && (e.key === "Enter" || e.key === " ") && setShowAccountSheet(true)}
         >
-          <div className="w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center">
+          <div className="relative w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center">
             <Wallet className="w-5 h-5 text-primary-container" />
+            {isBackedUp && (
+              <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-color-positive flex items-center justify-center border-1.5 border-background">
+                <Check className="w-3 h-3 text-background" strokeWidth={3} />
+              </div>
+            )}
           </div>
           <div className="text-left">
             <div className="flex items-center gap-2 mb-0.5">
               <p className="text-base font-semibold text-foreground">{displayAccountName}</p>
-              {isBackedUp && (
-                <ShieldCheck className="w-4 h-4 text-color-positive" strokeWidth={2} />
-              )}
             </div>
             {isBackedUp && (
               <div className="flex items-center gap-1">
