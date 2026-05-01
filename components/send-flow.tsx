@@ -556,12 +556,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </div>
                 </div>
               )}
-
-              {/* AI Powered Badge */}
-              <div className="flex items-center justify-center gap-2 py-2">
-                <Shield className="w-3.5 h-3.5 text-on-surface-variant/50" />
-                <span className="text-[11px] text-on-surface-variant/70">Omniporta AI 实时安全防护</span>
-              </div>
             </div>
 
             {/* Bottom CTA */}
