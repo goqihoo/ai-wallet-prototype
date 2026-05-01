@@ -129,25 +129,31 @@ function SuccessContent() {
       </main>
 
       {/* Bottom CTA */}
-      <footer className="px-5 pb-10 pt-4 shrink-0 flex flex-col gap-3">
+      <footer className="px-5 pb-10 pt-2 shrink-0 flex flex-col gap-3">
+        {/* Backup entry — prominent card above enter button */}
+        {!isBackedUp && (
+          <button
+            onClick={() => setShowBackupFlow(true)}
+            className="flex items-center gap-3 w-full px-4 py-3.5 rounded-2xl bg-surface-container-high border border-primary-container/30 text-left transition-all active:scale-[0.98] hover:border-primary-container/60"
+          >
+            <div className="w-9 h-9 rounded-full bg-primary-container/15 flex items-center justify-center shrink-0">
+              <Key className="w-4 h-4 text-primary-container" strokeWidth={1.8} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-semibold text-foreground">{t("success.backupMnemonic")}</p>
+              <p className="text-xs text-on-surface-variant">{t("success.backupDesc")}</p>
+            </div>
+            <span className="text-xs font-medium text-primary-container shrink-0">{t("common.recommended")}</span>
+          </button>
+        )}
+
         <Link
           href={homeUrl}
-          className="flex items-center justify-center w-full h-14 rounded-lg bg-primary-container hover:opacity-90 text-white text-base font-semibold transition-all active:scale-[0.98]"
+          className="flex items-center justify-center w-full h-14 rounded-2xl bg-primary-container hover:opacity-90 text-white text-base font-semibold transition-all active:scale-[0.98]"
           style={{ boxShadow: '0 0 20px var(--primary-accent)' }}
         >
           {t("success.enterWallet")}
         </Link>
-
-        {/* Backup entry — subtle ghost button below */}
-        {!isBackedUp && (
-          <button
-            onClick={() => setShowBackupFlow(true)}
-            className="flex items-center justify-center gap-2 w-full h-12 rounded-lg bg-transparent border border-outline-variant text-on-surface-variant text-sm font-medium hover:border-outline hover:text-foreground transition-all"
-          >
-            <Key className="w-4 h-4" strokeWidth={1.8} />
-            {t("success.backupMnemonic")}
-          </button>
-        )}
       </footer>
 
       {/* Backup Flow */}
