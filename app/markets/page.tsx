@@ -12,17 +12,19 @@ import { useCurrency } from "@/lib/currency-context"
 import { useAppTheme } from "@/lib/theme-context"
 import { formatVolume } from "@/lib/format-volume"
 import { truncateMiddle } from "@/lib/truncate-middle"
-import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
+import { WHITELIST_TOKENS, isStablecoin } from "@/lib/whitelist-tokens"
 
-const tokens = WHITELIST_TOKENS.map((t, i) => ({
-  rank: i + 1,
-  symbol: t.symbol,
-  name: t.name,
-  volume: t.volume,
-  priceUSD: t.priceNum,
-  change: t.change,
-  verified: true,
-}))
+const tokens = WHITELIST_TOKENS
+  .filter(t => !isStablecoin(t.symbol))
+  .map((t, i) => ({
+    rank: i + 1,
+    symbol: t.symbol,
+    name: t.name,
+    volume: t.volume,
+    priceUSD: t.priceNum,
+    change: t.change,
+    verified: true,
+  }))
 
 type SortField = "name" | "volume" | "price" | "change"
 type SortDir = "asc" | "desc" | "none"
