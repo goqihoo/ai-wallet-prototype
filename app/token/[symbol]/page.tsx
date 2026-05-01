@@ -419,15 +419,20 @@ export default function TokenDetailPage() {
       <Sheet open={showBuyConfirm} onOpenChange={(o) => { if (!o) { setShowBuyConfirm(false); setBuyStep("input") } }}>
         <SheetContent side="bottom" className="h-[75vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
           {/* Header */}
-          <header className="flex items-center justify-center relative px-5 py-4 border-b border-outline-variant/30 shrink-0">
-            {buyStep === "confirm" && (
-              <button onClick={() => setBuyStep("input")} className="absolute left-4 p-1.5 rounded-full hover:bg-surface-container-high transition-colors">
-                <ChevronLeft className="w-5 h-5 text-foreground" />
+          <header className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
+            {buyStep === "confirm" ? (
+              <button onClick={() => setBuyStep("input")} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+                <ChevronLeft className="w-6 h-6 text-foreground" />
               </button>
+            ) : (
+              <div className="w-8" />
             )}
-            <h1 className="text-base font-semibold text-foreground">
+            <h1 className="text-base font-semibold text-foreground flex-1 text-center">
               {buyStep === "input" ? `购买 ${token.symbol}` : "确认买入"}
             </h1>
+            <button onClick={() => setShowBuyConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+              <X className="w-6 h-6 text-foreground" />
+            </button>
           </header>
 
           {buyStep === "input" ? (
@@ -557,15 +562,20 @@ export default function TokenDetailPage() {
       <Sheet open={showSellConfirm} onOpenChange={(o) => { if (!o) { setShowSellConfirm(false); setSellStep("input") } }}>
         <SheetContent side="bottom" className="h-[75vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
           {/* Header */}
-          <header className="flex items-center justify-center relative px-5 py-4 border-b border-outline-variant/30 shrink-0">
-            {sellStep === "confirm" && (
-              <button onClick={() => setSellStep("input")} className="absolute left-4 p-1.5 rounded-full hover:bg-surface-container-high transition-colors">
-                <ChevronLeft className="w-5 h-5 text-foreground" />
+          <header className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
+            {sellStep === "confirm" ? (
+              <button onClick={() => setSellStep("input")} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+                <ChevronLeft className="w-6 h-6 text-foreground" />
               </button>
+            ) : (
+              <div className="w-8" />
             )}
-            <h1 className="text-base font-semibold text-foreground">
+            <h1 className="text-base font-semibold text-foreground flex-1 text-center">
               {sellStep === "input" ? `出售 ${token.symbol}` : "确认卖出"}
             </h1>
+            <button onClick={() => setShowSellConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+              <X className="w-6 h-6 text-foreground" />
+            </button>
           </header>
 
           {sellStep === "input" ? (
