@@ -19,6 +19,7 @@ const RECEIVE_TOKENS = WHITELIST_TOKENS.map((t) => ({
 }))
 
 const DEFAULT_TOKENS = RECEIVE_TOKENS.slice(0, 5)
+const PAY_TOKENS = RECEIVE_TOKENS.filter(t => ["USDT", "USDC"].includes(t.symbol))
 
 function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: string; size?: string }) {
   return (
@@ -34,8 +35,10 @@ export default function SwapPage() {
   const isLightMode = currentDef?.mode === "light"
 
   const [payAmount, setPayAmount] = useState("1208.43")
+  const [payToken, setPayToken] = useState(RECEIVE_TOKENS.find(t => t.symbol === "USDT") || RECEIVE_TOKENS[0])
   const [selectedToken, setSelectedToken] = useState(RECEIVE_TOKENS.find(t => t.symbol === "ETH") || RECEIVE_TOKENS[0])
   const [showTokenPicker, setShowTokenPicker] = useState(false)
+  const [showPayTokenPicker, setShowPayTokenPicker] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
   const [summaryExpanded, setSummaryExpanded] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -72,6 +75,25 @@ export default function SwapPage() {
     setSearch("")
   }
 
+  function handleSelectPayToken(token: typeof payToken) {
+    setPayToken(token)
+    setShowPayTokenPicker(false)
+  }
+
+  // The pay token button — clickable to select USDT or USDC
+  function PayTokenButton({ size = "w-5 h-5" }: { size?: string }) {
+    return (
+      <button
+        onClick={() => setShowPayTokenPicker(true)}
+        className="flex items-center gap-2 px-3 py-2 bg-surface-container-highest hover:brightness-110 rounded-full transition-all active:scale-95"
+      >
+        <TokenIcon symbol={payToken.symbol} logo={payToken.logo} size={size} />
+        <span className="text-sm font-semibold text-foreground">{payToken.symbol}</span>
+        <ChevronDown className="w-4 h-4 text-on-surface-variant" />
+      </button>
+    )
+  }
+
   // The "other" (non-USDT) token button — always clickable to open picker
   function OtherTokenButton({ size = "w-5 h-5" }: { size?: string }) {
     return (
@@ -83,16 +105,6 @@ export default function SwapPage() {
         <span className="text-sm font-semibold text-foreground">{selectedToken.symbol}</span>
         <ChevronDown className="w-4 h-4 text-on-surface-variant" />
       </button>
-    )
-  }
-
-  // The fixed USDT button — not clickable
-  function USDTButton() {
-    return (
-      <div className="flex items-center gap-2 px-3 py-2 bg-surface-container-high rounded-full">
-        <div className="w-5 h-5 bg-[#26A17B] rounded-full flex items-center justify-center text-white font-bold shrink-0" style={{ fontSize: 9 }}>T</div>
-        <span className="text-sm font-semibold text-foreground">USDT</span>
-      </div>
     )
   }
 
@@ -114,10 +126,10 @@ export default function SwapPage() {
                 className="bg-transparent text-[36px] font-semibold text-foreground w-[60%] outline-none"
                 placeholder="0"
               />
-              {isPayingWith === "USDT" ? <USDTButton /> : <OtherTokenButton />}
+              <PayTokenButton />
             </div>
             <p className="text-sm text-on-surface-variant">
-              {t("swap.balance")}: {isPayingWith === "USDT" ? "2000 USDT" : `10 ${selectedToken.symbol}`}
+              {t("swap.balance")}: {payAmount ? `${payAmount} ${payToken.symbol}` : `0 ${payToken.symbol}`}
             </p>
           </div>
 
@@ -313,6 +325,47 @@ export default function SwapPage() {
           </div>
         </SheetContent>
       </Sheet>
+
+      {/* Pay Token Picker Sheet */}
+      <Sheet open={showPayTokenPicker} onOpenChange={setShowPayTokenPicker}>
+        <SheetContent side="bottom" className="rounded-t-3xl">
+          <div className="w-full max-w-2xl mx-auto pt-3 pb-6">
+            <div className="flex justify-center mb-6">
+              <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
+            </div>
+
+            <h2 className="text-lg font-semibold text-foreground mb-4">{t("swap.selectToken")}</h2>
+
+            {/* Token list - USDT and USDC only */}
+            <div className="space-y-2">
+              {PAY_TOKENS.map((token) => (
+                <button
+                  key={token.symbol}
+                  onClick={() => handleSelectPayToken(token)}
+                  className={`phantom-row w-full flex items-center gap-3 text-left p-4 rounded-xl transition-colors ${
+                    payToken.symbol === token.symbol ? "bg-primary-container/15" : ""
+                  }`}
+                >
+                  <TokenIcon symbol={token.symbol} logo={token.logo} size="w-10 h-10" />
+                  <div className="flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <p className="text-sm font-medium text-foreground">{token.name}</p>
+                      {token.verified && (
+                        <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
+                      )}
+                    </div>
+                    <p className="text-xs text-on-surface-variant">{token.symbol}</p>
+                  </div>
+                  {payToken.symbol === token.symbol && (
+                    <Check className="w-5 h-5 text-primary-container flex-shrink-0" />
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
     </div>
   )
 }
+
