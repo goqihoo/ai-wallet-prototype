@@ -19,6 +19,7 @@ export const WHITELIST_TOKENS = [
     symbol: "USDC",
     name: "USD Coin",
     logo: "/tokens/usdc.png",
+    stablecoin: true,
     price: "$1.00",
     priceNum: 1.00,
     change: -0.01,
@@ -29,6 +30,22 @@ export const WHITELIST_TOKENS = [
     totalSupply: "43,200,000,000 USDC",
     circulation: "43,200,000,000 USDC",
     description: "USD Coin（USDC）是一种与美元1:1挂钩的稳定币，由Circle和Coinbase联合发行。USDC建立在以太坊区块链上，每一枚USDC均有对应的美元储备支撑，提供透明、可信赖的数字美元。",
+  },
+  {
+    symbol: "USDT",
+    name: "Tether USD",
+    logo: "https://raw.githubusercontent.com/tetherto/tether-assets/main/logo.png",
+    stablecoin: true,
+    price: "$1.00",
+    priceNum: 1.00,
+    change: 0.00,
+    volume: "$112.50B",
+    high: "$1.001",
+    low: "$0.999",
+    marketCap: "$140,000,000,000",
+    totalSupply: "140,000,000,000 USDT",
+    circulation: "140,000,000,000 USDT",
+    description: "Tether USD（USDT）是全球交易量最大的稳定币，由Tether Limited发行，与美元1:1挂钩。USDT广泛用于加密货币交易所的结算和转账，是加密市场流动性的重要基石。",
   },
   {
     symbol: "WETH",
@@ -154,6 +171,7 @@ export const WHITELIST_TOKENS = [
     symbol: "DAI",
     name: "Dai",
     logo: "/tokens/dai.png",
+    stablecoin: true,
     price: "$1.00",
     priceNum: 1.00,
     change: -0.01,
@@ -171,6 +189,12 @@ export type WhitelistToken = (typeof WHITELIST_TOKENS)[number]
 
 export const WHITELIST_SYMBOLS = WHITELIST_TOKENS.map((t) => t.symbol)
 
+export const STABLECOIN_SYMBOLS = WHITELIST_TOKENS.filter((t) => t.stablecoin).map((t) => t.symbol)
+
 export function isWhitelisted(symbol: string) {
   return WHITELIST_SYMBOLS.includes(symbol as any)
+}
+
+export function isStablecoin(symbol: string) {
+  return STABLECOIN_SYMBOLS.includes(symbol)
 }

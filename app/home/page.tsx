@@ -35,27 +35,24 @@ import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
 import { useAppTheme } from "@/lib/theme-context"
-import { isWhitelisted } from "@/lib/whitelist-tokens"
+import { isWhitelisted, isStablecoin } from "@/lib/whitelist-tokens"
 import Image from "next/image"
 
 type WalletEntryType = "new" | "exchange" | "import"
 
-// Stablecoin symbols for grouping
-const STABLECOIN_SYMBOLS = ["USDC", "USDT", "DAI", "BUSD", "TUSD", "USDP", "FRAX", "LUSD", "GUSD", "USDD"]
-
 // Whitelisted tokens shown in the main asset list - values in USD
 const tokens = [
-  { symbol: "USDC",    name: "USD Coin",             amount: "542.00", valueUSD: 542.00,     profit: 0,       logo: "/tokens/usdc.png" },
-  { symbol: "USDT",    name: "Tether USD",           amount: "1200.00", valueUSD: 1200.00,   profit: 0,       logo: "/tokens/usdt.png" },
-  { symbol: "WETH",    name: "Wrapped Ether",         amount: "2.14",   valueUSD: 4461.41,   profit: -1.44,   logo: "/tokens/weth.png" },
-  { symbol: "cbBTC",   name: "Coinbase Wrapped BTC",  amount: "0.024",  valueUSD: 1707.07,   profit: 45.23,   logo: "/tokens/cbbtc.png" },
-  { symbol: "AERO",    name: "Aerodrome Finance",     amount: "98.00",  valueUSD: 85.46,     profit: -2.15,   logo: "/tokens/aero.png" },
-  { symbol: "VIRTUAL", name: "Virtuals Protocol",     amount: "31.00",  valueUSD: 56.73,     profit: 8.90,    logo: "/tokens/virtual.png" },
+  { symbol: "USDC",    name: "USD Coin",             amount: "542.00",  valueUSD: 542.00,    profit: 0,      logo: "/tokens/usdc.png" },
+  { symbol: "USDT",    name: "Tether USD",           amount: "1200.00", valueUSD: 1200.00,   profit: 0,      logo: "https://raw.githubusercontent.com/tetherto/tether-assets/main/logo.png" },
+  { symbol: "WETH",    name: "Wrapped Ether",         amount: "2.14",   valueUSD: 4461.41,   profit: -1.44,  logo: "/tokens/weth.png" },
+  { symbol: "cbBTC",   name: "Coinbase Wrapped BTC",  amount: "0.024",  valueUSD: 1707.07,   profit: 45.23,  logo: "/tokens/cbbtc.png" },
+  { symbol: "AERO",    name: "Aerodrome Finance",     amount: "98.00",  valueUSD: 85.46,     profit: -2.15,  logo: "/tokens/aero.png" },
+  { symbol: "VIRTUAL", name: "Virtuals Protocol",     amount: "31.00",  valueUSD: 56.73,     profit: 8.90,   logo: "/tokens/virtual.png" },
 ]
 
-// Split tokens into stablecoins and crypto assets
-const stablecoins = tokens.filter(t => STABLECOIN_SYMBOLS.includes(t.symbol))
-const cryptoAssets = tokens.filter(t => !STABLECOIN_SYMBOLS.includes(t.symbol))
+// Split tokens using whitelist stablecoin flag
+const stablecoins = tokens.filter(t => isStablecoin(t.symbol))
+const cryptoAssets = tokens.filter(t => !isStablecoin(t.symbol))
 
 // Non-whitelisted tokens shown in the hidden section
 const hiddenTokens = [
@@ -310,16 +307,9 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
                     </div>
                   </div>
 
-                  {/* Right: Value + Profit/Loss */}
+                  {/* Right: Value only (no profit for stablecoins) */}
                   <div className="text-right shrink-0">
-                    <p className="text-sm font-semibold text-foreground mb-1">{formatCurrency(token.valueUSD)}</p>
-                    <p className="text-xs font-medium h-4">
-                      {token.profit !== 0 && (
-                        <span style={{ color: token.profit > 0 ? 'var(--color-positive)' : 'var(--color-negative)' }}>
-                          {token.profit > 0 ? '+' : '-'}{formatCurrency(Math.abs(token.profit))}
-                        </span>
-                      )}
-                    </p>
+                    <p className="text-sm font-semibold text-foreground">{formatCurrency(token.valueUSD)}</p>
                   </div>
                 </Link>
               ))}
