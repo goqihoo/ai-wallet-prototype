@@ -60,7 +60,7 @@ export function BottomNav({ active }: { active: NavTab }) {
             {/* Notification badge */}
             <span className="absolute -top-1 -right-1 flex h-3 w-3">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-color-negative opacity-60" />
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-color-negative border-2 border-background" />
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-color-negative" />
             </span>
           </Link>
         </div>
