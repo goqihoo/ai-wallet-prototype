@@ -343,10 +343,6 @@ export default function HomePage() {
   const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance, isBackedUp } = useWallet()
   const { formatCurrency } = useCurrency()
 
-  // Calculate total balance from tokens
-  const displayTokens = hasAssets ? tokens : []
-  const totalBalanceUSD = displayTokens.reduce((sum, token) => sum + token.valueUSD, 0)
-
   useEffect(() => {
     if (fromParam === "exchange") {
       setEntryType("exchange")
@@ -366,6 +362,10 @@ export default function HomePage() {
   }, [fromParam]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const hasAssets = entryType === "import" || contextHasBalance
+
+  // Calculate total balance from tokens
+  const displayTokens = hasAssets ? tokens : []
+  const totalBalanceUSD = displayTokens.reduce((sum, token) => sum + token.valueUSD, 0)
 
   return (
     <div className="h-full overflow-y-auto bg-background pb-20">
