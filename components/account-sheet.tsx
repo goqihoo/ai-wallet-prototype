@@ -77,10 +77,13 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
         {/* Account list */}
         <div className="px-4 py-4 space-y-2">
           {mockAccounts.map((account) => (
-            <button
+            <div
               key={account.address}
               onClick={() => setSelectedAddress(account.address)}
-              className={`w-full flex items-center gap-3 p-4 rounded-2xl transition-all ${
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSelectedAddress(account.address) }}
+              className={`w-full flex items-center gap-3 p-4 rounded-2xl transition-all cursor-pointer ${
                 selectedAddress === account.address
                   ? "bg-primary-container/10 border-2 border-primary-container"
                   : "bg-surface-container-high hover:bg-surface-container-highest"
@@ -124,7 +127,7 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
                   : <div className="w-5 h-5 rounded-full border-2 border-outline-variant" />
                 }
               </div>
-            </button>
+            </div>
           ))}
 
           {/* Add account button */}
