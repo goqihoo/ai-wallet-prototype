@@ -104,7 +104,7 @@ export default function SwapPage() {
         <div className="relative mt-4">
 
           {/* Pay Card */}
-          <div className="bg-surface-container-high rounded-2xl p-4 mb-5 mt-1.5">
+          <div className="bg-surface-container-high rounded-2xl p-4 mb-5 mt-3">
             <p className="text-sm text-on-surface-variant mb-2">{t("swap.from")}</p>
             <div className="flex items-center justify-between mb-3">
               <input
