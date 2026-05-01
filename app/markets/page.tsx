@@ -209,7 +209,7 @@ export default function MarketsPage() {
                     {/* Name + volume */}
                     <div className="flex-1 min-w-0">
                       <span className="text-[15px] font-bold text-foreground tracking-tight">{token.symbol}</span>
-                      <span className="text-xs text-on-surface-variant block">Vol {token.volume}</span>
+                      <span className="text-xs text-on-surface-variant block">{token.volume}</span>
                     </div>
 
                     {/* Price */}
