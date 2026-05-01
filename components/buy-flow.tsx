@@ -165,10 +165,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                         <Image src={token.logo} alt={token.name} width={48} height={48} className="w-full h-full object-cover" />
                       </div>
                       <div className="text-center">
-                        <div className="flex items-center gap-1 justify-center mb-0.5">
-                          <p className="text-sm font-semibold text-foreground">{token.name}</p>
-                          <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
-                        </div>
+                        <p className="text-sm font-semibold text-foreground mb-0.5">{token.name}</p>
                         <p className="text-xs text-on-surface-variant">{token.symbol}</p>
                       </div>
                     </button>
