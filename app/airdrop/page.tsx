@@ -4,6 +4,7 @@ import { Gift, CheckCircle2, Circle, Users, Twitter, MessageCircle, Share2, Spar
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 
 const tasksConfig = [
   { id: 1, titleKey: "airdrop.createWallet",      descKey: "airdrop.createWalletDesc",      reward: "10",  completed: true  },
@@ -24,6 +25,8 @@ const earnedPoints = 10
 
 export default function AirdropPage() {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
 
   const completedCount = tasksConfig.filter(task => task.completed).length
   const progressPct    = Math.round((earnedPoints / totalPoints) * 100)
@@ -33,13 +36,8 @@ export default function AirdropPage() {
       <WalletHeader />
 
       <div className="flex-1 overflow-y-auto pb-24">
-        {/* Page title */}
-        <div className="px-5 pt-1 pb-4">
-          <h1 className="text-[22px] font-bold text-foreground">{t("nav.airdrop")}</h1>
-        </div>
-
         {/* Hero card */}
-        <div className="mx-5 mb-5 rounded-3xl overflow-hidden bg-surface-container-high border border-outline-variant">
+        <div className={`mx-5 mb-5 rounded-2xl overflow-hidden ${isLightMode ? 'bg-surface-container-high border border-outline-variant/50' : 'card-premium'}`}>
           {/* Top accent strip */}
           <div className="h-1 w-full bg-primary-container" />
 
@@ -81,12 +79,12 @@ export default function AirdropPage() {
           <h3 className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-3">
             {t("airdrop.mainTasks")}
           </h3>
-          <div className="bg-surface-container-high border border-outline-variant rounded-2xl overflow-hidden">
+          <div className={`rounded-2xl overflow-hidden ${isLightMode ? 'bg-surface-container-high border border-outline-variant/50' : 'phantom-card'}`}>
             {tasksConfig.map((task, i) => (
               <div
                 key={task.id}
                 className={`flex items-center gap-3 px-4 py-3.5 ${
-                  i < tasksConfig.length - 1 ? "border-b border-outline-variant" : ""
+                  i < tasksConfig.length - 1 ? (isLightMode ? "border-b border-outline-variant/50" : "border-b border-outline-variant/30") : ""
                 }`}
               >
                 {/* Status icon */}
@@ -154,7 +152,7 @@ export default function AirdropPage() {
             {socialTasksConfig.map(({ id, titleKey, Icon, reward }) => (
               <button
                 key={id}
-                className="flex flex-col items-center gap-2.5 p-4 bg-surface-container-high border border-outline-variant rounded-2xl active:scale-95 transition-all hover:border-primary-container/40"
+                className={`flex flex-col items-center gap-2.5 p-4 rounded-2xl active:scale-95 transition-all ${isLightMode ? 'bg-surface-container-high border border-outline-variant/50 hover:border-primary-container/40' : 'phantom-row'}`}
               >
                 <div className="w-10 h-10 rounded-xl bg-primary-weak flex items-center justify-center">
                   <Icon className="w-5 h-5 text-primary-container" />
