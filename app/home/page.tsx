@@ -323,17 +323,32 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               <HelpCircle className="w-4 h-4 text-on-surface-variant" />
               <span className="text-xs text-on-surface-variant">{t("home.learnWhy")}</span>
             </div>
-            <div className="mt-3 space-y-1">
+            <div className={`mt-3 ${isLightMode ? "space-y-0" : "space-y-2"}`}>
               {hiddenTokens.map((token) => (
-                <div key={token.symbol} className="flex items-center gap-3 p-3 rounded-lg opacity-60 hover:opacity-100 transition-opacity">
-                  <div className="icon-container-sm bg-surface-container-high flex items-center justify-center text-foreground text-xs font-bold shrink-0">
-                    {token.symbol[0]}
+                <div
+                  key={token.symbol}
+                  className={`flex items-center justify-between gap-4 px-4 py-4 opacity-50 hover:opacity-80 transition-opacity ${
+                    isLightMode
+                      ? "border-b border-outline-variant/30 last:border-b-0"
+                      : "phantom-row"
+                  }`}
+                >
+                  {/* Left: Icon + Name + Amount */}
+                  <div className="flex items-center gap-3 flex-1 min-w-0">
+                    <div className="w-11 h-11 rounded-full bg-surface-container-highest flex items-center justify-center text-sm font-bold text-on-surface-variant shrink-0">
+                      {token.symbol[0]}
+                    </div>
+                    <div className="flex-1 text-left min-w-0">
+                      <span className="text-sm font-bold text-foreground block mb-1">{token.name}</span>
+                      <span className="text-xs text-on-surface-variant">{token.amount} {token.symbol}</span>
+                    </div>
                   </div>
-                  <div className="flex-1">
-                    <span className="text-sm font-semibold text-foreground">{token.symbol}</span>
-                    <p className="text-xs text-on-surface-variant leading-tight mt-0.5">{token.name}</p>
+
+                  {/* Right: placeholder height to align with asset list */}
+                  <div className="text-right shrink-0">
+                    <p className="text-sm font-semibold text-on-surface-variant mb-1">--</p>
+                    <p className="h-4" />
                   </div>
-                  <p className="text-sm font-semibold text-foreground shrink-0">{token.amount}</p>
                 </div>
               ))}
             </div>
