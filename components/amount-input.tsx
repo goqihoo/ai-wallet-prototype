@@ -14,6 +14,7 @@ interface AmountInputProps {
   selectedSymbol?: string
   onMaxClick?: () => void
   hideAvailableBalance?: boolean
+  showKeypad?: boolean
   t: (key: string) => string
 }
 
@@ -29,6 +30,7 @@ export function AmountInput({
   selectedSymbol,
   onMaxClick,
   hideAvailableBalance = false,
+  showKeypad = true,
   t,
 }: AmountInputProps) {
   return (
@@ -69,21 +71,23 @@ export function AmountInput({
       )}
 
       {/* Keypad */}
-      <div className="grid grid-cols-3 gap-1.5">
-        {["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "delete"].map((key) => (
-          <button
-            key={key}
-            onClick={() => onKeyPress(key)}
-            className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
-          >
-            {key === "delete" ? (
-              <Delete className="w-4 h-4 text-on-surface-variant" />
-            ) : (
-              <span className="text-lg font-semibold text-foreground">{key}</span>
-            )}
-          </button>
-        ))}
-      </div>
+      {showKeypad && (
+        <div className="grid grid-cols-3 gap-1.5">
+          {["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "delete"].map((key) => (
+            <button
+              key={key}
+              onClick={() => onKeyPress(key)}
+              className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
+            >
+              {key === "delete" ? (
+                <Delete className="w-4 h-4 text-on-surface-variant" />
+              ) : (
+                <span className="text-lg font-semibold text-foreground">{key}</span>
+              )}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

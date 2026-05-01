@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, Check, Copy, Search, ShieldCheck, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Copy, Wallet, Search, ShieldCheck, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { AmountInput } from "@/components/amount-input"
 import Image from "next/image"
@@ -14,6 +14,8 @@ interface BuyFlowProps {
   onClose: () => void
   preselectedToken?: string // Skip token selection if provided
 }
+
+const presetAmounts = [50, 100, 500, 1000]
 
 // First 2 whitelist tokens as recommended, rest as popular
 const allWhitelistTokens = WHITELIST_TOKENS.map((t) => ({
@@ -84,6 +86,10 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
     } else {
       setAmount(prev => (prev === "0" ? key : prev + key))
     }
+  }
+
+  const handlePresetClick = (value: string) => {
+    setAmount(value)
   }
 
   const handleContinue = () => {
@@ -197,34 +203,81 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
         {/* Step 2: Input Amount */}
         {step === 2 && (
           <div className="flex flex-col flex-1 min-h-0">
-            {/* Amount Display — vertically centered in upper half */}
-            <div className="flex-1 flex flex-col items-center justify-center px-4">
-              <div className="flex items-baseline gap-1 mb-1">
-                <span className="text-[40px] font-semibold text-on-surface-variant">{getCurrencySymbol()}</span>
-                <span className="text-[56px] font-semibold text-foreground leading-none">{amount || "0"}</span>
-              </div>
-              <p className="text-sm text-on-surface-variant">{getCurrencySymbol()}{tokenAmount} {selectedToken?.symbol || "ETH"}</p>
-            </div>
-
-            {/* Bottom: Amount Input + CTA */}
-            <div className="px-4 space-y-3 pb-6">
-              {/* Amount Input Component */}
+            {/* Amount Input Card — unified component */}
+            <div className="px-4 pt-4">
               <AmountInput
                 amount={amount}
-                displayAmount={amount || "0"}
-                secondaryAmount={`${getCurrencySymbol()}${tokenAmount} ${selectedToken?.symbol || "ETH"}`}
+                displayAmount={`${getCurrencySymbol()}${amount || "0"}`}
+                secondaryAmount={`≈ ${tokenAmount} ${selectedToken?.symbol || "ETH"}`}
                 unitLabel=""
                 onKeyPress={handleKeyPress}
                 showToggle={false}
                 hideAvailableBalance={true}
+                showKeypad={false}
                 t={t}
               />
+            </div>
+
+            {/* Bottom: Payment Channel + Preset + Keypad + CTA */}
+            <div className="flex-1 px-4 pt-4 pb-6 flex flex-col">
+              {/* Payment Channel */}
+              <div className="mb-3">
+                <p className="text-xs text-on-surface-variant mb-2">{t("buy.paymentChannel")}</p>
+                <button className="w-full flex items-center justify-between p-3 bg-surface-container-high hover:bg-surface-container-highest rounded-2xl transition-colors">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-full flex items-center justify-center">
+                      <Wallet className="w-5 h-5 text-primary-container" />
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-medium text-foreground">MoonPay</span>
+                      <span className="text-[11px] text-primary-container bg-primary-container/10 px-2 py-0.5 rounded-lg">{t("buy.recommended")}</span>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-5 h-5 text-on-surface-variant" />
+                </button>
+              </div>
+
+              {/* Preset Amounts */}
+              <div className="flex gap-2 mb-4">
+                {presetAmounts.map((preset) => {
+                  const convertedAmount = convertFromUSD(preset)
+                  return (
+                    <button
+                      key={preset}
+                      onClick={() => handlePresetClick(convertedAmount.toString())}
+                      className={`flex-1 py-2 rounded-2xl text-sm font-medium transition-all ${
+                        parseFloat(amount) === convertedAmount
+                          ? "bg-primary-container text-on-primary-container"
+                          : "bg-surface-container-high text-foreground"
+                      }`}
+                    >
+                      {getCurrencySymbol()}{convertedAmount.toLocaleString('en-US', { maximumFractionDigits: 0 })}
+                    </button>
+                  )
+                })}
+              </div>
+
+              {/* Keypad */}
+              <div className="grid grid-cols-3 gap-1.5 mb-3">
+                {["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "delete"].map((key) => (
+                  <button
+                    key={key}
+                    onClick={() => handleKeyPress(key)}
+                    className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
+                  >
+                    {key === "delete"
+                      ? <X className="w-4 h-4 text-on-surface-variant" />
+                      : <span className="text-lg font-semibold text-foreground">{key}</span>
+                    }
+                  </button>
+                ))}
+              </div>
 
               {/* CTA */}
               <button
                 onClick={handleContinue}
                 disabled={!amount || parseFloat(amount) <= 0}
-                className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
+                className={`w-full py-4 rounded-2xl text-base font-semibold transition-all mt-auto ${
                   amount && parseFloat(amount) > 0
                     ? "bg-primary-container glow-primary text-on-primary-container"
                     : "bg-surface-container-highest text-on-surface-variant"
