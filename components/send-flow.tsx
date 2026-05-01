@@ -323,8 +323,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   .scan-line { animation: scanLine 1s linear infinite; }
                 `}</style>
                 <div className="flex items-start gap-4 flex-1">
-                  <div className={`w-14 h-14 rounded-[14px] shrink-0 flex items-center justify-center ${addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-primary-container/20"}`}>
-                    <Wallet className={`w-7 h-7 ${addressRisk === "dangerous" ? "text-[#ef4444]" : addressRisk === "risky" ? "text-[#f59e0b]" : "text-primary-container"}`} />
+                  <div className={`w-14 h-14 rounded-[14px] shrink-0 flex items-center justify-center ${addressChecked && addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressChecked && addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-primary-container/20"}`}>
+                    <Wallet className={`w-7 h-7 ${addressChecked && addressRisk === "dangerous" ? "text-[#ef4444]" : addressChecked && addressRisk === "risky" ? "text-[#f59e0b]" : "text-primary-container"}`} />
                   </div>
                   <div className="flex-1 min-w-0 py-1">
                     <p className="text-xs text-on-surface-variant mb-1">收款方地址</p>
