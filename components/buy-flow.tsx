@@ -203,17 +203,19 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
         {/* Step 2: Input Amount */}
         {step === 2 && (
           <div className="flex flex-col flex-1 px-4 pt-6 pb-6">
-            {/* Amount Input Card — large, top */}
-            <div className="bg-surface-container-high rounded-3xl p-8 mb-8 flex items-center gap-3">
-              <div className="flex-1 min-w-0 flex flex-col justify-center">
-                <p className={`text-5xl font-semibold leading-none tabular-nums truncate ${!amount ? "text-on-surface-variant/30" : "text-foreground"}`}>
-                  {getCurrencySymbol()}{amount || "0"}
-                </p>
-                <p className="text-base text-on-surface-variant mt-3 leading-none">≈ {tokenAmount} {selectedToken?.symbol || "ETH"}</p>
-              </div>
-              <div className="shrink-0 flex flex-col items-center justify-center gap-1 px-3 py-2.5 rounded-xl bg-surface-container-highest">
-                <span className="text-sm font-semibold text-foreground leading-none">{getCurrencySymbol()}</span>
-              </div>
+            {/* Amount Input Card — unified component */}
+            <div className="mb-8">
+              <AmountInput
+                amount={amount}
+                displayAmount={`${getCurrencySymbol()}${amount || "0"}`}
+                secondaryAmount={`≈ ${tokenAmount} ${selectedToken?.symbol || "ETH"}`}
+                unitLabel={getCurrencySymbol()}
+                onKeyPress={handleKeyPress}
+                showToggle={false}
+                hideAvailableBalance={true}
+                showKeypad={false}
+                t={t}
+              />
             </div>
 
             {/* Spacer */}
