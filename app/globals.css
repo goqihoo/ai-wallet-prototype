@@ -575,7 +575,20 @@ body {
   --input: var(--surface-container-lowest);
   --ring: var(--primary-container);
 
-  /* Onboarding effects - Light theme Dusk */
+  /* Onboarding effects - Frost (Blue) */
+  --onboarding-glow-light: rgba(28, 96, 212, 0.18);
+  --onboarding-glow-dark: rgba(10, 60, 160, 0.08);
+  --onboarding-glow-bright: rgba(60, 130, 240, 0.28);
+  --onboarding-ripple-1: rgba(28, 96, 212, 0.35);
+  --onboarding-ripple-2: rgba(20, 70, 180, 0.22);
+  --onboarding-ripple-3: rgba(30, 80, 200, 0.16);
+  --onboarding-cube-border: rgba(28, 96, 212, 0.45);
+  --onboarding-cube-bg: rgba(28, 96, 212, 0.08);
+  --onboarding-cube-shadow: rgba(28, 96, 212, 0.18);
+  --onboarding-star-shadow: rgba(60, 130, 240, 0.35);
+  --onboarding-bottom-gradient: rgba(28, 96, 212, 0.06);
+
+  /* Onboarding effects - Frost (Blue, light fallback) */
   --onboarding-glow-light: rgba(109, 40, 217, 0.25);
   --onboarding-glow-dark: rgba(70, 20, 150, 0.10);
   --onboarding-glow-bright: rgba(140, 70, 240, 0.35);
@@ -663,6 +676,19 @@ body {
   --border: var(--outline-variant);
   --input: var(--surface-container-lowest);
   --ring: var(--primary-container);
+
+  /* Onboarding effects - Sage (Teal) */
+  --onboarding-glow-light: rgba(13, 148, 136, 0.20);
+  --onboarding-glow-dark: rgba(5, 100, 90, 0.08);
+  --onboarding-glow-bright: rgba(30, 180, 160, 0.30);
+  --onboarding-ripple-1: rgba(13, 148, 136, 0.38);
+  --onboarding-ripple-2: rgba(10, 120, 110, 0.24);
+  --onboarding-ripple-3: rgba(15, 140, 125, 0.18);
+  --onboarding-cube-border: rgba(13, 148, 136, 0.48);
+  --onboarding-cube-bg: rgba(13, 148, 136, 0.08);
+  --onboarding-cube-shadow: rgba(13, 148, 136, 0.20);
+  --onboarding-star-shadow: rgba(30, 180, 160, 0.38);
+  --onboarding-bottom-gradient: rgba(13, 148, 136, 0.06);
 }
 
 /* THEME: Pearl (Warm White × Deep Navy)
@@ -739,6 +765,19 @@ body {
   --border: var(--outline-variant);
   --input: var(--surface-container-lowest);
   --ring: var(--primary-container);
+
+  /* Onboarding effects - Pearl (Indigo) */
+  --onboarding-glow-light: rgba(73, 79, 223, 0.18);
+  --onboarding-glow-dark: rgba(50, 55, 180, 0.08);
+  --onboarding-glow-bright: rgba(100, 105, 240, 0.28);
+  --onboarding-ripple-1: rgba(73, 79, 223, 0.35);
+  --onboarding-ripple-2: rgba(55, 60, 190, 0.22);
+  --onboarding-ripple-3: rgba(65, 70, 205, 0.16);
+  --onboarding-cube-border: rgba(73, 79, 223, 0.45);
+  --onboarding-cube-bg: rgba(73, 79, 223, 0.08);
+  --onboarding-cube-shadow: rgba(73, 79, 223, 0.18);
+  --onboarding-star-shadow: rgba(100, 105, 240, 0.35);
+  --onboarding-bottom-gradient: rgba(73, 79, 223, 0.06);
 }
 
 /* THEME: Dusk (Violet × Lavender)
@@ -800,6 +839,19 @@ body {
   --card-inset-light: rgba(0, 0, 0, 0.04);
   --safe-subtle: rgba(6, 95, 70, 0.08);
   --safe-border: rgba(6, 95, 70, 0.25);
+
+  /* Onboarding effects - Dusk (Violet) */
+  --onboarding-glow-light: rgba(109, 40, 217, 0.18);
+  --onboarding-glow-dark: rgba(70, 20, 160, 0.08);
+  --onboarding-glow-bright: rgba(140, 80, 240, 0.28);
+  --onboarding-ripple-1: rgba(109, 40, 217, 0.35);
+  --onboarding-ripple-2: rgba(80, 30, 180, 0.22);
+  --onboarding-ripple-3: rgba(100, 50, 200, 0.16);
+  --onboarding-cube-border: rgba(130, 80, 240, 0.45);
+  --onboarding-cube-bg: rgba(109, 40, 217, 0.08);
+  --onboarding-cube-shadow: rgba(109, 40, 217, 0.18);
+  --onboarding-star-shadow: rgba(150, 100, 250, 0.35);
+  --onboarding-bottom-gradient: rgba(109, 40, 217, 0.06);
 
   --foreground: var(--on-surface);
   --card: var(--surface-container-lowest);
