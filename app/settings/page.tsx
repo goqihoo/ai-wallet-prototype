@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { useWallet, UserType } from '@/lib/wallet-context'
 import { useTranslation } from '@/lib/language-context'
+import { useCurrency, CURRENCIES, Currency } from '@/lib/currency-context'
 import { useAppTheme, THEMES } from '@/lib/theme-context'
 import { Language } from '@/lib/translations'
 import { WalletHeader } from '@/components/wallet-header'
@@ -57,6 +58,7 @@ export default function SettingsPage() {
   const router = useRouter()
   const { userType, setUserType, onboardingMethod, setOnboardingMethod } = useWallet()
   const { language, setLanguage, t, languageNames, languageFlags } = useTranslation()
+  const { currency, setCurrency } = useCurrency()
 
   const userTypeLabelMap: Record<UserType, string> = {
     beginner: t("settings.beginner"),
@@ -78,6 +80,7 @@ export default function SettingsPage() {
   const [showHomeSwitchSheet, setShowHomeSwitchSheet] = useState(false)
   const [showLanguageSheet, setShowLanguageSheet] = useState(false)
   const [showThemeSheet, setShowThemeSheet] = useState(false)
+  const [showCurrencySheet, setShowCurrencySheet] = useState(false)
 
   const chevron = <ChevronRight className="w-5 h-5 text-outline-variant shrink-0" strokeWidth={1.5} />
   const extLink = <ExternalLink className="w-4 h-4 text-outline-variant shrink-0" strokeWidth={1.5} />
@@ -110,13 +113,13 @@ export default function SettingsPage() {
                 right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{languageNames[language]} {chevron}</span>}
               />
             </button>
-            <div className="hover:bg-surface-container-highest/50 transition-colors">
+            <button onClick={() => setShowCurrencySheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
               <SettingRow
                 icon={DollarSign}
                 label={t("settings.currency")}
-                right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">CNY (¥) {chevron}</span>}
+                right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{t(`currency.${currency}`)} {chevron}</span>}
               />
-            </div>
+            </button>
             <button onClick={() => setShowThemeSheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
               <SettingRow
                 icon={Palette}
@@ -524,6 +527,59 @@ export default function SettingsPage() {
                 })}
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Currency Sheet */}
+      {showCurrencySheet && (
+        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={() => setShowCurrencySheet(false)}
+          />
+          <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden">
+            <div className="flex justify-center pt-3 pb-1">
+              <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
+            </div>
+            <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
+              <div className="w-8" />
+              <h2 className="text-base font-semibold text-foreground">{t("settings.currency")}</h2>
+              <button onClick={() => setShowCurrencySheet(false)} className="p-1">
+                <X className="w-6 h-6 text-foreground" />
+              </button>
+            </div>
+            <div className="px-4 py-4 space-y-2">
+              {(Object.keys(CURRENCIES) as Currency[]).map((curr) => (
+                <button
+                  key={curr}
+                  onClick={() => {
+                    setCurrency(curr)
+                    setShowCurrencySheet(false)
+                  }}
+                  className={`w-full flex items-center gap-3 p-4 rounded-2xl transition-all ${
+                    currency === curr
+                      ? "bg-primary-subtle border-2 border-primary-container"
+                      : "bg-surface-container-high hover:bg-surface-container-highest"
+                  }`}
+                >
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center">
+                    <DollarSign className="w-5 h-5 text-primary-container" />
+                  </div>
+                  <div className="flex-1 text-left">
+                    <p className="text-sm font-medium text-foreground">{t(`currency.${curr}`)}</p>
+                  </div>
+                  {currency === curr ? (
+                    <div className="w-6 h-6 rounded-full bg-primary-container glow-primary flex items-center justify-center">
+                      <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
+                    </div>
+                  ) : (
+                    <div className="w-6 h-6 rounded-full border-2 border-outline-variant" />
+                  )}
+                </button>
+              ))}
+            </div>
+            <div className="h-8" />
           </div>
         </div>
       )}

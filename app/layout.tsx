@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { WalletProvider } from '@/lib/wallet-context'
 import { LanguageProvider } from '@/lib/language-context'
 import { AppThemeProvider } from '@/lib/theme-context'
+import { CurrencyProvider } from '@/lib/currency-context'
 import { PasswordGuard } from '@/components/password-guard'
 import './globals.css'
 
@@ -73,11 +74,13 @@ export default function RootLayout({
       <body className="font-sans antialiased min-h-screen bg-background">
         <AppThemeProvider>
           <LanguageProvider>
-            <PasswordGuard>
-              <WalletProvider>
-                {children}
-              </WalletProvider>
-            </PasswordGuard>
+            <CurrencyProvider>
+              <PasswordGuard>
+                <WalletProvider>
+                  {children}
+                </WalletProvider>
+              </PasswordGuard>
+            </CurrencyProvider>
           </LanguageProvider>
         </AppThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
