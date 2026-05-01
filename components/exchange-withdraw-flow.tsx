@@ -288,29 +288,23 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
             </div>
 
             <div className="px-5 pb-8 pt-4 shrink-0 flex flex-col gap-3">
-              {/* Backup entry — shown when not yet backed up */}
-              {!isBackedUp && (
-                <button
-                  onClick={() => setShowBackupFlow(true)}
-                  className="flex items-center gap-3 w-full px-4 py-3.5 rounded-2xl bg-surface-container-high border border-primary-container/30 text-left transition-all active:scale-[0.98] hover:border-primary-container/60"
-                >
-                  <div className="w-9 h-9 rounded-full bg-primary-container/15 flex items-center justify-center shrink-0">
-                    <Wallet className="w-4 h-4 text-primary-container" strokeWidth={1.8} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-foreground">备份钱包助记词</p>
-                    <p className="text-xs text-on-surface-variant">保护你的资产，防止钱包丢失</p>
-                  </div>
-                  <span className="text-xs font-medium text-primary-container shrink-0">推荐</span>
-                </button>
-              )}
-
               <button
                 onClick={handleComplete}
                 className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container"
               >
                 进入钱包
               </button>
+
+              {/* Backup entry — subtle text link */}
+              {!isBackedUp && (
+                <button
+                  onClick={() => setShowBackupFlow(true)}
+                  className="flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors"
+                >
+                  <Wallet className="w-3.5 h-3.5" strokeWidth={2} />
+                  备份钱包助记词
+                </button>
+              )}
             </div>
           </div>
         )}
