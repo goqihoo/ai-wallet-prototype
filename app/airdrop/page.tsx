@@ -84,12 +84,12 @@ export default function AirdropPage() {
           <h3 className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-3">
             {t("airdrop.mainTasks")}
           </h3>
-          <div className="bg-surface-container-high border border-outline-variant rounded-2xl overflow-hidden">
+          <div className={`rounded-2xl overflow-hidden ${isLightMode ? 'bg-surface-container-high border border-outline-variant/50' : 'phantom-card'}`}>
             {tasksConfig.map((task, i) => (
               <div
                 key={task.id}
                 className={`flex items-center gap-3 px-4 py-3.5 ${
-                  i < tasksConfig.length - 1 ? "border-b border-outline-variant" : ""
+                  i < tasksConfig.length - 1 ? (isLightMode ? "border-b border-outline-variant/50" : "border-b border-outline-variant/30") : ""
                 }`}
               >
                 {/* Status icon */}
