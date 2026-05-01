@@ -33,6 +33,7 @@ export default function SwapPage() {
   const [showSuccess, setShowSuccess] = useState(false)
   const [summaryExpanded, setSummaryExpanded] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [isPayingWith, setIsPayingWith] = useState<"USDT" | "other">("USDT")
   const pickerRef = useRef<HTMLDivElement>(null)
 
   const receiveAmount = payAmount
@@ -50,13 +51,12 @@ export default function SwapPage() {
 
   // Swap handler — reverse pay and receive
   function handleSwap() {
-    // Convert receive amount back to USDT (since it's based on selectedToken)
-    const newPayAmount = receiveAmount
-    // Set selectedToken to USDT (find USDT in RECEIVE_TOKENS or default to first)
-    const usdtToken = RECEIVE_TOKENS.find(t => t.symbol === "USDT")
-    if (usdtToken) {
-      setPayAmount(newPayAmount)
-      setSelectedToken(usdtToken)
+    if (isPayingWith === "USDT") {
+      // 当前支付 USDT，交换后支付 selectedToken
+      setIsPayingWith("other")
+    } else {
+      // 当前支付 other，交换后支付 USDT
+      setIsPayingWith("USDT")
     }
   }
 
@@ -78,7 +78,7 @@ export default function SwapPage() {
       <main className="flex-1 flex flex-col px-5 min-h-0 overflow-y-auto pb-28">
         <div className="relative mt-4">
 
-          {/* Pay Card — USDT fixed */}
+          {/* Pay Card */}
           <div className="bg-surface-container-high rounded-2xl p-4">
             <p className="text-sm text-on-surface-variant mb-2">{t("swap.from")}</p>
             <div className="flex items-center justify-between mb-3">
@@ -89,14 +89,23 @@ export default function SwapPage() {
                 className="bg-transparent text-[36px] font-semibold text-foreground w-[60%] outline-none"
                 placeholder="0"
               />
-              {/* USDT — not selectable */}
+              {/* Show token based on isPayingWith */}
               <div className="flex items-center gap-2 px-3 py-2 bg-surface-container-high hover:bg-surface-container-highest rounded-full transition-colors">
-                <div className="w-5 h-5 bg-[#26A17B] rounded-full flex items-center justify-center text-white font-bold" style={{ fontSize: 9 }}>T</div>
-                <span className="text-sm font-medium text-foreground">USDT</span>
+                {isPayingWith === "USDT" ? (
+                  <>
+                    <div className="w-5 h-5 bg-[#26A17B] rounded-full flex items-center justify-center text-white font-bold" style={{ fontSize: 9 }}>T</div>
+                    <span className="text-sm font-medium text-foreground">USDT</span>
+                  </>
+                ) : (
+                  <>
+                    <TokenIcon symbol={selectedToken.symbol} logo={selectedToken.logo} size="w-5 h-5" />
+                    <span className="text-sm font-medium text-foreground">{selectedToken.symbol}</span>
+                  </>
+                )}
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <p className="text-sm text-on-surface-variant">{t("swap.balance")}: 2000 USDT</p>
+              <p className="text-sm text-on-surface-variant">{t("swap.balance")}: {isPayingWith === "USDT" ? "2000 USDT" : "10 " + selectedToken.symbol}</p>
             </div>
           </div>
 
@@ -107,48 +116,33 @@ export default function SwapPage() {
             </button>
           </div>
 
-          {/* Receive Card — token selectable */}
+          {/* Receive Card */}
           <div className="bg-surface-container-high rounded-2xl p-4 mt-5">
             <p className="text-sm text-on-surface-variant mb-2">{t("swap.to")}</p>
             <div className="flex items-center justify-between mb-3">
               <p className="text-[36px] font-semibold text-foreground">{receiveAmount}</p>
 
-              {/* Token selector */}
-              <div className="relative" ref={pickerRef}>
-                <button
-                  onClick={() => setShowTokenPicker(v => !v)}
-                  className="flex items-center gap-2 px-3 py-2 bg-surface-container-high hover:bg-surface-container-highest rounded-full transition-colors active:scale-95"
-                >
-                  <TokenIcon symbol={selectedToken.symbol} logo={selectedToken.logo} size="w-5 h-5" />
-                  <span className="text-sm font-medium text-foreground">{selectedToken.symbol}</span>
-                  <ChevronDown className={`w-4 h-4 text-on-surface-variant transition-transform ${showTokenPicker ? "rotate-180" : ""}`} />
-                </button>
-
-                {/* Dropdown */}
-                {showTokenPicker && (
-                  <div className="absolute right-0 top-[calc(100%+8px)] w-52 bg-surface-container-high rounded-2xl overflow-hidden z-50 shadow-xl border border-outline-variant/30">
-                    {RECEIVE_TOKENS.map(token => (
-                      <button
-                        key={token.symbol}
-                        onClick={() => { setSelectedToken(token); setShowTokenPicker(false) }}
-                        className="w-full flex items-center gap-3 px-4 py-3 hover:bg-surface-container-highest transition-colors"
-                      >
-                        <TokenIcon symbol={token.symbol} logo={token.logo} size="w-7 h-7" />
-                        <div className="flex-1 text-left">
-                          <p className="text-sm font-medium text-foreground">{token.symbol}</p>
-                          <p className="text-xs text-on-surface-variant">{token.name}</p>
-                        </div>
-                        {selectedToken.symbol === token.symbol && (
-                          <Check className="w-4 h-4 text-primary-container" />
-                        )}
-                      </button>
-                    ))}
-                  </div>
+              {/* Show token based on isPayingWith */}
+              <div className="flex items-center gap-2 px-3 py-2 bg-surface-container-high hover:bg-surface-container-highest rounded-full transition-colors">
+                {isPayingWith === "USDT" ? (
+                  <>
+                    <TokenIcon symbol={selectedToken.symbol} logo={selectedToken.logo} size="w-5 h-5" />
+                    <span className="text-sm font-medium text-foreground">{selectedToken.symbol}</span>
+                  </>
+                ) : (
+                  <>
+                    <div className="w-5 h-5 bg-[#26A17B] rounded-full flex items-center justify-center text-white font-bold" style={{ fontSize: 9 }}>T</div>
+                    <span className="text-sm font-medium text-foreground">USDT</span>
+                  </>
                 )}
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <p className="text-sm text-on-surface-variant">1 {selectedToken.symbol} ≈ {(1 / selectedToken.rate).toFixed(2)} USDT</p>
+              {isPayingWith === "USDT" ? (
+                <p className="text-sm text-on-surface-variant">1 {selectedToken.symbol} ≈ {(1 / selectedToken.rate).toFixed(2)} USDT</p>
+              ) : (
+                <p className="text-sm text-on-surface-variant">1 USDT ≈ {selectedToken.rate.toFixed(6)} {selectedToken.symbol}</p>
+              )}
             </div>
           </div>
         </div>
