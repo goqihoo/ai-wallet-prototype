@@ -177,16 +177,6 @@ export default function SwapPage() {
                     </div>
                   </div>
                 )}
-                          </div>
-                          <span className="text-xs text-on-surface-variant truncate block">{token.name}</span>
-                        </div>
-                        {payToken.symbol === token.symbol && (
-                          <Check className="w-4 h-4 text-primary-container shrink-0" strokeWidth={2.5} />
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                )}
               </div>
             </div>
             <p className="text-sm text-on-surface-variant">
