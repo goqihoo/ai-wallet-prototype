@@ -456,9 +456,15 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   {/* Keypad */}
                   <div className="grid grid-cols-3 gap-2 mb-4">
                     {["1","2","3","4","5","6","7","8","9",".","0","delete"].map((key) => (
-                      <button key={key} onClick={() => handleKeyPress(key)}
-                        className="h-13 py-3 rounded-2xl bg-surface-container-high flex items-center justify-center text-[20px] font-medium text-foreground active:bg-surface-container-highest active:scale-95 transition-all">
-                        {key === "delete" ? <Delete className="w-6 h-6 text-on-surface-variant" /> : key}
+                      <button
+                        key={key}
+                        onClick={() => handleKeyPress(key)}
+                        className="h-14 rounded-2xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
+                      >
+                        {key === "delete"
+                          ? <Delete className="w-5 h-5 text-on-surface-variant" />
+                          : <span className="text-xl font-semibold text-foreground">{key}</span>
+                        }
                       </button>
                     ))}
                   </div>

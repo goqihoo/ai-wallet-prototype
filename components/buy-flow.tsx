@@ -26,20 +26,7 @@ const allWhitelistTokens = WHITELIST_TOKENS.map((t) => ({
 const recommendedTokens = allWhitelistTokens.slice(0, 2)
 const popularTokens = allWhitelistTokens.slice(2)
 
-const keypadKeys = [
-  { key: "1", label: "" },
-  { key: "2", label: "ABC" },
-  { key: "3", label: "DEF" },
-  { key: "4", label: "GHI" },
-  { key: "5", label: "JKL" },
-  { key: "6", label: "MNO" },
-  { key: "7", label: "PQRS" },
-  { key: "8", label: "TUV" },
-  { key: "9", label: "WXYZ" },
-  { key: ".", label: "" },
-  { key: "0", label: "" },
-  { key: "delete", label: "" },
-]
+const keypadKeys = ["1","2","3","4","5","6","7","8","9",".","0","delete"]
 
 export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   const { t } = useTranslation()
@@ -269,21 +256,17 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               </div>
 
               {/* Keypad */}
-              <div className="grid grid-cols-3 gap-1.5 mb-4">
-                {keypadKeys.map(({ key, label }) => (
+              <div className="grid grid-cols-3 gap-2 mb-4">
+                {keypadKeys.map((key) => (
                   <button
                     key={key}
                     onClick={() => handleKeyPress(key)}
-                    className="h-12 rounded-2xl bg-surface-container-high flex flex-col items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
+                    className="h-14 rounded-2xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
                   >
-                    {key === "delete" ? (
-                      <Delete className="w-5 h-5 text-on-surface-variant" />
-                    ) : (
-                      <>
-                        <span className="text-[19px] font-medium text-foreground leading-tight">{key}</span>
-                        {label && <span className="text-[9px] text-on-surface-variant leading-none">{label}</span>}
-                      </>
-                    )}
+                    {key === "delete"
+                      ? <Delete className="w-5 h-5 text-on-surface-variant" />
+                      : <span className="text-xl font-semibold text-foreground">{key}</span>
+                    }
                   </button>
                 ))}
               </div>
