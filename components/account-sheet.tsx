@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { X, Copy, Pencil, Plus, DollarSign, Check } from "lucide-react"
 import { useWallet, Account } from "@/lib/wallet-context"
+import { useTranslation } from "@/lib/language-context"
 
 interface AccountSheetProps {
   open: boolean
@@ -10,20 +11,21 @@ interface AccountSheetProps {
 }
 
 const mockAccounts: (Account & { balance: string })[] = [
-  { name: "帐户1", address: "0xA76c1234567890abcdefB8976", shortAddress: "0xA76c...B8976", balance: "$234" },
-  { name: "帐户2", address: "0xB89d2345678901bcdef0C9087", shortAddress: "0xB89d...C9087", balance: "$234" },
-  { name: "帐户3", address: "0xC90e3456789012cdef01D0198", shortAddress: "0xC90e...D0198", balance: "$234" },
+  { name: "account.account1", address: "0xA76c1234567890abcdefB8976", shortAddress: "0xA76c...B8976", balance: "$234" },
+  { name: "account.account2", address: "0xB89d2345678901bcdef0C9087", shortAddress: "0xB89d...C9087", balance: "$234" },
+  { name: "account.account3", address: "0xC90e3456789012cdef01D0198", shortAddress: "0xC90e...D0198", balance: "$234" },
 ]
 
 export function AccountSheet({ open, onClose }: AccountSheetProps) {
+  const { t } = useTranslation()
   const { currentAccount, setCurrentAccount, onboardingMethod } = useWallet()
   const [selectedAddress, setSelectedAddress] = useState(currentAccount.address)
   const [copiedAddress, setCopiedAddress] = useState<string | null>(null)
 
   const onboardingLabelMap: Record<string, string> = {
-    exchange: "交易所帐户",
-    new: "新建帐户",
-    import: "导入帐户",
+    exchange: t("account.exchangeAccount"),
+    new: t("account.newAccount"),
+    import: t("account.importAccount"),
   }
 
   const displayAccountName = onboardingMethod ? onboardingLabelMap[onboardingMethod] : currentAccount.name
@@ -66,7 +68,7 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
           <div className="w-8" />
-          <h2 className="text-base font-semibold text-foreground">你的帐户</h2>
+          <h2 className="text-base font-semibold text-foreground">{t("account.selectAccount")}</h2>
           <button onClick={onClose} className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
             <X className="w-5 h-5 text-on-surface-variant" />
           </button>
@@ -92,7 +94,7 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
               {/* Info */}
               <div className="flex-1 text-left">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium text-foreground">{selectedAddress === currentAccount.address ? displayAccountName : account.name}</span>
+                  <span className="text-sm font-medium text-foreground">{selectedAddress === currentAccount.address ? displayAccountName : t(account.name)}</span>
                   <button 
                     onClick={(e) => { e.stopPropagation() }}
                     className="p-0.5"
@@ -128,7 +130,7 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
           {/* Add account button */}
           <button className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest transition-colors">
             <Plus className="w-5 h-5 text-primary-container" />
-            <span className="text-sm font-medium text-primary-container">新增帐户</span>
+            <span className="text-sm font-medium text-primary-container">{t("account.addAccount")}</span>
           </button>
         </div>
 
@@ -138,7 +140,7 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
             onClick={handleConfirm}
             className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container hover:opacity-90 active:opacity-80 transition-opacity"
           >
-            切换帐户
+            {t("account.switchAccount")}
           </button>
         </div>
       </div>

@@ -3,8 +3,10 @@
 import { useState, useEffect } from 'react'
 import { Lock, Eye, EyeOff } from 'lucide-react'
 import { Logo } from './logo'
+import { useTranslation } from '@/lib/language-context'
 
 export function PasswordGuard({ children }: { children: React.ReactNode }) {
+  const { t } = useTranslation()
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -13,7 +15,7 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
   const CORRECT_PASSWORD = 'Omniporta2026'
 
   useEffect(() => {
-    // 检查 localStorage 是否已保存认证状态
+    // Check if authentication is saved in localStorage
     const saved = localStorage.getItem('app_authenticated')
     if (saved === 'true') {
       setIsAuthenticated(true)
@@ -30,7 +32,7 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
       localStorage.setItem('app_authenticated', 'true')
       setPassword('')
     } else {
-      setError('密码错误，请重试')
+      setError(t('password.wrongPassword'))
       setPassword('')
     }
   }
@@ -54,7 +56,7 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
           {/* Password Form */}
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div>
-              <label className="block text-sm text-muted-foreground mb-2">输入访问密码</label>
+              <label className="block text-sm text-muted-foreground mb-2">{t('password.enterPassword')}</label>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -63,7 +65,7 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
                     setPassword(e.target.value)
                     setError('')
                   }}
-                  placeholder="请输入密码"
+                  placeholder={t('password.placeholder')}
                   className="w-full px-4 py-3 bg-surface-container border border-outline-variant rounded-[12px] text-foreground placeholder:text-muted-foreground outline-none focus:border-primary transition-colors"
                   autoFocus
                 />
@@ -100,13 +102,13 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
               style={password ? { boxShadow: '0 0 20px var(--primary-accent)' } : {}}
             >
               <Lock className="w-4 h-4" />
-              进入应用
+              {t('password.enter')}
             </button>
           </form>
 
           {/* Footer */}
           <p className="text-center text-xs text-muted-foreground mt-8">
-            这是一个私密项目，请输入密码访问
+            {t('password.privateProject')}
           </p>
         </div>
       </div>

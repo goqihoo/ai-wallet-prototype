@@ -40,7 +40,7 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
           <div className="w-8" />
-          <h2 className="text-base font-semibold text-foreground">选择网络</h2>
+          <h2 className="text-base font-semibold text-foreground">{t("network.selectNetwork")}</h2>
           <button onClick={onClose} className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
             <X className="w-5 h-5 text-on-surface-variant" />
           </button>
@@ -86,7 +86,7 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
             onClick={handleConfirm}
             className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container hover:opacity-90 active:opacity-80 transition-opacity"
           >
-            切换到此网络
+            {t("network.switchTo")}
           </button>
         </div>
       </div>

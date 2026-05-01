@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { ChevronDown, Search, ArrowDownLeft, ArrowUpRight, RefreshCw, CheckCircle2, X } from "lucide-react"
 import { useTranslation } from "@/lib/language-context"
+import { useCurrency } from "@/lib/currency-context"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 
 interface Transaction {
@@ -11,19 +12,19 @@ interface Transaction {
   status: "success" | "failed" | "pending"
   amount: string
   symbol: string
-  usdValue: string
+  usdValue: number  // Store in USD for conversion
   from: string
   date: string
   group: string
 }
 
 const mockTransactions: Transaction[] = [
-  { id: "1", type: "receive", status: "success", amount: "+0.52", symbol: "ETH", usdValue: "$1,240.50", from: "0x71C...3E4D", date: "14:32", group: "今天" },
-  { id: "2", type: "send", status: "success", amount: "-500.00", symbol: "USDT", usdValue: "$500.00", from: "0x71C...3E4D", date: "10:15", group: "今天" },
-  { id: "3", type: "buy", status: "success", amount: "+450.00", symbol: "OP", usdValue: "$980.00", from: "Uniswap", date: "昨天 18:42", group: "昨天" },
-  { id: "4", type: "sell", status: "failed", amount: "-1.20", symbol: "ETH", usdValue: "$2,860.00", from: "Uniswap", date: "昨天 15:20", group: "昨天" },
-  { id: "5", type: "buy", status: "success", amount: "+450.00", symbol: "OP", usdValue: "$980.00", from: "Uniswap", date: "2天前 12:30", group: "2天前" },
-  { id: "6", type: "sell", status: "failed", amount: "-1.20", symbol: "ETH", usdValue: "$2,860.00", from: "Uniswap", date: "2天前 09:15", group: "2天前" },
+  { id: "1", type: "receive", status: "success", amount: "+0.52", symbol: "ETH", usdValue: 1240.50, from: "0x71C...3E4D", date: "14:32", group: "today" },
+  { id: "2", type: "send", status: "success", amount: "-500.00", symbol: "USDT", usdValue: 500.00, from: "0x71C...3E4D", date: "10:15", group: "today" },
+  { id: "3", type: "buy", status: "success", amount: "+450.00", symbol: "OP", usdValue: 980.00, from: "Uniswap", date: "18:42", group: "yesterday" },
+  { id: "4", type: "sell", status: "failed", amount: "-1.20", symbol: "ETH", usdValue: 2860.00, from: "Uniswap", date: "15:20", group: "yesterday" },
+  { id: "5", type: "buy", status: "success", amount: "+450.00", symbol: "OP", usdValue: 980.00, from: "Uniswap", date: "12:30", group: "2daysAgo" },
+  { id: "6", type: "sell", status: "failed", amount: "-1.20", symbol: "ETH", usdValue: 2860.00, from: "Uniswap", date: "09:15", group: "2daysAgo" },
 ]
 
 const filterOptions = ["ALL", "ETH", "USDT", "OP"]
@@ -38,6 +39,7 @@ export function TransactionHistorySheet({
   tokenSymbol?: string
 }) {
   const { t } = useTranslation()
+  const { formatCurrency } = useCurrency()
   const isLightMode = false
   const [filter, setFilter] = useState(tokenSymbol || "ALL")
   const [showFilterDropdown, setShowFilterDropdown] = useState(false)
@@ -72,6 +74,15 @@ export function TransactionHistorySheet({
       case "send": return t("tx.sent")
       case "buy": return t("tx.bought")
       case "sell": return t("tx.sold")
+    }
+  }
+
+  const getGroupLabel = (group: string) => {
+    switch (group) {
+      case "today": return t("tx.today")
+      case "yesterday": return t("tx.yesterday")
+      case "2daysAgo": return t("tx.daysAgo", { days: "2" })
+      default: return group
     }
   }
 
@@ -132,7 +143,7 @@ export function TransactionHistorySheet({
         <div className="flex-1 overflow-y-auto px-5 pb-10">
           {Object.entries(groupedTx).map(([group, txs]) => (
             <div key={group} className="mb-6">
-              <p className="text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-3">{group}</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-3">{getGroupLabel(group)}</p>
               <div className={isLightMode ? "flex flex-col gap-0" : "flex flex-col gap-2"}>
                 {txs.map((tx) => (
                   <div
@@ -175,7 +186,7 @@ export function TransactionHistorySheet({
                       <p className={`text-sm font-bold ${tx.amount.startsWith("+") ? "text-safe" : "text-foreground"}`}>
                         {tx.amount} {tx.symbol}
                       </p>
-                      <p className="text-xs text-on-surface-variant mt-0.5">≈ {tx.usdValue}</p>
+                      <p className="text-xs text-on-surface-variant mt-0.5">≈ {formatCurrency(tx.usdValue)}</p>
                     </div>
                   </div>
                 ))}

@@ -55,21 +55,21 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
               <div className="w-16 h-16 rounded-full bg-[#f97316]/10 flex items-center justify-center mb-4">
                 <Info className="w-8 h-8 text-[#f97316]" />
               </div>
-              <h2 className="text-[20px] font-semibold text-foreground mb-2 text-center">请先备份钱包</h2>
+              <h2 className="text-[20px] font-semibold text-foreground mb-2 text-center">{t("receive.backupFirst")}</h2>
               <p className="text-sm text-on-surface-variant text-center mb-6 leading-relaxed">
-                为了保护你的资产安全，请先备份助记词。<br />备份后即可查看收款地址。
+                {t("receive.backupFirstDesc")}
               </p>
               <button
                 onClick={() => setShowBackupFlow(true)}
                 className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container mb-3"
               >
-                立即备份
+                {t("receive.backupNow")}
               </button>
               <button
                 onClick={onClose}
                 className="w-full py-4 rounded-2xl text-base font-medium bg-surface-container-high text-on-surface-variant"
               >
-                稍后再说
+                {t("receive.later")}
               </button>
             </div>
           </div>
@@ -101,7 +101,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
           <div className="w-9" />
-          <h2 className="text-base font-semibold text-foreground">接收代币</h2>
+          <h2 className="text-base font-semibold text-foreground">{t("receive.receiveToken")}</h2>
           <button
             onClick={onClose}
             className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors"
@@ -113,7 +113,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
         {/* Content */}
         <div className="px-5 pb-6 flex flex-col items-center gap-4">
           {/* Network label */}
-          <p className="text-xs text-on-surface-variant">Base 链地址</p>
+          <p className="text-xs text-on-surface-variant">{t("receive.baseAddress")}</p>
 
           {/* QR Card */}
           <div className="w-full bg-surface-container-high rounded-2xl p-5 flex flex-col items-center gap-4 relative">
@@ -183,13 +183,13 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
             </button>
           </div>
           {copied && (
-            <p className="text-xs text-primary-container -mt-2">已复制</p>
+            <p className="text-xs text-primary-container -mt-2">{t("receive.copied")}</p>
           )}
 
           {/* Network warning */}
           <div className="w-full flex items-center gap-3 px-4 py-3 rounded-[12px] bg-[#f5a83620] border border-[#f5a836]/20">
             <Info className="w-4 h-4 text-[#f5a836] shrink-0" strokeWidth={1.5} />
-            <p className="text-xs text-[#f5a836]">此地址只支持 Base 网络</p>
+            <p className="text-xs text-[#f5a836]">{t("receive.networkWarning")}</p>
           </div>
         </div>
 

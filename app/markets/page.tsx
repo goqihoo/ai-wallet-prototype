@@ -8,16 +8,17 @@ import Image from "next/image"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
+import { useCurrency } from "@/lib/currency-context"
 import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
-// Hot tab only shows whitelist tokens (all verified)
+// Hot tab only shows whitelist tokens (all verified) — prices in USD
 const tokens = WHITELIST_TOKENS.map((t, i) => ({
   rank: i + 1,
   symbol: t.symbol,
   name: t.name,
   volume: t.volume,
-  price: t.price,
+  priceUSD: t.priceNum,  // Store price in USD for conversion
   change: t.change,
   logo: t.logo,
   verified: true,
@@ -38,6 +39,7 @@ const DEFAULT_STARRED: string[] = []
 
 export default function MarketsPage() {
   const { t } = useTranslation()
+  const { formatCurrency } = useCurrency()
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === 'light'
   const [search, setSearch] = useState("")
@@ -182,7 +184,7 @@ export default function MarketsPage() {
 
                     {/* Price + change */}
                     <div className="text-right shrink-0">
-                      <p className="text-sm font-semibold text-foreground">{token.price}</p>
+                      <p className="text-sm font-semibold text-foreground">{formatCurrency(token.priceUSD)}</p>
                       <div className={`flex items-center justify-end gap-0.5 ${isUp ? "text-positive" : "text-negative"}`}>
                         {isUp
                           ? <TrendingUp className="w-3 h-3" />

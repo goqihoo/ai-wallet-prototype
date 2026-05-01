@@ -66,11 +66,11 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
   const chainName = currentChain.charAt(0).toUpperCase() + currentChain.slice(1)
 
   const getTitle = () => {
-    if (step === "backup") return "备份钱包"
-    if (step === "checking") return "检测交易"
-    if (step === "confirming") return "等待确认"
-    if (step === "success") return "已到账"
-    return "交易所提现"
+    if (step === "backup") return t("exchange.backupWallet")
+    if (step === "checking") return t("exchange.checkingTx")
+    if (step === "confirming") return t("exchange.waitConfirm")
+    if (step === "success") return t("exchange.received")
+    return t("exchange.withdrawTitle")
   }
 
   // Show backup flow
@@ -119,22 +119,22 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
             <div className="w-16 h-16 rounded-full bg-[#f59e0b]/15 flex items-center justify-center mb-4">
               <Info className="w-8 h-8 text-[#f59e0b]" />
             </div>
-            <h2 className="text-[20px] font-semibold text-foreground mb-2 text-center">请先备份钱包</h2>
+            <h2 className="text-[20px] font-semibold text-foreground mb-2 text-center">{t("exchange.backupFirst")}</h2>
             <p className="text-sm text-on-surface-variant text-center mb-8 leading-relaxed">
-              为了保护你的资产安全，请先备份助记词。备份后即可进行交易所提现。
+              {t("exchange.backupFirstDesc")}
             </p>
             <div className="w-full space-y-3">
               <button
                 onClick={() => setShowBackupFlow(true)}
                 className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container"
               >
-                立即备份
+                {t("exchange.backupNow")}
               </button>
               <button
                 onClick={onClose}
                 className="w-full py-4 rounded-2xl text-base font-medium bg-surface-container-high text-on-surface-variant"
               >
-                稍后再说
+                {t("exchange.later")}
               </button>
             </div>
           </div>
@@ -144,14 +144,14 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
         {step === "guide" && (
           <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
             <div className="flex-1 px-5 py-5 overflow-y-auto">
-              <h2 className="text-[18px] font-semibold text-foreground mb-1">交易所转出 ETH</h2>
-              <p className="text-sm text-on-surface-variant mb-5">在交易所选择ETH提币，填写如下信息：</p>
+              <h2 className="text-[18px] font-semibold text-foreground mb-1">{t("exchange.guideTitle")}</h2>
+              <p className="text-sm text-on-surface-variant mb-5">{t("exchange.guideDesc")}</p>
 
               {/* Info card */}
               <div className="bg-surface-container-high rounded-2xl p-4 mb-5">
                 {/* Address */}
                 <div className="mb-4">
-                  <p className="text-xs text-on-surface-variant mb-2">提币地址</p>
+                  <p className="text-xs text-on-surface-variant mb-2">{t("exchange.withdrawAddress")}</p>
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm font-medium text-primary-container flex-1 min-w-0 truncate">{currentAccount.shortAddress}</p>
                     <button
@@ -159,7 +159,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
                       className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary-weak text-primary-container text-xs font-medium shrink-0"
                     >
                       {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                      {copied ? "已复制" : "复制"}
+                      {copied ? t("exchange.copied") : t("exchange.copy")}
                     </button>
                   </div>
                 </div>
@@ -168,7 +168,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
 
                 {/* Network */}
                 <div className="mb-4">
-                  <p className="text-xs text-on-surface-variant mb-2">提币网络</p>
+                  <p className="text-xs text-on-surface-variant mb-2">{t("exchange.withdrawNetwork")}</p>
                   <p className="text-sm font-semibold text-primary-container">{chainName}</p>
                 </div>
 
@@ -176,16 +176,16 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
 
                 {/* Amount */}
                 <div>
-                  <p className="text-xs text-on-surface-variant mb-2">提现金额</p>
-                  <p className="text-sm text-foreground">按需填写（首次转帐建议 0.1 ETH）</p>
+                  <p className="text-xs text-on-surface-variant mb-2">{t("exchange.withdrawAmount")}</p>
+                  <p className="text-sm text-foreground">{t("exchange.withdrawAmountHint")}</p>
                 </div>
               </div>
 
               {/* Example screenshots */}
               <div>
-                <p className="text-sm font-medium text-foreground mb-3">操作示例 (以币安为例)</p>
+                <p className="text-sm font-medium text-foreground mb-3">{t("exchange.exampleTitle")}</p>
                 <div className="flex gap-2 overflow-x-auto pb-2">
-                  {["图1：进入提现页面", "图2：选择ETH代币", "图3：填写提现信息"].map((label, i) => (
+                  {[t("exchange.exampleStep1"), t("exchange.exampleStep2"), t("exchange.exampleStep3")].map((label, i) => (
                     <div key={i} className="flex-shrink-0 w-28">
                       <div className="w-full aspect-[3/4] rounded-xl bg-surface-container-high mb-2" />
                       <p className="text-[11px] text-on-surface-variant text-center">{label}</p>
@@ -200,7 +200,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
                 onClick={handleConfirmWithdraw}
                 className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container flex items-center justify-center gap-2"
               >
-                确认已提现
+                {t("exchange.confirmWithdrawn")}
                 <ChevronLeft className="w-5 h-5 rotate-180" />
               </button>
             </div>
@@ -214,23 +214,22 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
               <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center mb-6">
                 <Loader2 className="w-10 h-10 text-primary-container animate-spin" />
               </div>
-              <h2 className="text-[20px] font-semibold text-foreground mb-3">检测交易</h2>
+              <h2 className="text-[20px] font-semibold text-foreground mb-3">{t("exchange.checkingTitle")}</h2>
               <p className="text-sm text-on-surface-variant text-center leading-relaxed">
-                正在链上查找你的转帐记录<br />
-                提现后交易所需要审核，请耐心等待
+                {t("exchange.checkingDesc")}
               </p>
             </div>
 
             <div className="mx-5 mb-4 p-4 bg-surface-container-high rounded-2xl flex items-start gap-3">
               <Info className="w-5 h-5 text-on-surface-variant shrink-0 mt-0.5" />
               <p className="text-xs text-on-surface-variant leading-relaxed">
-                提示：您可以暂时离开此页面，到账后我们将通过系统通知告知您。
+                {t("exchange.checkingTip")}
               </p>
             </div>
 
             <div className="px-5 pb-8 pt-2 shrink-0">
               <button onClick={onClose} className="w-full py-4 rounded-2xl text-sm font-medium text-on-surface-variant">
-                不再等待，返回主界面
+                {t("exchange.stopWaiting")}
               </button>
             </div>
           </div>
@@ -243,20 +242,20 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
               <div className="w-20 h-20 rounded-full bg-[#f59e0b]/15 flex items-center justify-center mb-6">
                 <Clock className="w-10 h-10 text-[#f59e0b]" />
               </div>
-              <h2 className="text-[20px] font-semibold text-foreground mb-3">等待网络确认</h2>
+              <h2 className="text-[20px] font-semibold text-foreground mb-3">{t("exchange.confirmingTitle")}</h2>
               <p className="text-[28px] font-bold text-foreground">+1.0 ETH</p>
             </div>
 
             <div className="mx-5 mb-4 p-4 bg-surface-container-high rounded-2xl flex items-start gap-3">
               <Info className="w-5 h-5 text-on-surface-variant shrink-0 mt-0.5" />
               <p className="text-xs text-on-surface-variant leading-relaxed">
-                提示：您可以暂时离开此页面，到账后我们将通过系统通知告知您。
+                {t("exchange.checkingTip")}
               </p>
             </div>
 
             <div className="px-5 pb-8 pt-2 shrink-0">
               <button onClick={onClose} className="w-full py-4 rounded-2xl text-sm font-medium text-on-surface-variant">
-                不再等待，返回主界面
+                {t("exchange.stopWaiting")}
               </button>
             </div>
           </div>
@@ -269,22 +268,22 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
               <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center mb-6">
                 <Check className="w-10 h-10 text-primary-container" strokeWidth={2.5} />
               </div>
-              <h2 className="text-[20px] font-semibold text-foreground mb-2">已成功到账</h2>
+              <h2 className="text-[20px] font-semibold text-foreground mb-2">{t("exchange.successTitle")}</h2>
               <p className="text-[32px] font-bold text-primary-container mb-6">+1.0 ETH</p>
 
               <div className="w-full bg-surface-container-high rounded-2xl p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-on-surface-variant">当前钱包余额</span>
+                  <span className="text-sm text-on-surface-variant">{t("exchange.currentBalance")}</span>
                   <span className="text-sm font-semibold text-foreground">12.50 ETH</span>
                 </div>
                 <div className="border-t border-outline-variant/30" />
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-on-surface-variant">网络费用 (Gas)</span>
+                  <span className="text-sm text-on-surface-variant">{t("exchange.networkFee")}</span>
                   <span className="text-sm font-semibold text-foreground">0.0021 ETH</span>
                 </div>
                 <div className="flex justify-center pt-1">
                   <span className="px-4 py-1.5 rounded-full bg-primary-weak text-primary-container text-xs font-medium">
-                    确认完成
+                    {t("exchange.confirmed")}
                   </span>
                 </div>
               </div>
@@ -295,7 +294,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
                 onClick={handleComplete}
                 className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container"
               >
-                进入钱包
+                {t("exchange.enterWallet")}
               </button>
 
               {/* Backup entry — subtle text link */}
@@ -305,7 +304,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
                   className="flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors"
                 >
                   <Wallet className="w-3.5 h-3.5" strokeWidth={2} />
-                  备份钱包助记词
+                  {t("exchange.backupMnemonic")}
                 </button>
               )}
             </div>
