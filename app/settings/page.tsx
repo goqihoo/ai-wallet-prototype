@@ -183,7 +183,19 @@ function EditContactSheet({ contact, onClose, onSave, t }: {
   t: (k: string) => string
 }) {
   const [name, setName] = useState(contact.name)
+  const [saved, setSaved] = useState(false)
   const canSave = name.trim().length > 0 && name.trim() !== contact.name
+
+  function handleSave() {
+    if (canSave) {
+      onSave(contact.id, name.trim())
+      setSaved(true)
+      setTimeout(() => {
+        setSaved(false)
+        onClose()
+      }, 600)
+    }
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
@@ -224,11 +236,24 @@ function EditContactSheet({ contact, onClose, onSave, t }: {
         </div>
         <div className="px-5 pb-10 pt-2">
           <button
-            disabled={!canSave}
-            onClick={() => canSave && onSave(contact.id, name.trim())}
-            className={`w-full h-14 rounded-[14px] text-base font-semibold transition-all active:scale-[0.98] ${canSave ? "bg-primary-container text-on-primary-container" : "bg-primary-container/30 text-on-primary-container/40"}`}
+            disabled={!canSave || saved}
+            onClick={handleSave}
+            className={`w-full h-14 rounded-[14px] text-base font-semibold transition-all active:scale-[0.98] flex items-center justify-center gap-2 ${
+              saved
+                ? "bg-positive/20 text-positive"
+                : canSave
+                ? "bg-primary-container text-on-primary-container"
+                : "bg-primary-container/30 text-on-primary-container/40"
+            }`}
           >
-            {t("common.save")}
+            {saved ? (
+              <>
+                <Check className="w-5 h-5" strokeWidth={2.5} />
+                {t("common.saved")}
+              </>
+            ) : (
+              t("common.save")
+            )}
           </button>
         </div>
       </div>
