@@ -202,19 +202,16 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
         {/* Step 2: Input Amount */}
         {step === 2 && (
-          <div className="flex flex-col flex-1 px-4 pt-4 pb-6">
-            {/* Amount Input Card — top */}
-            <AmountInput
-              amount={amount}
-              displayAmount={`${getCurrencySymbol()}${amount || "0"}`}
-              secondaryAmount={`≈ ${tokenAmount} ${selectedToken?.symbol || "ETH"}`}
-              unitLabel=""
-              onKeyPress={handleKeyPress}
-              showToggle={false}
-              hideAvailableBalance={true}
-              showKeypad={false}
-              t={t}
-            />
+          <div className="flex flex-col flex-1 px-4 pt-6 pb-6">
+            {/* Amount Input Card — large, top */}
+            <div className="bg-surface-container-high rounded-3xl p-8 mb-8 flex items-center gap-3">
+              <div className="flex-1 min-w-0 flex flex-col justify-center">
+                <p className={`text-5xl font-semibold leading-none tabular-nums truncate ${!amount ? "text-on-surface-variant/30" : "text-foreground"}`}>
+                  {getCurrencySymbol()}{amount || "0"}
+                </p>
+                <p className="text-base text-on-surface-variant mt-3 leading-none">≈ {tokenAmount} {selectedToken?.symbol || "ETH"}</p>
+              </div>
+            </div>
 
             {/* Spacer */}
             <div className="flex-1" />
