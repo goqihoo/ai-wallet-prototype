@@ -44,20 +44,20 @@ export function BottomNav({ active }: { active: NavTab }) {
         {leftTabs.map(renderTab)}
 
         {/* Airdrop — center raised rounded-square FAB with pulse ring */}
-        <div className="relative flex flex-col items-center" style={{ marginTop: "-20px" }}>
+        <div className="relative flex flex-col items-center" style={{ marginTop: "-16px" }}>
           {/* Expanding pulse rings */}
-          <span className="absolute top-0 left-1/2 -translate-x-1/2 w-14 h-14 rounded-[18px] bg-primary-container/40 animate-ping pointer-events-none" style={{ animationDuration: "2.5s" }} />
+          <span className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-12 rounded-[14px] bg-primary-container/40 animate-ping pointer-events-none" style={{ animationDuration: "2.5s" }} />
           <Link
             href="/airdrop"
             className="relative active:scale-90 transition-transform"
           >
-            <div className="w-14 h-14 rounded-[18px] bg-primary-container flex items-center justify-center shadow-[0_8px_28px_-4px_rgba(0,0,0,0.4)]">
-              <Gift className="w-7 h-7 text-on-primary-container" strokeWidth={1.8} />
+            <div className="w-12 h-12 rounded-[14px] bg-primary-container flex items-center justify-center shadow-[0_6px_20px_-3px_rgba(0,0,0,0.35)]">
+              <Gift className="w-6 h-6 text-on-primary-container" strokeWidth={1.8} />
             </div>
             {/* Notification badge */}
-            <span className="absolute -top-1 -right-1 flex h-3 w-3">
+            <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-color-negative opacity-60" />
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-color-negative" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-color-negative" />
             </span>
           </Link>
         </div>
