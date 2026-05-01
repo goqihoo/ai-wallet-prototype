@@ -301,7 +301,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               <div className="text-right shrink-0">
                 <p className="text-sm font-semibold text-foreground mb-1">{formatCurrency(token.valueUSD)}</p>
                 <p className="text-xs font-medium" style={{ color: token.profit >= 0 ? 'var(--color-positive)' : 'var(--color-negative)' }}>
-                  {token.profit >= 0 ? '+$' : '-$'}{Math.abs(token.profit).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  {token.profit >= 0 ? '+' : '-'}{formatCurrency(Math.abs(token.profit))}
                 </p>
               </div>
             </Link>
