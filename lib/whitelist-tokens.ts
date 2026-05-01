@@ -34,7 +34,7 @@ export const WHITELIST_TOKENS = [
   {
     symbol: "USDT",
     name: "Tether USD",
-    logo: "https://raw.githubusercontent.com/tetherto/tether-assets/main/logo.png",
+    logo: "/tokens/usdt.png",
     stablecoin: true,
     price: "$1.00",
     priceNum: 1.00,
