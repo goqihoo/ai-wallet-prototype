@@ -272,15 +272,13 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
       </div>}
 
       {hasAssets && <div className="mx-5 mb-4">
-        <div className="flex items-center gap-2 mb-4">
-          <h3 className="text-base font-semibold text-foreground">{t("home.myAssets")}</h3>
-          <HelpCircle className="w-4 h-4 text-on-surface-variant" />
-        </div>
-
-        {/* Stablecoins Section */}
+        {/* Stable Assets Section */}
         {stablecoins.length > 0 && (
           <>
-            <p className="text-xs text-on-surface-variant font-medium mb-2 px-1">{t("home.stableAssets")}</p>
+            <div className="flex items-center gap-2 mb-4">
+              <h3 className="text-base font-semibold text-foreground">{t("home.stableAssets")}</h3>
+              <HelpCircle className="w-4 h-4 text-on-surface-variant" />
+            </div>
             <div className={isLightMode ? "space-y-0 mb-5" : "space-y-2 mb-5"}>
               {stablecoins.map((token) => (
                 <Link
@@ -317,10 +315,12 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           </>
         )}
 
-        {/* Crypto Assets Section */}
+        {/* Investment Assets Section */}
         {cryptoAssets.length > 0 && (
           <>
-            <p className="text-xs text-on-surface-variant font-medium mb-2 px-1">{t("home.investmentAssets")}</p>
+            <div className="flex items-center gap-2 mb-4">
+              <h3 className="text-base font-semibold text-foreground">{t("home.investmentAssets")}</h3>
+            </div>
             <div className={isLightMode ? "space-y-0" : "space-y-2"}>
               {cryptoAssets.map((token) => (
                 <Link
