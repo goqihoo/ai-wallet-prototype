@@ -346,11 +346,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         <AlertTriangle className="w-5 h-5" />
                         <span className="text-xs">存在风险</span>
                       </div>
-                    ) : addressChecked && addressRisk === "dangerous" ? (
-                      <div className="flex flex-col items-center gap-1 text-[#ef4444]">
-                        <XCircle className="w-5 h-5" />
-                        <span className="text-xs">危险地址</span>
-                      </div>
                     ) : null}
                   </div>
                 </div>
@@ -358,12 +353,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   <p className="text-xs text-[#f59e0b] mt-2 flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                     该地址近期有可疑交易记录，请谨慎操作
-                  </p>
-                )}
-                {addressChecked && addressRisk === "dangerous" && (
-                  <p className="text-xs text-[#ef4444] mt-2 flex items-center gap-1.5">
-                    <XCircle className="w-3.5 h-3.5 shrink-0" />
-                    该地址已被标记为诈骗地址，请勿转账
                   </p>
                 )}
               </div>
