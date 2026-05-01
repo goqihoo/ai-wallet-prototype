@@ -363,7 +363,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               {/* Dangerous: AI block banner */}
               {addressChecked && addressRisk === "dangerous" ? (
                 <div className="p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-xl">
-                  <div className="flex items-start gap-3">
+                  <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-lg bg-[#ef4444]/20 flex items-center justify-center shrink-0">
                       <Shield className="w-5 h-5 text-[#ef4444]" />
                     </div>
