@@ -57,10 +57,10 @@ export function BottomNav({ active }: { active: NavTab }) {
           <span className="absolute top-0 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-primary-container/30 animate-ping pointer-events-none" style={{ animationDuration: "2s" }} />
           <Link
             href="/airdrop"
-            className="relative flex flex-col items-center gap-1 active:scale-95 transition-transform"
+            className="relative active:scale-95 transition-transform"
           >
             {/* FAB button */}
-            <div className="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center shadow-lg">
+            <div className="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow">
               <Gift className="w-6 h-6 text-on-primary-container" strokeWidth={2} />
               {/* Red dot */}
               <span className="absolute top-0.5 right-0.5 flex h-2.5 w-2.5">
@@ -68,9 +68,6 @@ export function BottomNav({ active }: { active: NavTab }) {
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-color-negative border border-background" />
               </span>
             </div>
-            <span className="text-[10px] font-semibold text-primary-container mt-0.5">
-              {t("nav.airdrop")}
-            </span>
           </Link>
         </div>
 
