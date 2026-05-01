@@ -199,7 +199,7 @@ function LanguagePicker() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-1.5 w-44 bg-surface-container border border-outline-variant rounded-[14px] overflow-hidden shadow-xl z-50">
+        <div className="absolute right-0 top-full mt-1.5 w-44 bg-surface-container border border-outline-variant rounded-[14px] overflow-hidden shadow-xl z-[9999]">
           {LANGUAGES.map(lang => (
             <button
               key={lang}
@@ -321,7 +321,7 @@ export default function OnboardingPage() {
       </div>
 
       {/* ── Header ── */}
-      <header className="relative z-10 flex items-center justify-between px-5 pt-12 pb-4 shrink-0">
+      <header className="relative z-50 flex items-center justify-between px-5 pt-12 pb-4 shrink-0">
         <div className="flex items-center gap-2">
           <Logo className="w-6 h-6" />
           <span
