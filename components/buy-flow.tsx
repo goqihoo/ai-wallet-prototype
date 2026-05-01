@@ -39,6 +39,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   const [step, setStep] = useState(initialStep)
   const [selectedToken, setSelectedToken] = useState<typeof recommendedTokens[0] | null>(initialToken)
   const [amount, setAmount] = useState("100")
+  const [showInFiat, setShowInFiat] = useState(true)
   const [copied, setCopied] = useState(false)
   const [searchToken, setSearchToken] = useState("")
 
@@ -207,11 +208,12 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             <div className="mb-8">
               <AmountInput
                 amount={amount}
-                displayAmount={`${getCurrencySymbol()}${amount || "0"}`}
-                secondaryAmount={`≈ ${tokenAmount} ${selectedToken?.symbol || "ETH"}`}
-                unitLabel={getCurrencySymbol()}
+                displayAmount={showInFiat ? `${getCurrencySymbol()}${amount || "0"}` : `${amount || "0"} ${selectedToken?.symbol || "ETH"}`}
+                secondaryAmount={showInFiat ? `≈ ${tokenAmount} ${selectedToken?.symbol || "ETH"}` : `≈ ${getCurrencySymbol()}${tokenAmount}`}
+                unitLabel={showInFiat ? getCurrencySymbol() : selectedToken?.symbol || "ETH"}
                 onKeyPress={handleKeyPress}
-                showToggle={false}
+                onToggleUnit={() => { setShowInFiat(v => !v); setAmount("100") }}
+                showToggle={true}
                 hideAvailableBalance={true}
                 showKeypad={false}
                 t={t}

@@ -36,13 +36,13 @@ export function AmountInput({
   return (
     <div className="space-y-3">
       {/* Amount input card */}
-      <div className="bg-surface-container-high rounded-2xl p-5 flex items-center gap-3">
+      <div className="bg-surface-container-high rounded-3xl p-8 flex items-center gap-4">
         {/* Left: amount + secondary label stacked */}
         <div className="flex-1 min-w-0 flex flex-col justify-center">
-          <p className={`text-[36px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-on-surface-variant/30" : "text-foreground"}`}>
+          <p className={`text-[48px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-on-surface-variant/30" : "text-foreground"}`}>
             {displayAmount}
           </p>
-          <p className="text-sm text-on-surface-variant mt-1.5 leading-none">{secondaryAmount}</p>
+          <p className="text-base text-on-surface-variant mt-2 leading-none">{secondaryAmount}</p>
         </div>
         {/* Right: toggle button vertically centered */}
         {showToggle && onToggleUnit && (
