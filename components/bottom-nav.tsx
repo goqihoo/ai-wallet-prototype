@@ -51,23 +51,21 @@ export function BottomNav({ active }: { active: NavTab }) {
         {/* Left tabs */}
         {leftTabs.map(renderTab)}
 
-        {/* Airdrop — center FAB */}
-        <div className="relative flex flex-col items-center -mt-7">
-          {/* Outer pulse ring */}
-          <span className="absolute top-0 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-primary-container/30 animate-ping pointer-events-none" style={{ animationDuration: "2s" }} />
+        {/* Airdrop — center raised rounded-square button */}
+        <div className="relative flex flex-col items-center" style={{ marginTop: "-22px" }}>
           <Link
             href="/airdrop"
             className="relative active:scale-95 transition-transform"
           >
-            {/* FAB button */}
-            <div className="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow">
-              <Gift className="w-6 h-6 text-on-primary-container" strokeWidth={2} />
-              {/* Red dot */}
-              <span className="absolute top-0.5 right-0.5 flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-color-negative opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-color-negative border border-background" />
-              </span>
+            {/* Rounded square button */}
+            <div className="w-14 h-14 rounded-[18px] bg-primary-container flex items-center justify-center shadow-[0_8px_24px_-4px_rgba(0,0,0,0.35)]">
+              <Gift className="w-7 h-7 text-on-primary-container" strokeWidth={1.8} />
             </div>
+            {/* Red dot */}
+            <span className="absolute -top-1 -right-1 flex h-3 w-3">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-color-negative opacity-60" />
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-color-negative border-2 border-background" />
+            </span>
           </Link>
         </div>
 
