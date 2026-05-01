@@ -121,7 +121,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
           <div className="flex flex-col flex-1 min-h-0">
             <div className="flex-1 overflow-auto">
               {/* Top icon + title */}
-              <div className="flex flex-col items-center px-6 pt-6 pb-4">
+              <div className="flex flex-col items-center px-6 pt-6 pb-4 mx-auto max-w-xs">
                 <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-3"
                   style={{ backgroundColor: 'var(--primary-accent, rgba(160,120,255,0.15))' }}>
                   <ShieldAlert className="w-8 h-8" style={{ color: 'var(--primary-container)' }} />
@@ -135,8 +135,8 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
                 </h2>
               </div>
 
-              {/* Warning items — full-width card */}
-              <div className="mx-4 rounded-2xl overflow-hidden mb-5"
+              {/* Warning items — constrained width card */}
+              <div className="mx-auto max-w-xs rounded-2xl overflow-hidden mb-6"
                 style={{ backgroundColor: 'var(--surface-container-high)' }}>
 
                 {/* Item 1 */}
@@ -185,11 +185,14 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
                   </div>
                 </div>
               </div>
+            </div>
 
+            {/* Checkbox + CTA section */}
+            <div className="px-4 pb-8 pt-4 shrink-0">
               {/* Checkbox acknowledgement */}
               <button
                 onClick={() => setUnderstood(v => !v)}
-                className="flex items-start gap-3 mx-4 text-left"
+                className="flex items-start gap-3 w-full text-left mb-4"
               >
                 <div className={`w-5 h-5 rounded-[5px] border-2 shrink-0 mt-0.5 flex items-center justify-center transition-all ${
                   understood ? "border-primary-container" : "border-outline"
@@ -203,10 +206,8 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
                   {t("backup.checkboxText2")}
                 </p>
               </button>
-            </div>
 
-            {/* CTA */}
-            <div className="px-4 pb-8 pt-4 shrink-0">
+              {/* CTA Button */}
               <button
                 onClick={handleContinue}
                 disabled={!understood}
