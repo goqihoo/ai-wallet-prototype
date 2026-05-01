@@ -6,6 +6,7 @@ import {
   ChevronRight, ExternalLink, Settings,
   Shield, Users, Globe, DollarSign, Moon, BadgeCheck, Trash2, LayoutGrid, Code2, FileText, Lock, Info, LogOut, X, Check, Wallet, Palette,
   Minus, Plus, Pencil, Copy, Search, ShieldAlert, QrCode, ClipboardPaste, ChevronLeft,
+  ArrowLeftRight, Sparkles, KeyRound,
 } from 'lucide-react'
 import { useWallet, UserType } from '@/lib/wallet-context'
 import { useTranslation } from '@/lib/language-context'
@@ -775,28 +776,28 @@ export default function SettingsPage() {
             {/* Options */}
             <div className="px-4 py-4 space-y-2">
               {([
-                { id: "exchange", name: t("onboarding.exchangeUser"), desc: t("settings.exchangeUserDesc"), url: "/home?from=exchange" },
-                { id: "new", name: t("onboarding.newUser"), desc: t("settings.newUserDesc"), url: "/home?from=new" },
-                { id: "import", name: t("onboarding.importUser"), desc: t("settings.importUserDesc"), url: "/home?from=import" },
-              ]).map((entry) => (
+                { id: "exchange", name: t("onboarding.exchangeUser"), desc: t("settings.exchangeUserDesc"), url: "/home?from=exchange", Icon: ArrowLeftRight },
+                { id: "new",      name: t("onboarding.newUser"),      desc: t("settings.newUserDesc"),      url: "/home?from=new",      Icon: Sparkles },
+                { id: "import",   name: t("onboarding.importUser"),   desc: t("settings.importUserDesc"),   url: "/home?from=import",   Icon: KeyRound },
+              ]).map(({ id, name, desc, url, Icon }) => (
                 <button
-                  key={entry.id}
+                  key={id}
                   onClick={() => {
-                    setOnboardingMethod(entry.id as "exchange" | "new" | "import")
+                    setOnboardingMethod(id as "exchange" | "new" | "import")
                     setShowHomeSwitchSheet(false)
-                    router.push(entry.url)
+                    router.push(url)
                   }}
                   className="w-full flex items-center gap-3 p-4 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest transition-all"
                 >
                   {/* Icon */}
-                  <div className="w-10 h-10 rounded-full flex items-center justify-center">
-                    <Wallet className="w-5 h-5 text-primary-container" />
+                  <div className="w-10 h-10 rounded-full bg-primary-container/15 flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5 text-primary-container" strokeWidth={1.8} />
                   </div>
 
                   {/* Info */}
                   <div className="flex-1 text-left">
-                    <p className="text-sm font-medium text-foreground">{entry.name}</p>
-                    <p className="text-xs text-on-surface-variant mt-0.5">{entry.desc}</p>
+                    <p className="text-sm font-medium text-foreground">{name}</p>
+                    <p className="text-xs text-on-surface-variant mt-0.5">{desc}</p>
                   </div>
 
                   {/* Arrow */}
