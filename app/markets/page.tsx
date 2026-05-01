@@ -6,6 +6,7 @@ import Link from "next/link"
 
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
+import { TokenIcon } from "@/components/token-icon"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
 import { useAppTheme } from "@/lib/theme-context"
@@ -185,15 +186,17 @@ export default function MarketsPage() {
                   <Link
                     href={`/token/${token.symbol}`}
                     prefetch={true}
-                    className={`flex items-center gap-2 px-5 py-3.5 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
+                    className={`flex items-center gap-3 px-5 py-3.5 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
                   >
+                    {/* Token icon - small */}
+                    <div className="w-7 h-7 shrink-0 rounded-full overflow-hidden bg-surface-container-high flex items-center justify-center">
+                      <TokenIcon symbol={token.symbol} logo={WHITELIST_TOKENS.find(t => t.symbol === token.symbol)?.logo} className="w-5 h-5" />
+                    </div>
+
                     {/* Name + volume */}
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-baseline gap-1.5 mb-0.5">
-                        <span className="text-[15px] font-bold text-foreground tracking-tight">{token.symbol}</span>
-                        <span className="text-xs text-on-surface-variant font-medium">/USDT</span>
-                      </div>
-                      <span className="text-xs text-on-surface-variant">Vol {token.volume}</span>
+                      <span className="text-[15px] font-bold text-foreground tracking-tight">{token.symbol}</span>
+                      <span className="text-xs text-on-surface-variant block">Vol {token.volume}</span>
                     </div>
 
                     {/* Price */}
