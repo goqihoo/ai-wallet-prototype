@@ -202,90 +202,85 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
         {/* Step 2: Input Amount */}
         {step === 2 && (
-          <div className="flex flex-col flex-1 min-h-0">
+          <div className="px-4 pt-4 pb-6 flex flex-col gap-3">
             {/* Amount Input Card — unified component */}
-            <div className="px-4 pt-4">
-              <AmountInput
-                amount={amount}
-                displayAmount={`${getCurrencySymbol()}${amount || "0"}`}
-                secondaryAmount={`≈ ${tokenAmount} ${selectedToken?.symbol || "ETH"}`}
-                unitLabel=""
-                onKeyPress={handleKeyPress}
-                showToggle={false}
-                hideAvailableBalance={true}
-                showKeypad={false}
-                t={t}
-              />
-            </div>
+            <AmountInput
+              amount={amount}
+              displayAmount={`${getCurrencySymbol()}${amount || "0"}`}
+              secondaryAmount={`≈ ${tokenAmount} ${selectedToken?.symbol || "ETH"}`}
+              unitLabel=""
+              onKeyPress={handleKeyPress}
+              showToggle={false}
+              hideAvailableBalance={true}
+              showKeypad={false}
+              t={t}
+            />
 
-            {/* Bottom: Payment Channel + Preset + Keypad + CTA */}
-            <div className="flex-1 px-4 pt-4 pb-6 flex flex-col">
-              {/* Payment Channel */}
-              <div className="mb-3">
-                <p className="text-xs text-on-surface-variant mb-2">{t("buy.paymentChannel")}</p>
-                <button className="w-full flex items-center justify-between p-3 bg-surface-container-high hover:bg-surface-container-highest rounded-2xl transition-colors">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full flex items-center justify-center">
-                      <Wallet className="w-5 h-5 text-primary-container" />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-foreground">MoonPay</span>
-                      <span className="text-[11px] text-primary-container bg-primary-container/10 px-2 py-0.5 rounded-lg">{t("buy.recommended")}</span>
-                    </div>
+            {/* Payment Channel */}
+            <div>
+              <p className="text-xs text-on-surface-variant mb-2">{t("buy.paymentChannel")}</p>
+              <button className="w-full flex items-center justify-between p-3 bg-surface-container-high hover:bg-surface-container-highest rounded-2xl transition-colors">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full flex items-center justify-center">
+                    <Wallet className="w-5 h-5 text-primary-container" />
                   </div>
-                  <ChevronRight className="w-5 h-5 text-on-surface-variant" />
-                </button>
-              </div>
-
-              {/* Preset Amounts */}
-              <div className="flex gap-2 mb-4">
-                {presetAmounts.map((preset) => {
-                  const convertedAmount = convertFromUSD(preset)
-                  return (
-                    <button
-                      key={preset}
-                      onClick={() => handlePresetClick(convertedAmount.toString())}
-                      className={`flex-1 py-2 rounded-2xl text-sm font-medium transition-all ${
-                        parseFloat(amount) === convertedAmount
-                          ? "bg-primary-container text-on-primary-container"
-                          : "bg-surface-container-high text-foreground"
-                      }`}
-                    >
-                      {getCurrencySymbol()}{convertedAmount.toLocaleString('en-US', { maximumFractionDigits: 0 })}
-                    </button>
-                  )
-                })}
-              </div>
-
-              {/* Keypad */}
-              <div className="grid grid-cols-3 gap-1.5 mb-3">
-                {["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "delete"].map((key) => (
-                  <button
-                    key={key}
-                    onClick={() => handleKeyPress(key)}
-                    className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
-                  >
-                    {key === "delete"
-                      ? <X className="w-4 h-4 text-on-surface-variant" />
-                      : <span className="text-lg font-semibold text-foreground">{key}</span>
-                    }
-                  </button>
-                ))}
-              </div>
-
-              {/* CTA */}
-              <button
-                onClick={handleContinue}
-                disabled={!amount || parseFloat(amount) <= 0}
-                className={`w-full py-4 rounded-2xl text-base font-semibold transition-all mt-auto ${
-                  amount && parseFloat(amount) > 0
-                    ? "bg-primary-container glow-primary text-on-primary-container"
-                    : "bg-surface-container-highest text-on-surface-variant"
-                }`}
-              >
-                {t("common.continue")}
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-medium text-foreground">MoonPay</span>
+                    <span className="text-[11px] text-primary-container bg-primary-container/10 px-2 py-0.5 rounded-lg">{t("buy.recommended")}</span>
+                  </div>
+                </div>
+                <ChevronRight className="w-5 h-5 text-on-surface-variant" />
               </button>
             </div>
+
+            {/* Preset Amounts */}
+            <div className="flex gap-2">
+              {presetAmounts.map((preset) => {
+                const convertedAmount = convertFromUSD(preset)
+                return (
+                  <button
+                    key={preset}
+                    onClick={() => handlePresetClick(convertedAmount.toString())}
+                    className={`flex-1 py-2 rounded-2xl text-sm font-medium transition-all ${
+                      parseFloat(amount) === convertedAmount
+                        ? "bg-primary-container text-on-primary-container"
+                        : "bg-surface-container-high text-foreground"
+                    }`}
+                  >
+                    {getCurrencySymbol()}{convertedAmount.toLocaleString('en-US', { maximumFractionDigits: 0 })}
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Keypad */}
+            <div className="grid grid-cols-3 gap-1.5">
+              {["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "delete"].map((key) => (
+                <button
+                  key={key}
+                  onClick={() => handleKeyPress(key)}
+                  className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
+                >
+                  {key === "delete"
+                    ? <X className="w-4 h-4 text-on-surface-variant" />
+                    : <span className="text-lg font-semibold text-foreground">{key}</span>
+                  }
+                </button>
+              ))}
+            </div>
+
+            {/* CTA */}
+            <button
+              onClick={handleContinue}
+              disabled={!amount || parseFloat(amount) <= 0}
+              className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
+                amount && parseFloat(amount) > 0
+                  ? "bg-primary-container glow-primary text-on-primary-container"
+                  : "bg-surface-container-highest text-on-surface-variant"
+              }`}
+            >
+              {t("common.continue")}
+            </button>
           </div>
         )}
 
