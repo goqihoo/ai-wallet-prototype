@@ -101,10 +101,10 @@ export default function SwapPage() {
       <WalletHeader />
 
       <main className="flex-1 flex flex-col px-5 min-h-0 overflow-y-auto pb-28">
-        <div className="relative mt-4">
+        <div className="relative mt-16">
 
           {/* Pay Card */}
-          <div className="bg-surface-container-high rounded-2xl p-4">
+          <div className="bg-surface-container-high rounded-2xl p-4 mb-8">
             <p className="text-sm text-on-surface-variant mb-2">{t("swap.from")}</p>
             <div className="flex items-center justify-between mb-3">
               <input
@@ -132,7 +132,7 @@ export default function SwapPage() {
           </div>
 
           {/* Receive Card */}
-          <div className="bg-surface-container-high rounded-2xl p-4 mt-5">
+          <div className="bg-surface-container-high rounded-2xl p-4 mt-8">
             <p className="text-sm text-on-surface-variant mb-2">{t("swap.to")}</p>
             <div className="flex items-center justify-between mb-3">
               <p className="text-[36px] font-semibold text-foreground">{receiveAmount}</p>
