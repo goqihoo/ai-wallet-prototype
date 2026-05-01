@@ -50,29 +50,21 @@ export function WalletHeader() {
           <div className="text-left">
             <div className="flex items-center gap-2 mb-0.5">
               <p className="text-base font-semibold text-foreground">{displayAccountName}</p>
-              {isBackedUp && (
-                <div className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-color-positive-bg/50">
-                  <span className="w-1.5 h-1.5 rounded-full bg-color-positive flex-shrink-0"></span>
-                  <span className="text-xs font-medium text-color-positive">Safe</span>
-                </div>
-              )}
             </div>
-            {isBackedUp && (
-              <div className="flex items-center gap-1">
-                <span className="text-xs text-on-surface-variant">{currentAccount.shortAddress}</span>
-                <button
-                  onClick={handleCopy}
-                  className="p-0.5 rounded active:opacity-60 transition-opacity hover:opacity-80"
-                  type="button"
-                  aria-label={copied ? t("common.copied") : t("common.copy")}
-                >
-                  {copied
-                    ? <Check className="w-3.5 h-3.5 text-safe" strokeWidth={2.5} />
-                    : <Copy className="w-3.5 h-3.5 text-on-surface-variant" />
-                  }
-                </button>
-              </div>
-            )}
+            <div className="flex items-center gap-1">
+              <span className="text-xs text-on-surface-variant">{currentAccount.shortAddress}</span>
+              <button
+                onClick={handleCopy}
+                className="p-0.5 rounded active:opacity-60 transition-opacity hover:opacity-80"
+                type="button"
+                aria-label={copied ? t("common.copied") : t("common.copy")}
+              >
+                {copied
+                  ? <Check className="w-3.5 h-3.5 text-safe" strokeWidth={2.5} />
+                  : <Copy className="w-3.5 h-3.5 text-on-surface-variant" />
+                }
+              </button>
+            </div>
           </div>
         </div>
 
@@ -80,10 +72,10 @@ export function WalletHeader() {
         <button
           onClick={() => canSwitch && setShowNetworkSheet(true)}
           disabled={!canSwitch}
-          className={`w-10 h-10 rounded-full overflow-hidden transition-opacity ${canSwitch ? "active:opacity-70" : "cursor-default opacity-80"}`}
+          className={`w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center transition-opacity ${canSwitch ? "active:opacity-70" : "cursor-default opacity-80"}`}
           title={chain.name}
         >
-          <Image src={chain.logo} alt={chain.name} width={40} height={40} className="w-full h-full object-cover" />
+          <Image src={chain.logo} alt={chain.name} width={20} height={20} className="w-5 h-5 rounded-full object-cover" />
         </button>
       </header>
 

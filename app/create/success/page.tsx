@@ -132,19 +132,19 @@ function SuccessContent() {
       <footer className="px-5 pb-10 pt-4 shrink-0 flex flex-col gap-3">
         <Link
           href={homeUrl}
-          className="flex items-center justify-center w-full h-14 rounded-lg bg-primary-container hover:opacity-90 text-white text-base font-semibold transition-all active:scale-[0.98]"
+          className="flex items-center justify-center w-full h-14 rounded-2xl bg-primary-container hover:opacity-90 text-white text-base font-semibold transition-all active:scale-[0.98]"
           style={{ boxShadow: '0 0 20px var(--primary-accent)' }}
         >
           {t("success.enterWallet")}
         </Link>
 
-        {/* Backup entry — subtle ghost button below */}
+        {/* Backup entry — subtle text link below */}
         {!isBackedUp && (
           <button
             onClick={() => setShowBackupFlow(true)}
-            className="flex items-center justify-center gap-2 w-full h-12 rounded-lg bg-transparent border border-outline-variant text-on-surface-variant text-sm font-medium hover:border-outline hover:text-foreground transition-all"
+            className="flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors"
           >
-            <Key className="w-4 h-4" strokeWidth={1.8} />
+            <Key className="w-3.5 h-3.5" strokeWidth={2} />
             {t("success.backupMnemonic")}
           </button>
         )}
