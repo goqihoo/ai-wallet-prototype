@@ -212,7 +212,7 @@ export default function MarketsPage() {
                     <div className="flex-1 min-w-0">
                       <span className="text-[15px] font-bold text-foreground tracking-tight">{token.symbol}</span>
                       <span className="text-xs text-on-surface-variant block truncate" title={token.name}>
-                        {truncateMiddle(token.name, 16)}
+                        {truncateMiddle(token.name, 28)}
                       </span>
                     </div>
 
