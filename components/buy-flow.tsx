@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Check, Delete, Copy, Wallet, Search, ShieldC
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
+import { useCurrency } from "@/lib/currency-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 interface BuyFlowProps {
@@ -42,6 +43,7 @@ const keypadKeys = [
 
 export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   const { t } = useTranslation()
+  const { formatCurrency, getCurrencySymbol, convertFromUSD } = useCurrency()
   const allTokens = [...recommendedTokens, ...popularTokens]
   
   // If preselectedToken provided, skip step 1 (token selection)
@@ -221,10 +223,10 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             {/* Amount Display — vertically centered in upper half */}
             <div className="flex-1 flex flex-col items-center justify-center px-4">
               <div className="flex items-baseline gap-1 mb-1">
-                <span className="text-[40px] font-semibold text-on-surface-variant">$</span>
+                <span className="text-[40px] font-semibold text-on-surface-variant">{getCurrencySymbol()}</span>
                 <span className="text-[56px] font-semibold text-foreground leading-none">{amount || "0"}</span>
               </div>
-              <p className="text-sm text-on-surface-variant">{tokenAmount} {selectedToken?.symbol || "ETH"}</p>
+              <p className="text-sm text-on-surface-variant">{getCurrencySymbol()}{tokenAmount} {selectedToken?.symbol || "ETH"}</p>
             </div>
 
             {/* Bottom: Payment Channel + Preset + Keypad + CTA */}
@@ -248,19 +250,22 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
               {/* Preset Amounts */}
               <div className="flex gap-2 mb-4">
-                {presetAmounts.map((preset) => (
-                  <button
-                    key={preset}
-                    onClick={() => handlePresetClick(preset)}
-                    className={`flex-1 py-2 rounded-2xl text-sm font-medium transition-all ${
-                      amount === preset.toString()
-                        ? "bg-primary-container text-on-primary-container"
-                        : "bg-surface-container-high text-foreground"
-                    }`}
-                  >
-                    ${preset}
-                  </button>
-                ))}
+                {presetAmounts.map((preset) => {
+                  const convertedAmount = convertFromUSD(preset)
+                  return (
+                    <button
+                      key={preset}
+                      onClick={() => handlePresetClick(convertedAmount.toString())}
+                      className={`flex-1 py-2 rounded-2xl text-sm font-medium transition-all ${
+                        parseFloat(amount) === convertedAmount
+                          ? "bg-primary-container text-on-primary-container"
+                          : "bg-surface-container-high text-foreground"
+                      }`}
+                    >
+                      {getCurrencySymbol()}{convertedAmount.toLocaleString('en-US', { maximumFractionDigits: 0 })}
+                    </button>
+                  )
+                })}
               </div>
 
               {/* Keypad */}
@@ -325,12 +330,12 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                 </div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm text-on-surface-variant">{t("buy.payAmount")}</span>
-                  <span className="text-sm font-semibold text-foreground">${amount}.00</span>
+                  <span className="text-sm font-semibold text-foreground">{formatCurrency(parseFloat(amount))}</span>
                 </div>
                 <div className="border-t border-outline-variant/30 my-3" />
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-on-surface-variant">{t("buy.fee")}</span>
-                  <span className="text-sm text-on-surface-variant">~$2.00</span>
+                  <span className="text-sm text-on-surface-variant">~{formatCurrency(2)}</span>
                 </div>
               </div>
 
@@ -420,7 +425,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                   +{tokenAmount}
                 </p>
                 <p className="text-lg font-medium text-on-surface-variant mt-1">{selectedToken?.symbol || "ETH"}</p>
-                <p className="text-sm text-on-surface-variant mt-0.5">≈ ${amount}.00</p>
+                <p className="text-sm text-on-surface-variant mt-0.5">≈ {formatCurrency(parseFloat(amount))}</p>
               </div>
 
               {/* Bottom: receipt card */}
