@@ -31,6 +31,7 @@ import { BackupReminderSheet } from "@/components/backup-reminder-sheet"
 import { BackupFlow } from "@/components/backup-flow"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
+import { HelpTip } from "@/components/help-tip"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
@@ -174,7 +175,6 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
   const { t } = useTranslation()
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(false)
-  const [helpDialog, setHelpDialog] = useState<"stable" | "investment" | null>(null)
 
   return (
     <>
@@ -278,9 +278,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           <>
             <div className="flex items-center gap-2 mb-4">
               <h3 className="text-base font-semibold text-foreground leading-none">{t("home.stableAssets")}</h3>
-              <button onClick={() => setHelpDialog("stable")} className="flex items-center">
-                <HelpCircle className="w-4 h-4 text-on-surface-variant" />
-              </button>
+              <HelpTip title={t("home.stableAssets")} description={t("home.stableAssetsHelp")} closeLabel={t("common.close") || "Close"} />
             </div>
             <div className={isLightMode ? "space-y-0 mb-5" : "space-y-2 mb-5"}>
               {stablecoins.map((token) => (
@@ -323,9 +321,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           <>
             <div className="flex items-center gap-2 mb-4">
               <h3 className="text-base font-semibold text-foreground leading-none">{t("home.investmentAssets")}</h3>
-              <button onClick={() => setHelpDialog("investment")} className="flex items-center">
-                <HelpCircle className="w-4 h-4 text-on-surface-variant" />
-              </button>
+              <HelpTip title={t("home.investmentAssets")} description={t("home.investmentAssetsHelp")} closeLabel={t("common.close") || "Close"} />
             </div>
             <div className={isLightMode ? "space-y-0" : "space-y-2"}>
               {cryptoAssets.map((token) => (
@@ -417,38 +413,6 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
 
       <div className="h-24" />
 
-      {/* Asset type help dialog */}
-      {helpDialog && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center" onClick={() => setHelpDialog(null)}>
-          <div className="absolute inset-0 bg-black/50" />
-          <div
-            className={`relative w-full max-w-lg rounded-t-3xl p-6 pb-10 ${isLightMode ? "bg-background" : "bg-surface-container-high"}`}
-            onClick={e => e.stopPropagation()}
-          >
-            {/* Handle */}
-            <div className="flex justify-center mb-5">
-              <div className="w-10 h-1 rounded-full bg-outline-variant" />
-            </div>
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-9 h-9 rounded-full bg-primary-container/15 flex items-center justify-center shrink-0">
-                <HelpCircle className="w-5 h-5 text-primary-container" />
-              </div>
-              <h3 className="text-base font-semibold text-foreground">
-                {helpDialog === "stable" ? t("home.stableAssets") : t("home.investmentAssets")}
-              </h3>
-            </div>
-            <p className="text-sm text-on-surface-variant leading-relaxed">
-              {helpDialog === "stable" ? t("home.stableAssetsHelp") : t("home.investmentAssetsHelp")}
-            </p>
-            <button
-              onClick={() => setHelpDialog(null)}
-              className="mt-5 w-full py-3 rounded-xl bg-surface-container-highest text-sm font-medium text-foreground"
-            >
-              {t("common.close") || "Close"}
-            </button>
-          </div>
-        </div>
-      )}
     </>
   )
 }
