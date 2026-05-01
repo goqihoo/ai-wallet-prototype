@@ -419,6 +419,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "account.account1": "Account 1",
     "account.account2": "Account 2",
     "account.account3": "Account 3",
+    "account.selectAccount": "Your Accounts",
     // transaction history
     "tx.today": "Today",
     "tx.yesterday": "Yesterday",
@@ -535,7 +536,7 @@ export const translations: Record<Language, Record<string, string>> = {
   },
   "th": {
     // account
-    "account.addAccount": "เพิ่มบัญชี",
+    "account.addAccount": "เพิ่ม��ัญชี",
     "account.current": "ปัจจุบัน",
     "account.exchangeAccount": "บัญชีกระดานซื้อขาย",
     "account.importAccount": "นำเข้าบัญชี",
@@ -596,7 +597,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "backup.writeDown": "จดคำเหล่านี้ตามลำดับ",
     "backup.yourMnemonic": "วลีกู้���ืนของคุณ",
     // biometric
-    "biometric.description": "ต้องยืนยันตัวตนด้วย Face ID ทุกครั้งที่โอน เพื่อปกป้องทรัพย์สินของคุณ",
+    "biometric.description": "ต้องยืนยันตัวตน���้วย Face ID ทุกครั้งที่โอน เพื่อปกป้องทรัพย์สินของคุณ",
     "biometric.enable": "เปิดใช้ Face ID",
     "biometric.title": "ปกป้องกระเป๋าของคุณ",
     // buy
@@ -700,7 +701,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "exchange.confirmWithdrawn": "ฉันถอนแล้ว",
     "exchange.checkingTitle": "กำลังตรวจสอบธุรกรรม",
     "exchange.checkingDesc": "กำลังค้นหาธุรกรรมของคุณบนเชน กรุณารอสักครู่",
-    "exchange.checkingTip": "เคล็ดลับ: คุณสามารถออกจากหน้านี้ได้ เราจะแจ้งเมื่อได้รับ",
+    "exchange.checkingTip": "เคล็ดล��บ: คุณสามารถออกจากหน้านี้ได้ เราจะแจ้งเมื่อได้รับ",
     "exchange.stopWaiting": "หยุดรอ กลับหน้าหลัก",
     "exchange.confirmingTitle": "รอการยืนยันจากเครือข่าย",
     "exchange.successTitle": "ได้รับสำเร็จ",
@@ -804,7 +805,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.networkFee": "ค่าธรรมเนียมเครือข่าย",
     "send.recipientAddress": "ที่อยู่ผู้รับ",
     "send.securityTipDesc": "กรุณาตรวจสอบที่อยู่ผู้รับอย่างละเอียดก่อนโอน Omniporta AI จะตรวจสอบความปลอดภัยของธุรกรรมโดยอัตโนมัติในขั้นตอนถัดไป",
-    "send.securityTipTitle": "คำแนะนำเพื่อความปลอดภัย",
+    "send.securityTipTitle": "คำแนะนำ��พื่อความปลอดภัย",
     "send.selectToken": "เลือกโทเค็น",
     "send.sendSuccess": "ส่งสำเร็จ",
     "send.title": "ส่ง",
@@ -848,7 +849,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.done": "เสร็จสิ้น",
     // settings
     "settings.about": "เกี่ยวกับ",
-    "settings.aboutApp": "เกี่ยวกับแอป",
+    "settings.aboutApp": "เกี่ย���กับแอป",
     "settings.account": "บัญชี",
     "settings.activityConfig": "ตั้งค่าการติดตาม",
     "settings.activityDesc": "ติดตามกิจกรรมกระเป๋า",
@@ -932,6 +933,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "account.account1": "บัญชี 1",
     "account.account2": "บัญชี 2",
     "account.account3": "บัญชี 3",
+    "account.selectAccount": "บัญชีของคุณ",
     // transaction history
     "tx.today": "วันนี้",
     "tx.yesterday": "เมื่อวาน",
@@ -1445,6 +1447,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "account.account1": "Tài khoản 1",
     "account.account2": "Tài khoản 2",
     "account.account3": "Tài khoản 3",
+    "account.selectAccount": "Tài khoản của bạn",
     // transaction history
     "tx.today": "Hôm nay",
     "tx.yesterday": "Hôm qua",
@@ -1958,6 +1961,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "account.account1": "Akun 1",
     "account.account2": "Akun 2",
     "account.account3": "Akun 3",
+    "account.selectAccount": "Akun Anda",
     // transaction history
     "tx.today": "Hari ini",
     "tx.yesterday": "Kemarin",
@@ -2471,6 +2475,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "account.account1": "Akaun 1",
     "account.account2": "Akaun 2",
     "account.account3": "Akaun 3",
+    "account.selectAccount": "Akaun Anda",
     // transaction history
     "tx.today": "Hari ini",
     "tx.yesterday": "Semalam",
@@ -2984,6 +2989,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "account.account1": "帐户1",
     "account.account2": "帐户2",
     "account.account3": "帐户3",
+    "account.selectAccount": "你的帐户",
     // transaction history
     "tx.today": "今天",
     "tx.yesterday": "昨天",

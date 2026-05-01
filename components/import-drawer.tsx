@@ -4,12 +4,14 @@ import { ChevronRight, FileText, Key, HelpCircle } from "lucide-react"
 import { BottomSheet } from "@/components/bottom-sheet"
 import Link from "next/link"
 import { useState } from "react"
+import { useTranslation } from "@/lib/language-context"
 
 interface ImportDrawerProps {
   children: React.ReactNode
 }
 
 export function ImportDrawer({ children }: ImportDrawerProps) {
+  const { t } = useTranslation()
   const [open, setOpen] = useState(false)
 
   return (
@@ -18,9 +20,9 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
         {children}
       </div>
 
-      <BottomSheet open={open} onOpenChange={setOpen} title="选择导入方式">
+      <BottomSheet open={open} onOpenChange={setOpen} title={t("import.selectMethod")}>
         <div className="text-sm text-on-surface-variant mb-4">
-          选择助记词或私钥导入已有钱包
+          {t("import.selectMethodDesc")}
         </div>
 
         <div className="flex flex-col gap-3">
@@ -35,7 +37,7 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
             </div>
             <div className="flex-1 text-left">
               <h3 className="text-base font-medium text-foreground leading-6">
-                导入助记词 <span className="text-primary-container">[推荐]</span>
+                {t("import.mnemonicTitle")} <span className="text-primary-container">{t("import.mnemonicRecommended")}</span>
               </h3>
             </div>
             <ChevronRight className="w-5 h-5 text-on-surface-variant group-hover:text-foreground transition-colors" />
@@ -51,7 +53,7 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
               <Key className="w-6 h-6 text-on-surface-variant" strokeWidth={1.5} />
             </div>
             <div className="flex-1 text-left">
-              <h3 className="text-base font-medium text-foreground leading-6">导入私钥</h3>
+              <h3 className="text-base font-medium text-foreground leading-6">{t("import.privateKeyTitle")}</h3>
             </div>
             <ChevronRight className="w-5 h-5 text-on-surface-variant group-hover:text-foreground transition-colors" />
           </Link>
