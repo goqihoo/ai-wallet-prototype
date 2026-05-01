@@ -225,9 +225,10 @@ export default function MarketsPage() {
                     {/* Change badge */}
                     <div className="w-20 flex justify-end shrink-0">
                       <span
-                        className={`inline-flex items-center justify-center w-full py-2 rounded-lg text-xs font-bold text-white`}
+                        className={`inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg text-xs font-semibold`}
                         style={{
-                          backgroundColor: isUp ? "var(--color-positive)" : "var(--color-negative)"
+                          color: isUp ? "var(--color-positive)" : "var(--color-negative)",
+                          backgroundColor: isUp ? "var(--color-positive-bg)" : "var(--color-negative-bg)"
                         }}
                       >
                         {isUp ? "+" : ""}{token.change.toFixed(2)}%
