@@ -87,7 +87,8 @@ function EmptyWalletHome({
       </div>
       {/* Airdrop banner - click disabled as component not used */}
       <div 
-        className="mx-5 mb-4 p-5 rounded-xl bg-gradient-to-br from-primary-container to-[#7c3aed] relative overflow-hidden cursor-pointer active:scale-[0.98] transition-all shadow-elevation-3 hover:shadow-elevation-4"
+        className="mx-5 mb-4 p-5 rounded-xl relative overflow-hidden cursor-pointer active:scale-[0.98] transition-all shadow-elevation-3 hover:shadow-elevation-4"
+        style={{ background: 'linear-gradient(135deg, var(--primary-container) 0%, var(--inverse-primary) 100%)' }}
       >
         <div className="absolute top-2 right-2 text-white/15 text-4xl">&#10022;</div>
         <div className="absolute bottom-4 right-8 text-white/10 text-2xl">+</div>
@@ -182,18 +183,18 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
       {!hasAssets && (
         <>
           {/* Main guidance card */}
-          <div className="mx-5 mb-4 p-5 rounded-xl bg-surface-container-high border border-outline-variant">
+          <div className="mx-5 mb-4 p-5 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 transition-shadow">
             <h3 className="text-base font-semibold text-foreground mb-2">
               {entryType === "exchange" ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
             </h3>
-            <p className="text-sm text-on-surface-variant leading-6 mb-4">
+            <p className="text-sm text-on-surface-variant leading-relaxed mb-4">
               {entryType === "exchange"
                 ? t("home.exchangeTransferDesc")
                 : t("home.walletTransferDesc")}
             </p>
             <button
               onClick={entryType === "exchange" ? onExchangeWithdrawClick : onReceiveClick}
-              className="inline-flex items-center gap-1 px-5 py-3 rounded-[12px] bg-primary-strong text-on-primary-container text-sm font-semibold"
+              className="inline-flex items-center gap-1 px-5 py-3 rounded-lg bg-primary-container glow-primary text-primary-foreground text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all btn-elevated"
             >
               {entryType === "exchange" ? t("home.startTransfer") : t("home.receiveTransfer")}
               <ChevronRight className="w-4 h-4" />
@@ -203,9 +204,9 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           <div className="mx-5 space-y-3 mb-4">
             <button
               onClick={onBuyClick}
-              className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container-high border border-outline-variant"
+              className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-[0.98] transition-all"
             >
-              <div className="w-10 h-10 rounded-full flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
                 <DollarSign className="w-5 h-5 text-primary-container" />
               </div>
               <span className="flex-1 text-left text-sm text-foreground">{t("home.cashBuy")}</span>
@@ -214,9 +215,9 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             {entryType === "exchange" && (
               <button
                 onClick={onReceiveClick}
-                className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container-high border border-outline-variant"
+                className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-[0.98] transition-all"
               >
-                <div className="w-10 h-10 rounded-full flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
                   <QrCode className="w-5 h-5 text-primary-container" />
                 </div>
                 <span className="flex-1 text-left text-sm text-foreground">{t("home.receiveQR")}</span>
