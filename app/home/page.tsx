@@ -280,7 +280,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         {/* Stablecoins Section */}
         {stablecoins.length > 0 && (
           <>
-            <p className="text-xs text-on-surface-variant font-medium mb-2 px-1">{t("home.stablecoins")}</p>
+            <p className="text-xs text-on-surface-variant font-medium mb-2 px-1">{t("home.stableAssets")}</p>
             <div className={isLightMode ? "space-y-0 mb-5" : "space-y-2 mb-5"}>
               {stablecoins.map((token) => (
                 <Link
@@ -320,7 +320,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         {/* Crypto Assets Section */}
         {cryptoAssets.length > 0 && (
           <>
-            <p className="text-xs text-on-surface-variant font-medium mb-2 px-1">{t("home.cryptoAssets")}</p>
+            <p className="text-xs text-on-surface-variant font-medium mb-2 px-1">{t("home.investmentAssets")}</p>
             <div className={isLightMode ? "space-y-0" : "space-y-2"}>
               {cryptoAssets.map((token) => (
                 <Link
