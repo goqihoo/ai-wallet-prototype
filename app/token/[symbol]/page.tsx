@@ -236,14 +236,14 @@ export default function TokenDetailPage() {
               </div>
               <div className="flex items-center gap-1 mt-1">
                 <span className={`text-sm font-medium ${token.changePositive ? "text-positive" : "text-negative"}`}>
-                  {token.changePositive ? "↗" : "↘"} {token.change} (今日)
+                  {token.changePositive ? "↗" : "↘"} {token.change} ({t("token.today")})
                 </span>
               </div>
             </div>
             <div className="text-right">
-              <p className="text-xs text-on-surface-variant">最高价</p>
+              <p className="text-xs text-on-surface-variant">{t("token.high")}</p>
               <p className="text-sm font-medium text-foreground">{token.high}</p>
-              <p className="text-xs text-on-surface-variant mt-2">最低价</p>
+              <p className="text-xs text-on-surface-variant mt-2">{t("token.low")}</p>
               <p className="text-sm font-medium text-foreground">{token.low}</p>
             </div>
           </div>
@@ -260,8 +260,8 @@ export default function TokenDetailPage() {
                   contentStyle={{ background: "#2c2832", border: "1px solid #494454", borderRadius: 8 }}
                   labelStyle={{ color: "#958ea0", fontSize: 12 }}
                   formatter={(value: number | number[], name: string) => {
-                    if (Array.isArray(value)) return [`$${value[0].toFixed(2)} - $${value[1].toFixed(2)}`, "区间"]
-                    return [`$${value.toFixed(2)}`, name === "high" ? "最高" : name === "low" ? "最低" : "价格"]
+                    if (Array.isArray(value)) return [`$${value[0].toFixed(2)} - $${value[1].toFixed(2)}`, t("token.range")]
+                    return [`$${value.toFixed(2)}`, name === "high" ? t("token.high") : name === "low" ? t("token.low") : t("token.price")]
                   }}
                 />
                 {/* Wick lines */}
@@ -320,14 +320,14 @@ export default function TokenDetailPage() {
 
         {/* Holdings */}
         <div className="mx-5 mb-5">
-          <h2 className="text-base font-semibold text-foreground mb-3">持仓情况</h2>
+          <h2 className="text-base font-semibold text-foreground mb-3">{t("token.holdings")}</h2>
           <div className="grid grid-cols-2 gap-3">
             <div className="phantom-card">
-              <p className="text-xs text-on-surface-variant mb-1.5">持仓数量</p>
+              <p className="text-xs text-on-surface-variant mb-1.5">{t("token.holdingsAmount")}</p>
               <p className="text-base font-semibold text-foreground">{token.holding}</p>
             </div>
             <div className="phantom-card">
-              <p className="text-xs text-on-surface-variant mb-1.5">持仓价值</p>
+              <p className="text-xs text-on-surface-variant mb-1.5">{t("token.holdingsValue")}</p>
               <p className="text-base font-semibold text-foreground">{token.holdingValue}</p>
             </div>
           </div>
@@ -338,9 +338,9 @@ export default function TokenDetailPage() {
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-1.5">
               <HelpCircle className="w-4 h-4 text-on-surface-variant" />
-              <h2 className="text-base font-semibold text-foreground">市场指标</h2>
+              <h2 className="text-base font-semibold text-foreground">{t("token.marketIndicators")}</h2>
             </div>
-            <span className="text-xs text-on-surface-variant">数据由 CoinGecko 提供</span>
+            <span className="text-xs text-on-surface-variant">{t("token.dataBy")}</span>
           </div>
           <div className="rounded-2xl bg-surface-container-high overflow-hidden">
             {[
@@ -367,7 +367,7 @@ export default function TokenDetailPage() {
         <div className="mx-5 mb-5">
           <div className="flex items-center gap-1.5 mb-3">
             <HelpCircle className="w-4 h-4 text-on-surface-variant" />
-            <h2 className="text-base font-semibold text-foreground">项目介绍</h2>
+            <h2 className="text-base font-semibold text-foreground">{t("token.about")}</h2>
           </div>
           <p className="text-xs text-on-surface-variant leading-relaxed">{token.description}</p>
         </div>
@@ -428,7 +428,7 @@ export default function TokenDetailPage() {
               <div className="w-8" />
             )}
             <h1 className="text-base font-semibold text-foreground flex-1 text-center">
-              {buyStep === "input" ? `买入 ${token.symbol}` : "确认买入"}
+              {buyStep === "input" ? `${t("token.buyTitle")} ${token.symbol}` : t("token.confirmBuy")}
             </h1>
             <button onClick={() => setShowBuyConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
               <X className="w-6 h-6 text-foreground" />
@@ -487,11 +487,11 @@ export default function TokenDetailPage() {
                 {/* Info Rows */}
                 <div className="bg-surface-container-high rounded-2xl p-4 mb-5">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-sm text-on-surface-variant">可用余额</span>
+                    <span className="text-sm text-on-surface-variant">{t("token.availableBalance")}</span>
                     <span className="text-sm font-medium text-foreground">{availableUsdt.toLocaleString()}.00 USDT</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-on-surface-variant">预估手续费</span>
+                    <span className="text-sm text-on-surface-variant">{t("token.estimatedFee")}</span>
                     <span className="text-sm text-foreground">0.0005 {token.symbol}</span>
                   </div>
                 </div>
@@ -505,7 +505,7 @@ export default function TokenDetailPage() {
                       : "bg-surface-container-highest text-on-surface-variant"
                   }`}
                 >
-                  买入
+                  {t("token.buyTitle")}
                 </button>
               </div>
             </div>
@@ -514,7 +514,7 @@ export default function TokenDetailPage() {
               <div className="flex-1 overflow-y-auto px-6 pb-6">
                 {/* Expected receive */}
                 <div className="flex flex-col items-center py-8">
-                  <p className="text-sm text-on-surface-variant mb-2">预计收到</p>
+                  <p className="text-sm text-on-surface-variant mb-2">{t("token.estimatedReceive")}</p>
                   <p className="text-[36px] font-bold text-primary-container leading-tight">{buyTokenReceive}</p>
                   <p className="text-lg text-on-surface-variant mt-1">{token.symbol}</p>
                   <div className="mt-4 px-4 py-1.5 rounded-full bg-primary-weak">
@@ -525,15 +525,15 @@ export default function TokenDetailPage() {
                 {/* Details card */}
                 <div className="bg-surface-container-high rounded-2xl overflow-hidden">
                   <div className="flex items-center justify-between px-4 py-3.5 border-b border-outline-variant/30">
-                    <span className="text-sm text-on-surface-variant">支付金额</span>
+                    <span className="text-sm text-on-surface-variant">{t("token.payAmount")}</span>
                     <span className="text-sm font-medium text-foreground">{buyUsdtSpent.toFixed(2)} USDT</span>
                   </div>
                   <div className="flex items-center justify-between px-4 py-3.5 border-b border-outline-variant/30">
-                    <span className="text-sm text-on-surface-variant">网络手续费</span>
+                    <span className="text-sm text-on-surface-variant">{t("token.networkFee")}</span>
                     <span className="text-sm text-foreground">0.0005 USDT</span>
                   </div>
                   <div className="flex items-center justify-between px-4 py-3.5">
-                    <span className="text-sm text-on-surface-variant">最大滑点</span>
+                    <span className="text-sm text-on-surface-variant">{t("token.maxSlippage")}</span>
                     <span className="text-sm text-primary-container">0.5%</span>
                   </div>
                 </div>
@@ -544,13 +544,13 @@ export default function TokenDetailPage() {
                   onClick={handleConfirmTrade}
                   className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold active:scale-[0.98] transition-transform glow-primary"
                 >
-                  确认交易
+                  {t("token.confirmTrade")}
                 </button>
                 <button
                   onClick={() => setShowBuyConfirm(false)}
                   className="w-full h-12 rounded-2xl text-on-surface-variant text-sm font-medium active:scale-[0.98] transition-transform"
                 >
-                  取消
+                  {t("token.cancel")}
                 </button>
               </div>
             </div>
@@ -571,7 +571,7 @@ export default function TokenDetailPage() {
               <div className="w-8" />
             )}
             <h1 className="text-base font-semibold text-foreground flex-1 text-center">
-              {sellStep === "input" ? `卖出 ${token.symbol}` : "确认卖出"}
+              {sellStep === "input" ? `${t("token.sellTitle")} ${token.symbol}` : t("token.confirmSell")}
             </h1>
             <button onClick={() => setShowSellConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
               <X className="w-6 h-6 text-foreground" />
@@ -630,11 +630,11 @@ export default function TokenDetailPage() {
                 {/* Info Rows */}
                 <div className="bg-surface-container-high rounded-2xl p-4 mb-5">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-sm text-on-surface-variant">可用余额</span>
+                    <span className="text-sm text-on-surface-variant">{t("token.availableBalance")}</span>
                     <span className="text-sm font-medium text-foreground">{availableToken.toFixed(4)} {token.symbol}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-on-surface-variant">预估手续费</span>
+                    <span className="text-sm text-on-surface-variant">{t("token.estimatedFee")}</span>
                     <span className="text-sm text-foreground">0.0005 {token.symbol}</span>
                   </div>
                 </div>
@@ -648,7 +648,7 @@ export default function TokenDetailPage() {
                       : "bg-surface-container-highest text-on-surface-variant"
                   }`}
                 >
-                  卖出
+                  {t("token.sellTitle")}
                 </button>
               </div>
             </div>
@@ -657,7 +657,7 @@ export default function TokenDetailPage() {
               <div className="flex-1 overflow-y-auto px-6 pb-6">
                 {/* Expected receive */}
                 <div className="flex flex-col items-center py-8">
-                  <p className="text-sm text-on-surface-variant mb-2">预计收到</p>
+                  <p className="text-sm text-on-surface-variant mb-2">{t("token.estimatedReceive")}</p>
                   <p className="text-[36px] font-bold text-primary-container leading-tight">{sellUsdtAmount}</p>
                   <p className="text-lg text-on-surface-variant mt-1">USDT</p>
                   <div className="mt-4 px-4 py-1.5 rounded-full bg-primary-weak">
@@ -668,15 +668,15 @@ export default function TokenDetailPage() {
                 {/* Details card */}
                 <div className="bg-surface-container-high rounded-2xl overflow-hidden">
                   <div className="flex items-center justify-between px-4 py-3.5 border-b border-outline-variant/30">
-                    <span className="text-sm text-on-surface-variant">卖出数量</span>
+                    <span className="text-sm text-on-surface-variant">{t("token.sellAmount")}</span>
                     <span className="text-sm font-medium text-foreground">{sellTokenAmount.toFixed(6)} {token.symbol}</span>
                   </div>
                   <div className="flex items-center justify-between px-4 py-3.5 border-b border-outline-variant/30">
-                    <span className="text-sm text-on-surface-variant">网络手续费</span>
+                    <span className="text-sm text-on-surface-variant">{t("token.networkFee")}</span>
                     <span className="text-sm text-foreground">0.0005 {token.symbol}</span>
                   </div>
                   <div className="flex items-center justify-between px-4 py-3.5">
-                    <span className="text-sm text-on-surface-variant">最大滑点</span>
+                    <span className="text-sm text-on-surface-variant">{t("token.maxSlippage")}</span>
                     <span className="text-sm text-primary-container">0.5%</span>
                   </div>
                 </div>
@@ -687,13 +687,13 @@ export default function TokenDetailPage() {
                   onClick={handleConfirmTrade}
                   className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold active:scale-[0.98] transition-transform glow-primary"
                 >
-                  确认交易
+                  {t("token.confirmTrade")}
                 </button>
                 <button
                   onClick={() => setShowSellConfirm(false)}
                   className="w-full h-12 rounded-2xl text-on-surface-variant text-sm font-medium active:scale-[0.98] transition-transform"
                 >
-                  取消
+                  {t("token.cancel")}
                 </button>
               </div>
             </div>
@@ -714,7 +714,7 @@ export default function TokenDetailPage() {
                   </div>
                 </div>
               </div>
-              <h2 className="text-xl font-bold text-foreground mb-1">交易成功</h2>
+              <h2 className="text-xl font-bold text-foreground mb-1">{t("token.tradeSuccess")}</h2>
               <p className="text-[32px] font-bold text-primary-container leading-tight">
                 {tradeType === "buy" 
                   ? `+${(buyUsdtAmount / token.usdtRate).toFixed(6)} ${token.symbol}`
@@ -728,18 +728,18 @@ export default function TokenDetailPage() {
             <div className="bg-surface-container-high rounded-2xl p-4 mb-5 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-on-surface-variant">
-                  {tradeType === "buy" ? "支付金额" : "卖出数量"}
+                  {tradeType === "buy" ? t("token.payAmount") : t("token.sellAmount")}
                 </span>
                 <span className="text-sm font-medium text-foreground">
                   {tradeType === "buy" ? `${buyUsdtAmount} USDT` : `${sellTokenAmount} ${token.symbol}`}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-on-surface-variant">汇率</span>
+                <span className="text-sm text-on-surface-variant">{t("token.rate")}</span>
                 <span className="text-sm text-foreground">1 {token.symbol} = {token.usdtRate.toLocaleString()} USDT</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-on-surface-variant">手续费</span>
+                <span className="text-sm text-on-surface-variant">{t("token.fee")}</span>
                 <span className="text-sm text-foreground">0.0005 USDT</span>
               </div>
             </div>
@@ -747,10 +747,10 @@ export default function TokenDetailPage() {
             {/* TxID */}
             <div className="bg-surface-container-high rounded-2xl p-4">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs text-on-surface-variant">交易哈希</span>
+                <span className="text-xs text-on-surface-variant">{t("token.txHash")}</span>
                 <button onClick={handleCopy} className="flex items-center gap-1 text-xs text-primary-container">
                   {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copied ? "已复制" : "复制"}
+                  {copied ? t("token.copied") : t("token.copy")}
                 </button>
               </div>
               <p className="text-xs text-foreground break-all leading-relaxed">{txHash}</p>
@@ -762,7 +762,7 @@ export default function TokenDetailPage() {
               onClick={() => setShowTradeSuccess(false)}
               className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold active:scale-[0.98] transition-transform glow-primary"
             >
-              完成
+              {t("token.done")}
             </button>
           </div>
         </SheetContent>
