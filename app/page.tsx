@@ -243,11 +243,11 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
       >
         {option.icon}
       </div>
-      <div className="flex-1 text-left">
+      <div className="flex-1 text-left min-w-0">
         <h3 className={`text-base leading-6 ${option.isPrimary ? "font-bold text-foreground" : "font-semibold text-foreground"}`}>
           {t(option.titleKey)}
         </h3>
-        <p className="text-[13px] text-on-surface-variant mt-0.5 leading-5">{t(option.descKey)}</p>
+        <p className="text-[13px] text-on-surface-variant mt-0.5 leading-5 truncate">{t(option.descKey)}</p>
       </div>
       <ChevronRight className="w-5 h-5 text-on-surface-variant shrink-0" />
     </div>
@@ -313,15 +313,15 @@ export default function OnboardingPage() {
   ]
 
   return (
-    <div className="h-screen flex flex-col bg-surface-container relative overflow-hidden">
+    <div className="h-screen flex flex-col bg-surface-container overflow-hidden">
 
       {/* ── Full-height background with animations ── */}
       <div className="absolute inset-0 z-0">
         <HeroBg />
       </div>
 
-      {/* ── Header floating above canvas ── */}
-      <header className="relative z-10 flex items-center justify-between px-5 pt-12 pb-4">
+      {/* ── Header ── */}
+      <header className="relative z-10 flex items-center justify-between px-5 pt-12 pb-4 shrink-0">
         <div className="flex items-center gap-2">
           <Logo className="w-6 h-6" />
           <span
@@ -334,27 +334,26 @@ export default function OnboardingPage() {
         <LanguagePicker />
       </header>
 
-      {/* ── Hero text - overlaid on animation diffusion zone ── */}
-      <div className="absolute z-10 left-0 right-0 text-center px-5" style={{ top: "calc(24% + 35px)" }}>
-        <h1
-          className="text-[28px] font-semibold text-foreground leading-[1.25] tracking-[-0.01em] mb-2"
-          style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
-        >
-          {t("onboarding.heroTitle")}
-        </h1>
-        <p className="text-sm text-on-surface-variant leading-5">
-          {t("onboarding.heroSubtitle")}
-        </p>
+      {/* ── Animation area + Hero text ── */}
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center pb-8 min-h-0">
+        <div className="text-center px-5">
+          <h1
+            className="text-[28px] font-semibold text-foreground leading-[1.25] tracking-[-0.01em] mb-2"
+            style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
+          >
+            {t("onboarding.heroTitle")}
+          </h1>
+          <p className="text-sm text-on-surface-variant leading-5">
+            {t("onboarding.heroSubtitle")}
+          </p>
+        </div>
       </div>
 
-      {/* ── Spacer for animation area ── */}
-      <div className="flex-1 relative z-0" />
-
       {/* ── Bottom content zone - options and footer ── */}
-      <div className="relative z-10 flex flex-col shrink-0 pt-24">
-        {/* 文字区域背景渐变 - 让文字更易读 */}
-        <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent 0%, var(--background) 30%)" }} />
-        
+      <div className="relative z-10 flex flex-col shrink-0">
+        {/* 渐变背景让选项卡区域更清晰 */}
+        <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent 0%, var(--background) 25%)" }} />
+
         <div className="relative flex flex-col gap-3 px-5 max-w-sm mx-auto w-full">
           {options.map((option, index) => (
             <OnboardingCard key={index} option={option} />
@@ -362,7 +361,7 @@ export default function OnboardingPage() {
         </div>
 
         {/* Footer */}
-        <footer className="relative px-5 pb-8 pt-6">
+        <footer className="relative px-5 pb-8 pt-5">
           <div className="text-center max-w-[70%] mx-auto">
             <p className="text-[11px] text-on-surface-variant/50 leading-4">
               {t("onboarding.disclaimer")}
