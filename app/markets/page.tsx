@@ -90,6 +90,20 @@ export default function MarketsPage() {
     <div className={`h-screen overflow-hidden flex flex-col ${isLightMode ? "bg-background" : "bg-background"}`}>
       <WalletHeader />
 
+      {/* Search */}
+      <div className="px-5 pb-3 shrink-0">
+        <div className={`flex items-center gap-3 px-4 h-10 rounded-xl ${isLightMode ? "bg-surface-container-high border border-outline-variant" : "bg-surface-container-high"}`}>
+          <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
+          <input
+            type="text"
+            placeholder={t("markets.searchPlaceholder")}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant/50 outline-none"
+          />
+        </div>
+      </div>
+
       {/* Tabs */}
       <div className="px-5 pb-3 shrink-0 flex items-center gap-3">
         {(["hot", "favorites"] as const).map((tab) => (
@@ -110,20 +124,6 @@ export default function MarketsPage() {
             )}
           </button>
         ))}
-      </div>
-
-      {/* Search */}
-      <div className="px-5 pb-3 shrink-0">
-        <div className={`flex items-center gap-3 px-4 h-10 rounded-xl ${isLightMode ? "bg-surface-container-high border border-outline-variant" : "bg-surface-container-high"}`}>
-          <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
-          <input
-            type="text"
-            placeholder={t("markets.searchPlaceholder")}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant/50 outline-none"
-          />
-        </div>
       </div>
 
       {/* Column headers */}
