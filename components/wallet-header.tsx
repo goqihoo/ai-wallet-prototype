@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Wallet, Copy, Check } from "lucide-react"
+import { Wallet, Copy, Check, Shield } from "lucide-react"
 import Image from "next/image"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
@@ -47,9 +47,7 @@ export function WalletHeader() {
           <div className="relative w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center">
             <Wallet className="w-5 h-5 text-primary-container" />
             {isBackedUp && (
-              <div className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-primary-container flex items-center justify-center">
-                <Check className="w-2 h-2 text-on-primary-container" strokeWidth={4} />
-              </div>
+              <Shield className="absolute -top-1 -right-1 w-3.5 h-3.5 text-primary-container" strokeWidth={2.5} />
             )}
           </div>
           <div className="text-left">
