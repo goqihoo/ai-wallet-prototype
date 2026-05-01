@@ -141,19 +141,6 @@ body {
   --border: var(--outline-variant);
   --input: var(--surface-container-lowest);
   --ring: var(--primary-container);
-
-  /* Onboarding effects - Light theme */
-  --onboarding-glow-light: rgba(109, 40, 217, 0.25);
-  --onboarding-glow-dark: rgba(80, 20, 160, 0.10);
-  --onboarding-glow-bright: rgba(140, 80, 240, 0.35);
-  --onboarding-ripple-1: rgba(109, 40, 217, 0.4);
-  --onboarding-ripple-2: rgba(90, 30, 180, 0.25);
-  --onboarding-ripple-3: rgba(110, 50, 200, 0.2);
-  --onboarding-cube-border: rgba(140, 80, 230, 0.5);
-  --onboarding-cube-bg: rgba(110, 60, 200, 0.1);
-  --onboarding-cube-shadow: rgba(109, 40, 217, 0.2);
-  --onboarding-star-shadow: rgba(150, 100, 250, 0.4);
-  --onboarding-bottom-gradient: rgba(109, 40, 217, 0.08);
 }
 
 @theme inline {
@@ -271,17 +258,17 @@ body {
   --icon-container-bg: #1A2230;
 
   /* Onboarding effects */
-  --onboarding-glow-light: rgba(160, 120, 255, 0.35);
-  --onboarding-glow-dark: rgba(100, 80, 220, 0.18);
-  --onboarding-glow-bright: rgba(200, 160, 255, 0.45);
-  --onboarding-ripple-1: rgba(160, 120, 255, 0.5);
-  --onboarding-ripple-2: rgba(120, 90, 255, 0.35);
-  --onboarding-ripple-3: rgba(140, 100, 255, 0.3);
-  --onboarding-cube-border: rgba(160, 140, 255, 0.6);
-  --onboarding-cube-bg: rgba(120, 100, 220, 0.2);
-  --onboarding-cube-shadow: rgba(160, 120, 255, 0.3);
-  --onboarding-star-shadow: rgba(160, 140, 255, 0.6);
-  --onboarding-bottom-gradient: #15121b;
+  --onboarding-glow-light: rgba(124, 58, 237, 0.25);
+  --onboarding-glow-dark: rgba(80, 30, 180, 0.10);
+  --onboarding-glow-bright: rgba(160, 90, 255, 0.40);
+  --onboarding-ripple-1: rgba(124, 58, 237, 0.4);
+  --onboarding-ripple-2: rgba(100, 40, 200, 0.25);
+  --onboarding-ripple-3: rgba(120, 50, 220, 0.2);
+  --onboarding-cube-border: rgba(150, 90, 255, 0.5);
+  --onboarding-cube-bg: rgba(120, 60, 220, 0.1);
+  --onboarding-cube-shadow: rgba(124, 58, 237, 0.2);
+  --onboarding-star-shadow: rgba(160, 110, 255, 0.4);
+  --onboarding-bottom-gradient: rgba(124, 58, 237, 0.08);
 
   --secondary: #6a7a90;
   --on-secondary: #0d2830;
