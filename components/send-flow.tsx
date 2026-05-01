@@ -5,6 +5,7 @@ import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Che
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
+import { useCurrency } from "@/lib/currency-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 interface SendFlowProps {
@@ -15,23 +16,23 @@ interface SendFlowProps {
 
 type RiskLevel = "safe" | "risky" | "dangerous"
 
-// Holdings for display in send token list
-const holdingsMap: Record<string, { balance: string; value: string }> = {
-  ETH:     { balance: "0.00",    value: "$0.00" },
-  USDC:    { balance: "542.00",  value: "$542.00" },
-  WETH:    { balance: "2.14",    value: "$4,461.41" },
-  cbBTC:   { balance: "0.024",   value: "$1,707.07" },
-  AERO:    { balance: "98.00",   value: "$85.46" },
-  VIRTUAL: { balance: "31.00",   value: "$56.73" },
+// Holdings for display in send token list — values in USD for conversion
+const holdingsMap: Record<string, { balance: string; valueUSD: number }> = {
+  ETH:     { balance: "0.00",    valueUSD: 0 },
+  USDC:    { balance: "542.00",  valueUSD: 542.00 },
+  WETH:    { balance: "2.14",    valueUSD: 4461.41 },
+  cbBTC:   { balance: "0.024",   valueUSD: 1707.07 },
+  AERO:    { balance: "98.00",   valueUSD: 85.46 },
+  VIRTUAL: { balance: "31.00",   valueUSD: 56.73 },
 }
 
 const tokens = WHITELIST_TOKENS.map((t) => ({
-  symbol:  t.symbol,
-  name:    t.name,
-  logo:    t.logo,
-  price:   t.priceNum,
-  balance: holdingsMap[t.symbol]?.balance ?? "0.00",
-  value:   holdingsMap[t.symbol]?.value   ?? "$0.00",
+  symbol:   t.symbol,
+  name:     t.name,
+  logo:     t.logo,
+  price:    t.priceNum,
+  balance:  holdingsMap[t.symbol]?.balance  ?? "0.00",
+  valueUSD: holdingsMap[t.symbol]?.valueUSD ?? 0,
 }))
 
 const contacts = [
@@ -43,6 +44,8 @@ const contacts = [
 
 export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const { t } = useTranslation()
+  const { currency, convertFromUSD, formatCurrency, formatNative } = useCurrency()
+
   // If preselectedToken provided, skip step 1 (token selection)
   const initialToken = preselectedToken ? tokens.find(t => t.symbol === preselectedToken) || null : null
   const initialStep = preselectedToken && initialToken ? 2 : 1
@@ -57,7 +60,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const [aiResult, setAiResult] = useState<"checking" | "safe" | "risky" | "dangerous" | null>(null)
   const [addressChecking, setAddressChecking] = useState(false)
   const [addressChecked, setAddressChecked] = useState(false)
-  const [showInUSD, setShowInUSD] = useState(false)
+  // true = input in fiat (user's selected currency), false = input in token
+  const [showInFiat, setShowInFiat] = useState(false)
   const [riskAcknowledged, setRiskAcknowledged] = useState(false)
   const [showTxDetails, setShowTxDetails] = useState(false)
 
@@ -67,7 +71,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         setStep(1); setSelectedToken(null); setAddress(""); setAddressRisk("safe"); setTransactionRisk("safe")
         setAmount(""); setSearchToken(""); setAiResult(null)
         setAddressChecking(false); setAddressChecked(false)
-        setShowInUSD(false); setRiskAcknowledged(false); setShowTxDetails(false)
+        setShowInFiat(false); setRiskAcknowledged(false); setShowTxDetails(false)
       }, 300)
     } else if (open && preselectedToken && initialToken) {
       // When opening with preselectedToken, initialize to step 2
@@ -81,7 +85,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
       setAiResult(null)
       setAddressChecking(false)
       setAddressChecked(false)
-      setShowInUSD(false)
+      setShowInFiat(false)
       setRiskAcknowledged(false)
       setShowTxDetails(false)
     }
@@ -155,19 +159,49 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
     t.symbol.toLowerCase().includes(searchToken.toLowerCase())
   )
 
+  // Price of the selected token in the user's fiat currency
+  const tokenFiatPrice = selectedToken ? convertFromUSD(selectedToken.price) : 0
+
+  // When inputting in token units: display as-is; convert to fiat for secondary
+  // When inputting in fiat units: display as-is; convert to token for secondary
   const getDisplayAmount = () => {
     if (!amount) return "0"
-    if (showInUSD && selectedToken) return (parseFloat(amount) * selectedToken.price).toFixed(2)
     return amount
   }
 
   const getSecondaryAmount = () => {
-    if (!amount || !selectedToken) return showInUSD ? `≈ 0 ${selectedToken?.symbol || ""}` : "≈ $0.00"
-    if (showInUSD) return `≈ ${(parseFloat(amount) / selectedToken.price).toFixed(6)} ${selectedToken.symbol}`
-    return `≈ $${(parseFloat(amount) * selectedToken.price).toFixed(2)}`
+    const num = parseFloat(amount)
+    if (!amount || isNaN(num) || !selectedToken) {
+      return showInFiat
+        ? `≈ 0 ${selectedToken?.symbol || ""}`
+        : `≈ ${formatNative(0)}`
+    }
+    if (showInFiat) {
+      // user typed fiat amount → show equivalent token count
+      const tokenEquiv = tokenFiatPrice > 0 ? num / tokenFiatPrice : 0
+      return `≈ ${tokenEquiv.toFixed(6)} ${selectedToken.symbol}`
+    } else {
+      // user typed token count → show equivalent fiat amount (already native)
+      return `≈ ${formatNative(num * tokenFiatPrice)}`
+    }
   }
 
-  const getUnitLabel = () => showInUSD ? "USDT" : (selectedToken?.symbol || "")
+  // The token amount in token units (used for step 4 / 5 summary)
+  const getTokenAmount = () => {
+    const num = parseFloat(amount) || 0
+    if (showInFiat) {
+      return tokenFiatPrice > 0 ? (num / tokenFiatPrice).toFixed(6) : "0"
+    }
+    return amount || "0"
+  }
+
+  // Fiat value of the token amount being sent (already in native currency)
+  const getSendFiatValue = () => {
+    return formatNative(parseFloat(getTokenAmount()) * tokenFiatPrice)
+  }
+
+  // Label shown on the toggle button
+  const getUnitLabel = () => showInFiat ? currency : (selectedToken?.symbol || "")
 
   const getTitle = () => step === 1 ? t("send.selectToken") : `${selectedToken?.symbol || ""} ${t("send.title")}`
 
@@ -231,7 +265,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </div>
                   <div className="text-right">
                     <p className="text-sm font-medium text-foreground">{token.balance}</p>
-                    <p className="text-xs text-on-surface-variant">{token.value}</p>
+                    <p className="text-xs text-on-surface-variant">{formatCurrency(token.valueUSD)}</p>
                   </div>
                 </button>
               ))}
@@ -383,8 +417,10 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                       <p className={`flex-1 min-w-0 text-[48px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-on-surface-variant/30" : "text-foreground"}`}>
                         {getDisplayAmount()}
                       </p>
-                      <button onClick={() => setShowInUSD(v => !v)}
-                        className="shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-highest active:scale-95 transition-all">
+                      <button
+                        onClick={() => { setShowInFiat(v => !v); setAmount("") }}
+                        className="shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-highest active:scale-95 transition-all"
+                      >
                         <span className="text-sm font-semibold text-foreground">{getUnitLabel()}</span>
                         <ArrowUpDown className="w-4 h-4 text-on-surface-variant" />
                       </button>
@@ -501,7 +537,10 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   )}
                   <div className="flex-1 min-w-0">
                     <p className="text-xs text-on-surface-variant">{t("send.sendingAmount")}</p>
-                    <p className="text-xl font-bold text-foreground">{amount} {selectedToken?.symbol}</p>
+                    <p className="text-xl font-bold text-foreground">{getTokenAmount()} {selectedToken?.symbol}</p>
+                    <p className="text-xs text-on-surface-variant mt-0.5">
+                      {selectedToken && getSendFiatValue()}
+                    </p>
                   </div>
                 </div>
                 <div className="h-px bg-outline-variant/30 mb-3" />
@@ -593,8 +632,11 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 <Check className="w-10 h-10 text-primary-container" />
               </div>
               <p className="text-[20px] font-semibold text-primary-container mb-6">{t("send.transferSuccess")}</p>
-              <p className="text-[40px] font-bold text-foreground mb-2">
-                {amount} <span className="text-[24px] font-medium text-on-surface-variant">{selectedToken?.symbol}</span>
+              <p className="text-[40px] font-bold text-foreground mb-1">
+                {getTokenAmount()} <span className="text-[24px] font-medium text-on-surface-variant">{selectedToken?.symbol}</span>
+              </p>
+              <p className="text-sm text-on-surface-variant mb-5">
+                {selectedToken && getSendFiatValue()}
               </p>
               <button
                 onClick={() => setShowTxDetails(v => !v)}

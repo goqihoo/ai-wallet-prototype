@@ -68,7 +68,7 @@ function EmptyWalletHome({
   onExchangeWithdrawClick: () => void
 }) {
   const { t } = useTranslation()
-  const { convertFromUSD, formatCurrency } = useCurrency()
+  const { formatCurrency } = useCurrency()
   const isFromExchange = entryType === "exchange"
   return (
     <>

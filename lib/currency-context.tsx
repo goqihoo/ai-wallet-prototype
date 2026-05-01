@@ -35,7 +35,10 @@ interface CurrencyContextType {
   setCurrency: (currency: Currency) => void
   currencyInfo: CurrencyInfo
   convertFromUSD: (amountInUSD: number) => number
-  formatCurrency: (amount: number, options?: { showSymbol?: boolean; decimals?: number }) => string
+  /** formatCurrency: accepts a USD amount, converts & formats it */
+  formatCurrency: (amountInUSD: number, options?: { showSymbol?: boolean }) => string
+  /** formatNative: accepts an already-converted native amount and formats it (no conversion) */
+  formatNative: (nativeAmount: number, options?: { showSymbol?: boolean }) => string
   getCurrencySymbol: () => string
 }
 
@@ -63,31 +66,45 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
     return amountInUSD * EXCHANGE_RATES[currency]
   }
 
-  const formatCurrency = (amount: number, options = {}): string => {
-    const { showSymbol = true, decimals = 2 } = options
+  // Accepts a USD amount, converts it to the user's selected currency, then formats it.
+  const formatCurrency = (amountInUSD: number, options: { showSymbol?: boolean; decimals?: number } = {}): string => {
+    const { showSymbol = true } = options
+    const converted = amountInUSD * EXCHANGE_RATES[currency]
     const symbol = CURRENCIES[currency].symbol
-    
-    // Handle different decimal places for different currencies
-    let finalDecimals = decimals
+
+    // Auto decimal places: VND and IDR use 0, others use 2
+    let decimals = 2
     if (currency === 'VND' || currency === 'IDR') {
-      finalDecimals = 0  // No decimals for large-value currencies
-    } else if (currency === 'THB' || currency === 'MYR' || currency === 'CNY') {
-      finalDecimals = 2
+      decimals = 0
     }
 
-    const formatted = amount.toLocaleString(CURRENCIES[currency].locale, {
-      minimumFractionDigits: finalDecimals,
-      maximumFractionDigits: finalDecimals,
+    const formatted = converted.toLocaleString(CURRENCIES[currency].locale, {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
     })
 
-    if (!showSymbol) {
-      return formatted
-    }
+    if (!showSymbol) return formatted
 
-    // Place symbol based on currency convention
+    // Place symbol by convention: VND and THB go after the number
     if (currency === 'VND' || currency === 'THB') {
       return `${formatted} ${symbol}`
     }
+    return `${symbol}${formatted}`
+  }
+
+  // Format an already-converted native-currency amount (no conversion step)
+  const formatNative = (nativeAmount: number, options: { showSymbol?: boolean } = {}): string => {
+    const { showSymbol = true } = options
+    const symbol = CURRENCIES[currency].symbol
+    let decimals = 2
+    if (currency === 'VND' || currency === 'IDR') decimals = 0
+
+    const formatted = nativeAmount.toLocaleString(CURRENCIES[currency].locale, {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    })
+    if (!showSymbol) return formatted
+    if (currency === 'VND' || currency === 'THB') return `${formatted} ${symbol}`
     return `${symbol}${formatted}`
   }
 
@@ -106,6 +123,7 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
       currencyInfo: CURRENCIES[currency],
       convertFromUSD,
       formatCurrency,
+      formatNative,
       getCurrencySymbol,
     }}>
       {children}

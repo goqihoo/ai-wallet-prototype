@@ -9,7 +9,7 @@ import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
 import { TransactionHistorySheet } from "@/components/transaction-history-sheet"
 import { useTranslation } from "@/lib/language-context"
-import { useCurrency } from "@/lib/currency-context"
+import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
 import { WHITELIST_TOKENS, isWhitelisted } from "@/lib/whitelist-tokens"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import Image from "next/image"
@@ -90,7 +90,7 @@ export default function TokenDetailPage() {
   const params = useParams()
   const router = useRouter()
   const { t } = useTranslation()
-  const { formatCurrency } = useCurrency()
+  const { currency, currencyInfo, formatCurrency, formatNative } = useCurrency()
   const symbol = (params.symbol as string).toUpperCase()
   const token = tokenData[symbol] || tokenData["USDC"]
   
@@ -122,22 +122,25 @@ export default function TokenDetailPage() {
 
   const chartData = generateCandlestickData(token.priceNum, activePeriod)
 
-  // Buy computed values
-  // buyAmount is always in the selected buyInputMode unit
+  // Buy computed values — buyInputMode "usdt" means user types in their fiat currency
   const buyAmountNum = parseFloat(buyAmount) || 0
-  // USDT spent and token received
-  const buyUsdtSpent  = buyInputMode === "usdt" ? buyAmountNum : buyAmountNum * token.usdtRate
+  // Convert fiat input back to USD for token math (token.usdtRate is USD-based)
+  const buyUsdtSpent = buyInputMode === "usdt"
+    ? buyAmountNum / (EXCHANGE_RATES[currency] || 1)           // fiat → USD
+    : buyAmountNum * token.usdtRate                            // token → USD
   const buyTokenReceive = buyInputMode === "usdt"
-    ? (buyAmountNum / token.usdtRate).toFixed(6)
+    ? (buyUsdtSpent / token.usdtRate).toFixed(6)
     : buyAmountNum.toFixed(6)
-  const buyUsdtAmount = buyUsdtSpent // legacy ref for success sheet
+  const buyUsdtAmount = buyUsdtSpent // USD amount, used by formatCurrency in success sheet
 
-  // Sell computed values
+  // Sell computed values — sellInputMode "usdt" means user types in their fiat currency
   const sellAmountNum = parseFloat(sellAmount) || 0
-  const sellTokenAmount = sellInputMode === "token" ? sellAmountNum : sellAmountNum / token.usdtRate
+  const sellTokenAmount = sellInputMode === "token"
+    ? sellAmountNum
+    : (sellAmountNum / (EXCHANGE_RATES[currency] || 1)) / token.usdtRate  // fiat → USD → token
   const sellUsdtAmount = sellInputMode === "token"
     ? (sellAmountNum * token.usdtRate).toFixed(2)
-    : sellAmountNum.toFixed(2)
+    : (sellAmountNum / (EXCHANGE_RATES[currency] || 1)).toFixed(2)        // fiat → USD
 
   const txHash = "0x8f3c9a2b4e5d6f7a8b9c0d1e2f3a4b5c6d7e8f9a"
   const txTime = new Date().toLocaleString("zh-CN", { hour12: false }).replace(/\//g, "-")
@@ -156,7 +159,9 @@ export default function TokenDetailPage() {
   }
   
   function handleBuyAmountPercent(percent: number) {
-    const base = buyInputMode === "usdt" ? availableUsdt : availableUsdt / token.usdtRate
+    // When in fiat mode, convert available USD balance to the user's currency first
+    const availableFiat = availableUsdt * (EXCHANGE_RATES[currency] || 1)
+    const base = buyInputMode === "usdt" ? availableFiat : availableUsdt / token.usdtRate
     const decimals = buyInputMode === "usdt" ? 2 : 6
     setBuyAmount((base * percent / 100).toFixed(decimals))
   }
@@ -174,7 +179,9 @@ export default function TokenDetailPage() {
   }
   
   function handleSellAmountPercent(percent: number) {
-    const base = sellInputMode === "token" ? availableToken : availableToken * token.usdtRate
+    // When in fiat mode, convert available token value to user's currency
+    const availableTokenFiat = availableToken * token.usdtRate * (EXCHANGE_RATES[currency] || 1)
+    const base = sellInputMode === "token" ? availableToken : availableTokenFiat
     const decimals = sellInputMode === "token" ? 4 : 2
     setSellAmount((base * percent / 100).toFixed(decimals))
   }
@@ -462,7 +469,7 @@ export default function TokenDetailPage() {
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high active:scale-95 transition-all"
                 >
                   <span className="text-sm font-medium text-on-surface-variant">
-                    {buyInputMode === "usdt" ? "USDT" : token.symbol}
+                    {buyInputMode === "usdt" ? currency : token.symbol}
                   </span>
                   <ArrowDownUp className="w-3.5 h-3.5 text-primary-container" />
                 </button>
@@ -470,7 +477,7 @@ export default function TokenDetailPage() {
                 <p className="text-sm text-primary-container mt-3">
                   {buyInputMode === "usdt"
                     ? `≈ ${buyAmountNum > 0 ? buyTokenReceive : "0"} ${token.symbol}`
-                    : `≈ ${buyAmountNum > 0 ? buyUsdtSpent.toFixed(2) : "0"} USDT`
+                    : `≈ ${buyAmountNum > 0 ? formatCurrency(buyUsdtSpent) : formatCurrency(0)}`
                   }
                 </p>
               </div>
@@ -605,14 +612,14 @@ export default function TokenDetailPage() {
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high active:scale-95 transition-all"
                 >
                   <span className="text-sm font-medium text-on-surface-variant">
-                    {sellInputMode === "token" ? token.symbol : "USDT"}
+                    {sellInputMode === "token" ? token.symbol : currency}
                   </span>
                   <ArrowDownUp className="w-3.5 h-3.5 text-primary-container" />
                 </button>
                 {/* Converted equivalent */}
                 <p className="text-sm text-primary-container mt-3">
                   {sellInputMode === "token"
-                    ? `≈ ${sellAmountNum > 0 ? sellUsdtAmount : "0.00"} USDT`
+                    ? `≈ ${sellAmountNum > 0 ? formatCurrency(parseFloat(sellUsdtAmount)) : formatCurrency(0)}`
                     : `≈ ${sellAmountNum > 0 ? sellTokenAmount.toFixed(6) : "0"} ${token.symbol}`
                   }
                 </p>
@@ -664,8 +671,8 @@ export default function TokenDetailPage() {
                 {/* Expected receive */}
                 <div className="flex flex-col items-center py-8">
                   <p className="text-sm text-on-surface-variant mb-2">{t("token.estimatedReceive")}</p>
-                  <p className="text-[36px] font-bold text-primary-container leading-tight">{formatCurrency(sellUsdtAmount, { showSymbol: false })}</p>
-                  <p className="text-lg text-on-surface-variant mt-1">({formatCurrency(0, { showSymbol: true, decimals: 0 }).split(/\d/)[0]})</p>
+                  <p className="text-[36px] font-bold text-primary-container leading-tight">{formatCurrency(sellUsdtAmount)}</p>
+                  <p className="text-sm text-on-surface-variant mt-1">{currencyInfo.code}</p>
                   <div className="mt-4 px-4 py-1.5 rounded-full bg-primary-weak">
                     <span className="text-xs text-primary-container">1 {token.symbol} = {token.usdtRate.toLocaleString()} USDT</span>
                   </div>
