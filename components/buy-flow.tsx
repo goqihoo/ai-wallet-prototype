@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, ChevronRight, Check, Copy, Wallet, Search, ShieldCheck, X } from "lucide-react"
+import { ChevronLeft, Check, Copy, Search, ShieldCheck, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { AmountInput } from "@/components/amount-input"
 import Image from "next/image"
@@ -14,8 +14,6 @@ interface BuyFlowProps {
   onClose: () => void
   preselectedToken?: string // Skip token selection if provided
 }
-
-const presetAmounts = [10, 100, 200, 500]
 
 // First 2 whitelist tokens as recommended, rest as popular
 const allWhitelistTokens = WHITELIST_TOKENS.map((t) => ({
@@ -86,10 +84,6 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
     } else {
       setAmount(prev => (prev === "0" ? key : prev + key))
     }
-  }
-
-  const handlePresetClick = (value: number) => {
-    setAmount(value.toString())
   }
 
   const handleContinue = () => {
@@ -212,45 +206,8 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               <p className="text-sm text-on-surface-variant">{getCurrencySymbol()}{tokenAmount} {selectedToken?.symbol || "ETH"}</p>
             </div>
 
-            {/* Bottom: Payment Channel + Preset + Keypad + CTA */}
-            <div className="px-4 space-y-3">
-              {/* Payment Channel */}
-              <div>
-                <p className="text-xs text-on-surface-variant mb-2">{t("buy.paymentChannel")}</p>
-                <button className="w-full flex items-center justify-between p-3 bg-surface-container-high hover:bg-surface-container-highest rounded-2xl transition-colors">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full flex items-center justify-center">
-                      <Wallet className="w-5 h-5 text-primary-container" />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-foreground">MoonPay</span>
-                      <span className="text-[11px] text-primary-container bg-primary-container/10 px-2 py-0.5 rounded-lg">{t("buy.recommended")}</span>
-                    </div>
-                  </div>
-                  <ChevronRight className="w-5 h-5 text-on-surface-variant" />
-                </button>
-              </div>
-
-              {/* Preset Amounts */}
-              <div className="flex gap-2">
-                {presetAmounts.map((preset) => {
-                  const convertedAmount = convertFromUSD(preset)
-                  return (
-                    <button
-                      key={preset}
-                      onClick={() => handlePresetClick(convertedAmount.toString())}
-                      className={`flex-1 py-2 rounded-2xl text-sm font-medium transition-all ${
-                        parseFloat(amount) === convertedAmount
-                          ? "bg-primary-container text-on-primary-container"
-                          : "bg-surface-container-high text-foreground"
-                      }`}
-                    >
-                      {getCurrencySymbol()}{convertedAmount.toLocaleString('en-US', { maximumFractionDigits: 0 })}
-                    </button>
-                  )
-                })}
-              </div>
-
+            {/* Bottom: Amount Input + CTA */}
+            <div className="px-4 space-y-3 pb-6">
               {/* Amount Input Component */}
               <AmountInput
                 amount={amount}
@@ -264,19 +221,17 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               />
 
               {/* CTA */}
-              <div>
-                <button
-                  onClick={handleContinue}
-                  disabled={!amount || parseFloat(amount) <= 0}
-                  className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
-                    amount && parseFloat(amount) > 0
-                      ? "bg-primary-container glow-primary text-on-primary-container"
-                      : "bg-surface-container-highest text-on-surface-variant"
-                  }`}
-                >
-                  {t("common.continue")}
-                </button>
-              </div>
+              <button
+                onClick={handleContinue}
+                disabled={!amount || parseFloat(amount) <= 0}
+                className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
+                  amount && parseFloat(amount) > 0
+                    ? "bg-primary-container glow-primary text-on-primary-container"
+                    : "bg-surface-container-highest text-on-surface-variant"
+                }`}
+              >
+                {t("common.continue")}
+              </button>
             </div>
           </div>
         )}
