@@ -27,41 +27,34 @@ export function BottomNav({ active }: { active: NavTab }) {
       <Link
         key={id}
         href={href}
-        className="flex flex-col items-center gap-1 py-2 px-3 transition-all relative"
+        className="flex flex-col items-center justify-center gap-1.5 w-14 py-2 transition-all active:scale-90"
       >
-        {isActive && (
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-14 rounded-2xl bg-primary-weak pointer-events-none" />
-        )}
-        <div className="relative z-10 flex flex-col items-center gap-1">
-          <Icon
-            className={`w-6 h-6 transition-colors ${isActive ? "text-primary-strong" : "text-outline"}`}
-            strokeWidth={isActive ? 2.5 : 1.5}
-          />
-          <span className={`text-[10px] font-medium transition-colors ${isActive ? "text-primary-strong" : "text-outline"}`}>
-            {t(labelKey)}
-          </span>
-        </div>
+        <Icon
+          className={`w-6 h-6 transition-colors ${isActive ? "text-primary-strong" : "text-outline/60"}`}
+          strokeWidth={isActive ? 2.2 : 1.5}
+        />
+        {/* Active indicator dot */}
+        <span className={`w-1 h-1 rounded-full transition-all ${isActive ? "bg-primary-strong opacity-100" : "opacity-0"}`} />
       </Link>
     )
   }
 
   return (
-    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-background/70 backdrop-blur-md border-t border-outline-variant/50 px-2 pb-6 pt-2">
+    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-background/80 backdrop-blur-md border-t border-outline-variant/30 px-4 pb-6 pt-1">
       <div className="flex items-center justify-around">
         {/* Left tabs */}
         {leftTabs.map(renderTab)}
 
-        {/* Airdrop — center raised rounded-square button */}
-        <div className="relative flex flex-col items-center" style={{ marginTop: "-22px" }}>
+        {/* Airdrop — center raised rounded-square FAB */}
+        <div className="relative flex flex-col items-center" style={{ marginTop: "-20px" }}>
           <Link
             href="/airdrop"
-            className="relative active:scale-95 transition-transform"
+            className="relative active:scale-90 transition-transform"
           >
-            {/* Rounded square button */}
-            <div className="w-14 h-14 rounded-[18px] bg-primary-container flex items-center justify-center shadow-[0_8px_24px_-4px_rgba(0,0,0,0.35)]">
+            <div className="w-14 h-14 rounded-[18px] bg-primary-container flex items-center justify-center shadow-[0_8px_28px_-4px_rgba(0,0,0,0.4)]">
               <Gift className="w-7 h-7 text-on-primary-container" strokeWidth={1.8} />
             </div>
-            {/* Red dot */}
+            {/* Notification badge */}
             <span className="absolute -top-1 -right-1 flex h-3 w-3">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-color-negative opacity-60" />
               <span className="relative inline-flex rounded-full h-3 w-3 bg-color-negative border-2 border-background" />
