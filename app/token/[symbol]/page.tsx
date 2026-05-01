@@ -101,9 +101,11 @@ export default function TokenDetailPage() {
   const [showBuyConfirm, setShowBuyConfirm] = useState(false)
   const [buyStep, setBuyStep] = useState<"input" | "confirm">("input")
   const [buyAmount, setBuyAmount] = useState("")
+  const [buyInputMode, setBuyInputMode] = useState<"usdt" | "token">("usdt")
   const [showSellConfirm, setShowSellConfirm] = useState(false)
   const [sellStep, setSellStep] = useState<"input" | "confirm">("input")
   const [sellAmount, setSellAmount] = useState("")
+  const [sellInputMode, setSellInputMode] = useState<"usdt" | "token">("token")
   const [showTradeSuccess, setShowTradeSuccess] = useState(false)
   const [tradeType, setTradeType] = useState<"buy" | "sell">("buy")
   const [copied, setCopied] = useState(false)
@@ -114,10 +116,23 @@ export default function TokenDetailPage() {
 
   const chartData = generateCandlestickData(token.priceNum, activePeriod)
 
-  // Mock trade values (buy side - legacy refs for success sheet)
-  const buyUsdtAmount = parseFloat(buyAmount) || 0
-  const sellTokenAmount = parseFloat(sellAmount) || 0
-  const sellUsdtAmount = sellTokenAmount > 0 ? (sellTokenAmount * token.usdtRate).toFixed(2) : "0"
+  // Buy computed values
+  // buyAmount is always in the selected buyInputMode unit
+  const buyAmountNum = parseFloat(buyAmount) || 0
+  // USDT spent and token received
+  const buyUsdtSpent  = buyInputMode === "usdt" ? buyAmountNum : buyAmountNum * token.usdtRate
+  const buyTokenReceive = buyInputMode === "usdt"
+    ? (buyAmountNum / token.usdtRate).toFixed(6)
+    : buyAmountNum.toFixed(6)
+  const buyUsdtAmount = buyUsdtSpent // legacy ref for success sheet
+
+  // Sell computed values
+  const sellAmountNum = parseFloat(sellAmount) || 0
+  const sellTokenAmount = sellInputMode === "token" ? sellAmountNum : sellAmountNum / token.usdtRate
+  const sellUsdtAmount = sellInputMode === "token"
+    ? (sellAmountNum * token.usdtRate).toFixed(2)
+    : sellAmountNum.toFixed(2)
+
   const txHash = "0x8f3c9a2b4e5d6f7a8b9c0d1e2f3a4b5c6d7e8f9a"
   const txTime = new Date().toLocaleString("zh-CN", { hour12: false }).replace(/\//g, "-")
 
@@ -135,8 +150,9 @@ export default function TokenDetailPage() {
   }
   
   function handleBuyAmountPercent(percent: number) {
-    const amount = (availableUsdt * percent / 100).toFixed(2)
-    setBuyAmount(amount)
+    const base = buyInputMode === "usdt" ? availableUsdt : availableUsdt / token.usdtRate
+    const decimals = buyInputMode === "usdt" ? 2 : 6
+    setBuyAmount((base * percent / 100).toFixed(decimals))
   }
   
   function handleBuyProceed() {
@@ -157,8 +173,9 @@ export default function TokenDetailPage() {
   }
   
   function handleSellAmountPercent(percent: number) {
-    const amount = (availableToken * percent / 100).toFixed(4)
-    setSellAmount(amount)
+    const base = sellInputMode === "token" ? availableToken : availableToken * token.usdtRate
+    const decimals = sellInputMode === "token" ? 4 : 2
+    setSellAmount((base * percent / 100).toFixed(decimals))
   }
   
   function handleSellProceed() {
@@ -422,22 +439,33 @@ export default function TokenDetailPage() {
             <div className="flex flex-col flex-1 min-h-0">
               {/* Amount display - centered */}
               <div className="flex-1 flex flex-col items-center justify-center px-6">
-                <div className="flex items-baseline gap-1 mb-1">
-                  <input
-                    type="text"
-                    inputMode="decimal"
-                    value={buyAmount}
-                    onChange={(e) => {
-                      const val = e.target.value.replace(/[^0-9.]/g, "")
-                      if (val === "" || /^\d*\.?\d*$/.test(val)) setBuyAmount(val)
-                    }}
-                    placeholder="0"
-                    className="w-full text-center text-[48px] font-bold text-foreground bg-transparent outline-none placeholder:text-on-surface-variant/30 leading-none"
-                  />
-                </div>
-                <p className="text-sm text-on-surface-variant">USDT</p>
-                <p className="text-sm text-primary-container mt-2">
-                  ≈ {buyAmountNum > 0 ? buyTokenReceive : "0"} {token.symbol}
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  value={buyAmount}
+                  onChange={(e) => {
+                    const val = e.target.value.replace(/[^0-9.]/g, "")
+                    if (val === "" || /^\d*\.?\d*$/.test(val)) setBuyAmount(val)
+                  }}
+                  placeholder="0"
+                  className="w-full text-center text-[48px] font-bold text-foreground bg-transparent outline-none placeholder:text-on-surface-variant/30 leading-none mb-2"
+                />
+                {/* Unit + toggle */}
+                <button
+                  onClick={() => { setBuyInputMode(m => m === "usdt" ? "token" : "usdt"); setBuyAmount("") }}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high active:scale-95 transition-all"
+                >
+                  <span className="text-sm font-medium text-on-surface-variant">
+                    {buyInputMode === "usdt" ? "USDT" : token.symbol}
+                  </span>
+                  <ArrowDownUp className="w-3.5 h-3.5 text-primary-container" />
+                </button>
+                {/* Converted equivalent */}
+                <p className="text-sm text-primary-container mt-3">
+                  {buyInputMode === "usdt"
+                    ? `≈ ${buyAmountNum > 0 ? buyTokenReceive : "0"} ${token.symbol}`
+                    : `≈ ${buyAmountNum > 0 ? buyUsdtSpent.toFixed(2) : "0"} USDT`
+                  }
                 </p>
               </div>
 
@@ -449,11 +477,7 @@ export default function TokenDetailPage() {
                     <button
                       key={pct}
                       onClick={() => handleBuyAmountPercent(pct)}
-                      className={`flex-1 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                        buyAmount === (availableUsdt * pct / 100).toFixed(2)
-                          ? "bg-primary-weak text-primary-container"
-                          : "bg-surface-container-high text-on-surface-variant"
-                      }`}
+                      className="flex-1 py-2.5 rounded-xl text-sm font-medium transition-all bg-surface-container-high text-on-surface-variant"
                     >
                       {pct}%
                     </button>
@@ -474,9 +498,9 @@ export default function TokenDetailPage() {
 
                 <button
                   onClick={handleBuyProceed}
-                  disabled={!buyAmount || parseFloat(buyAmount) <= 0 || parseFloat(buyAmount) > availableUsdt}
+                  disabled={!buyAmount || buyUsdtSpent <= 0 || buyUsdtSpent > availableUsdt}
                   className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
-                    buyAmount && parseFloat(buyAmount) > 0 && parseFloat(buyAmount) <= availableUsdt
+                    buyAmount && buyUsdtSpent > 0 && buyUsdtSpent <= availableUsdt
                       ? "bg-primary-container text-on-primary-container glow-primary"
                       : "bg-surface-container-highest text-on-surface-variant"
                   }`}
@@ -502,7 +526,7 @@ export default function TokenDetailPage() {
                 <div className="bg-surface-container-high rounded-2xl overflow-hidden">
                   <div className="flex items-center justify-between px-4 py-3.5 border-b border-outline-variant/30">
                     <span className="text-sm text-on-surface-variant">支付金额</span>
-                    <span className="text-sm font-medium text-foreground">{buyAmountNum.toLocaleString()} USDT</span>
+                    <span className="text-sm font-medium text-foreground">{buyUsdtSpent.toFixed(2)} USDT</span>
                   </div>
                   <div className="flex items-center justify-between px-4 py-3.5 border-b border-outline-variant/30">
                     <span className="text-sm text-on-surface-variant">网络手续费</span>
@@ -553,22 +577,33 @@ export default function TokenDetailPage() {
             <div className="flex flex-col flex-1 min-h-0">
               {/* Amount display - centered */}
               <div className="flex-1 flex flex-col items-center justify-center px-6">
-                <div className="flex items-baseline gap-1 mb-1">
-                  <input
-                    type="text"
-                    inputMode="decimal"
-                    value={sellAmount}
-                    onChange={(e) => {
-                      const val = e.target.value.replace(/[^0-9.]/g, "")
-                      if (val === "" || /^\d*\.?\d*$/.test(val)) setSellAmount(val)
-                    }}
-                    placeholder="0.00"
-                    className="w-full text-center text-[48px] font-bold text-foreground bg-transparent outline-none placeholder:text-on-surface-variant/30 leading-none"
-                  />
-                </div>
-                <p className="text-sm text-on-surface-variant">{token.symbol}</p>
-                <p className="text-sm text-primary-container mt-2">
-                  ≈ {sellTokenAmount > 0 ? sellUsdtAmount : "0.00"} USDT
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  value={sellAmount}
+                  onChange={(e) => {
+                    const val = e.target.value.replace(/[^0-9.]/g, "")
+                    if (val === "" || /^\d*\.?\d*$/.test(val)) setSellAmount(val)
+                  }}
+                  placeholder="0.00"
+                  className="w-full text-center text-[48px] font-bold text-foreground bg-transparent outline-none placeholder:text-on-surface-variant/30 leading-none mb-2"
+                />
+                {/* Unit + toggle */}
+                <button
+                  onClick={() => { setSellInputMode(m => m === "token" ? "usdt" : "token"); setSellAmount("") }}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high active:scale-95 transition-all"
+                >
+                  <span className="text-sm font-medium text-on-surface-variant">
+                    {sellInputMode === "token" ? token.symbol : "USDT"}
+                  </span>
+                  <ArrowDownUp className="w-3.5 h-3.5 text-primary-container" />
+                </button>
+                {/* Converted equivalent */}
+                <p className="text-sm text-primary-container mt-3">
+                  {sellInputMode === "token"
+                    ? `≈ ${sellAmountNum > 0 ? sellUsdtAmount : "0.00"} USDT`
+                    : `≈ ${sellAmountNum > 0 ? sellTokenAmount.toFixed(6) : "0"} ${token.symbol}`
+                  }
                 </p>
               </div>
 
@@ -580,11 +615,7 @@ export default function TokenDetailPage() {
                     <button
                       key={pct}
                       onClick={() => handleSellAmountPercent(pct)}
-                      className={`flex-1 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                        sellAmount === (availableToken * pct / 100).toFixed(4)
-                          ? "bg-primary-weak text-primary-container"
-                          : "bg-surface-container-high text-on-surface-variant"
-                      }`}
+                      className="flex-1 py-2.5 rounded-xl text-sm font-medium transition-all bg-surface-container-high text-on-surface-variant"
                     >
                       {pct}%
                     </button>
@@ -605,9 +636,9 @@ export default function TokenDetailPage() {
 
                 <button
                   onClick={handleSellProceed}
-                  disabled={!sellAmount || parseFloat(sellAmount) <= 0 || parseFloat(sellAmount) > availableToken}
+                  disabled={!sellAmount || sellTokenAmount <= 0 || sellTokenAmount > availableToken}
                   className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
-                    sellAmount && parseFloat(sellAmount) > 0 && parseFloat(sellAmount) <= availableToken
+                    sellAmount && sellTokenAmount > 0 && sellTokenAmount <= availableToken
                       ? "bg-primary-container text-on-primary-container glow-primary"
                       : "bg-surface-container-highest text-on-surface-variant"
                   }`}
@@ -633,7 +664,7 @@ export default function TokenDetailPage() {
                 <div className="bg-surface-container-high rounded-2xl overflow-hidden">
                   <div className="flex items-center justify-between px-4 py-3.5 border-b border-outline-variant/30">
                     <span className="text-sm text-on-surface-variant">卖出数量</span>
-                    <span className="text-sm font-medium text-foreground">{sellTokenAmount} {token.symbol}</span>
+                    <span className="text-sm font-medium text-foreground">{sellTokenAmount.toFixed(6)} {token.symbol}</span>
                   </div>
                   <div className="flex items-center justify-between px-4 py-3.5 border-b border-outline-variant/30">
                     <span className="text-sm text-on-surface-variant">网络手续费</span>
