@@ -450,111 +450,145 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         {/* ── Step 4: AI Check ── */}
         {step === 4 && (
           <div className="flex flex-col h-[calc(100%-60px)] overflow-hidden">
-            <div className="flex-1 flex flex-col items-center justify-between px-4 py-6 min-h-0">
-
-              {/* Top: Status icon + label */}
-              <div className="flex flex-col items-center">
+            <div className="flex-1 overflow-auto px-5 py-5">
+              {/* Status Hero */}
+              <div className="flex flex-col items-center mb-6">
                 {aiResult === "checking" && (
                   <>
-                    <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center mb-3">
-                      <Loader2 className="w-10 h-10 text-primary-container animate-spin" />
+                    <div className="w-20 h-20 rounded-full bg-primary-container/10 flex items-center justify-center mb-4">
+                      <div className="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center">
+                        <Loader2 className="w-7 h-7 text-primary-container animate-spin" />
+                      </div>
                     </div>
-                    <p className="text-[18px] font-semibold text-primary-container">AI 检测中...</p>
+                    <p className="text-lg font-bold text-foreground mb-1">AI 安全检测中</p>
+                    <p className="text-sm text-on-surface-variant">正在分析交易风险...</p>
                   </>
                 )}
                 {aiResult === "safe" && (
                   <>
-                    <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center mb-3">
-                      <Shield className="w-9 h-9 text-primary-container" />
+                    <div className="w-20 h-20 rounded-full bg-[#22c55e]/10 flex items-center justify-center mb-4">
+                      <div className="w-14 h-14 rounded-full bg-[#22c55e]/20 flex items-center justify-center">
+                        <ShieldCheck className="w-7 h-7 text-[#22c55e]" />
+                      </div>
                     </div>
-                    <p className="text-[18px] font-semibold text-primary-container">正常交易</p>
+                    <p className="text-lg font-bold text-foreground mb-1">交易安全</p>
+                    <p className="text-sm text-on-surface-variant">未检测到风险，可放心发送</p>
                   </>
                 )}
                 {aiResult === "risky" && (
                   <>
-                    <div className="w-20 h-20 rounded-full bg-[#f59e0b]/15 flex items-center justify-center mb-3">
-                      <AlertTriangle className="w-9 h-9 text-[#f59e0b]" />
+                    <div className="w-20 h-20 rounded-full bg-[#f59e0b]/10 flex items-center justify-center mb-4">
+                      <div className="w-14 h-14 rounded-full bg-[#f59e0b]/20 flex items-center justify-center">
+                        <AlertTriangle className="w-7 h-7 text-[#f59e0b]" />
+                      </div>
                     </div>
-                    <p className="text-[18px] font-semibold text-[#f59e0b]">检测到风险</p>
+                    <p className="text-lg font-bold text-foreground mb-1">检测到风险</p>
+                    <p className="text-sm text-on-surface-variant">请仔细核对后再操作</p>
                   </>
                 )}
                 {aiResult === "dangerous" && (
                   <>
-                    <div className="w-20 h-20 rounded-full bg-[#ef4444]/15 flex items-center justify-center mb-3">
-                      <Shield className="w-9 h-9 text-[#ef4444]" />
+                    <div className="w-20 h-20 rounded-full bg-[#ef4444]/10 flex items-center justify-center mb-4">
+                      <div className="w-14 h-14 rounded-full bg-[#ef4444]/20 flex items-center justify-center">
+                        <XCircle className="w-7 h-7 text-[#ef4444]" />
+                      </div>
                     </div>
-                    <p className="text-[18px] font-semibold text-[#ef4444]">危险交易</p>
+                    <p className="text-lg font-bold text-foreground mb-1">高危交易</p>
+                    <p className="text-sm text-on-surface-variant">已阻止此交易</p>
                   </>
                 )}
               </div>
 
-              {/* Middle: Transaction summary + Risk banners */}
-              <div className="w-full flex flex-col gap-3 my-4">
-                {/* Transaction Summary — no network fee */}
-                <div className="w-full p-4 bg-surface-container-high rounded-2xl">
+              {/* Transaction Summary Card */}
+              <div className="bg-surface-container-high rounded-2xl p-4 mb-4">
+                <div className="flex items-center gap-3 mb-4">
+                  {selectedToken && (
+                    <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
+                      <Image src={selectedToken.logo} alt={selectedToken.symbol} width={40} height={40} className="w-full h-full object-cover" />
+                    </div>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs text-on-surface-variant">发送金额</p>
+                    <p className="text-xl font-bold text-foreground">{amount} {selectedToken?.symbol}</p>
+                  </div>
+                </div>
+                <div className="h-px bg-outline-variant/30 mb-3" />
+                <div className="space-y-2">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="text-xs text-on-surface-variant shrink-0">收款地址</span>
+                    <span className="text-xs text-foreground text-right break-all">{address}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs text-on-surface-variant">预估手续费</span>
+                    <span className="text-xs text-foreground">~0.00042 ETH</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Risk Warning Banner — risky */}
+              {aiResult === "risky" && (
+                <div className="rounded-2xl border border-[#f59e0b]/30 overflow-hidden mb-4">
+                  <div className="p-4 bg-[#f59e0b]/10">
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full bg-[#f59e0b]/20 flex items-center justify-center shrink-0">
+                        <AlertTriangle className="w-4 h-4 text-[#f59e0b]" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-semibold text-[#f59e0b] mb-1">风险提示</p>
+                        <p className="text-xs text-[#f59e0b]/80 leading-relaxed">该地址近期有可疑交易记录，继续转账将由您自行承担风险。</p>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setRiskAcknowledged(v => !v)}
+                    className="w-full flex items-center gap-3 p-4 bg-surface-container-high"
+                  >
+                    <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${riskAcknowledged ? "bg-[#f59e0b] border-[#f59e0b]" : "border-outline-variant"}`}>
+                      {riskAcknowledged && <Check className="w-3 h-3 text-white" strokeWidth={3} />}
+                    </div>
+                    <span className="text-sm text-foreground">我已了解风险，仍要继续</span>
+                  </button>
+                </div>
+              )}
+
+              {/* Dangerous Reason Banner */}
+              {aiResult === "dangerous" && (
+                <div className="p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-2xl mb-4">
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0">
-                      <ArrowUpDown className="w-5 h-5 text-on-surface-variant" />
+                    <div className="w-8 h-8 rounded-full bg-[#ef4444]/20 flex items-center justify-center shrink-0">
+                      <X className="w-4 h-4 text-[#ef4444]" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs text-on-surface-variant mb-1">你正在向</p>
-                      <p className="text-sm font-medium text-foreground mb-1.5 truncate">{address}</p>
-                      <p className="text-base font-semibold text-foreground">发送 {amount} {selectedToken?.symbol}</p>
+                      <p className="text-sm font-semibold text-[#ef4444] mb-1">交易已被阻止</p>
+                      <p className="text-xs text-[#ef4444]/80 leading-relaxed">检测到异常交易模式，与已知诈骗行为高度吻合。为保障您的资产安全，系统已自动拦截此交易。</p>
                     </div>
                   </div>
                 </div>
+              )}
 
-                {/* Risk detail banner — risky */}
-                {aiResult === "risky" && (
-                  <div className="w-full p-4 bg-[#f59e0b]/10 rounded-2xl">
-                    <div className="flex items-start gap-3">
-                      <AlertTriangle className="w-5 h-5 text-[#f59e0b] shrink-0 mt-0.5" />
-                      <div>
-                        <p className="text-sm font-semibold text-[#f59e0b] mb-1">AI 发现该地址存在风险</p>
-                        <p className="text-xs text-[#f59e0b]/80 leading-relaxed">该地址近期有可疑交易记录。继续转账将由您自行承担风险。</p>
-                      </div>
-                    </div>
-                    <label className="flex items-center gap-2 mt-4 cursor-pointer">
-                      <div onClick={() => setRiskAcknowledged(v => !v)}
-                        className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${riskAcknowledged ? "bg-[#f59e0b] border-[#f59e0b]" : "border-[#f59e0b]/50"}`}>
-                        {riskAcknowledged && <Check className="w-3 h-3 text-white" />}
-                      </div>
-                      <span className="text-xs text-[#f59e0b]">我知道风险，仍要继续</span>
-                    </label>
-                  </div>
-                )}
-
-                {/* Dangerous reason banner */}
-                {aiResult === "dangerous" && (
-                  <div className="w-full p-4 bg-[#ef4444]/10 rounded-2xl">
-                    <p className="text-sm font-semibold text-[#ef4444] mb-1.5">为什么危险？</p>
-                    <p className="text-xs text-[#ef4444]/80 leading-relaxed">该交易存在高风险，检测到异常交易模式与已知诈骗高度吻合。</p>
-                  </div>
-                )}
-              </div>
-
-              {/* Bottom: Powered by label */}
-              <div className="flex items-center gap-2">
-                <Shield className="w-4 h-4 text-[#494454]" />
-                <span className="text-xs text-on-surface-variant">Omniporta AI 实时提供安全防护</span>
+              {/* AI Powered Badge */}
+              <div className="flex items-center justify-center gap-2 py-2">
+                <Shield className="w-3.5 h-3.5 text-on-surface-variant/50" />
+                <span className="text-[11px] text-on-surface-variant/70">Omniporta AI 实时安全防护</span>
               </div>
             </div>
 
-            <div className="px-4 pb-8 pt-2 shrink-0">
+            {/* Bottom CTA */}
+            <div className="px-5 pb-8 pt-3 shrink-0">
               {aiResult === "dangerous" ? (
                 <button
                   onClick={handleBack}
-                  className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container">
-                  返回修改
+                  className="w-full py-4 rounded-2xl text-base font-semibold bg-surface-container-high text-foreground">
+                  返回
                 </button>
               ) : (
                 <button
                   onClick={handleConfirmSend}
                   disabled={aiResult === "checking" || (aiResult === "risky" && !riskAcknowledged)}
-                  className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
+                  className={`w-full py-4 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
                     aiResult === "safe" || (aiResult === "risky" && riskAcknowledged)
                       ? "bg-primary-container glow-primary text-on-primary-container"
-                      : "bg-surface-container-highest text-on-surface-variant"
+                      : "bg-surface-container-highest text-on-surface-variant cursor-not-allowed"
                   }`}>
                   确认发送
                 </button>
