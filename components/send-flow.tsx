@@ -6,7 +6,7 @@ import { Sheet, SheetContent } from "@/components/ui/sheet"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
-import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
+import { WHITELIST_TOKENS, isStablecoin } from "@/lib/whitelist-tokens"
 
 interface SendFlowProps {
   open: boolean
@@ -417,13 +417,15 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                       <p className={`flex-1 min-w-0 text-[36px] font-semibold leading-none tabular-nums truncate ${!amount ? "text-on-surface-variant/30" : "text-foreground"}`}>
                         {getDisplayAmount()}
                       </p>
-                      <button
-                        onClick={() => { setShowInFiat(v => !v); setAmount("") }}
-                        className="shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-highest active:scale-95 transition-all"
-                      >
-                        <span className="text-sm font-semibold text-foreground">{getUnitLabel()}</span>
-                        <ArrowUpDown className="w-4 h-4 text-on-surface-variant" />
-                      </button>
+                      {!isStablecoin(selectedToken.symbol) && (
+                        <button
+                          onClick={() => { setShowInFiat(v => !v); setAmount("") }}
+                          className="shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-highest active:scale-95 transition-all"
+                        >
+                          <span className="text-sm font-semibold text-foreground">{getUnitLabel()}</span>
+                          <ArrowUpDown className="w-4 h-4 text-on-surface-variant" />
+                        </button>
+                      )}
                     </div>
                     <p className="text-sm text-on-surface-variant mt-2">{getSecondaryAmount()}</p>
                   </div>
