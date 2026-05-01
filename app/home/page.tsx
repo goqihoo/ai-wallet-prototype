@@ -344,7 +344,8 @@ export default function HomePage() {
   const { formatCurrency } = useCurrency()
 
   // Calculate total balance from tokens
-  const totalBalanceUSD = tokens.reduce((sum, token) => sum + token.valueUSD, 0)
+  const displayTokens = hasAssets ? tokens : []
+  const totalBalanceUSD = displayTokens.reduce((sum, token) => sum + token.valueUSD, 0)
 
   useEffect(() => {
     if (fromParam === "exchange") {
