@@ -376,7 +376,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                       <Shield className="w-5 h-5 text-[#ef4444]" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-[#ef4444] mb-1">AI 检测：该地址存在高风险，已阻止交易</p>
+                      <p className="text-sm font-semibold text-[#ef4444] mb-1">该地址存在高风险，已阻止交易</p>
                       <p className="text-xs text-[#ef4444]/80 leading-relaxed">安全库记录显示此地址近期涉及多起钓鱼和欺诈活动。为保障您的资金安全，系统已强制拦截此次转账。</p>
                     </div>
                   </div>
