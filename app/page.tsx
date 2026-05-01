@@ -243,11 +243,11 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
       >
         {option.icon}
       </div>
-      <div className="flex-1 text-left">
+      <div className="flex-1 text-left min-w-0">
         <h3 className={`text-base leading-6 ${option.isPrimary ? "font-bold text-foreground" : "font-semibold text-foreground"}`}>
           {t(option.titleKey)}
         </h3>
-        <p className="text-[13px] text-on-surface-variant mt-0.5 leading-5">{t(option.descKey)}</p>
+        <p className="text-[13px] text-on-surface-variant mt-0.5 leading-5 line-clamp-2">{t(option.descKey)}</p>
       </div>
       <ChevronRight className="w-5 h-5 text-on-surface-variant shrink-0" />
     </div>
