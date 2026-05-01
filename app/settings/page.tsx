@@ -326,7 +326,7 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
     <>
       <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
         <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-        <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] flex flex-col max-h-[88vh]">
+        <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] h-[92vh] flex flex-col">
           {/* Drag handle */}
           <div className="flex justify-center pt-3 pb-1 shrink-0">
             <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
