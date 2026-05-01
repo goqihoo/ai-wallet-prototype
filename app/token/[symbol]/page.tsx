@@ -428,7 +428,7 @@ export default function TokenDetailPage() {
               <div className="w-8" />
             )}
             <h1 className="text-base font-semibold text-foreground flex-1 text-center">
-              {buyStep === "input" ? `购买 ${token.symbol}` : "确认买入"}
+              {buyStep === "input" ? `买入 ${token.symbol}` : "确认买入"}
             </h1>
             <button onClick={() => setShowBuyConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
               <X className="w-6 h-6 text-foreground" />
@@ -571,7 +571,7 @@ export default function TokenDetailPage() {
               <div className="w-8" />
             )}
             <h1 className="text-base font-semibold text-foreground flex-1 text-center">
-              {sellStep === "input" ? `出售 ${token.symbol}` : "确认卖出"}
+              {sellStep === "input" ? `卖出 ${token.symbol}` : "确认卖出"}
             </h1>
             <button onClick={() => setShowSellConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
               <X className="w-6 h-6 text-foreground" />
