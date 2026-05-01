@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import { Search, Star, ChevronUp, ChevronDown, ChevronsUpDown } from "lucide-react"
+import { Search, Star, ChevronUp, ChevronDown, ChevronsUpDown, ShieldCheck } from "lucide-react"
 import Link from "next/link"
 
 import Image from "next/image"
@@ -210,7 +210,12 @@ export default function MarketsPage() {
 
                     {/* Name + Full Name */}
                     <div className="flex-1 min-w-0">
-                      <span className="text-[15px] font-bold text-foreground tracking-tight">{token.symbol}</span>
+                      <div className="flex items-center gap-1.5 mb-1">
+                        <span className="text-[15px] font-bold text-foreground tracking-tight">{token.symbol}</span>
+                        {token.verified && (
+                          <ShieldCheck className="w-3.5 h-3.5 text-primary-container flex-shrink-0" strokeWidth={2} />
+                        )}
+                      </div>
                       <span className="text-xs text-on-surface-variant block truncate" title={token.name}>
                         {truncateMiddle(token.name, 28)}
                       </span>
