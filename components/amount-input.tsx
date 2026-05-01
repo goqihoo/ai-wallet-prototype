@@ -50,10 +50,9 @@ export function AmountInput({
         {showToggle && onToggleUnit && (
           <button
             onClick={onToggleUnit}
-            className="shrink-0 flex flex-col items-center justify-center gap-1 px-3 py-2.5 rounded-xl bg-surface-container-highest active:scale-95 transition-all"
+            className="shrink-0 flex items-center justify-center w-12 h-12 rounded-xl bg-surface-container-highest hover:bg-surface-container-highest/80 active:scale-95 transition-all"
           >
-            <span className="text-sm font-semibold text-foreground leading-none">{unitLabel}</span>
-            <ArrowUpDown className="w-4 h-4 text-on-surface-variant" />
+            <ArrowUpDown className="w-6 h-6 text-on-surface-variant" />
           </button>
         )}
       </div>
