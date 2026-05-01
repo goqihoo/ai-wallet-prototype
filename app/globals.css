@@ -236,103 +236,14 @@ body {
    DARK THEMES
 ═══════════════════════════════════════════════════════════════ */
 
-/* THEME: Obsidian (Purple × Black) — Default
-   AI-native. Deep space violet. Used by top DeFi wallets.
-   Research: Purple signals security + innovation in crypto (Bitget, Trust Wallet).  */
-/* Already defined in :root above */
-
-/* THEME: Vault (Cobalt × Graphite)
-   Inspired by Coinbase Design System — Blue70 primary, Gray0-100 neutrals.
-   "Deep blue projects authority and stability in financial contexts." */
-.theme-vault {
-  --background: #0B0F14;
-  --surface-container-lowest: #0B0F14;
-  --surface-container-low: #0f1419;
-  --surface-container: #121821;
-  --surface-container-high: #151D28;
-  --surface-container-highest: #1a2230;
-  --surface-bright: #1f2837;
-
-  --on-surface: #f9fafb;
-  --on-surface-variant: #9ca3af;
-  --outline: #6b7280;
-  --outline-variant: #374151;
-  
-  /* Primary tier system - Vault Purple */
-  --primary: #d8b4fe;
-  --on-primary: #3f1f60;
-  --primary-container: #A78BFA !important;
-  --on-primary-container: #ffffff;
-  --primary-strong: #A78BFA !important;
-  --primary-weak: rgba(167, 139, 250, 0.12);
-  --primary-weak-hover: rgba(167, 139, 250, 0.08);
-  --primary-accent: rgba(167, 139, 250, 0.40);
-  --inverse-primary: #7c3aed;
-  --surface-tint: #d8b4fe;
-  --primary-gradient-start: #c084fc;
-  --primary-gradient-end: #A78BFA;
-  --icon-container-bg: #1A2230;
-
-  /* Onboarding effects */
-  --onboarding-glow-light: rgba(167, 139, 250, 0.35);
-  --onboarding-glow-dark: rgba(130, 100, 220, 0.18);
-  --onboarding-glow-bright: rgba(200, 170, 255, 0.45);
-  --onboarding-ripple-1: rgba(167, 139, 250, 0.5);
-  --onboarding-ripple-2: rgba(140, 110, 255, 0.35);
-  --onboarding-ripple-3: rgba(150, 120, 255, 0.3);
-  --onboarding-cube-border: rgba(180, 150, 255, 0.6);
-  --onboarding-cube-bg: rgba(150, 120, 220, 0.2);
-  --onboarding-cube-shadow: rgba(167, 139, 250, 0.3);
-  --onboarding-star-shadow: rgba(180, 160, 255, 0.6);
-  --onboarding-bottom-gradient: #15121b;
-
-  --secondary: #6a7a90;
-  --on-secondary: #0d2830;
-  --secondary-container: #1a2a3a;
-  --on-secondary-container: #c0ccd8;
-
-  --tertiary: #7a8898;
-  --on-tertiary: #0a1420;
-  --tertiary-container: #1a2434;
-  --on-tertiary-container: #c8d4e0;
-
-  --error: #f87171;
-  --on-error: #450a0a;
-  --error-container: #3b1214;
-  --on-error-container: #fecaca;
-
-  --safe: #40c4be;
-  --card-highlight: rgba(255, 255, 255, 0.08);
-  --card-gradient-start: rgba(255, 255, 255, 0.04);
-  --card-gradient-end: rgba(255, 255, 255, 0.01);
-  --card-gradient-start-hover: rgba(255, 255, 255, 0.06);
-  --card-gradient-end-hover: rgba(255, 255, 255, 0.02);
-  --card-border: rgba(255, 255, 255, 0.12);
-  --card-border-top: rgba(255, 255, 255, 0.16);
-  --card-inset-light: rgba(255, 255, 255, 0.10);
-  --safe-subtle: rgba(64, 196, 190, 0.12);
-  --safe-border: rgba(64, 196, 190, 0.30);
-
-  --foreground: var(--on-surface);
-  --card: var(--surface-container);
-  --card-foreground: var(--on-surface);
-  --popover: var(--surface-container-highest);
-  --popover-foreground: var(--on-surface);
-  --muted: var(--surface-container-high);
-  --muted-foreground: var(--on-surface-variant);
-  --accent: var(--surface-container-high);
-  --accent-foreground: var(--on-surface);
-  --destructive: var(--error);
-  --destructive-foreground: #ffffff;
-  --border: var(--outline-variant);
-  --input: var(--surface-container-lowest);
-  --ring: var(--primary-container);
-}
+/* THEME: Vault (Dark Purple × Charcoal) — Default Theme
+   Inspired by Coinbase Design System — Purple primary, Gray0-100 neutrals.
+   "Purple signals security + innovation in crypto (Bitget, Trust Wallet)."
+   Already defined in :root above */
 
 /* THEME: Ledger (Cool Blue × Charcoal)
    Professional banking aesthetic with cool sky blue accents */
 .theme-ledger {
-  --background: #0B0F14;
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
   --surface-container: #121821;
