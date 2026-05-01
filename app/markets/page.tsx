@@ -11,6 +11,7 @@ import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
 import { useAppTheme } from "@/lib/theme-context"
 import { formatVolume } from "@/lib/format-volume"
+import { truncateMiddle } from "@/lib/truncate-middle"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 const tokens = WHITELIST_TOKENS.map((t, i) => ({
@@ -209,7 +210,9 @@ export default function MarketsPage() {
 
                     {/* Name + volume */}
                     <div className="flex-1 min-w-0">
-                      <span className="text-[15px] font-bold text-foreground tracking-tight">{token.name}</span>
+                      <span className="text-[15px] font-bold text-foreground tracking-tight" title={token.name}>
+                        {truncateMiddle(token.name, 20)}
+                      </span>
                       <span className="text-xs text-on-surface-variant block">{formatVolume(token.volume, language)}</span>
                     </div>
 
