@@ -70,10 +70,14 @@ function EmptyWalletHome({
 }) {
   const { t } = useTranslation()
   const { formatCurrency } = useCurrency()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const isFromExchange = entryType === "exchange"
+
   return (
     <>
-      <div className="mx-5 mb-4 p-6 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 transition-shadow">
+      {/* Balance card */}
+      <div className={`mx-5 mb-4 p-6 rounded-2xl ${isLightMode ? "bg-surface-container border border-outline-variant/50 shadow-elevation-1" : "card-premium"}`}>
         <p className="text-xs text-on-surface-variant uppercase tracking-wider font-medium mb-3 text-center">{t("home.totalAssets")}</p>
         <div className="mb-3">
           <p className="text-5xl font-bold text-foreground text-center tracking-tighter">{formatCurrency(0)}</p>
@@ -85,15 +89,16 @@ function EmptyWalletHome({
           </div>
         </div>
       </div>
-      {/* Airdrop banner - click disabled as component not used */}
+
+      {/* Airdrop banner */}
       <div 
-        className="mx-5 mb-4 p-5 rounded-xl relative overflow-hidden cursor-pointer active:scale-[0.98] transition-all shadow-elevation-3 hover:shadow-elevation-4"
+        className="mx-5 mb-4 p-5 rounded-2xl relative overflow-hidden cursor-pointer active:scale-[0.98] transition-all"
         style={{ background: 'linear-gradient(135deg, var(--primary-container) 0%, var(--inverse-primary) 100%)' }}
       >
         <div className="absolute top-2 right-2 text-white/15 text-4xl">&#10022;</div>
         <div className="absolute bottom-4 right-8 text-white/10 text-2xl">+</div>
         <div className="flex items-start gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center shrink-0 backdrop-blur-sm">
+          <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0 backdrop-blur-sm">
             <Gift className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -102,11 +107,13 @@ function EmptyWalletHome({
             <p className="text-xs text-white/85 leading-5">{t("home.airdropSubDesc")}</p>
           </div>
         </div>
-        <button className="w-full py-3 rounded-lg bg-white text-primary-container text-sm font-semibold shadow-lg hover:shadow-xl transition-shadow">
+        <button className="w-full py-3 rounded-xl bg-white text-primary-container text-sm font-semibold hover:bg-white/90 active:scale-[0.98] transition-all">
           {t("home.joinNow")}
         </button>
       </div>
-      <div className="mx-5 mb-4 p-5 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 transition-shadow">
+
+      {/* Main CTA card */}
+      <div className={`mx-5 mb-4 p-5 rounded-2xl ${isLightMode ? "bg-surface-container border border-outline-variant/50 shadow-elevation-1" : "phantom-card"}`}>
         <h3 className="text-base font-semibold text-foreground mb-2">
           {isFromExchange ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
         </h3>
@@ -117,33 +124,35 @@ function EmptyWalletHome({
         </p>
         <button 
           onClick={isFromExchange ? onExchangeWithdrawClick : onReceiveClick}
-          className="inline-flex items-center gap-1 px-5 py-3 rounded-lg bg-primary-container glow-primary text-primary-foreground text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all btn-elevated"
+          className="inline-flex items-center gap-1 px-5 py-3 rounded-xl bg-primary-container glow-primary text-primary-foreground text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all btn-elevated"
         >
           {isFromExchange ? t("home.startTransfer") : t("home.receiveTransfer")}
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
-      <div className="mx-5 space-y-3 mb-24">
+
+      {/* Secondary action rows */}
+      <div className="mx-5 space-y-2 mb-24">
         <button 
           onClick={onBuyClick}
-          className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-[0.98] transition-all"
+          className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
         >
-          <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+          <div className="icon-container bg-surface-container-highest">
             <DollarSign className="w-5 h-5 text-primary-container" />
           </div>
-          <span className="flex-1 text-left text-sm text-foreground">{t("home.cashBuy")}</span>
+          <span className="flex-1 text-left text-sm font-medium text-foreground">{t("home.cashBuy")}</span>
           <ChevronRight className="w-5 h-5 text-on-surface-variant" />
         </button>
         <button 
           onClick={onReceiveClick}
-          className="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container border border-outline-variant shadow-elevation-1 hover:shadow-elevation-2 hover:border-outline active:scale-[0.98] transition-all"
+          className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
         >
-          <div className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+          <div className="icon-container bg-surface-container-highest">
             {isFromExchange
               ? <QrCode className="w-5 h-5 text-primary-container" />
               : <Building2 className="w-5 h-5 text-primary-container" />}
           </div>
-          <span className="flex-1 text-left text-sm text-foreground">
+          <span className="flex-1 text-left text-sm font-medium text-foreground">
             {isFromExchange ? t("home.receiveQR") : t("home.exchangeTransferTitle")}
           </span>
           <ChevronRight className="w-5 h-5 text-on-surface-variant" />
