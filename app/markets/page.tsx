@@ -10,6 +10,7 @@ import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
 import { useAppTheme } from "@/lib/theme-context"
+import { formatVolume } from "@/lib/format-volume"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 const tokens = WHITELIST_TOKENS.map((t, i) => ({
@@ -33,7 +34,7 @@ function SortIcon({ field, sortField, sortDir }: { field: SortField; sortField: 
 const DEFAULT_STARRED: string[] = []
 
 export default function MarketsPage() {
-  const { t } = useTranslation()
+  const { t, language } = useTranslation()
   const { formatCurrency } = useCurrency()
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === "light"
@@ -209,7 +210,7 @@ export default function MarketsPage() {
                     {/* Name + volume */}
                     <div className="flex-1 min-w-0">
                       <span className="text-[15px] font-bold text-foreground tracking-tight">{token.symbol}</span>
-                      <span className="text-xs text-on-surface-variant block">{token.volume}</span>
+                      <span className="text-xs text-on-surface-variant block">{formatVolume(token.volume, language)}</span>
                     </div>
 
                     {/* Price */}
