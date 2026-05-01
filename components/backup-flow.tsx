@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { ChevronLeft, ChevronRight, Check, Shield, KeyRound, KeySquare, EyeOff, ShieldAlert } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Shield, KeyRound, KeySquare, EyeOff, ShieldAlert, X } from "lucide-react"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"

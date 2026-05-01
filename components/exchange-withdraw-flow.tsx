@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { ChevronLeft, Copy, Check, Clock, Loader2, Info, Wallet } from "lucide-react"
+import { ChevronLeft, Copy, Check, Clock, Loader2, Info, Wallet, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
