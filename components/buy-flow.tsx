@@ -211,6 +211,9 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                 </p>
                 <p className="text-base text-on-surface-variant mt-3 leading-none">≈ {tokenAmount} {selectedToken?.symbol || "ETH"}</p>
               </div>
+              <div className="shrink-0 flex flex-col items-center justify-center gap-1 px-3 py-2.5 rounded-xl bg-surface-container-highest">
+                <span className="text-sm font-semibold text-foreground leading-none">{getCurrencySymbol()}</span>
+              </div>
             </div>
 
             {/* Spacer */}
