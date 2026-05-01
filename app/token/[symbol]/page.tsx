@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, HelpCircle, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, ArrowDownLeft, Info, X } from "lucide-react"
+import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, HelpCircle, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, ArrowDownLeft, ArrowRightLeft, Info, X } from "lucide-react"
 import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
@@ -111,7 +111,7 @@ export default function TokenDetailPage() {
   const actionButtons = [
     { icon: Send, labelKey: "home.send", onClick: () => setShowSendFlow(true) },
     { icon: QrCode, labelKey: "home.receive", onClick: () => setShowReceiveSheet(true) },
-    { icon: DollarSign, labelKey: "token.swap", onClick: () => setShowBuyFlow(true) },
+    { icon: ArrowRightLeft, labelKey: "home.swap", onClick: () => router.push(`/swap?from=${token.symbol}`) },
     { icon: ClockIcon, labelKey: "home.history", onClick: () => setShowTxHistory(true) },
   ]
 
@@ -303,7 +303,7 @@ export default function TokenDetailPage() {
           onClick={() => setShowBuyFlow(true)}
           className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold transition-all active:scale-[0.98] glow-primary"
         >
-          {t("token.swap")}
+          {t("home.buy")}
         </button>
       </div>
 
