@@ -48,6 +48,18 @@ export default function SwapPage() {
     setTimeout(() => setCopied(false), 1500)
   }
 
+  // Swap handler — reverse pay and receive
+  function handleSwap() {
+    // Convert receive amount back to USDT (since it's based on selectedToken)
+    const newPayAmount = receiveAmount
+    // Set selectedToken to USDT (find USDT in RECEIVE_TOKENS or default to first)
+    const usdtToken = RECEIVE_TOKENS.find(t => t.symbol === "USDT")
+    if (usdtToken) {
+      setPayAmount(newPayAmount)
+      setSelectedToken(usdtToken)
+    }
+  }
+
   // Close picker on outside click
   useEffect(() => {
     function handleClick(e: MouseEvent) {
@@ -90,7 +102,7 @@ export default function SwapPage() {
 
           {/* Swap Direction Button — Phantom style circular button with lavender background */}
           <div className="absolute left-1/2 -translate-x-1/2 top-[calc(50%-20px)] z-10">
-            <button className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-container glow-primary hover:opacity-90 active:scale-95 transition-all">
+            <button onClick={handleSwap} className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-container glow-primary hover:opacity-90 active:scale-95 transition-all">
               <ArrowUpDown className="w-6 h-6 text-on-primary-container" strokeWidth={2.5} />
             </button>
           </div>
