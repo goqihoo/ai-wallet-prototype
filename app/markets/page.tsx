@@ -4,9 +4,9 @@ import { useState, useMemo } from "react"
 import { Search, Star, ChevronUp, ChevronDown, ChevronsUpDown } from "lucide-react"
 import Link from "next/link"
 
+import Image from "next/image"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
-import { TokenIcon } from "@/components/token-icon"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
 import { useAppTheme } from "@/lib/theme-context"
@@ -189,9 +189,22 @@ export default function MarketsPage() {
                     className={`flex items-center gap-3 px-5 py-3.5 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
                   >
                     {/* Token icon - small */}
-                    <div className="w-7 h-7 shrink-0 rounded-full overflow-hidden bg-surface-container-high flex items-center justify-center">
-                      <TokenIcon symbol={token.symbol} logo={WHITELIST_TOKENS.find(t => t.symbol === token.symbol)?.logo} className="w-5 h-5" />
-                    </div>
+                    {(() => {
+                      const logo = WHITELIST_TOKENS.find(t => t.symbol === token.symbol)?.logo
+                      return logo ? (
+                        <Image
+                          src={logo}
+                          alt={token.symbol}
+                          width={28}
+                          height={28}
+                          className="w-7 h-7 shrink-0 rounded-full"
+                        />
+                      ) : (
+                        <div className="w-7 h-7 shrink-0 rounded-full bg-surface-container-highest flex items-center justify-center text-xs font-bold text-on-surface-variant">
+                          {token.symbol.charAt(0)}
+                        </div>
+                      )
+                    })()}
 
                     {/* Name + volume */}
                     <div className="flex-1 min-w-0">
