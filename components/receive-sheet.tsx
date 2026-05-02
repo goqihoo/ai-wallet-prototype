@@ -18,7 +18,6 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
   const { t } = useTranslation()
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === 'light'
-  const [copied, setCopied] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const { isBackedUp, onboardingMethod } = useWallet()
   
