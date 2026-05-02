@@ -361,6 +361,9 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
           <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
             <div className="px-4 py-2 flex flex-col flex-1 overflow-y-auto">
 
+              {/* Recipient address label */}
+              <p className="text-xs text-on-surface-variant mb-2">{t("send.recipientAddress")}</p>
+
               {/* Recipient address card */}
               <div className={`px-4 py-3 bg-surface-container-high rounded-[18px] mb-3 relative overflow-hidden transition-all min-h-[100px] flex flex-col justify-center ${scanBorderClass()}`}>
                 {addressChecking && (
