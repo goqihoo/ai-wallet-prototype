@@ -268,13 +268,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 <TokenCard
                   key={token.symbol}
                   token={{ ...token, verified: true }}
+                  quantity={token.balance}
                   onClick={() => handleSelectToken(token)}
-                  right={
-                    <div className="text-right">
-                      <p className="text-sm font-medium text-foreground">{token.balance}</p>
-                      <p className="text-xs text-on-surface-variant">{formatCurrency(token.valueUSD)}</p>
-                    </div>
-                  }
                 />
               ))}
             </div>
