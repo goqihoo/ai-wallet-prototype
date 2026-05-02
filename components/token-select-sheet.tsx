@@ -116,16 +116,9 @@ export function TokenSelectContent({
               <TokenCard
                 key={token.symbol}
                 token={token}
-                selected={selectedSymbol === token.symbol}
                 quantity={token.quantity}
                 onClick={() => { onSelect(token); onClose() }}
-                right={
-                  renderRight
-                    ? renderRight(token)
-                    : selectedSymbol === token.symbol
-                      ? <Check className="w-4 h-4 text-primary-container" strokeWidth={2.5} />
-                      : undefined
-                }
+                right={renderRight ? renderRight(token) : undefined}
               />
             ))}
           </div>
