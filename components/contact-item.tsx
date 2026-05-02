@@ -69,19 +69,19 @@ export function ContactItem({
 
       {/* Info */}
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-1.5">
-          <span className="text-sm font-medium text-foreground truncate">{contact.name}</span>
-          <button
-            onClick={() => onEdit(contact)}
-            className="shrink-0 p-0.5 rounded active:scale-90 transition-transform"
-          >
-            <Pencil className="w-3.5 h-3.5 text-on-surface-variant" strokeWidth={1.8} />
-          </button>
-        </div>
+        <p className="text-sm font-medium text-foreground truncate">{contact.name}</p>
         <p className="text-xs text-on-surface-variant/60 mt-0.5 truncate">
           {truncateAddress(contact.address)}
         </p>
       </div>
+
+      {/* Edit button */}
+      <button
+        onClick={() => onEdit(contact)}
+        className="shrink-0 p-0.5 rounded active:scale-90 transition-transform"
+      >
+        <Pencil className="w-4 h-4 text-on-surface-variant" strokeWidth={1.8} />
+      </button>
 
       {/* Copy button */}
       <button
