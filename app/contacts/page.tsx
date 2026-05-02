@@ -396,7 +396,7 @@ export default function ContactsPage() {
             {filteredSafe.length > 0 && (
               <div>
                 <p className="text-xs font-medium text-on-surface-variant mb-2 px-1">{t("contacts.savedAddresses")}</p>
-                <div className={isLightMode ? "rounded-3xl overflow-hidden" : "flex flex-col gap-2"}>
+                <div className={isLightMode ? "rounded-3xl overflow-hidden bg-white" : "flex flex-col gap-2"}>
                   {filteredSafe.map((contact, i) => (
                     <ContactItem
                       key={contact.id}
@@ -416,8 +416,8 @@ export default function ContactsPage() {
             {/* Risky contacts */}
             {filteredRisky.length > 0 && (
               <div>
-                <p className="text-xs font-medium text-on-surface-variant mb-2 px-1">{t("contacts.riskyAddresses")}</p>
-                <div className={isLightMode ? "rounded-3xl overflow-hidden" : "flex flex-col gap-2"}>
+                <p className="text-xs font-medium text-on-surface-variant mb-2 px-1">{t("contacts.riskAddresses")}</p>
+                <div className={isLightMode ? "rounded-3xl overflow-hidden bg-white" : "flex flex-col gap-2"}>
                   {filteredRisky.map((contact, i) => (
                     <ContactItem
                       key={contact.id}
