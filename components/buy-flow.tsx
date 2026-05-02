@@ -77,13 +77,15 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   )
 
   const tokenPrice = selectedToken?.price || 3000
-  // Convert local currency amount to USD first, then calculate token amount
+  // User input amount is what they want to RECEIVE (in local currency)
+  // Calculate: received amount in USD, then add fee to get total payment
   const amountInUSD = amount ? parseFloat(amount) / (EXCHANGE_RATES[currency] || 1) : 0
   const tokenAmountRaw = amountInUSD > 0 ? amountInUSD / tokenPrice : 0
   const tokenAmount = tokenAmountRaw > 0 ? (tokenAmountRaw >= 1 ? tokenAmountRaw.toFixed(2) : tokenAmountRaw.toFixed(4)) : "0"
   
-  // Calculate MoonPay fee (0.07%) — user input is the amount they want to receive
-  // Total pay amount = received amount + fee
+  // MoonPay fee: 0.07% on top of received amount
+  // User input amount = what they receive
+  // Total payment = received amount + fee
   const moonPayFeePercent = 0.0007
   const receivedAmountUSD = amountInUSD
   const feeAmountUSD = receivedAmountUSD * moonPayFeePercent
