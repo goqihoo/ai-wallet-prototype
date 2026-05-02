@@ -7,7 +7,7 @@ import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"
-import { toast } from "@/hooks/use-toast"
+import { useToast } from "@/hooks/use-toast"
 
 interface ReceiveSheetProps {
   open: boolean
@@ -17,6 +17,7 @@ interface ReceiveSheetProps {
 export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
   const { t } = useTranslation()
   const { currentDef } = useAppTheme()
+  const { toast } = useToast()
   const isLightMode = currentDef?.mode === 'light'
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const { isBackedUp, onboardingMethod } = useWallet()
