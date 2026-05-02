@@ -81,6 +81,12 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   const amountInUSD = amount ? parseFloat(amount) / (EXCHANGE_RATES[currency] || 1) : 0
   const tokenAmountRaw = amountInUSD > 0 ? amountInUSD / tokenPrice : 0
   const tokenAmount = tokenAmountRaw > 0 ? (tokenAmountRaw >= 1 ? tokenAmountRaw.toFixed(2) : tokenAmountRaw.toFixed(4)) : "0"
+  
+  // Deduct MoonPay fee (0.07%) from token amount for display
+  const moonPayFeePercent = 0.0007
+  const tokenAmountAfterFee = Math.max(0, parseFloat(tokenAmount) - parseFloat(tokenAmount) * moonPayFeePercent)
+  const tokenAmountDisplay = tokenAmountAfterFee > 0 ? (tokenAmountAfterFee >= 1 ? tokenAmountAfterFee.toFixed(2) : tokenAmountAfterFee.toFixed(4)) : "0"
+  
   const orderNumber = "ETH-20231027-9876"
   const transactionTime = "2023-10-27 14:32:45"
 
@@ -104,7 +110,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
     if (step < 4) {
       // When moving from step 3 to step 4 (success), call buyToken
       if (step === 3 && selectedToken) {
-        const tokenAmountNum = parseFloat(tokenAmount)
+        const tokenAmountNum = parseFloat(tokenAmountDisplay)
         // amount is in local currency — convert to USD for storage
         const usdAmount = parseFloat(amount) / (EXCHANGE_RATES[currency] || 1)
         buyToken(
@@ -253,7 +259,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             <div className="flex flex-col items-center text-center mb-6 py-4">
               <p className="text-sm text-on-surface-variant mb-2">{t("buy.estimatedReceive")}</p>
               <p className="text-[48px] font-bold text-primary-container mb-1">
-                {tokenAmount}
+                {tokenAmountDisplay}
               </p>
               <p className="text-base font-medium text-foreground">{selectedToken?.symbol || "ETH"}</p>
             </div>
@@ -321,7 +327,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
               {/* Amount */}
               <p className="text-4xl font-bold text-foreground">
-                +{tokenAmount} {selectedToken?.symbol || "ETH"}
+                +{tokenAmountDisplay} {selectedToken?.symbol || "ETH"}
               </p>
               <p className="text-sm text-on-surface-variant mt-1">≈ {formatCurrency(parseFloat(amount))}</p>
 
