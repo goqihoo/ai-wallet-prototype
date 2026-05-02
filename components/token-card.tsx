@@ -30,12 +30,12 @@ const cardClassName = (selected?: boolean, isLightMode?: boolean, isLast?: boole
   if (isLightMode) {
     // 亮色模式：列表样式，无背景卡片，底部分隔线（最后一个不显示）
     const borderClass = !isLast ? "border-b" : ""
-    return `w-full flex items-center gap-4 px-4 py-3.5 transition-colors text-left ${borderClass} ${
+    return `w-full flex items-center gap-4 px-4 py-4 transition-colors text-left ${borderClass} ${
       selected ? "bg-surface-container-low" : "hover:bg-surface-container-low"
     } ${extra ?? ""}`
   }
   // 暗色模式：保持原有卡片样式
-  return `w-full flex items-center gap-4 px-5 py-4 rounded-3xl transition-colors text-left ${
+  return `w-full flex items-center gap-4 px-5 py-5 rounded-3xl transition-colors text-left ${
     selected
       ? "bg-primary-container/15 ring-1 ring-primary-container/40"
       : "bg-surface-container-high hover:bg-surface-container-highest"
