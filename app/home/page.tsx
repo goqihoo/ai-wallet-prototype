@@ -328,29 +328,15 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
                     </div>
                   </div>
 
-                  {/* Right: Value + Change% */}
+                  {/* Right: Value + Profit/Loss */}
                   <div className="text-right shrink-0">
                     <p className="text-sm font-semibold text-foreground mb-1">{formatCurrency(token.valueUSD)}</p>
                     <p className="text-xs font-medium h-4">
-                      {(() => {
-                        // Mock change percentage based on token symbol for consistency
-                        const mockChanges: Record<string, number> = {
-                          'ETH': 2.45,
-                          'USDC': 0,
-                          'USDT': 0,
-                          'WETH': 2.45,
-                          'cbBTC': 1.82,
-                          'AERO': -1.23,
-                          'VIRTUAL': 3.67,
-                        }
-                        const changePercent = mockChanges[token.symbol] || (Math.random() * 10 - 5)
-                        const isPositive = changePercent > 0
-                        return (
-                          <span style={{ color: isPositive ? 'var(--color-positive)' : 'var(--color-negative)' }}>
-                            {isPositive ? '+' : ''}{changePercent.toFixed(2)}%
-                          </span>
-                        )
-                      })()}
+                      {token.profit !== 0 && (
+                        <span style={{ color: token.profit > 0 ? 'var(--color-positive)' : 'var(--color-negative)' }}>
+                          {token.profit > 0 ? '+' : '-'}{formatCurrency(Math.abs(token.profit))}
+                        </span>
+                      )}
                     </p>
                   </div>
                 </Link>
