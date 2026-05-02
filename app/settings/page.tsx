@@ -20,6 +20,7 @@ import type { ThemeDefinition } from '@/lib/theme-context'
 import { SearchInput } from '@/components/search-input'
 import { Sheet, SheetContent } from '@/components/ui/sheet'
 import { SettingsList } from '@/components/settings-list'
+import { ContactItem } from '@/components/contact-item'
 
 import { Empty, EmptyMedia, EmptyHeader, EmptyDescription } from '@/components/ui/empty'
 
@@ -376,6 +377,8 @@ function SwipeableContactCard({
 // ─── Contacts Bottom Sheet ────────────────────────────────────────────────────
 
 function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => string }) {
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
   const [contacts, setContacts] = useState<Contact[]>(INITIAL_CONTACTS)
   const [search, setSearch] = useState("")
   const [copied, setCopied] = useState<string | null>(null)
@@ -453,16 +456,16 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
                 </EmptyHeader>
               </Empty>
             ) : (
-              <div className="flex flex-col gap-2">
-                {[...filteredSafe, ...filteredRisky].map((contact) => (
-                  <SwipeableContactCard
+              <div className={isLightMode ? "rounded-3xl overflow-hidden" : "flex flex-col gap-2"}>
+                {[...filteredSafe, ...filteredRisky].map((contact, i) => (
+                  <ContactItem
                     key={contact.id}
                     contact={contact}
+                    isLast={i === [...filteredSafe, ...filteredRisky].length - 1}
                     copied={copied}
                     onEdit={setEditTarget}
                     onCopy={handleCopy}
                     onDelete={setDeleteTarget}
-                    t={t}
                   />
                 ))}
               </div>
