@@ -133,7 +133,7 @@ export default function MarketsPage() {
       {/* Column headers */}
       <div className={`px-5 py-2 shrink-0 ${divider}`}>
         <div className="flex items-center gap-2">
-          {/* Name / Volume col */}
+          {/* Name col */}
           <div className="flex-1 flex items-center gap-3">
             <button
               onClick={() => handleSort("name")}
@@ -142,14 +142,6 @@ export default function MarketsPage() {
               {t("markets.name")}
               <SortIcon field="name" sortField={sortField} sortDir={sortDir} />
             </button>
-            <span className="text-xs text-on-surface-variant/40">/</span>
-            <button
-              onClick={() => handleSort("volume")}
-              className="flex items-center gap-0.5 text-xs text-on-surface-variant font-medium"
-            >
-              {t("markets.volume")}
-              <SortIcon field="volume" sortField={sortField} sortDir={sortDir} />
-            </button>
           </div>
 
           {/* Price col */}
@@ -157,7 +149,7 @@ export default function MarketsPage() {
             onClick={() => handleSort("price")}
             className="w-28 flex items-center justify-end gap-0.5 text-xs text-on-surface-variant font-medium"
           >
-            {t("markets.price")} <span className="text-on-surface-variant/60">({currencyInfo.symbol})</span>
+            {t("markets.price")}
             <SortIcon field="price" sortField={sortField} sortDir={sortDir} />
           </button>
 
