@@ -72,7 +72,7 @@ export const THEMES: ThemeDefinition[] = [
     nameKey: 'theme.midnight',
     descKey: 'theme.midnightDesc',
     mode: 'dark',
-    swatches: ['#0B0F14', '#1E40AF', '#0CA678'],
+    swatches: ['#0B0F14', '#3B82F6', '#0CA678'],
     className: 'theme-midnight',
     htmlBg: '#0B0F14',
   },
@@ -156,9 +156,10 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
 
   function applyTheme(next: AppTheme) {
     const def = THEMES.find(t => t.id === next)!
+    const html = document.documentElement
     const body = document.body
 
-    // Remove all theme classes
+    // Remove all theme classes from body
     THEMES.forEach(t => {
       if (t.className) body.classList.remove(t.className)
     })
@@ -168,13 +169,17 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
       body.classList.add(def.className)
     }
 
-    // Update html background color and body box-shadow for light themes
-    document.documentElement.style.background = def.htmlBg
+    // Toggle dark/light mode on <html>
     if (def.mode === 'light') {
+      html.classList.remove('dark')
       body.style.boxShadow = '0 0 40px rgba(0,0,0,0.18)'
     } else {
+      html.classList.add('dark')
       body.style.boxShadow = '0 0 40px rgba(0,0,0,0.8)'
     }
+
+    // Update html background color
+    html.style.background = def.htmlBg
   }
 
   function setTheme(next: AppTheme) {

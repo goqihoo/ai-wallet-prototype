@@ -512,34 +512,34 @@ body {
   --outline: #6b7280;
   --outline-variant: #374151;
 
-  /* Primary tier system - Deep Blue */
-  --primary: #3b82f6;
+  /* Primary tier system - Bright Blue */
+  --primary: #60a5fa;
   --on-primary: #001d5c;
-  --primary-container: #1E40AF !important;
+  --primary-container: #3B82F6 !important;
   --on-primary-container: #ffffff;
-  --primary-strong: #1E40AF !important;
-  --primary-weak: rgba(30, 64, 175, 0.12);
-  --primary-weak-hover: rgba(30, 64, 175, 0.08);
-  --primary-accent: rgba(30, 64, 175, 0.40);
+  --primary-strong: #3B82F6 !important;
+  --primary-weak: rgba(59, 130, 246, 0.12);
+  --primary-weak-hover: rgba(59, 130, 246, 0.08);
+  --primary-accent: rgba(59, 130, 246, 0.40);
   --inverse-primary: #93c5fd;
   --surface-tint: #dbeafe;
-  --primary-gradient-start: #3b82f6;
-  --primary-gradient-end: #1E40AF;
+  --primary-gradient-start: #60a5fa;
+  --primary-gradient-end: #3B82F6;
   --icon-container-bg: #1A2230;
-  --glow-primary-color: 30, 64, 175;
+  --glow-primary-color: 59, 130, 246;
 
   /* Onboarding effects */
-  --onboarding-glow-light: rgba(30, 64, 175, 0.25);
-  --onboarding-glow-dark: rgba(7, 29, 102, 0.10);
-  --onboarding-glow-bright: rgba(59, 130, 246, 0.40);
-  --onboarding-ripple-1: rgba(30, 64, 175, 0.4);
-  --onboarding-ripple-2: rgba(29, 78, 216, 0.25);
-  --onboarding-ripple-3: rgba(37, 99, 235, 0.2);
-  --onboarding-cube-border: rgba(59, 130, 246, 0.5);
-  --onboarding-cube-bg: rgba(30, 64, 175, 0.1);
-  --onboarding-cube-shadow: rgba(30, 64, 175, 0.2);
+  --onboarding-glow-light: rgba(59, 130, 246, 0.25);
+  --onboarding-glow-dark: rgba(29, 78, 216, 0.10);
+  --onboarding-glow-bright: rgba(96, 165, 250, 0.40);
+  --onboarding-ripple-1: rgba(59, 130, 246, 0.4);
+  --onboarding-ripple-2: rgba(37, 99, 235, 0.25);
+  --onboarding-ripple-3: rgba(59, 130, 246, 0.2);
+  --onboarding-cube-border: rgba(96, 165, 250, 0.5);
+  --onboarding-cube-bg: rgba(59, 130, 246, 0.1);
+  --onboarding-cube-shadow: rgba(59, 130, 246, 0.2);
   --onboarding-star-shadow: rgba(147, 197, 253, 0.4);
-  --onboarding-bottom-gradient: rgba(30, 64, 175, 0.08);
+  --onboarding-bottom-gradient: rgba(59, 130, 246, 0.08);
 
   --secondary: #6a7a90;
   --on-secondary: #0d2830;
