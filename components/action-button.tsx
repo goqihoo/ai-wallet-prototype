@@ -27,7 +27,7 @@ const innerContent = (icon: LucideIcon, label: string, isLightMode?: boolean) =>
         strokeWidth={1.75}
       />
       <span className={`text-xs font-medium ${
-        isLightMode ? "text-primary-container" : "text-on-surface-variant/70"
+        isLightMode ? "text-primary-container" : "text-primary-container"
       }`}>
         {label}
       </span>
