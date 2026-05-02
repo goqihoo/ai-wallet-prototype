@@ -13,7 +13,7 @@ interface GroupListProps {
 export function GroupList({ items, className }: GroupListProps) {
   return (
     <div
-      className={`rounded-2xl overflow-hidden bg-surface-container ${className ?? ""}`}
+      className={`rounded-3xl overflow-hidden bg-surface-container ${className ?? ""}`}
     >
       {items.map((item, i) => (
         <div
