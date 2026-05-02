@@ -159,13 +159,17 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
     const html = document.documentElement
     const body = document.body
 
-    // Remove all theme classes from body
+    // Remove all theme classes from html and body
     THEMES.forEach(t => {
-      if (t.className) body.classList.remove(t.className)
+      if (t.className) {
+        html.classList.remove(t.className)
+        body.classList.remove(t.className)
+      }
     })
 
-    // Apply new theme class (lavender has no class — uses :root defaults)
+    // Apply new theme class to both html and body (lavender has no class — uses :root defaults)
     if (def.className) {
+      html.classList.add(def.className)
       body.classList.add(def.className)
     }
 
