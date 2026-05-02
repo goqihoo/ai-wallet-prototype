@@ -39,7 +39,7 @@ export function ContactItem({
   const isSafe = contact.status === "safe"
 
   const containerClass = isLightMode
-    ? `w-full flex items-center gap-4 px-4 py-3.5 transition-colors text-left ${!isLast ? "border-b" : ""} hover:bg-surface-container-lowest`
+    ? `w-full flex items-center gap-4 px-4 py-3.5 transition-colors text-left bg-white ${!isLast ? "border-b" : ""} hover:bg-surface-container-lowest`
     : `w-full flex items-center gap-4 px-5 py-4 rounded-3xl bg-surface-container-high hover:bg-surface-container-highest transition-colors`
 
   const deleteButton = deleteMode && onDelete ? (

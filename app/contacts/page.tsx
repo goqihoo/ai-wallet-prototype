@@ -10,6 +10,8 @@ import {
   QrCode,
   ClipboardPaste,
   Trash2,
+  ChevronLeft,
+  Search,
 } from "lucide-react"
 import { SearchInput } from "@/components/search-input"
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerFooter } from "@/components/ui/drawer"
