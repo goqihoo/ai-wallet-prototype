@@ -721,13 +721,13 @@ body {
   --primary-weak-hover: rgba(28, 96, 212, 0.04);
   --primary-accent: rgba(28, 96, 212, 0.30);
   --icon-container-bg: #f5f5f5;
-  --divider-variant: #c6c6c8;
+  --divider-variant: #e8e8ea;
 
   --secondary: #505a63;
   --on-secondary: #ffffff;
   --secondary-container: #eef0f2;
   --on-secondary-container: #191c1f;
-  --divider-variant: #c6c6c8;
+  --divider-variant: #e8e8ea;
   --token-card-divider: #efefef;
 
   --tertiary: #ec7e00;
@@ -741,7 +741,7 @@ body {
   --on-error-container: #5c0010;
 
   --safe: #00a87e;
-  --divider-variant: #c6c6c8;
+  --divider-variant: #e8e8ea;
   --card-highlight: rgba(0, 0, 0, 0.06);
   --card-gradient-start: rgba(0, 0, 0, 0.02);
   --card-gradient-end: rgba(0, 0, 0, 0.005);
@@ -814,13 +814,13 @@ body {
   --primary-weak-hover: rgba(73, 79, 223, 0.04);
   --primary-accent: rgba(73, 79, 223, 0.30);
   --icon-container-bg: #f5f5f5;
-  --divider-variant: #c6c6c8;
+  --divider-variant: #e8e8ea;
 
   --secondary: #505a63;
   --on-secondary: #ffffff;
   --secondary-container: #eef0f2;
   --on-secondary-container: #191c1f;
-  --divider-variant: #c6c6c8;
+  --divider-variant: #e8e8ea;
   --token-card-divider: #efefef;
 
   --tertiary: #0ca678;
@@ -834,7 +834,7 @@ body {
   --on-error-container: #5c0010;
 
   --safe: #00a87e;
-  --divider-variant: #c6c6c8;
+  --divider-variant: #e8e8ea;
   --card-highlight: rgba(0, 0, 0, 0.06);
   --card-gradient-start: rgba(0, 0, 0, 0.02);
   --card-gradient-end: rgba(0, 0, 0, 0.005);
@@ -1001,7 +1001,7 @@ body {
   --on-secondary: #ffffff;
   --secondary-container: #e2e8f0;
   --on-secondary-container: #0f172a;
-  --divider-variant: #c6c6c8;
+  --divider-variant: #e8e8ea;
   --token-card-divider: #efefef;
 
   --tertiary: #64748b;
@@ -1015,7 +1015,7 @@ body {
   --on-error-container: #7f1d1d;
 
   --safe: #047857;
-  --divider-variant: #c6c6c8;
+  --divider-variant: #e8e8ea;
   --card-highlight: rgba(0, 0, 0, 0.06);
   --card-gradient-start: rgba(0, 0, 0, 0.02);
   --card-gradient-end: rgba(0, 0, 0, 0.005);
@@ -1093,7 +1093,7 @@ body {
   --on-secondary: #ffffff;
   --secondary-container: #ede9fe;
   --on-secondary-container: #21005e;
-  --divider-variant: #c6c6c8;
+  --divider-variant: #e8e8ea;
   --token-card-divider: #efefef;
 
   --tertiary: #7c3aed;
@@ -1107,7 +1107,7 @@ body {
   --on-error-container: #7f1d1d;
 
   --safe: #047857;
-  --divider-variant: #c6c6c8;
+  --divider-variant: #e8e8ea;
   --card-highlight: rgba(0, 0, 0, 0.06);
   --card-gradient-start: rgba(0, 0, 0, 0.02);
   --card-gradient-end: rgba(0, 0, 0, 0.005);
