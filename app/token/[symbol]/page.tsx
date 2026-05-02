@@ -6,6 +6,7 @@ import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, HelpCircle, Shi
 import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ActionButton } from "@/components/action-button"
+import { GroupList } from "@/components/group-list"
 import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
 
@@ -463,25 +464,15 @@ export default function TokenDetailPage() {
             </div>
             <span className="text-xs text-on-surface-variant">{t("token.dataBy")}</span>
           </div>
-          <div className="rounded-2xl overflow-hidden" style={{ backgroundColor: 'var(--surface-container)' }}>
-            {[
-              { labelKey: "tokenInfo.name", value: token.name },
-              { labelKey: "tokenInfo.symbol", value: token.symbol },
-              { labelKey: "tokenInfo.marketCap", value: token.marketCap },
-              { labelKey: "tokenInfo.totalSupply", value: token.totalSupply },
-              { labelKey: "tokenInfo.circulation", value: token.circulation },
-            ].map((row, i, arr) => (
-              <div
-                key={row.labelKey}
-                className={`flex items-center justify-between px-4 py-3.5 ${
-                  i < arr.length - 1 ? "border-b border-outline-variant/30" : ""
-                }`}
-              >
-                <span className="text-sm text-on-surface-variant">{t(row.labelKey)}</span>
-                <span className="text-sm font-medium text-foreground">{row.value}</span>
-              </div>
-            ))}
-          </div>
+          <GroupList
+            items={[
+              { label: t("tokenInfo.name"),        value: token.name },
+              { label: t("tokenInfo.symbol"),      value: token.symbol },
+              { label: t("tokenInfo.marketCap"),   value: token.marketCap },
+              { label: t("tokenInfo.totalSupply"), value: token.totalSupply },
+              { label: t("tokenInfo.circulation"), value: token.circulation },
+            ]}
+          />
         </div>
 
         {/* Project Description */}
