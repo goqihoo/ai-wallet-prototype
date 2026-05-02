@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, HelpCircle, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, Info, X } from "lucide-react"
+import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, Info, X } from "lucide-react"
 import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ActionButton } from "@/components/action-button"
@@ -458,10 +458,7 @@ export default function TokenDetailPage() {
         {/* Market Stats */}
         <div className="mx-5 mb-5">
           <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-1.5">
-              <HelpCircle className="w-4 h-4 text-on-surface-variant" />
-              <h2 className="text-base font-semibold text-foreground">{t("token.marketIndicators")}</h2>
-            </div>
+            <h2 className="text-base font-semibold text-foreground">{t("token.marketIndicators")}</h2>
             <span className="text-xs text-on-surface-variant">{t("token.dataBy")}</span>
           </div>
           <GroupList
@@ -478,7 +475,6 @@ export default function TokenDetailPage() {
         {/* Project Description */}
         <div className="mx-5 mb-5">
           <div className="flex items-center gap-1.5 mb-3">
-            <HelpCircle className="w-4 h-4 text-on-surface-variant" />
             <h2 className="text-base font-semibold text-foreground">{t("token.about")}</h2>
           </div>
           <p className="text-xs text-on-surface-variant leading-relaxed">{token.description}</p>
