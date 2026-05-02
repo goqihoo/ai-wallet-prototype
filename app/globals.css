@@ -26,17 +26,6 @@ body {
   padding-right: max(env(safe-area-inset-right), 0);
 }
 
-/* Desktop preview styling - rounded corners and shadow */
-@media (min-width: 431px) {
-  html {
-    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
-  }
-  body {
-    border-radius: 40px;
-    overflow: hidden;
-  }
-}
-
 /* Light themes - no shadow needed */
 html.theme-frost,
 html.theme-pearl,
