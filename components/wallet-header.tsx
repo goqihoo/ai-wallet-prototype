@@ -51,20 +51,22 @@ export function WalletHeader() {
             <div className="flex items-center gap-2 mb-0.5">
               <p className="text-base font-semibold text-foreground">{displayAccountName}</p>
             </div>
-            <div className="flex items-center gap-1">
-              <span className="text-xs text-on-surface-variant">{currentAccount.shortAddress}</span>
-              <button
-                onClick={handleCopy}
-                className="p-0.5 rounded active:opacity-60 transition-opacity hover:opacity-80"
-                type="button"
-                aria-label={copied ? t("common.copied") : t("common.copy")}
-              >
-                {copied
-                  ? <Check className="w-3.5 h-3.5 text-safe" strokeWidth={2.5} />
-                  : <Copy className="w-3.5 h-3.5 text-on-surface-variant" />
-                }
-              </button>
-            </div>
+            {isBackedUp && (
+              <div className="flex items-center gap-1">
+                <span className="text-xs text-on-surface-variant">{currentAccount.shortAddress}</span>
+                <button
+                  onClick={handleCopy}
+                  className="p-0.5 rounded active:opacity-60 transition-opacity hover:opacity-80"
+                  type="button"
+                  aria-label={copied ? t("common.copied") : t("common.copy")}
+                >
+                  {copied
+                    ? <Check className="w-3.5 h-3.5 text-safe" strokeWidth={2.5} />
+                    : <Copy className="w-3.5 h-3.5 text-on-surface-variant" />
+                  }
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
