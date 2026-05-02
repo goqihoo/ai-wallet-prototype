@@ -18,15 +18,15 @@ const innerContent = (icon: LucideIcon, label: string, isLightMode?: boolean) =>
   return (
     <>
       <div
-        className="w-14 h-14 flex items-center justify-center rounded-3xl mb-2"
-        style={isLightMode ? { backgroundColor: "var(--primary-weak)" } : { backgroundColor: "var(--surface-container-high)" }}
+        className="w-full aspect-square flex items-center justify-center rounded-2xl"
+        style={{ backgroundColor: isLightMode ? "var(--primary-weak)" : "var(--surface-container-high)" }}
       >
         <Icon
-          className={`w-6 h-6 ${isLightMode ? "text-primary-container" : "text-on-surface-variant"}`}
+          className={`w-6 h-6 ${isLightMode ? "text-primary-container" : "text-primary-container"}`}
           strokeWidth={1.75}
         />
       </div>
-      <span className={`text-xs font-semibold tracking-tight ${
+      <span className={`text-xs font-medium mt-2 ${
         isLightMode ? "text-primary-container" : "text-on-surface-variant/70"
       }`}>
         {label}
@@ -36,7 +36,7 @@ const innerContent = (icon: LucideIcon, label: string, isLightMode?: boolean) =>
 }
 
 export function ActionButton({ icon, label, isLightMode, onClick, href }: ActionButtonProps) {
-  const base = "flex flex-col items-center gap-1 flex-1 active:scale-95 transition-all duration-150"
+  const base = "flex flex-col items-center flex-1 active:scale-95 transition-all duration-150"
 
   if (href) {
     return (
