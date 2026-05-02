@@ -47,21 +47,27 @@ const tokenData = Object.fromEntries(
   ])
 )
 
-// Merge hard-coded holdings for tokens the user holds
-// All values stored in USD for conversion
-const holdings: Record<string, { holding: string; holdingNum: number; holdingValueUSD: number }> = {
-  USDC:    { holding: "542.00 USDC",   holdingNum: 542.00,  holdingValueUSD: 542.00 },
-  WETH:    { holding: "2.14 WETH",     holdingNum: 2.14,    holdingValueUSD: 4461.41 },
-  cbBTC:   { holding: "0.024 cbBTC",   holdingNum: 0.024,   holdingValueUSD: 1707.07 },
-  AERO:    { holding: "98.00 AERO",    holdingNum: 98.00,   holdingValueUSD: 85.46 },
-  VIRTUAL: { holding: "31.00 VIRTUAL", holdingNum: 31.00,   holdingValueUSD: 56.73 },
-}
-Object.entries(holdings).forEach(([sym, h]) => {
-  const holding = tokenData[sym]
-  if (holding) {
-    holding.holdingValue = h.holdingValueUSD
+// Get holdings from tokenBalances (real wallet data)
+const getTokenData = (tokenBalances: Record<string, any>, tokenSymbol: string): typeof tokenData[0] => {
+  const baseToken = tokenData[tokenSymbol] || tokenData["USDC"]
+  const balance = tokenBalances[tokenSymbol]
+  
+  if (!balance || balance.balance === 0) {
+    return {
+      ...baseToken,
+      holding: "0",
+      holdingNum: 0,
+      holdingValue: 0
+    }
   }
-})
+  
+  return {
+    ...baseToken,
+    holding: `${balance.balance.toFixed(balance.balance < 1 ? 6 : 2)} ${tokenSymbol}`,
+    holdingNum: balance.balance,
+    holdingValue: balance.usdValue
+  }
+}
 
 function generateCandlestickData(basePrice: number, period: string) {
   const points = period === "1H" ? 12 : period === "1D" ? 24 : period === "1W" ? 14 : 20
@@ -100,7 +106,7 @@ export default function TokenDetailPage() {
   const { currency, currencyInfo, formatCurrency, formatNative } = useCurrency()
   const { buyToken, sellToken, swapTokens, fiatBalance, tokenBalances } = useWallet()
   const symbol = (params.symbol as string).toUpperCase()
-  const token = tokenData[symbol] || tokenData["USDC"]
+  const token = getTokenData(tokenBalances, symbol)
   
   const [activePeriod, setActivePeriod] = useState("1D")
   const [isStarred, setIsStarred] = useState(false)
