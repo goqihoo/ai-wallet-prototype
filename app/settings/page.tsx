@@ -16,35 +16,39 @@ import { Language } from '@/lib/translations'
 import { WalletHeader } from '@/components/wallet-header'
 import { BottomNav } from '@/components/bottom-nav'
 import { BackupFlow } from '@/components/backup-flow'
-import Image from 'next/image'
 import type { ThemeDefinition } from '@/lib/theme-context'
 
 // ─── ThemeCard sub-component ──────────────────────────────────────────────────
 
 function ThemeCard({ def, isActive, onSelect }: { def: ThemeDefinition; isActive: boolean; onSelect: () => void }) {
+  const [bg, primary] = def.swatches
   return (
     <button
       onClick={onSelect}
-      className={`relative flex flex-col items-center rounded-2xl overflow-hidden transition-all active:scale-[0.96] ${
-        isActive ? 'ring-2 ring-primary-container' : 'ring-1 ring-outline-variant/30'
+      className={`relative flex flex-col rounded-2xl overflow-hidden transition-all active:scale-[0.96] ${
+        isActive ? 'ring-2 ring-offset-1 ring-offset-background' : 'ring-1 ring-outline-variant/30'
       }`}
+      style={isActive ? { '--tw-ring-color': primary } as React.CSSProperties : undefined}
     >
-      {/* Preview image */}
-      <div className="w-full h-20 relative overflow-hidden">
-        <Image
-          src={def.previewImage}
-          alt={def.id}
-          fill
-          className="object-cover object-top"
-        />
+      {/* Color preview */}
+      <div className="w-full h-16 flex flex-col justify-end p-3 gap-1.5" style={{ background: bg }}>
+        {/* Simulated balance text bar */}
+        <div className="h-2 w-14 rounded-full" style={{ background: primary, opacity: 0.9 }} />
+        {/* Simulated two small bars */}
+        <div className="flex gap-1.5">
+          <div className="h-1.5 w-8 rounded-full" style={{ background: primary, opacity: 0.4 }} />
+          <div className="h-1.5 w-5 rounded-full" style={{ background: primary, opacity: 0.25 }} />
+        </div>
       </div>
       {/* Label */}
-      <div className={`w-full px-2 py-2 ${isActive ? 'bg-primary-subtle' : 'bg-surface-container-high'}`}>
-        <p className="text-xs font-semibold text-foreground text-center leading-tight">{def.id.charAt(0).toUpperCase() + def.id.slice(1)}</p>
+      <div className="w-full px-2 py-2 bg-surface-container-high">
+        <p className="text-xs font-medium text-foreground text-center leading-tight">
+          {def.id.charAt(0).toUpperCase() + def.id.slice(1)}
+        </p>
       </div>
-      {/* Check badge */}
+      {/* Active check */}
       {isActive && (
-        <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-primary-container flex items-center justify-center">
+        <div className="absolute top-2 right-2 w-5 h-5 rounded-full flex items-center justify-center" style={{ background: primary }}>
           <Check className="w-3 h-3 text-white" strokeWidth={3} />
         </div>
       )}
