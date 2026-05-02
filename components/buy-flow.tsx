@@ -1,9 +1,10 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, ChevronRight, Check, Copy, Wallet, Search, ShieldCheck, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Copy, Wallet, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { AmountInput } from "@/components/amount-input"
+import { TokenSelectContent } from "@/components/token-select-sheet"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
@@ -156,70 +157,20 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
           </button>
         </header>
 
-        {/* Step 1: Select Token */}
+        {/* Step 1: Select Token — uses shared TokenSelectContent (no nested Sheet) */}
         {step === 1 && (
-          <div className="flex flex-col flex-1 min-h-0">
-            <div className="flex-1 overflow-auto px-4 py-4">
-              {/* Search */}
-              <div className="flex items-center gap-2 px-4 py-3 bg-surface-container-high rounded-2xl mb-5">
-                <Search className="w-5 h-5 text-on-surface-variant" />
-                <input
-                  type="text"
-                  placeholder={t("markets.searchPlaceholder")}
-                  value={searchToken}
-                  onChange={(e) => setSearchToken(e.target.value)}
-                  className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant outline-none"
-                />
-              </div>
-
-              {/* Recommended */}
-              <div className="mb-5">
-                <p className="text-xs text-on-surface-variant mb-3">{t("buy.recommended")}</p>
-                <div className="grid grid-cols-2 gap-3">
-                  {recommendedTokens.map((token) => (
-                    <button
-                      key={token.symbol}
-                      onClick={() => handleSelectToken(token)}
-                      className="flex flex-col items-center gap-3 p-4 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest transition-colors"
-                    >
-                      <div className="w-12 h-12 rounded-full overflow-hidden shrink-0">
-                        <Image src={token.logo} alt={token.name} width={48} height={48} className="w-full h-full object-cover" />
-                      </div>
-                      <div className="text-center">
-                        <p className="text-sm font-semibold text-foreground mb-0.5">{token.name}</p>
-                        <p className="text-xs text-on-surface-variant">{token.symbol}</p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Popular */}
-              <div>
-                <p className="text-xs text-on-surface-variant mb-3">{t("buy.popular")}</p>
-                <div className="space-y-2">
-                  {filteredPopular.map((token) => (
-                    <button
-                      key={token.symbol}
-                      onClick={() => handleSelectToken(token)}
-                      className="phantom-row w-full flex items-center gap-3 text-left"
-                    >
-                      <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
-                        <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <p className="text-sm font-medium text-foreground">{token.name}</p>
-                          <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
-                        </div>
-                        <p className="text-xs text-on-surface-variant">{token.symbol}</p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+          <TokenSelectContent
+            onSelect={(token) => {
+              const found = allTokens.find(t => t.symbol === token.symbol)
+              if (found) handleSelectToken(found)
+            }}
+            onClose={onClose}
+            tokens={allTokens.map(t => ({ ...t, verified: true }))}
+            selectedSymbol={selectedToken?.symbol}
+            recommendedCount={2}
+            search={searchToken}
+            onSearchChange={setSearchToken}
+          />
         )}
 
         {/* Step 2: Input Amount */}

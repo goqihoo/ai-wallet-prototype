@@ -1,13 +1,14 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
-import { ChevronDown, ArrowUpDown, ShieldCheck, HelpCircle, Check, CheckCircle2, Copy, ChevronUp, Search, X } from "lucide-react"
+import { useState } from "react"
+import { ChevronDown, ArrowUpDown, HelpCircle, Check, CheckCircle2, Copy, ChevronUp } from "lucide-react"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
+import { TokenSelectSheet, type SelectableToken } from "@/components/token-select-sheet"
 import Image from "next/image"
 
 const ALL_TOKENS = WHITELIST_TOKENS.map((t) => ({
@@ -17,9 +18,6 @@ const ALL_TOKENS = WHITELIST_TOKENS.map((t) => ({
   rate: 1 / t.priceNum,
   verified: true,
 }))
-
-const PAY_TOKENS = ALL_TOKENS.slice(0, 5)
-const DEFAULT_RECEIVE_TOKENS = ALL_TOKENS.slice(0, 5)
 
 function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: string; size?: string }) {
   return (
@@ -32,51 +30,15 @@ function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: s
 export default function SwapPage() {
   const { t } = useTranslation()
   const { currentDef } = useAppTheme()
-  const isLightMode = currentDef?.mode === "light"
 
   const [payAmount, setPayAmount] = useState("1208.43")
   const [payToken, setPayToken] = useState(ALL_TOKENS.find(t => t.symbol === "USDT") || ALL_TOKENS[0])
-  const [paySearch, setPaySearch] = useState("")
   const [receiveToken, setReceiveToken] = useState(ALL_TOKENS.find(t => t.symbol === "ETH") || ALL_TOKENS[1])
-  const [showPayDropdown, setShowPayDropdown] = useState(false)
-  const [showReceiveDropdown, setShowReceiveDropdown] = useState(false)
-  const [receiveSearch, setReceiveSearch] = useState("")
+  const [showPaySheet, setShowPaySheet] = useState(false)
+  const [showReceiveSheet, setShowReceiveSheet] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
   const [summaryExpanded, setSummaryExpanded] = useState(false)
   const [copied, setCopied] = useState(false)
-
-  const payDropdownRef = useRef<HTMLDivElement>(null)
-  const receiveDropdownRef = useRef<HTMLDivElement>(null)
-
-  // Close dropdowns on outside click
-  useEffect(() => {
-    function handleClick(e: MouseEvent) {
-      if (payDropdownRef.current && !payDropdownRef.current.contains(e.target as Node)) {
-        setShowPayDropdown(false)
-    }
-    if (receiveDropdownRef.current && !receiveDropdownRef.current.contains(e.target as Node)) {
-      setShowReceiveDropdown(false)
-      setReceiveSearch("")
-      setPaySearch("")
-    }
-  }
-  document.addEventListener("mousedown", handleClick)
-  return () => document.removeEventListener("mousedown", handleClick)
-}, [])
-
-  const filteredPayTokens = paySearch.trim()
-    ? ALL_TOKENS.filter(t =>
-        t.symbol.toLowerCase().includes(paySearch.toLowerCase()) ||
-        t.name.toLowerCase().includes(paySearch.toLowerCase())
-      )
-    : PAY_TOKENS
-
-  const filteredReceive = receiveSearch.trim()
-    ? ALL_TOKENS.filter(t =>
-        t.symbol.toLowerCase().includes(receiveSearch.toLowerCase()) ||
-        t.name.toLowerCase().includes(receiveSearch.toLowerCase())
-      )
-    : DEFAULT_RECEIVE_TOKENS
 
   const receiveAmount = payAmount
     ? (parseFloat(payAmount) * receiveToken.rate).toFixed(6).replace(/\.?0+$/, "")
@@ -92,12 +54,9 @@ export default function SwapPage() {
   }
 
   function handleSwapDirection() {
-    // Only swap if receiveToken is also a pay token (USDT/USDC)
-    if (PAY_TOKENS.some(t => t.symbol === receiveToken.symbol)) {
-      const prev = payToken
-      setPayToken(receiveToken)
-      setReceiveToken(prev)
-    }
+    const prev = payToken
+    setPayToken(receiveToken)
+    setReceiveToken(prev)
   }
 
   return (
@@ -119,65 +78,15 @@ export default function SwapPage() {
                 placeholder="0"
               />
 
-              {/* Pay token dropdown */}
-              <div className="relative" ref={payDropdownRef}>
-                <button
-                  onClick={() => setShowPayDropdown(v => !v)}
-                  className="flex items-center gap-2 px-3 py-2 bg-surface-container-highest hover:brightness-110 rounded-full transition-all active:scale-95"
-                >
-                  <TokenIcon symbol={payToken.symbol} logo={payToken.logo} size="w-5 h-5" />
-                  <span className="text-sm font-semibold text-foreground">{payToken.symbol}</span>
-                  <ChevronDown className={`w-4 h-4 text-on-surface-variant transition-transform ${showPayDropdown ? "rotate-180" : ""}`} />
-                </button>
-
-                {showPayDropdown && (
-                  <div className={`absolute top-full left-0 mt-2 w-80 rounded-xl border ${isLightMode ? "bg-surface-container-high border-outline-variant" : "bg-surface-container-highest border-outline-variant/50"} shadow-lg z-20 max-h-80 overflow-y-auto`}>
-                    {/* Search box */}
-                    <div className="sticky top-0 p-3 border-b border-outline-variant/50">
-                      <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container">
-                        <Search className="w-4 h-4 text-on-surface-variant" />
-                        <input
-                          type="text"
-                          placeholder={t("send.searchToken")}
-                          value={paySearch}
-                          onChange={(e) => setPaySearch(e.target.value)}
-                          className="flex-1 bg-transparent text-sm outline-none text-foreground placeholder:text-on-surface-variant/50"
-                          onClick={(e) => e.stopPropagation()}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Token list */}
-                    <div>
-                      {filteredPayTokens.map((token) => (
-                        <button
-                          key={token.symbol}
-                          onClick={() => { setPayToken(token); setShowPayDropdown(false); setPaySearch("") }}
-                          className={`w-full flex items-center gap-3 px-4 py-3 transition-colors text-left ${
-                            payToken.symbol === token.symbol
-                              ? "bg-primary-container/15"
-                              : isLightMode ? "hover:bg-surface-container" : "hover:bg-surface-container-highest"
-                          }`}
-                        >
-                          <TokenIcon symbol={token.symbol} logo={token.logo} size="w-8 h-8" />
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-1">
-                              <span className="text-sm font-medium text-foreground">{token.symbol}</span>
-                              {token.verified && (
-                                <ShieldCheck className="w-3 h-3 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
-                              )}
-                            </div>
-                            <span className="text-xs text-on-surface-variant truncate block">{token.name}</span>
-                          </div>
-                          {payToken.symbol === token.symbol && (
-                            <Check className="w-4 h-4 text-primary-container shrink-0" strokeWidth={2.5} />
-                          )}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
+              {/* Pay token selector */}
+              <button
+                onClick={() => setShowPaySheet(true)}
+                className="flex items-center gap-2 px-3 py-2 bg-surface-container-highest hover:brightness-110 rounded-full transition-all active:scale-95"
+              >
+                <TokenIcon symbol={payToken.symbol} logo={payToken.logo} size="w-5 h-5" />
+                <span className="text-sm font-medium text-foreground">{payToken.symbol}</span>
+                <ChevronDown className="w-4 h-4 text-on-surface-variant" />
+              </button>
             </div>
             <p className="text-sm text-on-surface-variant">
               {t("swap.balance")}: {payAmount ? `${payAmount} ${payToken.symbol}` : `0 ${payToken.symbol}`}
@@ -200,72 +109,15 @@ export default function SwapPage() {
             <div className="flex items-center justify-between mb-3">
               <p className="text-[36px] font-semibold text-foreground">{receiveAmount}</p>
 
-              {/* Receive token dropdown */}
-              <div className="relative" ref={receiveDropdownRef}>
-                <button
-                  onClick={() => setShowReceiveDropdown(v => !v)}
-                  className="flex items-center gap-2 px-3 py-2 bg-surface-container-highest hover:brightness-110 rounded-full transition-all active:scale-95"
-                >
-                  <TokenIcon symbol={receiveToken.symbol} logo={receiveToken.logo} size="w-5 h-5" />
-                  <span className="text-sm font-semibold text-foreground">{receiveToken.symbol}</span>
-                  <ChevronDown className={`w-4 h-4 text-on-surface-variant transition-transform ${showReceiveDropdown ? "rotate-180" : ""}`} />
-                </button>
-
-                {showReceiveDropdown && (
-                  <div className={`absolute right-0 top-full mt-2 w-64 rounded-2xl shadow-xl z-50 flex flex-col border ${isLightMode ? "bg-background border-outline-variant/50" : "bg-surface-container-high border-outline-variant/20"}`}>
-                    {/* Search */}
-                    <div className={`flex items-center gap-2 mx-3 mt-3 mb-1 px-3 h-9 rounded-xl ${isLightMode ? "bg-surface-container-high" : "bg-surface-container-highest"}`}>
-                      <Search className="w-3.5 h-3.5 text-on-surface-variant shrink-0" />
-                      <input
-                        type="text"
-                        placeholder={t("markets.searchPlaceholder")}
-                        value={receiveSearch}
-                        onChange={e => setReceiveSearch(e.target.value)}
-                        className="flex-1 bg-transparent text-xs text-foreground placeholder:text-on-surface-variant/50 outline-none"
-                        autoFocus
-                      />
-                      {receiveSearch && (
-                        <button onClick={() => setReceiveSearch("")}>
-                          <X className="w-3 h-3 text-on-surface-variant" />
-                        </button>
-                      )}
-                    </div>
-
-                    {/* Token list */}
-                    <div className="overflow-y-auto max-h-52 py-1">
-                      {filteredReceive.length === 0 ? (
-                        <p className="text-xs text-on-surface-variant text-center py-4">{t("markets.noResults")}</p>
-                      ) : (
-                        filteredReceive.map((token) => (
-                          <button
-                            key={token.symbol}
-                            onClick={() => { setReceiveToken(token); setShowReceiveDropdown(false); setReceiveSearch("") }}
-                            className={`w-full flex items-center gap-3 px-4 py-2.5 transition-colors text-left ${
-                              receiveToken.symbol === token.symbol
-                                ? "bg-primary-container/15"
-                                : isLightMode ? "hover:bg-surface-container" : "hover:bg-surface-container-highest"
-                            }`}
-                          >
-                            <TokenIcon symbol={token.symbol} logo={token.logo} size="w-7 h-7" />
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-1">
-                                <span className="text-sm font-medium text-foreground">{token.symbol}</span>
-                                {token.verified && (
-                                  <ShieldCheck className="w-3 h-3 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
-                                )}
-                              </div>
-                              <span className="text-xs text-on-surface-variant truncate block">{token.name}</span>
-                            </div>
-                            {receiveToken.symbol === token.symbol && (
-                              <Check className="w-4 h-4 text-primary-container shrink-0" strokeWidth={2.5} />
-                            )}
-                          </button>
-                        ))
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
+              {/* Receive token selector */}
+              <button
+                onClick={() => setShowReceiveSheet(true)}
+                className="flex items-center gap-2 px-3 py-2 bg-surface-container-highest hover:brightness-110 rounded-full transition-all active:scale-95"
+              >
+                <TokenIcon symbol={receiveToken.symbol} logo={receiveToken.logo} size="w-5 h-5" />
+                <span className="text-sm font-medium text-foreground">{receiveToken.symbol}</span>
+                <ChevronDown className="w-4 h-4 text-on-surface-variant" />
+              </button>
             </div>
             <p className="text-sm text-on-surface-variant">
               1 {receiveToken.symbol} ≈ {(1 / receiveToken.rate).toFixed(2)} {payToken.symbol}
@@ -298,6 +150,26 @@ export default function SwapPage() {
       </main>
 
       <BottomNav active="swap" />
+
+      {/* Pay token select sheet */}
+      <TokenSelectSheet
+        open={showPaySheet}
+        onClose={() => setShowPaySheet(false)}
+        onSelect={(token) => setPayToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || payToken)}
+        tokens={ALL_TOKENS}
+        selectedSymbol={payToken.symbol}
+        recommendedCount={2}
+      />
+
+      {/* Receive token select sheet */}
+      <TokenSelectSheet
+        open={showReceiveSheet}
+        onClose={() => setShowReceiveSheet(false)}
+        onSelect={(token) => setReceiveToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || receiveToken)}
+        tokens={ALL_TOKENS}
+        selectedSymbol={receiveToken.symbol}
+        recommendedCount={2}
+      />
 
       {/* Success Bottom Sheet */}
       <Sheet open={showSuccess} onOpenChange={setShowSuccess}>
