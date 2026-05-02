@@ -1,9 +1,10 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, ShieldCheck, X } from "lucide-react"
+import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, ShieldCheck, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { AmountInput } from "@/components/amount-input"
+import { TradeAmountDisplay } from "@/components/trade-amount-display"
+import { NumericKeypad } from "@/components/numeric-keypad"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
@@ -404,72 +405,52 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </div>
                 </div>
               ) : (
-                <>
-                  {/* Amount title */}
-                  <p className="text-xs text-on-surface-variant mt-4 mb-2">{t("send.sendAmount")}</p>
-                  <AmountInput
-                    amount={amount}
-                    displayAmount={getDisplayAmount()}
-                    secondaryAmount={getSecondaryAmount()}
-                    unitLabel={getUnitLabel()}
-                    onKeyPress={handleKeyPress}
-                    onToggleUnit={() => { setShowInFiat(v => !v); setAmount("") }}
-                    showToggle={false}
-                    availableBalance={selectedToken?.balance}
-                    selectedSymbol={selectedToken?.symbol}
-                    onMaxClick={() => { if (selectedToken) setAmount(selectedToken.balance) }}
-                    hideAvailableBalance={true}
-                    showKeypad={false}
-                    size="small"
-                    t={t}
-                  />
-                </>
+                <TradeAmountDisplay
+                  amount={getDisplayAmount()}
+                  currencySymbol={showInFiat ? (currency.length <= 1 ? currency : "") : ""}
+                  availableBalance={selectedToken ? `${selectedToken.balance} ${selectedToken.symbol} ${t("send.available")}` : ""}
+                />
               )}
             </div>
 
             {/* Bottom section */}
-            <div className="px-4 pb-6 shrink-0 flex flex-col gap-3">
-              {/* Available balance - at the top of bottom section */}
-              {selectedToken && (
-                <div className="flex items-center justify-between px-1">
-                  <span className="text-xs text-on-surface-variant">
-                    {selectedToken.balance} {selectedToken.symbol} {t("send.available")}
-                  </span>
-                  <button onClick={() => { if (selectedToken) setAmount(selectedToken.balance) }} className="text-xs text-primary-container font-medium">
-                    {t("send.max")}
+            {!(addressChecked && addressRisk === "dangerous") && (
+              <div className="flex flex-col">
+                {/* Max button row */}
+                {selectedToken && (
+                  <div className="px-5 mb-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-on-surface-variant">{getSecondaryAmount()}</span>
+                      <button
+                        onClick={() => { if (selectedToken) setAmount(selectedToken.balance) }}
+                        className="text-xs font-semibold text-primary-container px-3 py-1.5 rounded-lg bg-primary-weak"
+                      >
+                        {t("send.max")}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                <NumericKeypad onKeyPress={handleKeyPress} />
+
+                <div className="px-5 pb-6 pt-3">
+                  <button onClick={handleAmountSubmit}
+                    disabled={!amount || parseFloat(amount) <= 0}
+                    className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${amount && parseFloat(amount) > 0 ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
+                    {t("send.continue")}
                   </button>
                 </div>
-              )}
+              </div>
+            )}
 
-              {!(addressChecked && addressRisk === "dangerous") && (
-                <div className="grid grid-cols-3 gap-1.5">
-                  {["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "delete"].map((key) => (
-                    <button
-                      key={key}
-                      onClick={() => handleKeyPress(key)}
-                      className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
-                    >
-                      {key === "delete"
-                        ? <Delete className="w-4 h-4 text-on-surface-variant" />
-                        : <span className="text-lg font-semibold text-foreground">{key}</span>
-                      }
-                    </button>
-                  ))}
-                </div>
-              )}
-              {addressChecked && addressRisk === "dangerous" ? (
+            {addressChecked && addressRisk === "dangerous" && (
+              <div className="px-5 pb-6">
                 <button onClick={handleBack}
-                  className="w-full py-4 rounded-2xl text-base font-semibold bg-surface-container-high text-foreground">
+                  className="w-full h-14 rounded-2xl text-base font-semibold bg-surface-container-high text-foreground">
                   {t("send.cancelTransfer")}
                 </button>
-              ) : (
-                <button onClick={handleAmountSubmit}
-                  disabled={!amount || parseFloat(amount) <= 0}
-                  className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${amount && parseFloat(amount) > 0 ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
-                  {t("send.continue")}
-                </button>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         )}
 
@@ -622,7 +603,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
           </div>
         )}
 
-        {/* ── Step 5: Success ── */}
+        {/* ��─ Step 5: Success ── */}
         {step === 5 && (
           <div className="flex flex-col flex-1 min-h-0">
             <div className="flex-1 flex flex-col items-center px-4 py-10 overflow-y-auto">
