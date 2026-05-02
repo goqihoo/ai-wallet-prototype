@@ -109,7 +109,7 @@ export default function SwapPage() {
           </SwapCard>
 
           {/* Swap Direction Button */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-[calc(50%-20px)] z-10">
+          <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-10">
             <button
               onClick={handleSwapDirection}
               className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-container glow-primary hover:opacity-90 active:scale-95 transition-all"
