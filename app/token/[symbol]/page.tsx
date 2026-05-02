@@ -543,7 +543,7 @@ export default function TokenDetailPage() {
                 {/* Percentage Buttons */}
                 <div className="mt-3 px-5">
                   <PercentageButtons
-                    options={[25, 50, 100]}
+                    options={[25, 50, 75, 100]}
                     onSelect={handleBuyAmountPercent}
                     maxLabel="Max"
                   />
@@ -662,7 +662,7 @@ export default function TokenDetailPage() {
                 {/* Percentage Buttons */}
                 <div className="mt-3 px-5">
                   <PercentageButtons
-                    options={[25, 50, 100]}
+                    options={[25, 50, 75, 100]}
                     onSelect={handleSellAmountPercent}
                     maxLabel="Max"
                   />
