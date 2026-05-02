@@ -75,7 +75,9 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   )
 
   const tokenPrice = selectedToken?.price || 3000
-  const tokenAmount = amount ? (parseFloat(amount) / tokenPrice).toFixed(4) : "0"
+  // Convert local currency amount to USD first, then calculate token amount
+  const amountInUSD = amount ? parseFloat(amount) / (EXCHANGE_RATES[currency] || 1) : 0
+  const tokenAmount = amountInUSD > 0 ? (amountInUSD / tokenPrice).toFixed(6) : "0"
   const orderNumber = "ETH-20231027-9876"
   const transactionTime = "2023-10-27 14:32:45"
 
