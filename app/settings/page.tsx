@@ -153,7 +153,7 @@ function AddContactSheet({ onClose, onSave, t }: {
 
   return (
     <Drawer open onOpenChange={(open) => !open && onClose()}>
-      <DrawerContent className="bg-surface-container rounded-t-[28px] max-w-[430px] mx-auto">
+      <DrawerContent>
         <DrawerHeader className="border-b border-outline-variant px-5 py-4">
           <DrawerTitle className="text-center text-base">{t("contacts.addContact")}</DrawerTitle>
         </DrawerHeader>
@@ -227,7 +227,7 @@ function EditContactSheet({ contact, onClose, onSave, t }: {
 
   return (
     <Drawer open onOpenChange={(open) => !open && onClose()}>
-      <DrawerContent className="bg-surface-container rounded-t-[28px] max-w-[430px] mx-auto">
+      <DrawerContent>
         <DrawerHeader className="border-b border-outline-variant px-5 py-4">
           <DrawerTitle className="text-center text-base">{t("contacts.editContact")}</DrawerTitle>
         </DrawerHeader>
@@ -285,7 +285,7 @@ function DeleteContactDialog({ contact, onCancel, onConfirm, t }: {
 }) {
   return (
     <Drawer open onOpenChange={(open) => !open && onCancel()}>
-      <DrawerContent className="bg-surface-container rounded-t-[28px] max-w-[430px] mx-auto">
+      <DrawerContent>
         <div className="flex flex-col items-center px-5 pt-6 pb-4">
           <div className="w-14 h-14 rounded-full bg-color-negative-bg flex items-center justify-center mb-4">
             <Trash2 className="w-7 h-7 text-color-negative" strokeWidth={1.8} />
@@ -362,7 +362,7 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
   return (
     <>
       <Drawer open onOpenChange={(open) => !open && onClose()}>
-        <DrawerContent className="bg-surface-container rounded-t-[28px] max-w-[430px] mx-auto h-[92vh] flex flex-col">
+        <DrawerContent className="h-[92vh] flex flex-col">
           {/* Header */}
           <DrawerHeader className="flex-row items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
             <button

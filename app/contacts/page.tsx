@@ -198,7 +198,7 @@ function AddContactSheet({
 
   return (
     <Drawer open onOpenChange={(open) => !open && onClose()}>
-      <DrawerContent className="bg-surface-container rounded-t-[28px] max-w-[430px] mx-auto">
+      <DrawerContent>
         <DrawerHeader className="border-b border-outline-variant px-5 py-4">
           <DrawerTitle className="text-center text-base">{t("contacts.addContact")}</DrawerTitle>
         </DrawerHeader>
@@ -288,7 +288,7 @@ function EditContactSheet({
 
   return (
     <Drawer open onOpenChange={(open) => !open && onClose()}>
-      <DrawerContent className="bg-surface-container rounded-t-[28px] max-w-[430px] mx-auto">
+      <DrawerContent>
         <DrawerHeader className="border-b border-outline-variant px-5 py-4">
           <DrawerTitle className="text-center text-base">{t("contacts.editContact")}</DrawerTitle>
         </DrawerHeader>
