@@ -46,6 +46,7 @@ export default function MarketsPage() {
   const [search, setSearch] = useState("")
   const [starred, setStarred] = useState<string[]>(DEFAULT_STARRED)
   const [activeTab, setActiveTab] = useState<"hot" | "favorites">("hot")
+  const [showStarCol, setShowStarCol] = useState(false)
   const [sortField, setSortField] = useState<SortField>("volume")
   const [sortDir, setSortDir] = useState<SortDir>("desc")
 
@@ -127,17 +128,17 @@ export default function MarketsPage() {
           ))}
         </div>
 
-        {/* Star button */}
+        {/* Star column toggle */}
         <button
-          onClick={() => setActiveTab(activeTab === "favorites" ? "hot" : "favorites")}
-          className="w-9 h-9 flex items-center justify-center shrink-0 transition-transform active:scale-90 rounded-full hover:bg-surface-container-high"
+          onClick={() => setShowStarCol(v => !v)}
+          className={`w-9 h-9 flex items-center justify-center shrink-0 transition-transform active:scale-90 rounded-full ${showStarCol ? "bg-primary-container/15" : "hover:bg-surface-container-high"}`}
         >
           <Star
             className="w-5 h-5 transition-colors"
             strokeWidth={1.8}
             style={{
-              fill: starred.length > 0 ? "var(--color-warning)" : "transparent",
-              color: starred.length > 0 ? "var(--color-warning)" : "var(--on-surface-variant)",
+              fill: showStarCol ? "var(--color-warning)" : "transparent",
+              color: showStarCol ? "var(--color-warning)" : "var(--on-surface-variant)",
             }}
           />
         </button>
@@ -174,6 +175,9 @@ export default function MarketsPage() {
             {t("markets.change")}
             <SortIcon field="change" sortField={sortField} sortDir={sortDir} />
           </button>
+
+          {/* Star col header placeholder */}
+          {showStarCol && <div className="w-8 shrink-0" />}
         </div>
       </div>
 
@@ -192,11 +196,11 @@ export default function MarketsPage() {
               const isUp = token.change >= 0
               const isStarred = starred.includes(token.symbol)
               return (
-                <div key={token.symbol} className={`${divider} last:border-b-0`}>
+                <div key={token.symbol} className={`${divider} last:border-b-0 flex items-center`}>
                   <Link
                     href={`/token/${token.symbol}`}
                     prefetch={true}
-                    className={`flex items-center gap-4 px-5 py-4 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
+                    className={`flex-1 flex items-center gap-4 px-5 py-4 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
                   >
                     {/* Token icon */}
                     {token.logo ? (
@@ -247,6 +251,23 @@ export default function MarketsPage() {
                     </div>
 
                   </Link>
+
+                  {/* Per-row star button */}
+                  {showStarCol && (
+                    <button
+                      onClick={() => toggleStar(token.symbol)}
+                      className="w-10 h-10 flex items-center justify-center shrink-0 transition-transform active:scale-90"
+                    >
+                      <Star
+                        className="w-4 h-4 transition-colors"
+                        strokeWidth={1.8}
+                        style={{
+                          fill: isStarred ? "var(--color-warning)" : "transparent",
+                          color: isStarred ? "var(--color-warning)" : "var(--on-surface-variant)",
+                        }}
+                      />
+                    </button>
+                  )}
                 </div>
               )
             })}
