@@ -540,6 +540,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "trade.tradeSummary": "Trade Summary",
     // tx
     "tx.all": "All",
+    "tx.transfer": "Transfer",
+    "tx.swap": "Swap",
     "tx.bought": "Bought",
     "tx.completed": "Completed",
     "tx.date": "Date",
@@ -1005,7 +1007,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "token.maxSlippage": "การลื่นไถลสูงสุด",
     "token.confirmTrade": "ย��นยันการซื��อขาย",
     "token.cancel": "ยกเลิก",
-    "token.sellAmount": "จำนวนที่ขาย",
+    "token.sellAmount": "จำนวน���ี่ขาย",
     "token.tradeSuccess": "ซื้อขายสำเร็จ",
     "token.rate": "อัตรา",
     "token.fee": "ค่าธรรมเนียม",
@@ -1078,6 +1080,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "trade.tradeSummary": "สรุปการซื้อขาย",
     // tx
     "tx.all": "ทั้งหมด",
+    "tx.transfer": "โอนเงิน",
+    "tx.swap": "สลับ",
     "tx.bought": "ซื้อแล้ว",
     "tx.completed": "สำเร็จ",
     "tx.date": "วันที่",
@@ -1617,6 +1621,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "trade.tradeSummary": "Tóm tắt giao dịch",
     // tx
     "tx.all": "Tất cả",
+    "tx.transfer": "Chuyển tiền",
+    "tx.swap": "Hoán đổi",
     "tx.bought": "Đã mua",
     "tx.completed": "Hoàn thành",
     "tx.date": "Ngày",
@@ -2152,6 +2158,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "trade.tradeSummary": "Ringkasan Transaksi",
     // tx
     "tx.all": "Semua",
+    "tx.transfer": "Transfer",
+    "tx.swap": "Tukar",
     "tx.bought": "Dibeli",
     "tx.completed": "Selesai",
     "tx.date": "Tanggal",
@@ -2687,6 +2695,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "trade.tradeSummary": "Ringkasan Transaksi",
     // tx
     "tx.all": "Semua",
+    "tx.transfer": "Pemindahan",
+    "tx.swap": "Tukar",
     "tx.bought": "Dibeli",
     "tx.completed": "Selesai",
     "tx.date": "Tarikh",
@@ -2847,7 +2857,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "home.airdropDesc": "参与活动，获得奖励",
     "home.airdropSubDesc": "完成指定任务或邀请朋友赚取空投代币",
     "home.airdropBannerText": "空投活动进行中 — 赚取积分",
-    "home.airdropTitle": "新用户��属空投计划",
+    "home.airdropTitle": "新用户��属空投计���",
     "home.buy": "现金买币",
     "home.swap": "兑换",
     "home.cashBuy": "现金买币",
@@ -3225,6 +3235,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "trade.tradeSummary": "交易摘要",
     // tx
     "tx.all": "全部",
+    "tx.transfer": "转账",
+    "tx.swap": "兑换",
     "tx.bought": "已购买",
     "tx.completed": "已完成",
     "tx.date": "日期",

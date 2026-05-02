@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, ArrowDownLeft, ArrowUpRight, RefreshCw, Check, X } from "lucide-react"
+import { ArrowDownLeft, ArrowUpRight, RefreshCw, Check, X } from "lucide-react"
 import { SearchInput } from "@/components/search-input"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
@@ -28,8 +28,6 @@ const mockTransactions: Transaction[] = [
   { id: "6", type: "sell", status: "failed", amount: "-1.20", symbol: "ETH", usdValue: 2860.00, from: "Uniswap", date: "09:15", group: "2daysAgo" },
 ]
 
-const filterOptions = ["ALL", "ETH", "USDT", "OP"]
-
 export function TransactionHistorySheet({
   isOpen,
   onClose,
@@ -42,14 +40,14 @@ export function TransactionHistorySheet({
   const { t } = useTranslation()
   const { formatCurrency } = useCurrency()
   const isLightMode = false
-  const [filter, setFilter] = useState(tokenSymbol || "ALL")
-  const [showFilterDropdown, setShowFilterDropdown] = useState(false)
+  const [filter, setFilter] = useState<"all" | "transfer" | "swap">("all")
   const [searchQuery, setSearchQuery] = useState("")
 
   if (!isOpen) return null
 
   const filteredTx = mockTransactions.filter((tx) => {
-    if (filter !== "ALL" && tx.symbol !== filter) return false
+    if (filter === "transfer" && !["send", "receive"].includes(tx.type)) return false
+    if (filter === "swap" && !["buy", "sell"].includes(tx.type)) return false
     if (searchQuery && !tx.from.toLowerCase().includes(searchQuery.toLowerCase())) return false
     return true
   })
@@ -99,42 +97,35 @@ export function TransactionHistorySheet({
           </button>
         </header>
 
-        {/* Filter + Search */}
-        <div className="flex items-center gap-3 px-5 py-4 shrink-0">
-          {/* Filter dropdown */}
-          <div className="relative">
-            <button
-              onClick={() => setShowFilterDropdown(!showFilterDropdown)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-surface-container-high text-sm text-foreground"
-            >
-              {filter}
-              <ChevronDown className="w-4 h-4 text-on-surface-variant" />
-            </button>
-            {showFilterDropdown && (
-              <div className="absolute top-full left-0 mt-2 w-28 bg-surface-container-high rounded-2xl overflow-hidden z-10 shadow-xl">
-                {filterOptions.map((opt) => (
-                  <button
-                    key={opt}
-                    onClick={() => { setFilter(opt); setShowFilterDropdown(false) }}
-                    className={`w-full px-4 py-2.5 text-left text-sm transition-colors ${
-                      filter === opt ? "bg-primary-weak text-primary-container" : "text-foreground hover:bg-surface-container-highest"
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                ))}
-              </div>
-            )}
+        {/* Tabs + Search */}
+        <div className="px-5 py-4 shrink-0 border-b border-outline-variant/30">
+          {/* Type Tabs */}
+          <div className="flex gap-2 mb-4">
+            {[
+              { value: "all" as const, label: t("tx.all") },
+              { value: "transfer" as const, label: t("tx.transfer") },
+              { value: "swap" as const, label: t("tx.swap") },
+            ].map((tab) => (
+              <button
+                key={tab.value}
+                onClick={() => setFilter(tab.value)}
+                className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                  filter === tab.value
+                    ? "bg-primary-container text-on-primary-container"
+                    : "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
 
           {/* Search */}
-          <div className="flex-1">
-            <SearchInput
-              value={searchQuery}
-              onChange={setSearchQuery}
-              placeholder={t("tx.searchPlaceholder")}
-            />
-          </div>
+          <SearchInput
+            value={searchQuery}
+            onChange={setSearchQuery}
+            placeholder={t("tx.searchPlaceholder")}
+          />
         </div>
 
         {/* Scrollable transaction list */}
