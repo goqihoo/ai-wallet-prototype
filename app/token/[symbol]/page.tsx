@@ -203,7 +203,17 @@ export default function TokenDetailPage() {
   }
 
   function handleConfirmTrade() {
+    console.log("[v0] handleConfirmTrade called", { tradeType, buyUsdtSpent, buyTokenReceive })
     if (tradeType === "buy" && buyUsdtSpent > 0) {
+      console.log("[v0] Calling buyToken with:", {
+        symbol: token.symbol,
+        name: token.name,
+        icon: token.icon,
+        amount: parseFloat(buyTokenReceive),
+        price: token.usdtRate,
+        change24h: token.change24h,
+        usdSpent: buyUsdtSpent
+      })
       // Call buyToken to update wallet state
       buyToken(
         token.symbol,
@@ -695,6 +705,7 @@ export default function TokenDetailPage() {
       </Sheet>
 
       {/* Trade Success Sheet */}
+      {showTradeSuccess && console.log("[v0] Trade Success Sheet shown, fiatBalance:", fiatBalance)}
       <Sheet open={showTradeSuccess} onOpenChange={setShowTradeSuccess}>
         <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
           <div className="px-6 pt-8 pb-6">
