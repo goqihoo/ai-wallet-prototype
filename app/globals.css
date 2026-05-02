@@ -104,8 +104,10 @@ body {
   ═══════════════════════════════════════════════════════════════ */
   --color-positive: #0CA678;
   --color-positive-bg: #0CA67814;
+  --on-color-positive: #ffffff;
   --color-negative: #ef4444;
   --color-negative-bg: #ef444414;
+  --on-color-negative: #ffffff;
   --color-warning: #EF9F27;
   --color-warning-bg: #EF9F2714;
   --color-info: #1A56DB;
