@@ -380,8 +380,8 @@ export default function TokenDetailPage() {
                 <XAxis dataKey="time" hide />
                 <YAxis domain={["auto", "auto"]} hide />
                 <Tooltip
-                  contentStyle={{ background: "#2c2832", border: "1px solid #494454", borderRadius: 8 }}
-                  labelStyle={{ color: "#958ea0", fontSize: 12 }}
+                  contentStyle={{ background: "var(--surface-container-high)", border: "1px solid var(--outline-variant)", borderRadius: 8 }}
+                  labelStyle={{ color: "var(--on-surface-variant)", fontSize: 12 }}
                   formatter={(value: number | number[], name: string) => {
                     if (Array.isArray(value)) return [`$${value[0].toFixed(2)} - $${value[1].toFixed(2)}`, t("token.range")]
                     return [`$${value.toFixed(2)}`, name === "high" ? t("token.high") : name === "low" ? t("token.low") : t("token.price")]
