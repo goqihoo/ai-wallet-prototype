@@ -13,7 +13,10 @@ import { useTranslation } from "@/lib/language-context"
 import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
 import { WHITELIST_TOKENS, isWhitelisted } from "@/lib/whitelist-tokens"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { AmountInput } from "@/components/amount-input"
+import { TradeAmountDisplay } from "@/components/trade-amount-display"
+import { PaymentMethodSelector } from "@/components/payment-method-selector"
+import { PercentageButtons } from "@/components/percentage-buttons"
+import { NumericKeypad } from "@/components/numeric-keypad"
 import Image from "next/image"
 
 // Build a lookup map from the whitelist
@@ -457,49 +460,40 @@ export default function TokenDetailPage() {
 
           {buyStep === "input" ? (
             <div className="flex flex-col flex-1 min-h-0">
-              <div className="px-5 pt-5">
-                <AmountInput
-                  amount={buyAmount}
-                  displayAmount={buyInputMode === "usdt" ? `${currency}${buyAmount || "0"}` : `${buyAmount || "0"} ${token.symbol}`}
-                  secondaryAmount={buyInputMode === "usdt"
-                    ? `≈ ${buyAmountNum > 0 ? buyTokenReceive : "0"} ${token.symbol}`
-                    : `≈ ${buyAmountNum > 0 ? formatCurrency(buyUsdtSpent) : formatCurrency(0)}`}
-                  unitLabel={buyInputMode === "usdt" ? currency : token.symbol}
-                  onKeyPress={handleBuyKeyPress}
-                  onToggleUnit={() => { setBuyInputMode(m => m === "usdt" ? "token" : "usdt"); setBuyAmount("") }}
-                  showToggle={true}
-                  hideAvailableBalance={true}
-                  showKeypad={false}
-                  size="small"
-                  t={t}
+              {/* Amount Display */}
+              <TradeAmountDisplay
+                amount={buyInputMode === "usdt" ? buyAmount : (buyAmountNum > 0 ? buyTokenReceive : "0")}
+                currencySymbol={buyInputMode === "usdt" ? currencyInfo.symbol : ""}
+                availableBalance={`${formatCurrency(availableUsdt)} ${t("token.available")}`}
+              />
+
+              <div className="flex-1" />
+
+              {/* Payment Method Selector */}
+              <PaymentMethodSelector
+                tokenSymbol={buyInputMode === "usdt" ? currencyInfo.code : token.symbol}
+                tokenIcon={buyInputMode === "token" ? token.icon : undefined}
+                label={t("token.pay")}
+                onToggle={() => { setBuyInputMode(m => m === "usdt" ? "token" : "usdt"); setBuyAmount("") }}
+                onSwap={() => { setBuyInputMode(m => m === "usdt" ? "token" : "usdt"); setBuyAmount("") }}
+              />
+
+              {/* Percentage Buttons */}
+              <div className="mt-4">
+                <PercentageButtons
+                  options={[25, 50, 100]}
+                  onSelect={handleBuyAmountPercent}
+                  maxLabel="Max"
                 />
               </div>
 
-              <div className="flex-1" />
-              <div className="px-5 pb-6 flex flex-col gap-3">
-                <div className="flex items-center gap-2">
-                  {[25, 50, 75, 100].map((pct) => (
-                    <button
-                      key={pct}
-                      onClick={() => handleBuyAmountPercent(pct)}
-                      className="flex-1 py-2.5 rounded-xl text-sm font-medium transition-all bg-surface-container-high text-on-surface-variant"
-                    >
-                      {pct}%
-                    </button>
-                  ))}
-                </div>
+              {/* Numeric Keypad */}
+              <div className="mt-4">
+                <NumericKeypad onKeyPress={handleBuyKeyPress} />
+              </div>
 
-                <div className="bg-surface-container-high rounded-2xl p-4">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-sm text-on-surface-variant">{t("token.availableBalance")}</span>
-                    <span className="text-sm font-medium text-foreground">{formatCurrency(availableUsdt)}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-on-surface-variant">{t("token.estimatedFee")}</span>
-                    <span className="text-sm text-foreground">0.0005 {token.symbol}</span>
-                  </div>
-                </div>
-
+              {/* Buy Button */}
+              <div className="px-5 pb-6">
                 <button
                   onClick={handleBuyProceed}
                   disabled={!buyAmount || buyUsdtSpent <= 0 || buyUsdtSpent > availableUsdt}
@@ -581,49 +575,40 @@ export default function TokenDetailPage() {
 
           {sellStep === "input" ? (
             <div className="flex flex-col flex-1 min-h-0">
-              <div className="px-5 pt-5">
-                <AmountInput
-                  amount={sellAmount}
-                  displayAmount={sellInputMode === "token" ? `${sellAmount || "0"} ${token.symbol}` : `${currency}${sellAmount || "0"}`}
-                  secondaryAmount={sellInputMode === "token"
-                    ? `≈ ${sellAmountNum > 0 ? formatCurrency(parseFloat(sellUsdtAmount)) : formatCurrency(0)}`
-                    : `≈ ${sellAmountNum > 0 ? sellTokenAmount.toFixed(6) : "0"} ${token.symbol}`}
-                  unitLabel={sellInputMode === "token" ? token.symbol : currency}
-                  onKeyPress={handleSellKeyPress}
-                  onToggleUnit={() => { setSellInputMode(m => m === "token" ? "usdt" : "token"); setSellAmount("") }}
-                  showToggle={true}
-                  hideAvailableBalance={true}
-                  showKeypad={false}
-                  size="small"
-                  t={t}
+              {/* Amount Display */}
+              <TradeAmountDisplay
+                amount={sellInputMode === "token" ? sellAmount : (sellAmountNum > 0 ? sellTokenAmount.toFixed(6) : "0")}
+                currencySymbol={sellInputMode === "usdt" ? currencyInfo.symbol : ""}
+                availableBalance={`${availableToken.toFixed(4)} ${token.symbol} ${t("token.available")}`}
+              />
+
+              <div className="flex-1" />
+
+              {/* Payment Method Selector */}
+              <PaymentMethodSelector
+                tokenSymbol={sellInputMode === "token" ? token.symbol : currencyInfo.code}
+                tokenIcon={sellInputMode === "token" ? token.icon : undefined}
+                label={t("token.sell")}
+                onToggle={() => { setSellInputMode(m => m === "token" ? "usdt" : "token"); setSellAmount("") }}
+                onSwap={() => { setSellInputMode(m => m === "token" ? "usdt" : "token"); setSellAmount("") }}
+              />
+
+              {/* Percentage Buttons */}
+              <div className="mt-4">
+                <PercentageButtons
+                  options={[25, 50, 100]}
+                  onSelect={handleSellAmountPercent}
+                  maxLabel="Max"
                 />
               </div>
 
-              <div className="flex-1" />
-              <div className="px-5 pb-6 flex flex-col gap-3">
-                <div className="flex items-center gap-2">
-                  {[25, 50, 75, 100].map((pct) => (
-                    <button
-                      key={pct}
-                      onClick={() => handleSellAmountPercent(pct)}
-                      className="flex-1 py-2.5 rounded-xl text-sm font-medium transition-all bg-surface-container-high text-on-surface-variant"
-                    >
-                      {pct}%
-                    </button>
-                  ))}
-                </div>
+              {/* Numeric Keypad */}
+              <div className="mt-4">
+                <NumericKeypad onKeyPress={handleSellKeyPress} />
+              </div>
 
-                <div className="bg-surface-container-high rounded-2xl p-4">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-sm text-on-surface-variant">{t("token.availableBalance")}</span>
-                    <span className="text-sm font-medium text-foreground">{availableToken.toFixed(4)} {token.symbol}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-on-surface-variant">{t("token.estimatedFee")}</span>
-                    <span className="text-sm text-foreground">0.0005 {token.symbol}</span>
-                  </div>
-                </div>
-
+              {/* Sell Button */}
+              <div className="px-5 pb-6">
                 <button
                   onClick={handleSellProceed}
                   disabled={!sellAmount || sellTokenAmount <= 0 || sellTokenAmount > availableToken}
