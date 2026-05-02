@@ -161,6 +161,9 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
   // Split display tokens using whitelist stablecoin flag
   const displayStablecoins = displayTokens.filter(t => isStablecoin(t.symbol))
   const displayCryptoAssets = displayTokens.filter(t => !isStablecoin(t.symbol))
+  
+  // Mock hidden tokens (tokens with very small balances that are hidden by default)
+  const hiddenTokens: TokenDisplay[] = []
 
   return (
     <>
