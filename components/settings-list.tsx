@@ -2,7 +2,7 @@
 
 import React from "react"
 import type { LucideIcon } from "lucide-react"
-import { useTheme } from "@/lib/theme-context"
+import { useAppTheme } from "@/lib/theme-context"
 
 export interface SettingsListItem {
   icon: LucideIcon
@@ -20,7 +20,7 @@ interface SettingsListProps {
 }
 
 export function SettingsList({ items, className }: SettingsListProps) {
-  const { currentDef } = useTheme()
+  const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === "light"
 
   return (
