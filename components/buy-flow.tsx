@@ -78,7 +78,8 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   const tokenPrice = selectedToken?.price || 3000
   // Convert local currency amount to USD first, then calculate token amount
   const amountInUSD = amount ? parseFloat(amount) / (EXCHANGE_RATES[currency] || 1) : 0
-  const tokenAmount = amountInUSD > 0 ? (amountInUSD / tokenPrice).toFixed(6) : "0"
+  const tokenAmountRaw = amountInUSD > 0 ? amountInUSD / tokenPrice : 0
+  const tokenAmount = tokenAmountRaw > 0 ? (tokenAmountRaw >= 1 ? tokenAmountRaw.toFixed(2) : tokenAmountRaw.toFixed(4)) : "0"
   const orderNumber = "ETH-20231027-9876"
   const transactionTime = "2023-10-27 14:32:45"
 
@@ -355,42 +356,28 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
         {/* Step 4: Success */}
         {step === 4 && (
           <div className="flex flex-col flex-1 min-h-0 bg-background">
-            <div className="flex-1 flex flex-col items-center justify-between px-5 py-6 overflow-y-auto">
+            <div className="flex-1 flex flex-col items-center justify-center px-5 py-6 overflow-y-auto">
 
-              {/* Top: icon + title + subtitle */}
-              <div className="flex flex-col items-center text-center pt-4">
-                {/* Animated success ring */}
-                <div className="relative mb-6">
-                  <div className="w-24 h-24 rounded-full bg-primary-weak flex items-center justify-center">
-                    <div className="w-16 h-16 rounded-full bg-primary-container/20 flex items-center justify-center">
-                      <Check className="w-9 h-9 text-primary-container" strokeWidth={2.5} />
-                    </div>
-                  </div>
-                  {/* Token badge */}
-                  {selectedToken && (
-                    <div className="absolute -bottom-2 -right-2 w-9 h-9 rounded-full border-2 border-background overflow-hidden">
-                      <Image src={selectedToken.logo} alt={selectedToken.symbol} width={36} height={36} className="w-full h-full object-cover" />
-                    </div>
-                  )}
+              {/* Success icon with token badge */}
+              <div className="relative mb-5">
+                <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center">
+                  <Check className="w-10 h-10 text-primary-container" strokeWidth={2.5} />
                 </div>
-
-                <h2 className="text-2xl font-bold text-foreground mb-1">{t("buy.buySuccess")}</h2>
-                <p className="text-sm text-on-surface-variant leading-relaxed max-w-[260px]">
-                  {t("buy.buySuccessDesc", { symbol: selectedToken?.symbol || "ETH" })}
-                </p>
+                {selectedToken && (
+                  <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full border-2 border-background overflow-hidden">
+                    <Image src={selectedToken.logo} alt={selectedToken.symbol} width={32} height={32} className="w-full h-full object-cover" />
+                  </div>
+                )}
               </div>
 
-              {/* Middle: amount hero */}
-              <div className="flex flex-col items-center py-6">
-                <p className="text-[44px] font-bold text-foreground leading-none">
-                  +{tokenAmount}
-                </p>
-                <p className="text-lg font-medium text-on-surface-variant mt-1">{selectedToken?.symbol || "ETH"}</p>
-                <p className="text-sm text-on-surface-variant mt-0.5">≈ {formatCurrency(parseFloat(amount))}</p>
-              </div>
+              {/* Amount */}
+              <p className="text-4xl font-bold text-foreground">
+                +{tokenAmount} {selectedToken?.symbol || "ETH"}
+              </p>
+              <p className="text-sm text-on-surface-variant mt-1">≈ {formatCurrency(parseFloat(amount))}</p>
 
-              {/* Bottom: receipt card */}
-              <div className="w-full bg-surface-container-high rounded-3xl p-5 space-y-4">
+              {/* Receipt card */}
+              <div className="w-full bg-surface-container-high rounded-2xl p-4 mt-8 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-on-surface-variant">{t("buy.paymentChannel")}</span>
                   <span className="text-sm font-medium text-foreground">MoonPay</span>
