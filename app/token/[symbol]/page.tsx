@@ -484,7 +484,7 @@ export default function TokenDetailPage() {
               />
 
               {/* Percentage Buttons */}
-              <div className="mt-3">
+              <div className="mt-3 px-5">
                 <PercentageButtons
                   options={[25, 50, 100]}
                   onSelect={handleBuyAmountPercent}
@@ -493,7 +493,9 @@ export default function TokenDetailPage() {
               </div>
 
               {/* Numeric Keypad */}
-              <NumericKeypad onKeyPress={handleBuyKeyPress} />
+              <div className="mt-6">
+                <NumericKeypad onKeyPress={handleBuyKeyPress} />
+              </div>
 
               {/* Buy Button */}
               <div className="px-5 pb-6 pt-2">
@@ -595,7 +597,7 @@ export default function TokenDetailPage() {
               />
 
               {/* Percentage Buttons */}
-              <div className="mt-3">
+              <div className="mt-3 px-5">
                 <PercentageButtons
                   options={[25, 50, 100]}
                   onSelect={handleSellAmountPercent}
@@ -604,7 +606,9 @@ export default function TokenDetailPage() {
               </div>
 
               {/* Numeric Keypad */}
-              <NumericKeypad onKeyPress={handleSellKeyPress} />
+              <div className="mt-6">
+                <NumericKeypad onKeyPress={handleSellKeyPress} />
+              </div>
 
               {/* Sell Button */}
               <div className="px-5 pb-6 pt-2">
