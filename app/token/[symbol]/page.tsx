@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, HelpCircle, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, Info, X } from "lucide-react"
 import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
@@ -113,6 +113,37 @@ export default function TokenDetailPage() {
   
   const [activePeriod, setActivePeriod] = useState("1D")
   const [isStarred, setIsStarred] = useState(false)
+
+  // Load favorite state from localStorage (shared with /markets)
+  useEffect(() => {
+    const saved = localStorage.getItem("market_favorites")
+    if (saved) {
+      try {
+        const favorites = JSON.parse(saved) as string[]
+        setIsStarred(favorites.includes(symbol))
+      } catch {}
+    }
+  }, [symbol])
+
+  // Toggle favorite and save to localStorage
+  const toggleFavorite = () => {
+    const saved = localStorage.getItem("market_favorites")
+    let favorites: string[] = []
+    if (saved) {
+      try {
+        favorites = JSON.parse(saved)
+      } catch {}
+    }
+    
+    if (isStarred) {
+      favorites = favorites.filter(s => s !== symbol)
+    } else {
+      favorites = [...favorites, symbol]
+    }
+    
+    localStorage.setItem("market_favorites", JSON.stringify(favorites))
+    setIsStarred(!isStarred)
+  }
   
   // Flow states
   const [showSendFlow, setShowSendFlow] = useState(false)
@@ -301,7 +332,7 @@ export default function TokenDetailPage() {
         </div>
 
         <button
-          onClick={() => setIsStarred(!isStarred)}
+          onClick={toggleFavorite}
           className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-high transition-colors"
         >
           <Star

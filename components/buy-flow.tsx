@@ -236,7 +236,9 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               </div>
 
               {/* Keypad */}
-              <NumericKeypad onKeyPress={handleKeyPress} showDecimal={true} />
+              <div className="px-5">
+                <NumericKeypad onKeyPress={handleKeyPress} showDecimal={true} />
+              </div>
 
               {/* CTA */}
               <div className="px-4 pb-6 pt-3">
