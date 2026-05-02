@@ -245,18 +245,20 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
         {option.icon}
       </div>
       <div className="flex-1 text-left min-w-0">
-        <h3 className={`text-base leading-6 ${option.isPrimary ? "font-bold text-foreground" : "font-semibold text-foreground"}`}>
+        <h3 className={`text-base leading-6 ${option.isPrimary ? "font-bold text-white" : "font-semibold text-foreground"}`}>
           {t(option.titleKey)}
         </h3>
-        <p className="text-[13px] text-on-surface-variant mt-0.5 leading-5 truncate">{t(option.descKey)}</p>
+        <p className={`text-[13px] mt-0.5 leading-5 truncate ${option.isPrimary ? "text-white/80" : "text-on-surface-variant"}`}>
+          {t(option.descKey)}
+        </p>
       </div>
-      <ChevronRight className="w-5 h-5 text-on-surface-variant shrink-0" />
+      <ChevronRight className={`w-5 h-5 shrink-0 ${option.isPrimary ? "text-white/80" : "text-on-surface-variant"}`} />
     </div>
   )
 
   const baseClass = `w-full p-4 rounded-[20px] transition-all duration-200 active:scale-[0.98] block backdrop-blur-xl border`
-  const primaryClass = `${baseClass} bg-surface-container/90 border-primary-container/40 hover:border-primary-container/70`
-  const secondaryClass = `${baseClass} bg-surface-container/70 border-outline-variant/40 hover:border-outline-variant/70`
+  const primaryClass = `${baseClass} bg-primary-container text-white border-primary-container/50 hover:border-primary-container`
+  const secondaryClass = `${baseClass} bg-primary-container/10 border-primary-container/30 hover:border-primary-container/60`
 
   if (option.isDrawer) {
     return (

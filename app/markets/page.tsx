@@ -1,15 +1,16 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import { Search, Star, ChevronUp, ChevronDown, ChevronsUpDown, ShieldCheck } from "lucide-react"
+import { Star, ChevronUp, ChevronDown, ChevronsUpDown, ShieldCheck } from "lucide-react"
 import Link from "next/link"
 
 import Image from "next/image"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
-import { useCurrency } from "@/lib/currency-context"
 import { useAppTheme } from "@/lib/theme-context"
+import { SearchInput } from "@/components/search-input"
+import { useCurrency } from "@/lib/currency-context"
 import { formatVolume } from "@/lib/format-volume"
 import { truncateMiddle } from "@/lib/truncate-middle"
 import { WHITELIST_TOKENS, isStablecoin } from "@/lib/whitelist-tokens"
@@ -39,10 +40,9 @@ const DEFAULT_STARRED: string[] = []
 
 export default function MarketsPage() {
   const { t, language } = useTranslation()
-  const { formatCurrency, currencyInfo } = useCurrency()
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === "light"
-
+  const { formatCurrency, currencyInfo } = useCurrency()
   const [search, setSearch] = useState("")
   const [starred, setStarred] = useState<string[]>(DEFAULT_STARRED)
   const [activeTab, setActiveTab] = useState<"hot" | "favorites">("hot")
@@ -96,16 +96,11 @@ export default function MarketsPage() {
 
       {/* Search */}
       <div className="px-5 pb-3 shrink-0">
-        <div className={`flex items-center gap-3 px-4 h-10 rounded-xl ${isLightMode ? "bg-surface-container-high border border-outline-variant" : "bg-surface-container-high"}`}>
-          <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
-          <input
-            type="text"
-            placeholder={t("markets.searchPlaceholder")}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant/50 outline-none"
-          />
-        </div>
+        <SearchInput
+          value={search}
+          onChange={setSearch}
+          placeholder={t("markets.searchPlaceholder")}
+        />
       </div>
 
       {/* Tabs */}

@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, Search, ArrowDownLeft, ArrowUpRight, RefreshCw, CheckCircle2, X } from "lucide-react"
+import { ChevronDown, ArrowDownLeft, ArrowUpRight, RefreshCw, CheckCircle2, X } from "lucide-react"
+import { SearchInput } from "@/components/search-input"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
@@ -127,14 +128,11 @@ export function TransactionHistorySheet({
           </div>
 
           {/* Search */}
-          <div className="flex-1 flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-surface-container-high">
-            <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
-            <input
-              type="text"
+          <div className="flex-1">
+            <SearchInput
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={setSearchQuery}
               placeholder={t("tx.searchPlaceholder")}
-              className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant outline-none"
             />
           </div>
         </div>

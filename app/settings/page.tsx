@@ -17,6 +17,7 @@ import { WalletHeader } from '@/components/wallet-header'
 import { BottomNav } from '@/components/bottom-nav'
 import { BackupFlow } from '@/components/backup-flow'
 import type { ThemeDefinition } from '@/lib/theme-context'
+import { SearchInput } from '@/components/search-input'
 
 // ─── ThemeCard sub-component ──────────────────────────────────────────────────
 
@@ -343,7 +344,7 @@ function DeleteContactDialog({ contact, onCancel, onConfirm, t }: {
   )
 }
 
-// ─── Contacts Bottom Sheet ────────────────────────────────────────────────────
+// ─── Contacts Bottom Sheet ───────────────────────────────────────────────────���
 
 function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => string }) {
   const [contacts, setContacts] = useState<Contact[]>(INITIAL_CONTACTS)
@@ -413,21 +414,11 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
 
           {/* Search */}
           <div className="px-4 pt-3 pb-2 shrink-0">
-            <div className="flex items-center gap-2.5 px-4 h-10 rounded-[12px] bg-surface-container-high border border-outline-variant focus-within:border-outline transition-colors">
-              <Search className="w-4 h-4 text-on-surface-variant shrink-0" strokeWidth={1.8} />
-              <input
-                type="text"
-                placeholder={t("contacts.searchPlaceholder")}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="flex-1 bg-transparent text-xs text-foreground placeholder-on-surface-variant/50 outline-none"
-              />
-              {search.length > 0 && (
-                <button onClick={() => setSearch("")}>
-                  <X className="w-4 h-4 text-on-surface-variant" />
-                </button>
-              )}
-            </div>
+            <SearchInput
+              value={search}
+              onChange={setSearch}
+              placeholder={t("contacts.searchPlaceholder")}
+            />
           </div>
 
           {/* Add button */}
@@ -624,14 +615,14 @@ export default function SettingsPage() {
                 label={t("settings.appTheme")}
                 right={
                   <span className="flex items-center gap-2 shrink-0">
-                    <span className="flex gap-1">
-                      {currentDef.swatches.map((color, i) => (
-                        <span
-                          key={i}
-                          className="w-3 h-3 rounded-full border border-white/10"
-                          style={{ background: color }}
-                        />
-                      ))}
+                    <span className="flex items-center gap-1.5">
+                      <span
+                        className="w-3 h-3 rounded-full border border-black/10"
+                        style={{ background: currentDef.swatches[1] }}
+                      />
+                      <span className="text-xs text-on-surface-variant">
+                        {currentDef.id.charAt(0).toUpperCase() + currentDef.id.slice(1)}
+                      </span>
                     </span>
                     <ChevronRight className="w-5 h-5 text-outline-variant" strokeWidth={1.5} />
                   </span>

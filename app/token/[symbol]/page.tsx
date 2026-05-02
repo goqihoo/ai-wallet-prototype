@@ -11,6 +11,7 @@ import { BuyFlow } from "@/components/buy-flow"
 import { TransactionHistorySheet } from "@/components/transaction-history-sheet"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS, isWhitelisted } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
@@ -105,6 +106,8 @@ export default function TokenDetailPage() {
   const { t } = useTranslation()
   const { currency, currencyInfo, formatCurrency, formatNative } = useCurrency()
   const { buyToken, sellToken, swapTokens, fiatBalance, tokenBalances } = useWallet()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const symbol = (params.symbol as string).toUpperCase()
   const token = getTokenData(tokenBalances, symbol)
   
@@ -319,7 +322,7 @@ export default function TokenDetailPage() {
                 <span className="text-[32px] font-bold text-foreground tracking-tight">
                   {token.price}
                 </span>
-                <span className="text-sm text-on-surface-variant">USDT</span>
+                <span className="text-sm font-medium text-on-surface-variant">{token.symbol}</span>
               </div>
               <div className="flex items-center gap-1 mt-1">
                 <span className={`text-sm font-medium ${token.changePositive ? "text-positive" : "text-negative"}`}>
@@ -397,10 +400,16 @@ export default function TokenDetailPage() {
             <button
               key={action.labelKey}
               onClick={action.onClick}
-              className="phantom-action-btn flex-1"
+              className={`flex-1 ${isLightMode
+                ? "flex flex-col items-center gap-2.5 py-4 px-2 rounded-2xl active:scale-95 transition-all"
+                : "phantom-action-btn"
+              }`}
+              style={isLightMode ? { backgroundColor: 'var(--primary-weak)' } : undefined}
             >
               <action.icon className="w-6 h-6 text-primary-container" strokeWidth={1.5} />
-              <span className="text-xs font-medium text-on-surface-variant leading-tight text-center">{t(action.labelKey)}</span>
+              <span className={`text-xs font-semibold leading-tight text-center ${isLightMode ? "text-primary-container" : "text-on-surface-variant"}`}>
+                {t(action.labelKey)}
+              </span>
             </button>
           ))}
         </div>
@@ -429,7 +438,7 @@ export default function TokenDetailPage() {
             </div>
             <span className="text-xs text-on-surface-variant">{t("token.dataBy")}</span>
           </div>
-          <div className="rounded-2xl bg-surface-container-high overflow-hidden">
+          <div className="rounded-2xl overflow-hidden" style={{ backgroundColor: 'var(--surface-container)' }}>
             {[
               { labelKey: "tokenInfo.name", value: token.name },
               { labelKey: "tokenInfo.symbol", value: token.symbol },
@@ -461,7 +470,7 @@ export default function TokenDetailPage() {
       </div>
 
       {/* Sticky bottom buttons */}
-      <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-5 pb-10 pt-4 bg-background border-t border-outline-variant/30 flex gap-4">
+      <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-5 pb-10 pt-4 border-t border-outline-variant/30 flex gap-4" style={{ backgroundColor: 'var(--background)' }}>
         <button
           onClick={handleBuyClick}
           className="flex-1 h-14 rounded-2xl bg-positive text-white text-base font-semibold transition-all active:scale-[0.98]"

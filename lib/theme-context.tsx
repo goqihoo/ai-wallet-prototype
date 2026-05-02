@@ -7,14 +7,13 @@ export type AppTheme =
   | 'lavender'
   | 'azure'
   | 'cyan'
-  | 'ember'
-  | 'jade'
+  | 'midnight'
+  | 'coral'
   | 'frost'
-  | 'sage'
   | 'pearl'
   | 'dusk'
-  | 'rose'
-  | 'amber'
+  | 'sky'
+  | 'fuchsia'
 
 export interface ThemeDefinition {
   id: AppTheme
@@ -34,7 +33,7 @@ export const THEMES: ThemeDefinition[] = [
     nameKey: 'theme.violet',
     descKey: 'theme.violetDesc',
     mode: 'dark',
-    swatches: ['#0B0F14', '#4F46E5', '#0CA678'],
+    swatches: ['#0B0F14', '#D8B4FE', '#0CA678'],
     className: 'theme-violet',
     htmlBg: '#0B0F14',
 
@@ -67,27 +66,24 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#0B0F14', '#38BDF8', '#0CA678'],
     className: 'theme-cyan',
     htmlBg: '#0B0F14',
-
   },
   {
-    id: 'ember',
-    nameKey: 'theme.ember',
-    descKey: 'theme.emberDesc',
+    id: 'midnight',
+    nameKey: 'theme.midnight',
+    descKey: 'theme.midnightDesc',
     mode: 'dark',
-    swatches: ['#0B0F14', '#F59E0B', '#0CA678'],
-    className: 'theme-ember',
+    swatches: ['#0B0F14', '#3B82F6', '#0CA678'],
+    className: 'theme-midnight',
     htmlBg: '#0B0F14',
-
   },
   {
-    id: 'jade',
-    nameKey: 'theme.jade',
-    descKey: 'theme.jadeDesc',
+    id: 'coral',
+    nameKey: 'theme.coral',
+    descKey: 'theme.coralDesc',
     mode: 'dark',
-    swatches: ['#0B0F14', '#10B981', '#0CA678'],
-    className: 'theme-jade',
+    swatches: ['#0B0F14', '#EC4899', '#0CA678'],
+    className: 'theme-coral',
     htmlBg: '#0B0F14',
-
   },
   // ── Light themes ─────────────────────────────────────────────
   {
@@ -98,17 +94,6 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#ffffff', '#1C60D4', '#0CA678'],
     className: 'theme-frost',
     htmlBg: '#ffffff',
-
-  },
-  {
-    id: 'sage',
-    nameKey: 'theme.sage',
-    descKey: 'theme.sageDesc',
-    mode: 'light',
-    swatches: ['#ffffff', '#0D9488', '#0CA678'],
-    className: 'theme-sage',
-    htmlBg: '#ffffff',
-
   },
   {
     id: 'pearl',
@@ -118,7 +103,6 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#ffffff', '#494FDF', '#0CA678'],
     className: 'theme-pearl',
     htmlBg: '#ffffff',
-
   },
   {
     id: 'dusk',
@@ -128,27 +112,24 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#ffffff', '#6D28D9', '#0CA678'],
     className: 'theme-dusk',
     htmlBg: '#ffffff',
-
   },
   {
-    id: 'rose',
-    nameKey: 'theme.rose',
-    descKey: 'theme.roseDesc',
+    id: 'sky',
+    nameKey: 'theme.sky',
+    descKey: 'theme.skyDesc',
     mode: 'light',
-    swatches: ['#ffffff', '#E11D48', '#0CA678'],
-    className: 'theme-rose',
+    swatches: ['#ffffff', '#0EA5E9', '#0CA678'],
+    className: 'theme-sky',
     htmlBg: '#ffffff',
-
   },
   {
-    id: 'amber',
-    nameKey: 'theme.amber',
-    descKey: 'theme.amberDesc',
+    id: 'fuchsia',
+    nameKey: 'theme.fuchsia',
+    descKey: 'theme.fuchsiaDesc',
     mode: 'light',
-    swatches: ['#fffbf5', '#D97706', '#0CA678'],
-    className: 'theme-amber',
-    htmlBg: '#fffbf5',
-
+    swatches: ['#ffffff', '#C026D3', '#0CA678'],
+    className: 'theme-fuchsia',
+    htmlBg: '#ffffff',
   },
 ]
 
@@ -175,9 +156,10 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
 
   function applyTheme(next: AppTheme) {
     const def = THEMES.find(t => t.id === next)!
+    const html = document.documentElement
     const body = document.body
 
-    // Remove all theme classes
+    // Remove all theme classes from body
     THEMES.forEach(t => {
       if (t.className) body.classList.remove(t.className)
     })
@@ -187,13 +169,17 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
       body.classList.add(def.className)
     }
 
-    // Update html background color and body box-shadow for light themes
-    document.documentElement.style.background = def.htmlBg
+    // Toggle dark/light mode on <html>
     if (def.mode === 'light') {
+      html.classList.remove('dark')
       body.style.boxShadow = '0 0 40px rgba(0,0,0,0.18)'
     } else {
+      html.classList.add('dark')
       body.style.boxShadow = '0 0 40px rgba(0,0,0,0.8)'
     }
+
+    // Update html background color
+    html.style.background = def.htmlBg
   }
 
   function setTheme(next: AppTheme) {
