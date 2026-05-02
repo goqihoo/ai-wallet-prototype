@@ -103,7 +103,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
         
         {/* Header — hidden on success step */}
         {step < 3 && (
-          <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant shrink-0">
+          <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
             {step > 1 ? (
               <button onClick={() => setStep(step - 1)} className="p-1">
                 <ChevronLeft className="w-6 h-6 text-foreground" />
