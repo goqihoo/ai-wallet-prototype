@@ -105,7 +105,7 @@ const periods = ["1H", "1D", "1W", "1M", "YTD", "ALL"]
 export default function TokenDetailPage() {
   const params = useParams()
   const router = useRouter()
-  const { t } = useTranslation()
+  const { t, language } = useTranslation()
   const { currency, currencyInfo, formatCurrency, formatNative } = useCurrency()
   const { buyToken, sellToken, swapTokens, fiatBalance, tokenBalances } = useWallet()
   const { currentDef } = useAppTheme()
