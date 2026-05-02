@@ -372,12 +372,12 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   @keyframes scanLine { 0% { top: 0%; } 100% { top: 100%; } }
                   .scan-line { animation: scanLine 1s linear infinite; }
                 `}</style>
-                <div className="flex items-start gap-3">
+                <div className="flex items-center gap-3 py-4">
                   <div className={`w-12 h-12 rounded-[12px] shrink-0 flex items-center justify-center ${addressChecked && addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressChecked && addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-primary-container/20"}`}>
                     <Wallet className={`w-6 h-6 ${addressChecked && addressRisk === "dangerous" ? "text-[#ef4444]" : addressChecked && addressRisk === "risky" ? "text-[#f59e0b]" : "text-primary-container"}`} />
                   </div>
-                  <div className="flex-1 min-w-0 overflow-hidden">
-                    <div className="flex items-center justify-between gap-2 mb-1">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2 mb-0.5">
                       <p className="text-xs text-on-surface-variant">{t("send.recipientAddress")}</p>
                       {addressChecking ? (
                         <div className="flex items-center gap-1 text-primary-container">
@@ -391,7 +391,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         </div>
                       ) : null}
                     </div>
-                    <p className="text-sm font-medium text-foreground break-all leading-relaxed">{address}</p>
+                    <p className="text-sm font-medium text-foreground break-all">{address}</p>
                   </div>
                 </div>
                 {addressChecked && addressRisk === "risky" && (
