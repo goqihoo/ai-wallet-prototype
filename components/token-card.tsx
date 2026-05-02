@@ -13,11 +13,13 @@ interface TokenCardProps {
   token: TokenCardToken
   selected?: boolean
   onClick: () => void
+  /** Quantity of the token to display before the symbol. */
+  quantity?: string | number
   /** Content rendered on the right side of the card. */
   right?: React.ReactNode
 }
 
-export function TokenCard({ token, selected, onClick, right }: TokenCardProps) {
+export function TokenCard({ token, selected, onClick, quantity, right }: TokenCardProps) {
   return (
     <button
       onClick={onClick}
@@ -43,7 +45,12 @@ export function TokenCard({ token, selected, onClick, right }: TokenCardProps) {
             <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
           )}
         </div>
-        <span className="text-xs text-on-surface-variant">{token.symbol}</span>
+        <div className="flex items-center gap-1">
+          {quantity && (
+            <span className="text-xs text-on-surface-variant">{quantity}</span>
+          )}
+          <span className="text-xs text-on-surface-variant">{token.symbol}</span>
+        </div>
       </div>
       {right !== undefined && (
         <div className="shrink-0 text-right">{right}</div>
