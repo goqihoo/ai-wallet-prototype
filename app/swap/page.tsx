@@ -162,7 +162,7 @@ export default function SwapPage() {
                           <TokenIcon symbol={token.symbol} logo={token.logo} size="w-8 h-8" />
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-1">
-                              <span className="text-sm font-semibold text-foreground">{token.symbol}</span>
+                              <span className="text-sm font-medium text-foreground">{token.symbol}</span>
                               {token.verified && (
                                 <ShieldCheck className="w-3 h-3 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
                               )}
@@ -249,7 +249,7 @@ export default function SwapPage() {
                             <TokenIcon symbol={token.symbol} logo={token.logo} size="w-7 h-7" />
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-1">
-                                <span className="text-sm font-semibold text-foreground">{token.symbol}</span>
+                                <span className="text-sm font-medium text-foreground">{token.symbol}</span>
                                 {token.verified && (
                                   <ShieldCheck className="w-3 h-3 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
                                 )}
