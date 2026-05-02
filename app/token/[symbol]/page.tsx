@@ -203,25 +203,15 @@ export default function TokenDetailPage() {
   }
 
   function handleConfirmTrade() {
-    console.log("[v0] handleConfirmTrade called", { tradeType, buyUsdtSpent, buyTokenReceive })
     if (tradeType === "buy" && buyUsdtSpent > 0) {
-      console.log("[v0] Calling buyToken with:", {
-        symbol: token.symbol,
-        name: token.name,
-        icon: token.icon,
-        amount: parseFloat(buyTokenReceive),
-        price: token.usdtRate,
-        change24h: token.change24h,
-        usdSpent: buyUsdtSpent
-      })
       // Call buyToken to update wallet state
       buyToken(
         token.symbol,
         token.name,
-        token.icon,
+        token.logo,
         parseFloat(buyTokenReceive),
         token.usdtRate,
-        token.change24h,
+        parseFloat(token.change) || 0,
         buyUsdtSpent
       )
     } else if (tradeType === "sell" && sellTokenAmount > 0) {

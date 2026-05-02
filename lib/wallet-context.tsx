@@ -101,9 +101,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     change24h: number,
     usdSpent: number
   ) => {
-    console.log("[v0] buyToken function called with:", { symbol, name, icon, amount, price, change24h, usdSpent })
     setTokenBalances(prev => {
-      console.log("[v0] Previous tokenBalances:", prev)
       const existing = prev[symbol]
       const newBalance = existing ? existing.balance + amount : amount
       const newUsdValue = newBalance * price
@@ -121,7 +119,6 @@ export function WalletProvider({ children }: { children: ReactNode }) {
         }
       }
       
-      console.log("[v0] Updated tokenBalances:", updated)
       recalculateTotalBalance(updated)
       return updated
     })
