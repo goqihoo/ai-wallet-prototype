@@ -19,7 +19,7 @@ export function GroupList({ items, className }: GroupListProps) {
         <div
           key={i}
           className={`flex items-center justify-between px-5 py-[18px] ${
-            i < items.length - 1 ? "border-b border-outline-variant/15" : ""
+            i < items.length - 1 ? "border-b border-outline-variant/40" : ""
           }`}
         >
           <span className="text-sm text-on-surface-variant">{item.label}</span>
