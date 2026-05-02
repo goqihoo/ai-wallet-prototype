@@ -70,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="zh-CN" className={`${inter.variable} ${manrope.variable} bg-background`} style={{ background: '#0B0F14' }} suppressHydrationWarning>
+    <html lang="zh-CN" className={`${inter.variable} ${manrope.variable} bg-background`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -78,7 +78,6 @@ export default function RootLayout({
               (function() {
                 try {
                   var theme = localStorage.getItem('app-theme');
-                  var lightThemes = ['frost', 'pearl', 'dusk', 'sky', 'fuchsia'];
                   var themeClasses = {
                     'violet': 'theme-violet',
                     'azure': 'theme-azure',
@@ -94,11 +93,7 @@ export default function RootLayout({
                   var html = document.documentElement;
                   if (theme && themeClasses[theme]) {
                     html.classList.add(themeClasses[theme]);
-                  }
-                  if (theme && lightThemes.indexOf(theme) !== -1) {
-                    html.style.background = '#ffffff';
                   } else {
-                    html.style.background = '#0B0F14';
                     html.classList.add('dark');
                   }
                 } catch (e) {}
