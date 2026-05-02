@@ -1,7 +1,8 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
-import { Search, ShieldCheck, Check, X } from "lucide-react"
+import { ShieldCheck, Check } from "lucide-react"
+import { SearchInput } from "@/components/search-input"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { useTranslation } from "@/lib/language-context"
 import Image from "next/image"
@@ -57,21 +58,11 @@ export function TokenSelectContent({
     <>
       {/* Search */}
       <div className="px-4 pt-4 pb-2 shrink-0">
-        <div className="flex items-center gap-2 px-4 py-3 bg-surface-container-high rounded-2xl">
-          <Search className="w-5 h-5 text-on-surface-variant shrink-0" />
-          <input
-            type="text"
-            placeholder={t("markets.searchPlaceholder")}
-            value={search}
-            onChange={(e) => onSearchChange(e.target.value)}
-            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant outline-none"
-          />
-          {search && (
-            <button onClick={() => onSearchChange("")}>
-              <X className="w-4 h-4 text-on-surface-variant" />
-            </button>
-          )}
-        </div>
+        <SearchInput
+          value={search}
+          onChange={onSearchChange}
+          placeholder={t("markets.searchPlaceholder")}
+        />
       </div>
 
       {/* Token list */}

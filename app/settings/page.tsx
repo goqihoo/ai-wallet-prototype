@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import {
   ChevronRight, ExternalLink, Settings,
   Shield, Users, Globe, DollarSign, Moon, BadgeCheck, Trash2, LayoutGrid, Code2, FileText, Lock, Info, LogOut, X, Check, Wallet, Palette,
-  Minus, Plus, Pencil, Copy, Search, ShieldAlert, QrCode, ClipboardPaste, ChevronLeft,
+  Minus, Plus, Pencil, Copy, ShieldAlert, QrCode, ClipboardPaste, ChevronLeft,
   ArrowLeftRight, Sparkles, KeyRound,
 } from 'lucide-react'
 import { useWallet, UserType } from '@/lib/wallet-context'
@@ -17,6 +17,7 @@ import { WalletHeader } from '@/components/wallet-header'
 import { BottomNav } from '@/components/bottom-nav'
 import { BackupFlow } from '@/components/backup-flow'
 import type { ThemeDefinition } from '@/lib/theme-context'
+import { SearchInput } from '@/components/search-input'
 
 // ─── ThemeCard sub-component ──────────────────────────────────────────────────
 
@@ -413,20 +414,11 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
 
           {/* Search */}
           <div className="px-4 pt-3 pb-2 shrink-0">
-            <div className="flex items-center gap-2.5 px-4 h-10 rounded-[12px] bg-surface-container-high border border-outline-variant focus-within:border-outline transition-colors">
-              <Search className="w-4 h-4 text-on-surface-variant shrink-0" strokeWidth={1.8} />
-              <input
-                type="text"
-                placeholder={t("contacts.searchPlaceholder")}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="flex-1 bg-transparent text-xs text-foreground placeholder-on-surface-variant/50 outline-none"
-              />
-              {search.length > 0 && (
-                <button onClick={() => setSearch("")}>
-                  <X className="w-4 h-4 text-on-surface-variant" />
-                </button>
-              )}
+            <SearchInput
+              value={search}
+              onChange={setSearch}
+              placeholder={t("contacts.searchPlaceholder")}
+            />
             </div>
           </div>
 

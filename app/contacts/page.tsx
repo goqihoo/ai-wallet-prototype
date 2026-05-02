@@ -6,7 +6,6 @@ import { useTranslation } from "@/lib/language-context"
 import {
   ChevronLeft,
   Minus,
-  Search,
   Plus,
   Pencil,
   Copy,
@@ -17,6 +16,7 @@ import {
   ClipboardPaste,
   Trash2,
 } from "lucide-react"
+import { SearchInput } from "@/components/search-input"
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -501,21 +501,11 @@ export default function ContactsPage() {
 
       {/* Search */}
       <div className="shrink-0 px-4 pb-3">
-        <div className="flex items-center gap-2.5 px-4 h-11 rounded-[12px] bg-surface-container-high border border-outline-variant focus-within:border-outline transition-colors">
-          <Search className="w-4 h-4 text-[#494454] shrink-0" strokeWidth={1.8} />
-          <input
-            type="text"
-            placeholder={t("contacts.searchPlaceholder")}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="flex-1 bg-transparent text-xs text-foreground placeholder-[#494454] outline-none"
-          />
-          {search.length > 0 && (
-            <button onClick={() => setSearch("")}>
-              <X className="w-4 h-4 text-[#494454]" />
-            </button>
-          )}
-        </div>
+        <SearchInput
+          value={search}
+          onChange={setSearch}
+          placeholder={t("contacts.searchPlaceholder")}
+        />
       </div>
 
       {/* Add button */}
