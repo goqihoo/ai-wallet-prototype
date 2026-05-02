@@ -14,6 +14,7 @@ import {
 import { SearchInput } from "@/components/search-input"
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerFooter } from "@/components/ui/drawer"
 import { ContactItem } from "@/components/contact-item"
+import { useAppTheme } from "@/lib/theme-context"
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -281,6 +282,8 @@ function EditContactSheet({
 export default function ContactsPage() {
   const router = useRouter()
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
   const [contacts, setContacts] = useState<Contact[]>(INITIAL_CONTACTS)
   const [search, setSearch] = useState("")
   const [copied, setCopied] = useState<string | null>(null)
@@ -393,7 +396,7 @@ export default function ContactsPage() {
             {filteredSafe.length > 0 && (
               <div>
                 <p className="text-xs font-medium text-on-surface-variant mb-2 px-1">{t("contacts.savedAddresses")}</p>
-                <div className="bg-surface-container-high rounded-3xl overflow-hidden">
+                <div className={isLightMode ? "rounded-3xl overflow-hidden" : "flex flex-col gap-2"}>
                   {filteredSafe.map((contact, i) => (
                     <ContactItem
                       key={contact.id}
@@ -414,7 +417,7 @@ export default function ContactsPage() {
             {filteredRisky.length > 0 && (
               <div>
                 <p className="text-xs font-medium text-on-surface-variant mb-2 px-1">{t("contacts.riskyAddresses")}</p>
-                <div className="bg-surface-container-high rounded-3xl overflow-hidden">
+                <div className={isLightMode ? "rounded-3xl overflow-hidden" : "flex flex-col gap-2"}>
                   {filteredRisky.map((contact, i) => (
                     <ContactItem
                       key={contact.id}

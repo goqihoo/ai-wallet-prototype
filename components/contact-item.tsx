@@ -39,17 +39,17 @@ export function ContactItem({
   const isLightMode = currentDef?.mode === "light"
   const isSafe = contact.status === "safe"
 
-  const containerClass = isLightMode
-    ? `flex items-center gap-3 px-4 py-3.5 transition-colors ${!isLast ? "border-b" : ""} hover:bg-surface-container-lowest`
-    : `flex items-center gap-3 px-5 py-4 rounded-3xl bg-surface-container-high hover:bg-surface-container-highest transition-colors`
+  const rowClass = isLightMode
+    ? `w-full flex items-center gap-4 px-4 py-3.5 transition-colors text-left ${!isLast ? "border-b" : ""} hover:bg-surface-container-lowest`
+    : `w-full flex items-center gap-4 px-5 py-4 rounded-3xl bg-surface-container-high hover:bg-surface-container-highest transition-colors`
 
   return (
-    <div className="flex items-center">
+    <div className={`flex items-center ${!isLightMode ? "gap-2" : ""}`}>
       {/* Delete button */}
       {deleteMode && onDelete && (
         <button
           onClick={() => onDelete(contact)}
-          className={`shrink-0 ${isLightMode ? "pl-4" : "pl-4"}`}
+          className="shrink-0 pl-4"
         >
           <div className="w-6 h-6 rounded-full bg-negative flex items-center justify-center">
             <Minus className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
@@ -59,7 +59,7 @@ export function ContactItem({
 
       {/* Main row */}
       <div
-        className={`flex-1 min-w-0 ${containerClass}`}
+        className={`flex-1 min-w-0 ${rowClass}`}
         style={isLightMode && !isLast ? { borderColor: "var(--token-card-divider)" } : undefined}
       >
         {/* Status indicator */}
