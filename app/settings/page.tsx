@@ -19,6 +19,7 @@ import { BackupFlow } from '@/components/backup-flow'
 import type { ThemeDefinition } from '@/lib/theme-context'
 import { SearchInput } from '@/components/search-input'
 import { Sheet, SheetContent } from '@/components/ui/sheet'
+import { SettingsList } from '@/components/settings-list'
 
 import { Empty, EmptyMedia, EmptyHeader, EmptyDescription } from '@/components/ui/empty'
 
@@ -495,32 +496,6 @@ function Toggle({ value, onChange }: { value: boolean; onChange: () => void }) {
   )
 }
 
-function SettingRow({
-  icon: Icon,
-  label,
-  sub,
-  right,
-  divider = true,
-}: {
-  icon: React.ElementType
-  label: string
-  sub?: string
-  right?: React.ReactNode
-  divider?: boolean
-}) {
-  return (
-    <div className={`flex items-center gap-3 px-4 py-3.5 ${divider ? 'border-b border-outline-variant/30' : ''}`}>
-      <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0">
-        <Icon className="w-[18px] h-[18px] text-primary-container" strokeWidth={1.8} />
-      </div>
-      <div className="flex-1 min-w-0">
-        <span className="text-sm font-medium text-foreground leading-5">{label}</span>
-        {sub && <p className="text-xs text-on-surface-variant leading-4 mt-0.5">{sub}</p>}
-      </div>
-      {right}
-    </div>
-  )
-}
 
 export default function SettingsPage() {
   const router = useRouter()
@@ -565,106 +540,51 @@ export default function SettingsPage() {
         <div className="flex flex-col gap-4">
 
           {/* Group 1: Wallet management */}
-          <div className="bg-surface-container-high rounded-2xl overflow-hidden">
-            <button onClick={() => setShowBackupFlow(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow icon={Wallet} label={t("settings.backupWallet")} sub={t("settings.backupDesc")} right={chevron} />
-            </button>
-            <button onClick={() => setShowContactsSheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow icon={Users} label={t("settings.contacts")} sub={t("settings.contactsDesc")} right={chevron} divider={false} />
-            </button>
-          </div>
+          <SettingsList items={[
+            { icon: Wallet, label: t("settings.backupWallet"), sub: t("settings.backupDesc"),   right: chevron, onClick: () => setShowBackupFlow(true) },
+            { icon: Users,  label: t("settings.contacts"),     sub: t("settings.contactsDesc"), right: chevron, onClick: () => setShowContactsSheet(true) },
+          ]} />
 
           {/* Group 2: Display preferences */}
-          <div className="bg-surface-container-high rounded-2xl overflow-hidden">
-            <button onClick={() => setShowLanguageSheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow
-                icon={Globe}
-                label={t("settings.language")}
-                right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{languageNames[language]} {chevron}</span>}
-              />
-            </button>
-            <button onClick={() => setShowCurrencySheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow
-                icon={DollarSign}
-                label={t("settings.currency")}
-                right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{t(`currency.${currency}`)} {chevron}</span>}
-              />
-            </button>
-            <button onClick={() => setShowThemeSheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow
-                icon={Palette}
-                label={t("settings.appTheme")}
-                right={
-                  <span className="flex items-center gap-2 shrink-0">
-                    <span className="flex items-center gap-1.5">
-                      <span
-                        className="w-3 h-3 rounded-full border border-black/10"
-                        style={{ background: currentDef.swatches[1] }}
-                      />
-                      <span className="text-xs text-on-surface-variant">
-                        {currentDef.id.charAt(0).toUpperCase() + currentDef.id.slice(1)}
-                      </span>
-                    </span>
-                    <ChevronRight className="w-5 h-5 text-outline-variant" strokeWidth={1.5} />
-                  </span>
-                }
-                divider={false}
-              />
-            </button>
-          </div>
+          <SettingsList items={[
+            { icon: Globe,      label: t("settings.language"), right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{languageNames[language]} {chevron}</span>, onClick: () => setShowLanguageSheet(true) },
+            { icon: DollarSign, label: t("settings.currency"), right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{t(`currency.${currency}`)} {chevron}</span>, onClick: () => setShowCurrencySheet(true) },
+            { icon: Palette,    label: t("settings.appTheme"), right: (
+              <span className="flex items-center gap-2 shrink-0">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-3 h-3 rounded-full border border-black/10" style={{ background: currentDef.swatches[1] }} />
+                  <span className="text-xs text-on-surface-variant">{currentDef.id.charAt(0).toUpperCase() + currentDef.id.slice(1)}</span>
+                </span>
+                <ChevronRight className="w-5 h-5 text-outline-variant" strokeWidth={1.5} />
+              </span>
+            ), onClick: () => setShowThemeSheet(true) },
+          ]} />
 
           {/* Group 3: Advanced */}
-          <div className="bg-surface-container-high rounded-2xl overflow-hidden">
-            <button onClick={() => setShowUserLevelSheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow icon={BadgeCheck} label={t("settings.userLevel")} right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{userTypeLabelMap[userType]} {chevron}</span>} />
-            </button>
-            <button onClick={() => setShowHomeSwitchSheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow icon={LayoutGrid} label={t("settings.walletState")} right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{currentOnboardingLabel} {chevron}</span>} />
-            </button>
-            <button onClick={() => setShowClearCacheConfirm(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow icon={Trash2} label={t("settings.clearCache")} />
-            </button>
-            <div className="hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow
-                icon={LayoutGrid}
-                label={t("settings.activityConfig")}
-                right={
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-on-surface-variant">{t("settings.production")}</span>
-                    <Toggle value={activityConfig} onChange={() => setActivityConfig(v => !v)} />
-                  </div>
-                }
-              />
-            </div>
-            <button className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow
-                icon={Code2}
-                label={t("settings.closeDevMode")}
-                right={chevron}
-                divider={false}
-              />
-            </button>
-          </div>
+          <SettingsList items={[
+            { icon: BadgeCheck, label: t("settings.userLevel"),     right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{userTypeLabelMap[userType]} {chevron}</span>, onClick: () => setShowUserLevelSheet(true) },
+            { icon: LayoutGrid, label: t("settings.walletState"),   right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{currentOnboardingLabel} {chevron}</span>,    onClick: () => setShowHomeSwitchSheet(true) },
+            { icon: Trash2,     label: t("settings.clearCache"),                                                                                                                                     onClick: () => setShowClearCacheConfirm(true) },
+            { icon: LayoutGrid, label: t("settings.activityConfig"), right: (
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-on-surface-variant">{t("settings.production")}</span>
+                <Toggle value={activityConfig} onChange={() => setActivityConfig(v => !v)} />
+              </div>
+            )},
+            { icon: Code2, label: t("settings.closeDevMode"), right: chevron },
+          ]} />
 
           {/* Group 4: Legal */}
-          <div className="bg-surface-container-high rounded-2xl overflow-hidden">
-            <div className="hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow icon={FileText} label={t("settings.termsOfService")} right={extLink} />
-            </div>
-            <div className="hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow icon={Lock} label={t("settings.privacyPolicy")} right={extLink} />
-            </div>
-            <div className="hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow icon={Info} label={t("settings.aboutApp")} sub={`${t("settings.version")} v2.0.0`} right={extLink} divider={false} />
-            </div>
-          </div>
+          <SettingsList items={[
+            { icon: FileText, label: t("settings.termsOfService") },
+            { icon: Lock,     label: t("settings.privacyPolicy") },
+            { icon: Info,     label: t("settings.aboutApp"), sub: `${t("settings.version")} v2.0.0` },
+          ]} />
 
           {/* Group 5: Danger */}
-          <div className="bg-surface-container-high rounded-2xl overflow-hidden">
-            <button onClick={() => {
-              clearWalletData()
-              router.push("/")
-            }} className="w-full flex items-center gap-3 px-4 py-3.5 hover:bg-surface-container-highest/50 transition-colors">
+          <div className="bg-surface-container-high rounded-3xl overflow-hidden">
+            <button onClick={() => { clearWalletData(); router.push("/") }}
+              className="w-full flex items-center gap-3 px-4 py-[18px] hover:bg-surface-container-highest/50 transition-colors">
               <div className="w-8 h-8 rounded-full bg-destructive/15 flex items-center justify-center shrink-0">
                 <LogOut className="w-[18px] h-[18px] text-destructive" strokeWidth={1.8} />
               </div>

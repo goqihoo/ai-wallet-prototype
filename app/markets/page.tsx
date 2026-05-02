@@ -102,7 +102,7 @@ export default function MarketsPage() {
 
   const divider = isLightMode
     ? "border-b border-outline-variant/30"
-    : "border-b border-outline-variant/15"
+    : "border-b border-outline-variant/40"
 
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-background">
@@ -143,7 +143,7 @@ export default function MarketsPage() {
       </div>
 
       {/* Column headers */}
-      <div className={`px-5 py-2 shrink-0 ${divider}`}>
+      <div className={`px-5 py-3 shrink-0 ${divider}`}>
         <div className="flex items-center gap-4">
           {/* Icon placeholder */}
           <div className="w-9 shrink-0" />
@@ -191,7 +191,7 @@ export default function MarketsPage() {
                   <Link
                     href={`/token/${token.symbol}`}
                     prefetch={true}
-                    className={`flex items-center gap-4 px-5 py-4 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
+                    className={`flex items-center gap-4 px-5 py-[18px] transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
                   >
                     {/* Token icon */}
                     {token.logo ? (

@@ -1,17 +1,20 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
-import { ShieldCheck, Check, X } from "lucide-react"
+import { Check, X } from "lucide-react"
+
 import { SearchInput } from "@/components/search-input"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { useTranslation } from "@/lib/language-context"
 import Image from "next/image"
+import { TokenCard } from "@/components/token-card"
 
 export interface SelectableToken {
   symbol: string
   name: string
   logo: string
   verified?: boolean
+  quantity?: string | number
 }
 
 interface TokenSelectContentProps {
@@ -53,6 +56,7 @@ export function TokenSelectContent({
     : listTokens
 
   const showRecommended = !search.trim() && recommended.length > 0
+  const showPopularLabel = !search.trim() && showRecommended && filteredList.length > 0
 
   return (
     <>
@@ -99,48 +103,26 @@ export function TokenSelectContent({
         )}
 
         {/* Popular label */}
-        {showRecommended && filteredList.length > 0 && (
+        {showPopularLabel && (
           <p className="text-xs text-on-surface-variant mb-3">{t("buy.popular")}</p>
         )}
 
         {/* List */}
-        <div className="space-y-1">
-          {filteredList.length === 0 ? (
-            emptyNode ?? <p className="text-sm text-on-surface-variant text-center py-8">{t("markets.noResults")}</p>
-          ) : (
-            filteredList.map((token) => (
-              <button
+        {filteredList.length === 0 ? (
+          emptyNode ?? <p className="text-sm text-on-surface-variant text-center py-8">{t("markets.noResults")}</p>
+        ) : (
+          <div className="space-y-2">
+            {filteredList.map((token) => (
+              <TokenCard
                 key={token.symbol}
+                token={token}
+                quantity={token.quantity}
                 onClick={() => { onSelect(token); onClose() }}
-                className={`w-full flex items-center gap-3 px-3 py-3 rounded-2xl transition-colors text-left ${
-                  selectedSymbol === token.symbol
-                    ? "bg-primary-container/15"
-                    : "hover:bg-surface-container-high"
-                }`}
-              >
-                <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
-                  <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1.5 mb-0.5">
-                    <span className="text-sm font-medium text-foreground">{token.name}</span>
-                    {token.verified && (
-                      <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
-                    )}
-                  </div>
-                  <span className="text-xs text-on-surface-variant">{token.symbol}</span>
-                </div>
-                {renderRight ? (
-                  <div className="shrink-0 text-right">{renderRight(token)}</div>
-                ) : (
-                  selectedSymbol === token.symbol && (
-                    <Check className="w-4 h-4 text-primary-container shrink-0" strokeWidth={2.5} />
-                  )
-                )}
-              </button>
-            ))
-          )}
-        </div>
+                right={renderRight ? renderRight(token) : undefined}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </>
   )

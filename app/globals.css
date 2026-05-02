@@ -8,7 +8,7 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #08060d;
+  background: var(--background);
 }
 
 body {
@@ -33,16 +33,15 @@ body {
   /* Omniporta Design System v3.0 — "Bank-like Wallet" */
   
   /* ═══════════════════════════════════════════════════════════════
-     SURFACES — Three-layer dark palette for depth and trust
-     App Bg → Card 1 → Card 2 (emphasis)
+     SURFACE LAYERS — Clear depth hierarchy for information architecture
   ═══════════════════════════════════════════════════════════════ */
-  --background: #0B0F14;
-  --surface-container-lowest: #0B0F14;
-  --surface-container-low: #0f1419;
-  --surface-container: #121821;
-  --surface-container-high: #151D28;
-  --surface-container-highest: #1a2230;
-  --surface-bright: #1f2837;
+  --background: #000000;
+  --surface-container-lowest: #000000;
+  --surface-container-low: #0a0a0c;
+  --surface-container: #121215;
+  --surface-container-high: #1c1c1e;
+  --surface-container-highest: #2c2c2e;
+  --surface-bright: #3a3a3c;
   
   /* ═══════════════════════════════════════════════════════════════
      TEXT — High contrast for readability and trust
@@ -51,6 +50,7 @@ body {
   --on-surface-variant: #9ca3af;
   --outline: #6b7280;
   --outline-variant: #374151;
+  --divider-variant: #38383a;
   
   /* ═══════════════════════════════════════════════════════════════
      PRIMARY — Vibrant Lavender #A78BFA (Three-tier system)
@@ -241,18 +241,19 @@ body {
 
 /* THEME: Violet (Indigo × Charcoal) */
 .theme-violet {
-  --background: #0B0F14;
-  --surface-container-lowest: #0B0F14;
-  --surface-container-low: #0f1419;
-  --surface-container: #121821;
-  --surface-container-high: #151D28;
-  --surface-container-highest: #1a2230;
-  --surface-bright: #1f2837;
+  --background: #000000;
+  --surface-container-lowest: #000000;
+  --surface-container-low: #0a0a0c;
+  --surface-container: #121215;
+  --surface-container-high: #1c1c1e;
+  --surface-container-highest: #2c2c2e;
+  --surface-bright: #3a3a3c;
 
   --on-surface: #f9fafb;
   --on-surface-variant: #9ca3af;
   --outline: #6b7280;
   --outline-variant: #374151;
+  --divider-variant: #38383a;
 
   /* Primary tier system - Light Violet */
   --primary: #e9d5ff;
@@ -329,17 +330,19 @@ body {
 /* THEME: Azure (Cool Blue × Charcoal)
    Professional banking aesthetic with cool sky blue accents */
 .theme-azure {
-  --surface-container-lowest: #0B0F14;
-  --surface-container-low: #0f1419;
-  --surface-container: #121821;
-  --surface-container-high: #151D28;
-  --surface-container-highest: #1a2230;
-  --surface-bright: #1f2837;
+  --background: #000000;
+  --surface-container-lowest: #000000;
+  --surface-container-low: #0a0a0c;
+  --surface-container: #121215;
+  --surface-container-high: #1c1c1e;
+  --surface-container-highest: #2c2c2e;
+  --surface-bright: #3a3a3c;
 
   --on-surface: #f9fafb;
   --on-surface-variant: #9ca3af;
   --outline: #6b7280;
   --outline-variant: #374151;
+  --divider-variant: #38383a;
   
   /* Primary tier system - Ledger Cool Blue */
   --primary: #93c5fd;
@@ -414,18 +417,19 @@ body {
    "Secure Greens" — the emerging trend in 2026 fintech.
    "Green bridges emotional reassurance that blue can't reach." */
 .theme-cyan {
-  --background: #0B0F14;
-  --surface-container-lowest: #0B0F14;
-  --surface-container-low: #0f1419;
-  --surface-container: #121821;
-  --surface-container-high: #151D28;
-  --surface-container-highest: #1a2230;
-  --surface-bright: #1f2837;
+  --background: #000000;
+  --surface-container-lowest: #000000;
+  --surface-container-low: #0a0a0c;
+  --surface-container: #121215;
+  --surface-container-high: #1c1c1e;
+  --surface-container-highest: #2c2c2e;
+  --surface-bright: #3a3a3c;
 
   --on-surface: #f9fafb;
   --on-surface-variant: #9ca3af;
   --outline: #6b7280;
   --outline-variant: #374151;
+  --divider-variant: #38383a;
 
   --primary: #67e8f9;
   --on-primary: #003545;
@@ -501,18 +505,19 @@ body {
 /* THEME: Midnight (Deep Blue × Charcoal)
    Quiet, sophisticated deep blue aesthetic */
 .theme-midnight {
-  --background: #0B0F14;
-  --surface-container-lowest: #0B0F14;
-  --surface-container-low: #0f1419;
-  --surface-container: #121821;
-  --surface-container-high: #151D28;
-  --surface-container-highest: #1a2230;
-  --surface-bright: #1f2837;
+  --background: #000000;
+  --surface-container-lowest: #000000;
+  --surface-container-low: #0a0a0c;
+  --surface-container: #121215;
+  --surface-container-high: #1c1c1e;
+  --surface-container-highest: #2c2c2e;
+  --surface-bright: #3a3a3c;
 
   --on-surface: #f9fafb;
   --on-surface-variant: #9ca3af;
   --outline: #6b7280;
   --outline-variant: #374151;
+  --divider-variant: #38383a;
 
   /* Primary tier system - Bright Blue */
   --primary: #60a5fa;
@@ -589,18 +594,19 @@ body {
 /* THEME: Coral (Coral Pink × Charcoal)
    Warm, playful coral pink aesthetic */
 .theme-coral {
-  --background: #0B0F14;
-  --surface-container-lowest: #0B0F14;
-  --surface-container-low: #0f1419;
-  --surface-container: #121821;
-  --surface-container-high: #151D28;
-  --surface-container-highest: #1a2230;
-  --surface-bright: #1f2837;
+  --background: #000000;
+  --surface-container-lowest: #000000;
+  --surface-container-low: #0a0a0c;
+  --surface-container: #121215;
+  --surface-container-high: #1c1c1e;
+  --surface-container-highest: #2c2c2e;
+  --surface-bright: #3a3a3c;
 
   --on-surface: #f9fafb;
   --on-surface-variant: #9ca3af;
   --outline: #6b7280;
   --outline-variant: #374151;
+  --divider-variant: #38383a;
 
   /* Primary tier system - Coral Pink */
   --primary: #ec7063;

@@ -11,6 +11,7 @@ import { useTranslation } from "@/lib/language-context"
 import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
+import { GroupList } from "@/components/group-list"
 
 interface BuyFlowProps {
   open: boolean
@@ -337,27 +338,27 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               <p className="text-sm text-on-surface-variant mt-1">≈ {formatCurrency(receivedAmountInCurrency)}</p>
 
               {/* Receipt card */}
-              <div className="w-full bg-surface-container-high rounded-2xl p-4 mt-8 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-on-surface-variant">{t("buy.paymentChannel")}</span>
-                  <span className="text-sm font-medium text-foreground">MoonPay</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-on-surface-variant">{t("buy.txTime")}</span>
-                  <span className="text-sm font-medium text-foreground">{transactionTime}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-on-surface-variant">{t("buy.orderNumber")}</span>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-sm font-medium text-foreground truncate max-w-[120px]">{orderNumber}</span>
-                    <button
-                      onClick={handleCopyOrder}
-                      className="shrink-0 p-1 rounded-lg hover:bg-surface-container-highest transition-colors"
-                    >
-                      <Copy className={`w-3.5 h-3.5 ${copied ? "text-primary-container" : "text-on-surface-variant"}`} />
-                    </button>
-                  </div>
-                </div>
+              <div className="w-full mt-8">
+                <GroupList
+                  items={[
+                    { label: t("buy.paymentChannel"), value: "MoonPay" },
+                    { label: t("buy.txTime"),          value: transactionTime },
+                    {
+                      label: t("buy.orderNumber"),
+                      value: (
+                        <div className="flex items-center gap-1.5">
+                          <span className="truncate max-w-[120px]">{orderNumber}</span>
+                          <button
+                            onClick={handleCopyOrder}
+                            className="shrink-0 p-1 rounded-lg hover:bg-surface-container-highest transition-colors"
+                          >
+                            <Copy className={`w-3.5 h-3.5 ${copied ? "text-primary-container" : "text-on-surface-variant"}`} />
+                          </button>
+                        </div>
+                      ),
+                    },
+                  ]}
+                />
               </div>
             </div>
 

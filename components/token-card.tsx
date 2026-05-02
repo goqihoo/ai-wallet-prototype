@@ -1,0 +1,75 @@
+import React from "react"
+import Link from "next/link"
+import Image from "next/image"
+import { ShieldCheck } from "lucide-react"
+
+export interface TokenCardToken {
+  symbol: string
+  name: string
+  logo: string
+  verified?: boolean
+}
+
+interface TokenCardBaseProps {
+  token: TokenCardToken
+  selected?: boolean
+  /** Quantity of the token to display before the symbol. */
+  quantity?: string | number
+  /** Content rendered on the right side of the card. */
+  right?: React.ReactNode
+  className?: string
+}
+
+type TokenCardProps =
+  | (TokenCardBaseProps & { href: string; onClick?: never })
+  | (TokenCardBaseProps & { onClick: () => void; href?: never })
+
+const cardClassName = (selected?: boolean, extra?: string) =>
+  `w-full flex items-center gap-4 px-4 py-3.5 rounded-3xl transition-colors text-left ${
+    selected
+      ? "bg-primary-container/15 ring-1 ring-primary-container/40"
+      : "bg-surface-container-high hover:bg-surface-container-highest"
+  } ${extra ?? ""}`
+
+function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "token" | "quantity" | "right">) {
+  return (
+    <>
+      <div className="w-11 h-11 rounded-full overflow-hidden shrink-0">
+        <Image
+          src={token.logo}
+          alt={token.name}
+          width={44}
+          height={44}
+          className="w-full h-full object-cover"
+        />
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-1.5 mb-1">
+          <span className="text-sm font-semibold text-foreground">{token.name}</span>
+          {token.verified && (
+            <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/50 shrink-0" strokeWidth={1.5} />
+          )}
+        </div>
+        <span className="text-xs text-on-surface-variant/70">{quantity !== undefined && quantity !== "" ? `${quantity} ` : ""}{token.symbol}</span>
+      </div>
+      {right !== undefined && (
+        <div className="shrink-0 text-right">{right}</div>
+      )}
+    </>
+  )
+}
+
+export function TokenCard({ token, selected, onClick, href, quantity, right, className }: TokenCardProps) {
+  if (href) {
+    return (
+      <Link href={href} prefetch={true} className={cardClassName(selected, className)}>
+        <TokenCardInner token={token} quantity={quantity} right={right} />
+      </Link>
+    )
+  }
+  return (
+    <button onClick={onClick} className={cardClassName(selected, className)}>
+      <TokenCardInner token={token} quantity={quantity} right={right} />
+    </button>
+  )
+}

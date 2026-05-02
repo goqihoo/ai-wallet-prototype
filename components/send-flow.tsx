@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useMemo } from "react"
-import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, ShieldCheck, X } from "lucide-react"
+import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TradeAmountDisplay } from "@/components/trade-amount-display"
 import { NumericKeypad } from "@/components/numeric-keypad"
@@ -10,6 +10,7 @@ import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
+import { TokenCard } from "@/components/token-card"
 
 interface SendFlowProps {
   open: boolean
@@ -256,7 +257,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 />
               </div>
             </div>
-            <div className="flex-1 overflow-auto px-4 space-y-1 py-2">
+            <div className="flex-1 overflow-auto px-4 space-y-2 py-2">
               {filteredTokens.length === 0 && (
                 <div className="flex flex-col items-center justify-center py-16 gap-3">
                   <Wallet className="w-12 h-12 text-on-surface-variant/30" />
@@ -264,23 +265,12 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 </div>
               )}
               {filteredTokens.map((token) => (
-                <button key={token.symbol} onClick={() => handleSelectToken(token)}
-                  className="phantom-row w-full flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
-                    <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
-                  </div>
-                  <div className="flex-1 text-left">
-                    <div className="flex items-center gap-1.5">
-                      <p className="text-sm font-medium text-foreground">{token.name}</p>
-                      <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
-                    </div>
-                    <p className="text-xs text-on-surface-variant">{token.symbol}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-sm font-medium text-foreground">{token.balance}</p>
-                    <p className="text-xs text-on-surface-variant">{formatCurrency(token.valueUSD)}</p>
-                  </div>
-                </button>
+                <TokenCard
+                  key={token.symbol}
+                  token={{ ...token, verified: true }}
+                  quantity={token.balance}
+                  onClick={() => handleSelectToken(token)}
+                />
               ))}
             </div>
           </div>

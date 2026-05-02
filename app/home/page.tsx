@@ -8,7 +8,7 @@ import {
   Building2,
   Send,
   QrCode,
-  ArrowLeftRight,
+  Clock as ClockIcon,
   ArrowUpRight,
   Eye,
   EyeOff,
@@ -19,8 +19,6 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
-  ShieldCheck,
-  ClockIcon,
 } from "lucide-react"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
@@ -40,6 +38,8 @@ import { useCurrency } from "@/lib/currency-context"
 import { useAppTheme } from "@/lib/theme-context"
 import { isWhitelisted, isStablecoin } from "@/lib/whitelist-tokens"
 import Image from "next/image"
+import { TokenCard } from "@/components/token-card"
+import { ActionButton } from "@/components/action-button"
 
 type WalletEntryType = "new" | "exchange" | "import"
 
@@ -231,42 +231,14 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         </>
       )}
 
-      {hasAssets && <div className="mx-5 mb-6 flex gap-3">
-        {[
-          { icon: Send, labelKey: "home.send", onClick: onSendClick, href: null },
-          { icon: QrCode, labelKey: "home.receive", onClick: onReceiveClick, href: null },
-          { icon: DollarSign, labelKey: "home.cashBuy", onClick: onBuyClick, href: null },
-          { icon: ClockIcon, labelKey: "home.history", onClick: onHistoryClick, href: null },
-        ].map((action) => (
-          action.href ? (
-            <Link
-              key={action.labelKey}
-              href={action.href}
-              className={`flex-1 ${isLightMode
-                ? "flex flex-col items-center gap-2.5 py-4 px-2 rounded-2xl active:scale-95 transition-all"
-                : "phantom-action-btn"
-              }`}
-              style={isLightMode ? { backgroundColor: 'var(--primary-weak)' } : undefined}
-            >
-              <action.icon className="w-6 h-6 text-primary-container" />
-              <span className="text-xs font-semibold text-primary-container">{t(action.labelKey)}</span>
-            </Link>
-          ) : (
-            <button
-              key={action.labelKey}
-              onClick={action.onClick}
-              className={`flex-1 ${isLightMode
-                ? "flex flex-col items-center gap-2.5 py-4 px-2 rounded-2xl active:scale-95 transition-all"
-                : "phantom-action-btn"
-              }`}
-              style={isLightMode ? { backgroundColor: 'var(--primary-weak)' } : undefined}
-            >
-              <action.icon className="w-6 h-6 text-primary-container" />
-              <span className={`text-xs font-semibold ${isLightMode ? "text-primary-container" : "text-on-surface-variant/60"}`}>{t(action.labelKey)}</span>
-            </button>
-          )
-        ))}
-      </div>}
+      {hasAssets && (
+        <div className="mx-5 mb-6 flex gap-3">
+          <ActionButton icon={Send}       label={t("home.send")}    onClick={onSendClick}    isLightMode={isLightMode} />
+          <ActionButton icon={QrCode}     label={t("home.receive")} onClick={onReceiveClick} isLightMode={isLightMode} />
+          <ActionButton icon={DollarSign} label={t("home.cashBuy")} onClick={onBuyClick}     isLightMode={isLightMode} />
+          <ActionButton icon={ClockIcon}  label={t("home.history")} onClick={onHistoryClick} isLightMode={isLightMode} />
+        </div>
+      )}
 
       {hasAssets && <div className="mx-5 mb-4">
         {/* Stable Assets Section */}
@@ -276,37 +248,17 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               <h3 className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant leading-none">{t("home.stableAssets")}</h3>
               <HelpTip title={t("home.stableAssets")} description={t("home.stableAssetsHelp")} closeLabel={t("common.close") || "Close"} />
             </div>
-            <div className={isLightMode ? "space-y-0 mb-5" : "space-y-2 mb-5"}>
+            <div className="space-y-2 mb-5">
               {displayStablecoins.map((token) => (
-                <Link
+                <TokenCard
                   key={token.symbol}
                   href={`/token/${token.symbol}`}
-                  prefetch={true}
-                  className={
-                    isLightMode
-                      ? "w-full flex items-center justify-between gap-4 px-4 py-4 border-b border-outline-variant/30 last:border-b-0 transition-colors hover:bg-surface-container/40"
-                      : "phantom-row w-full flex items-center justify-between gap-4 px-4 py-4"
-                  }
-                >
-                  {/* Left: Icon + Name + Amount */}
-                  <div className="flex items-center gap-3 flex-1 min-w-0">
-                    <Image src={token.logo} alt={token.name} width={44} height={44} className="w-11 h-11 rounded-full object-cover shrink-0" />
-                    <div className="flex-1 text-left min-w-0">
-                      <div className="flex items-center gap-1.5 mb-1">
-                        <span className="text-sm font-medium text-foreground truncate">{token.name}</span>
-                        {isWhitelisted(token.symbol) && (
-                          <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 flex-shrink-0" strokeWidth={1.5} />
-                        )}
-                      </div>
-                      <span className="text-xs text-on-surface-variant">{token.amount} {token.symbol}</span>
-                    </div>
-                  </div>
-
-                  {/* Right: Value only (no profit for stablecoins) */}
-                  <div className="text-right shrink-0">
+                  token={{ ...token, verified: isWhitelisted(token.symbol) }}
+                  quantity={token.amount}
+                  right={
                     <p className="text-sm font-medium text-foreground">{formatCurrency(token.valueUSD)}</p>
-                  </div>
-                </Link>
+                  }
+                />
               ))}
             </div>
           </>
@@ -319,44 +271,26 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               <h3 className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant leading-none">{t("home.investmentAssets")}</h3>
               <HelpTip title={t("home.investmentAssets")} description={t("home.investmentAssetsHelp")} closeLabel={t("common.close") || "Close"} />
             </div>
-            <div className={isLightMode ? "space-y-0" : "space-y-2"}>
+            <div className="space-y-2">
               {displayCryptoAssets.map((token) => (
-                <Link
+                <TokenCard
                   key={token.symbol}
                   href={`/token/${token.symbol}`}
-                  prefetch={true}
-                  className={
-                    isLightMode
-                      ? "w-full flex items-center justify-between gap-4 px-4 py-4 border-b border-outline-variant/30 last:border-b-0 transition-colors hover:bg-surface-container/40"
-                      : "phantom-row w-full flex items-center justify-between gap-4 px-4 py-4"
-                  }
-                >
-                  {/* Left: Icon + Name + Amount */}
-                  <div className="flex items-center gap-3 flex-1 min-w-0">
-                    <Image src={token.logo} alt={token.name} width={44} height={44} className="w-11 h-11 rounded-full object-cover shrink-0" />
-                    <div className="flex-1 text-left min-w-0">
-                      <div className="flex items-center gap-1.5 mb-1">
-                        <span className="text-sm font-medium text-foreground truncate">{token.name}</span>
-                        {isWhitelisted(token.symbol) && (
-                          <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 flex-shrink-0" strokeWidth={1.5} />
+                  token={{ ...token, verified: isWhitelisted(token.symbol) }}
+                  quantity={token.amount}
+                  right={
+                    <div>
+                      <p className="text-sm font-medium text-foreground mb-1">{formatCurrency(token.valueUSD)}</p>
+                      <p className="text-xs h-4">
+                        {token.profit !== 0 && (
+                          <span style={{ color: token.profit > 0 ? 'var(--color-positive)' : 'var(--color-negative)' }}>
+                            {token.profit > 0 ? '+' : '-'}{formatCurrency(Math.abs(token.profit))}
+                          </span>
                         )}
-                      </div>
-                      <span className="text-xs text-on-surface-variant">{token.amount} {token.symbol}</span>
+                      </p>
                     </div>
-                  </div>
-
-                  {/* Right: Value + Profit/Loss */}
-                  <div className="text-right shrink-0">
-                    <p className="text-sm font-medium text-foreground mb-1">{formatCurrency(token.valueUSD)}</p>
-                    <p className="text-xs h-4">
-                      {token.profit !== 0 && (
-                        <span style={{ color: token.profit > 0 ? 'var(--color-positive)' : 'var(--color-negative)' }}>
-                          {token.profit > 0 ? '+' : '-'}{formatCurrency(Math.abs(token.profit))}
-                        </span>
-                      )}
-                    </p>
-                  </div>
-                </Link>
+                  }
+                />
               ))}
             </div>
           </>
