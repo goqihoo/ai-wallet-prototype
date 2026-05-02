@@ -31,7 +31,7 @@ const cardClassName = (selected?: boolean, isLightMode?: boolean, isLast?: boole
     // 亮色模式：列表样式，无背景卡片，底部分隔线（最后一个不显示）
     const borderClass = !isLast ? "border-b" : ""
     return `w-full flex items-center gap-4 px-4 py-3.5 transition-colors text-left ${borderClass} ${
-      selected ? "bg-surface-container/10" : "hover:bg-surface-container-lowest"
+      selected ? "bg-surface-container-low" : "hover:bg-surface-container-low"
     } ${extra ?? ""}`
   }
   // 暗色模式：保持原有卡片样式
@@ -45,7 +45,7 @@ const cardClassName = (selected?: boolean, isLightMode?: boolean, isLast?: boole
 function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "token" | "quantity" | "right">) {
   return (
     <>
-      <div className="w-11 h-11 rounded-full overflow-hidden shrink-0 bg-surface-container-highest">
+      <div className="w-11 h-11 rounded-full overflow-hidden shrink-0 bg-surface-container-low">
         <img
           src={token.logo}
           alt={token.name}
