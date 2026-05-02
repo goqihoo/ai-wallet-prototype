@@ -1,24 +1,26 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, ArrowUpDown, HelpCircle, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck } from "lucide-react"
+import { ChevronDown, ArrowUpDown, HelpCircle, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck, Wallet } from "lucide-react"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { TokenTradeSelectSheet, type TradeToken } from "@/components/token-select-sheet"
+import { TokenSelectSheet, type SelectableToken } from "@/components/token-select-sheet"
 import { useCurrency } from "@/lib/currency-context"
+import { useWallet } from "@/lib/wallet-context"
 import Image from "next/image"
 
-const ALL_TOKENS: TradeToken[] = WHITELIST_TOKENS.map((t) => ({
+// All tokens (for To selector)
+const ALL_TOKENS = WHITELIST_TOKENS.map((t) => ({
   symbol: t.symbol,
   name: t.name,
   logo: t.logo,
   rate: 1 / t.priceNum,
   verified: true,
-  priceUSD: t.priceNum,
+  priceNum: t.priceNum,
 }))
 
 function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: string; size?: string }) {
@@ -31,8 +33,18 @@ function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: s
 
 export default function SwapPage() {
   const { t } = useTranslation()
-  const { currentDef } = useAppTheme()
+
   const { formatCurrency } = useCurrency()
+  const { tokenBalances } = useWallet()
+
+  // From selector: only tokens with balance > 0
+  const fromTokens = ALL_TOKENS.filter(t => {
+    const tb = tokenBalances[t.symbol]
+    return tb && tb.balance > 0
+  })
+
+  // To selector: all tokens
+  const toTokens = ALL_TOKENS
 
   const [payAmount, setPayAmount] = useState("1208.43")
   const [payToken, setPayToken] = useState(ALL_TOKENS.find(t => t.symbol === "USDT") || ALL_TOKENS[0])
@@ -154,24 +166,50 @@ export default function SwapPage() {
 
       <BottomNav active="swap" />
 
-      {/* Pay token select sheet */}
-      <TokenTradeSelectSheet
+      {/* From token select sheet — only tokens with balance */}
+      <TokenSelectSheet
         open={showPaySheet}
         onClose={() => setShowPaySheet(false)}
         onSelect={(token) => setPayToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || payToken)}
-        tokens={ALL_TOKENS}
+        tokens={fromTokens}
         selectedSymbol={payToken.symbol}
-        formatPrice={(price) => formatCurrency(price)}
+        title={t("swap.from")}
+        renderRight={(token) => {
+          const tb = tokenBalances[token.symbol]
+          if (!tb || tb.balance === 0) return null
+          return (
+            <>
+              <p className="text-sm font-medium text-foreground">{tb.balance.toFixed(tb.balance < 1 ? 6 : 4)}</p>
+              <p className="text-xs text-on-surface-variant">{formatCurrency(tb.usdValue)}</p>
+            </>
+          )
+        }}
+        emptyNode={
+          <div className="flex flex-col items-center justify-center py-16 gap-3">
+            <Wallet className="w-12 h-12 text-on-surface-variant/30" />
+            <p className="text-sm text-on-surface-variant">{t("send.noTokensToSend")}</p>
+          </div>
+        }
       />
 
-      {/* Receive token select sheet */}
-      <TokenTradeSelectSheet
+      {/* To token select sheet — all tokens */}
+      <TokenSelectSheet
         open={showReceiveSheet}
         onClose={() => setShowReceiveSheet(false)}
         onSelect={(token) => setReceiveToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || receiveToken)}
-        tokens={ALL_TOKENS}
+        tokens={toTokens}
         selectedSymbol={receiveToken.symbol}
-        formatPrice={(price) => formatCurrency(price)}
+        title={t("swap.to")}
+        renderRight={(token) => {
+          const tb = tokenBalances[token.symbol]
+          if (!tb || tb.balance === 0) return null
+          return (
+            <>
+              <p className="text-sm font-medium text-foreground">{tb.balance.toFixed(tb.balance < 1 ? 6 : 4)}</p>
+              <p className="text-xs text-on-surface-variant">{formatCurrency(tb.usdValue)}</p>
+            </>
+          )
+        }}
       />
 
       {/* Success Bottom Sheet */}
