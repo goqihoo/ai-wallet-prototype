@@ -57,12 +57,12 @@ function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "to
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-1.5">
-          <span className="text-sm font-semibold text-foreground">{token.name}</span>
+          <span className="text-base font-semibold text-foreground">{token.name}</span>
           {token.verified && (
             <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/50 shrink-0" strokeWidth={1.5} />
           )}
         </div>
-        <span className="text-xs text-on-surface-variant/70">{quantity !== undefined && quantity !== "" ? `${quantity} ` : ""}{token.symbol}</span>
+        <span className="text-sm text-on-surface-variant/70">{quantity !== undefined && quantity !== "" ? `${quantity} ` : ""}{token.symbol}</span>
       </div>
       {right !== undefined && (
         <div className="shrink-0 text-right">{right}</div>
