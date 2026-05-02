@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, ArrowUpDown, HelpCircle, Check, CheckCircle2, Copy, ChevronUp } from "lucide-react"
+import { ChevronDown, ArrowUpDown, HelpCircle, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck } from "lucide-react"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
