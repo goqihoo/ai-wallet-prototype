@@ -8,7 +8,18 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--background, #0B0F14);
+  background: var(--background);
+  border-radius: 40px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+}
+
+html.theme-frost,
+html.theme-pearl,
+html.theme-dusk,
+html.theme-sky,
+html.theme-fuchsia {
+  background: var(--background, #ffffff);
+  box-shadow: none;
 }
 
 html.theme-frost,
@@ -27,21 +38,10 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
-  border-radius: 40px;
   padding-top: max(env(safe-area-inset-top), 0);
   padding-bottom: max(env(safe-area-inset-bottom), 0);
   padding-left: max(env(safe-area-inset-left), 0);
   padding-right: max(env(safe-area-inset-right), 0);
-}
-
-/* Light theme body shadow - no shadow for clean appearance */
-html.theme-frost body,
-html.theme-pearl body,
-html.theme-dusk body,
-html.theme-sky body,
-html.theme-fuchsia body {
-  box-shadow: none;
 }
 
 @custom-variant dark (&:is(.dark *));
