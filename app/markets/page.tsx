@@ -147,16 +147,11 @@ export default function MarketsPage() {
       {/* Column headers */}
       <div className={`px-5 py-2 shrink-0 ${divider}`}>
         <div className="flex items-center gap-2">
+          {/* Star col header placeholder */}
+          {showStarCol && <div className="w-8 shrink-0" />}
+
           {/* Name col */}
-          <div className="flex-1 flex items-center gap-3">
-            <button
-              onClick={() => handleSort("name")}
-              className="flex items-center gap-0.5 text-xs text-on-surface-variant font-medium"
-            >
-              {t("markets.name")}
-              <SortIcon field="name" sortField={sortField} sortDir={sortDir} />
-            </button>
-          </div>
+          <div className="flex-1 text-left text-xs text-on-surface-variant font-medium">{t("markets.name")}</div>
 
           {/* Price col */}
           <button
@@ -175,9 +170,6 @@ export default function MarketsPage() {
             {t("markets.change")}
             <SortIcon field="change" sortField={sortField} sortDir={sortDir} />
           </button>
-
-          {/* Star col header placeholder */}
-          {showStarCol && <div className="w-8 shrink-0" />}
         </div>
       </div>
 
@@ -197,6 +189,23 @@ export default function MarketsPage() {
               const isStarred = starred.includes(token.symbol)
               return (
                 <div key={token.symbol} className={`${divider} last:border-b-0 flex items-center`}>
+                  {/* Per-row star button */}
+                  {showStarCol && (
+                    <button
+                      onClick={() => toggleStar(token.symbol)}
+                      className="w-10 h-10 flex items-center justify-center shrink-0 transition-transform active:scale-90"
+                    >
+                      <Star
+                        className="w-4 h-4 transition-colors"
+                        strokeWidth={1.8}
+                        style={{
+                          fill: isStarred ? "var(--color-warning)" : "transparent",
+                          color: isStarred ? "var(--color-warning)" : "var(--on-surface-variant)",
+                        }}
+                      />
+                    </button>
+                  )}
+
                   <Link
                     href={`/token/${token.symbol}`}
                     prefetch={true}
@@ -251,23 +260,6 @@ export default function MarketsPage() {
                     </div>
 
                   </Link>
-
-                  {/* Per-row star button */}
-                  {showStarCol && (
-                    <button
-                      onClick={() => toggleStar(token.symbol)}
-                      className="w-10 h-10 flex items-center justify-center shrink-0 transition-transform active:scale-90"
-                    >
-                      <Star
-                        className="w-4 h-4 transition-colors"
-                        strokeWidth={1.8}
-                        style={{
-                          fill: isStarred ? "var(--color-warning)" : "transparent",
-                          color: isStarred ? "var(--color-warning)" : "var(--on-surface-variant)",
-                        }}
-                      />
-                    </button>
-                  )}
                 </div>
               )
             })}
