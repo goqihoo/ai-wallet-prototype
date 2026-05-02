@@ -42,23 +42,6 @@ import Image from "next/image"
 
 type WalletEntryType = "new" | "exchange" | "import"
 
-// Whitelisted tokens shown in the main asset list - values in USD
-const tokens = [
-  { symbol: "USDC",    name: "USD Coin",             amount: "542.00",  valueUSD: 542.00,    profit: 0,      logo: "/tokens/usdc.png" },
-  { symbol: "USDT",    name: "Tether USD",           amount: "1200.00", valueUSD: 1200.00,   profit: 0,      logo: "/tokens/usdt.png" },
-  { symbol: "WETH",    name: "Wrapped Ether",         amount: "2.14",   valueUSD: 4461.41,   profit: -1.44,  logo: "/tokens/weth.png" },
-  { symbol: "cbBTC",   name: "Coinbase Wrapped BTC",  amount: "0.024",  valueUSD: 1707.07,   profit: 45.23,  logo: "/tokens/cbbtc.png" },
-  { symbol: "AERO",    name: "Aerodrome Finance",     amount: "98.00",  valueUSD: 85.46,     profit: -2.15,  logo: "/tokens/aero.png" },
-  { symbol: "VIRTUAL", name: "Virtuals Protocol",     amount: "31.00",  valueUSD: 56.73,     profit: 8.90,   logo: "/tokens/virtual.png" },
-]
-
-// Non-whitelisted tokens shown in the hidden section
-const hiddenTokens = [
-  { symbol: "O3",      name: "O3 Swap",      amount: "120.00", logo: null },
-  { symbol: "XSGD",   name: "XSGD Token",   amount: "45.00",  logo: null },
-  { symbol: "PEPE2",  name: "Pepe 2.0",     amount: "88000",  logo: null },
-]
-
 
 function EmptyWalletHome({ 
   entryType, 
@@ -462,8 +445,8 @@ export default function HomePage() {
       logo: tb.icon
     }))
   
-  const displayTokens = entryType === "import" ? tokens : walletTokenList
-  const totalBalanceUSD = entryType === "import" ? tokens.reduce((sum, token) => sum + token.valueUSD, 0) : walletTotalBalance
+  const displayTokens = walletTokenList
+  const totalBalanceUSD = walletTotalBalance
 
   return (
     <div className="h-full overflow-y-auto bg-background pb-20">
