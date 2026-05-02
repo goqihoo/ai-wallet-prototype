@@ -199,6 +199,7 @@ body {
 
   --color-tertiary: var(--tertiary);
   --color-safe: var(--safe);
+  --color-error: var(--error);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -1383,7 +1384,7 @@ body {
   overflow: hidden;
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════���═══════════════════════════════════════════
    PHANTOM-STYLE CARD SYSTEM — Minimal, borderless, depth via bg
 ═══════════════════════════════════════════════════════════════ */
 

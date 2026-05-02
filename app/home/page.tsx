@@ -25,6 +25,7 @@ import {
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
+import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { ExchangeWithdrawFlow } from "@/components/exchange-withdraw-flow"
 import { TransactionHistorySheet } from "@/components/transaction-history-sheet"
 import { BackupReminderSheet } from "@/components/backup-reminder-sheet"
@@ -441,14 +442,17 @@ export default function HomePage() {
   // Only include tokens with balance > 0
   const walletTokenList = Object.values(tokenBalances)
     .filter(tb => tb.balance > 0)
-    .map(tb => ({
-      symbol: tb.symbol,
-      name: tb.name,
-      amount: tb.balance.toFixed(tb.balance < 1 ? 6 : 2),
-      valueUSD: tb.usdValue,
-      profit: tb.change24h,
-      logo: tb.icon
-    }))
+    .map(tb => {
+      const whitelistToken = WHITELIST_TOKENS.find(t => t.symbol === tb.symbol)
+      return {
+        symbol: tb.symbol,
+        name: tb.name,
+        amount: tb.balance.toFixed(tb.balance < 1 ? 6 : 2),
+        valueUSD: tb.usdValue,
+        profit: whitelistToken?.profit || 0,
+        logo: tb.icon
+      }
+    })
   
   const displayTokens = walletTokenList
   const totalBalanceUSD = walletTotalBalance
