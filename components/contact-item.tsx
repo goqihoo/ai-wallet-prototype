@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { Minus, Pencil, Copy, Check, Wallet } from "lucide-react"
+import { Minus, Pencil, Copy, Check } from "lucide-react"
 import { useAppTheme } from "@/lib/theme-context"
 
 interface Contact {
@@ -56,9 +56,9 @@ export function ContactItem({
   const innerContent = (
     <>
       {deleteButton}
-      {/* Wallet logo */}
-      <div className="shrink-0 w-6 h-6 rounded-lg bg-primary-container flex items-center justify-center">
-        <Wallet className="w-3.5 h-3.5 text-white" strokeWidth={2} />
+      {/* Avatar with first letter */}
+      <div className="shrink-0 w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center flex-none">
+        <span className="text-sm font-semibold text-white">{contact.name.charAt(0).toUpperCase()}</span>
       </div>
 
       {/* Info */}
