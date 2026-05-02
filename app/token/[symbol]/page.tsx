@@ -315,7 +315,7 @@ export default function TokenDetailPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-surface-container flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
       <header className="flex items-center justify-between px-5 pt-14 pb-4 shrink-0">
         <button
@@ -380,8 +380,8 @@ export default function TokenDetailPage() {
                 <XAxis dataKey="time" hide />
                 <YAxis domain={["auto", "auto"]} hide />
                 <Tooltip
-                  contentStyle={{ background: "#2c2832", border: "1px solid #494454", borderRadius: 8 }}
-                  labelStyle={{ color: "#958ea0", fontSize: 12 }}
+                  contentStyle={{ background: "var(--surface-container-high)", border: "1px solid var(--outline-variant)", borderRadius: 8 }}
+                  labelStyle={{ color: "var(--on-surface-variant)", fontSize: 12 }}
                   formatter={(value: number | number[], name: string) => {
                     if (Array.isArray(value)) return [`$${value[0].toFixed(2)} - $${value[1].toFixed(2)}`, t("token.range")]
                     return [`$${value.toFixed(2)}`, name === "high" ? t("token.high") : name === "low" ? t("token.low") : t("token.price")]
@@ -482,7 +482,7 @@ export default function TokenDetailPage() {
       </div>
 
       {/* Sticky bottom buttons */}
-      <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-5 pb-10 pt-4 border-t border-outline-variant/30 flex gap-4" style={{ backgroundColor: 'var(--surface-container)' }}>
+      <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-5 pb-10 pt-4 border-t border-outline-variant/30 flex gap-4 bg-background">
         <button
           onClick={handleBuyClick}
           className="flex-1 h-12 rounded-2xl text-sm font-semibold transition-all active:scale-[0.98]"

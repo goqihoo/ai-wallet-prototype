@@ -30,12 +30,12 @@ const cardClassName = (selected?: boolean, isLightMode?: boolean, isLast?: boole
   if (isLightMode) {
     // 亮色模式：列表样式，无背景卡片，底部分隔线（最后一个不显示）
     const borderClass = !isLast ? "border-b" : ""
-    return `w-full flex items-center gap-4 px-4 py-3.5 transition-colors text-left ${borderClass} ${
+    return `w-full flex items-center gap-4 px-4 py-4 transition-colors text-left ${borderClass} ${
       selected ? "bg-surface-container-low" : "hover:bg-surface-container-low"
     } ${extra ?? ""}`
   }
   // 暗色模式：保持原有卡片样式
-  return `w-full flex items-center gap-4 px-5 py-4 rounded-3xl transition-colors text-left ${
+  return `w-full flex items-center gap-4 px-5 py-5 rounded-3xl transition-colors text-left ${
     selected
       ? "bg-primary-container/15 ring-1 ring-primary-container/40"
       : "bg-surface-container-high hover:bg-surface-container-highest"
@@ -57,12 +57,12 @@ function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "to
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-1.5">
-          <span className="text-sm font-semibold text-foreground">{token.name}</span>
+          <span className="text-base font-semibold text-foreground">{token.name}</span>
           {token.verified && (
             <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/50 shrink-0" strokeWidth={1.5} />
           )}
         </div>
-        <span className="text-xs text-on-surface-variant/70">{quantity !== undefined && quantity !== "" ? `${quantity} ` : ""}{token.symbol}</span>
+        <span className="text-sm text-on-surface-variant/70">{quantity !== undefined && quantity !== "" ? `${quantity} ` : ""}{token.symbol}</span>
       </div>
       {right !== undefined && (
         <div className="shrink-0 text-right">{right}</div>
@@ -77,13 +77,13 @@ export function TokenCard({ token, selected, onClick, href, quantity, right, cla
   
   if (href) {
     return (
-      <Link href={href} prefetch={true} className={cardClassName(selected, isLightMode, isLast, className)} style={isLightMode && !isLast ? { borderColor: "var(--token-card-divider)" } : undefined}>
+      <Link href={href} prefetch={true} className={cardClassName(selected, isLightMode, isLast, className)} style={isLightMode && !isLast ? { borderColor: "var(--divider-variant)" } : undefined}>
         <TokenCardInner token={token} quantity={quantity} right={right} />
       </Link>
     )
   }
   return (
-    <button onClick={onClick} className={cardClassName(selected, isLightMode, isLast, className)} style={isLightMode && !isLast ? { borderColor: "var(--token-card-divider)" } : undefined}>
+    <button onClick={onClick} className={cardClassName(selected, isLightMode, isLast, className)} style={isLightMode && !isLast ? { borderColor: "var(--divider-variant)" } : undefined}>
       <TokenCardInner token={token} quantity={quantity} right={right} />
     </button>
   )
