@@ -240,7 +240,7 @@ function AddContactSheet({
                     placeholder={t("contacts.namePlaceholder")}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="flex-1 bg-transparent text-sm text-foreground placeholder-[#494454] outline-none"
+                    className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant/50 outline-none"
                   />
                 </div>
               </div>
@@ -371,7 +371,7 @@ function EditContactSheet({
           {/* Address (read-only) */}
           <div>
             <p className="text-xs font-medium text-on-surface-variant mb-1">{t("contacts.address")}</p>
-            <p className="text-xs text-[#494454] break-all leading-relaxed">{contact.address}</p>
+            <p className="text-xs text-on-surface-variant break-all leading-relaxed">{contact.address}</p>
           </div>
 
           {/* Name field */}
@@ -403,8 +403,8 @@ function EditContactSheet({
             onClick={() => canSave && onSave(contact.id, name.trim())}
             className={`w-full h-14 rounded-[14px] text-base font-semibold transition-all active:scale-[0.98] ${
               canSave
-                ? "bg-[#a078ff] text-[#1a1425]"
-                : "bg-[#a078ff]/30 text-primary-container/50"
+                ? "bg-primary-container text-on-primary-container"
+                : "bg-primary-weak text-primary-container/50"
             }`}
           >
             {t("common.save")}
@@ -489,11 +489,11 @@ export default function ContactsPage() {
         <button
           onClick={() => setDeleteMode((v) => !v)}
           className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
-            deleteMode ? "bg-[#ef4444]/15" : "hover:bg-surface-container-high"
+            deleteMode ? "bg-negative/15" : "hover:bg-surface-container-high"
           }`}
         >
           <Minus
-            className={`w-5 h-5 ${deleteMode ? "text-[#ef4444]" : "text-foreground"}`}
+            className={`w-5 h-5 ${deleteMode ? "text-negative" : "text-foreground"}`}
             strokeWidth={2}
           />
         </button>
@@ -512,7 +512,7 @@ export default function ContactsPage() {
       <div className="shrink-0 px-4 pb-4">
         <button
           onClick={() => setShowAdd(true)}
-          className="w-full h-11 rounded-[12px] border border-dashed border-[#a078ff]/40 flex items-center justify-center gap-2 hover:bg-[#a078ff]/5 active:scale-[0.98] transition-all"
+          className="w-full h-11 rounded-[12px] border border-dashed border-primary-container/40 flex items-center justify-center gap-2 hover:bg-primary-weak active:scale-[0.98] transition-all"
         >
           <Plus className="w-4 h-4 text-primary-container" strokeWidth={2} />
           <span className="text-sm font-medium text-primary-container">{t("contacts.addContact")}</span>
@@ -523,16 +523,16 @@ export default function ContactsPage() {
       <div className="flex-1 overflow-y-auto min-h-0 px-4 pb-8">
         {!hasResults ? (
           <div className="flex flex-col items-center justify-center pt-16 gap-3">
-            <Search className="w-10 h-10 text-[#2c2832]" />
-            <p className="text-sm text-[#494454]">未找到相关联系人</p>
+            <Search className="w-10 h-10 text-outline-variant" />
+            <p className="text-sm text-on-surface-variant">未找到相关联系人</p>
           </div>
         ) : (
           <div className="flex flex-col gap-4">
             {/* Safe contacts */}
             {filteredSafe.length > 0 && (
               <div>
-                <p className="text-xs font-medium text-[#494454] mb-2 px-1">{t("contacts.savedAddresses")}</p>
-                <div className="bg-[#1e1b24] rounded-xl overflow-hidden border border-outline-variant">
+                <p className="text-xs font-medium text-on-surface-variant mb-2 px-1">{t("contacts.savedAddresses")}</p>
+                <div className="bg-surface-container-high rounded-xl overflow-hidden border border-outline-variant">
                   {filteredSafe.map((contact) => (
                     <div key={contact.id} className="flex items-center">
                       {deleteMode && (
@@ -540,7 +540,7 @@ export default function ContactsPage() {
                           onClick={() => setDeleteTarget(contact)}
                           className="pl-4 shrink-0"
                         >
-                          <div className="w-6 h-6 rounded-full bg-[#ef4444] flex items-center justify-center">
+                          <div className="w-6 h-6 rounded-full bg-negative flex items-center justify-center">
                             <Minus className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
                           </div>
                         </button>
@@ -562,8 +562,8 @@ export default function ContactsPage() {
             {/* Risky contacts */}
             {filteredRisky.length > 0 && (
               <div>
-                <p className="text-xs font-medium text-[#494454] mb-2 px-1">{t("contacts.riskyAddresses")}</p>
-                <div className="bg-[#1e1b24] rounded-xl overflow-hidden border border-[rgba(239,68,68,0.2)]">
+                <p className="text-xs font-medium text-on-surface-variant mb-2 px-1">{t("contacts.riskyAddresses")}</p>
+                <div className="bg-surface-container-high rounded-xl overflow-hidden border border-negative/20">
                   {filteredRisky.map((contact) => (
                     <div key={contact.id} className="flex items-center">
                       {deleteMode && (
@@ -571,7 +571,7 @@ export default function ContactsPage() {
                           onClick={() => setDeleteTarget(contact)}
                           className="pl-4 shrink-0"
                         >
-                          <div className="w-6 h-6 rounded-full bg-[#ef4444] flex items-center justify-center">
+                          <div className="w-6 h-6 rounded-full bg-negative flex items-center justify-center">
                             <Minus className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
                           </div>
                         </button>
