@@ -40,7 +40,7 @@ export function TransactionHistorySheet({
   const { t } = useTranslation()
   const { formatCurrency } = useCurrency()
   const isLightMode = false
-  const [filter, setFilter] = useState<"all" | "transfer" | "swap">("all")
+  const [filter, setFilter] = useState<"all" | "transfer" | "swap" | "cashBuy">("all")
   const [searchQuery, setSearchQuery] = useState("")
 
   if (!isOpen) return null
@@ -48,6 +48,7 @@ export function TransactionHistorySheet({
   const filteredTx = mockTransactions.filter((tx) => {
     if (filter === "transfer" && !["send", "receive"].includes(tx.type)) return false
     if (filter === "swap" && !["buy", "sell"].includes(tx.type)) return false
+    if (filter === "cashBuy" && !["buy"].includes(tx.type)) return false
     if (searchQuery && !tx.from.toLowerCase().includes(searchQuery.toLowerCase())) return false
     return true
   })
@@ -100,16 +101,17 @@ export function TransactionHistorySheet({
         {/* Tabs + Search */}
         <div className="px-5 py-4 shrink-0 border-b border-outline-variant/30">
           {/* Type Tabs */}
-          <div className="flex gap-2 mb-4">
+          <div className="flex gap-2 mb-4 overflow-x-auto pb-1">
             {[
               { value: "all" as const, label: t("tx.all") },
               { value: "transfer" as const, label: t("tx.transfer") },
               { value: "swap" as const, label: t("tx.swap") },
+              { value: "cashBuy" as const, label: t("tx.cashBuy") },
             ].map((tab) => (
               <button
                 key={tab.value}
                 onClick={() => setFilter(tab.value)}
-                className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors shrink-0 ${
                   filter === tab.value
                     ? "bg-primary-container text-on-primary-container"
                     : "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"
