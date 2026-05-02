@@ -179,11 +179,11 @@ export default function SwapPage() {
         selectedSymbol={payToken.symbol}
         title={t("swap.from")}
         renderRight={(token) => {
-          const tb = tokenBalances[token.symbol]
           const change = (token as typeof ALL_TOKENS[0]).change ?? 0
+          const price = (token as typeof ALL_TOKENS[0]).price ?? "-"
           return (
             <div className="text-right">
-              <p className="text-sm font-medium text-foreground">{tb ? formatCurrency(tb.usdValue) : "-"}</p>
+              <p className="text-sm font-medium text-foreground">{price}</p>
               <p className={`text-xs font-medium ${change >= 0 ? "text-green-400" : "text-red-400"}`}>
                 {change >= 0 ? "+" : ""}{change.toFixed(2)}%
               </p>
@@ -210,13 +210,17 @@ export default function SwapPage() {
         selectedSymbol={receiveToken.symbol}
         title={t("swap.to")}
         renderRight={(token) => {
-          const tb = tokenBalances[token.symbol]
           const change = (token as typeof ALL_TOKENS[0]).change ?? 0
+          const price = (token as typeof ALL_TOKENS[0]).price ?? "-"
           return (
             <div className="text-right">
-              <p className="text-sm font-medium text-foreground">{tb && tb.usdValue > 0 ? formatCurrency(tb.usdValue) : "-"}</p>
+              <p className="text-sm font-medium text-foreground">{price}</p>
               <p className={`text-xs font-medium ${change >= 0 ? "text-green-400" : "text-red-400"}`}>
                 {change >= 0 ? "+" : ""}{change.toFixed(2)}%
+              </p>
+            </div>
+          )
+        }}
               </p>
             </div>
           )
