@@ -151,12 +151,12 @@ export function TransactionHistorySheet({
                         {getIcon(tx.type)}
                         {tx.status === "success" && (
                           <div className="absolute -bottom-0.5 -right-0.5">
-                            <Check className="w-3.5 h-3.5 text-color-positive" strokeWidth={3} />
+                            <Check className="w-3.5 h-3.5" style={{ color: "#0CA678" }} strokeWidth={3} />
                           </div>
                         )}
                         {tx.status === "failed" && (
                           <div className="absolute -bottom-0.5 -right-0.5">
-                            <X className="w-3.5 h-3.5 text-color-negative" strokeWidth={3} />
+                            <X className="w-3.5 h-3.5" style={{ color: "#ef4444" }} strokeWidth={3} />
                           </div>
                         )}
                       </div>
