@@ -85,7 +85,7 @@ export default function SwapPage() {
         <div className="relative mt-4">
 
           {/* Pay Card */}
-          <SwapCard label={t("swap.from")} className="mb-5">
+          <SwapCard label={t("swap.from")} className="mb-3">
             <div className="flex items-center justify-between mb-3">
               <input
                 type="number"
@@ -119,7 +119,7 @@ export default function SwapPage() {
           </div>
 
           {/* Receive Card */}
-          <SwapCard label={t("swap.to")} className="mt-5">
+          <SwapCard label={t("swap.to")} className="mt-3">
             <div className="flex items-center justify-between mb-3">
               <p className="text-[36px] font-semibold text-foreground">{receiveAmount}</p>
               <button
