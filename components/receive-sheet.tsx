@@ -29,10 +29,12 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
 
   const handleCopy = async () => {
     try {
+      console.log("[v0] handleCopy called, fullAddress:", fullAddress)
       await navigator.clipboard.writeText(fullAddress)
+      console.log("[v0] Copied to clipboard, showing toast")
       toast({ description: t("receive.copied") })
     } catch (err) {
-      console.error("Failed to copy address:", err)
+      console.error("[v0] Failed to copy address:", err)
       toast({ description: "Failed to copy", variant: "destructive" })
     }
   }
