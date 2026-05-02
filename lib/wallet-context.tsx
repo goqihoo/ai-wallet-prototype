@@ -80,9 +80,9 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const [currentChain, setCurrentChain] = useState<ChainType>("base")
   const [currentAccount, setCurrentAccount] = useState<Account>(defaultAccount)
   const [hasBalance, setHasBalance] = useState(false)
-  const [tokenBalances, setTokenBalances] = useState<Record<string, TokenBalance>>({})
+  const [tokenBalances, setTokenBalancesState] = useState<Record<string, TokenBalance>>({})
   const [totalBalance, setTotalBalance] = useState(0)
-  const [fiatBalance, setFiatBalance] = useState(10000) // Start with $10,000 simulated fiat
+  const [fiatBalance, setFiatBalanceState] = useState(10000) // Start with $10,000 simulated fiat
 
   // Persist isBackedUp to localStorage
   const setIsBackedUp = useCallback((value: boolean) => {
@@ -92,16 +92,48 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  // Load isBackedUp from localStorage on mount
+  // Persist tokenBalances to localStorage
+  const setTokenBalances = useCallback((updateFn: (prev: Record<string, TokenBalance>) => Record<string, TokenBalance>) => {
+    setTokenBalancesState(prev => {
+      const updated = typeof updateFn === 'function' ? updateFn(prev) : updateFn
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('wallet_tokenBalances', JSON.stringify(updated))
+      }
+      return updated
+    })
+  }, [])
+
+  // Persist fiatBalance to localStorage
+  const setFiatBalance = useCallback((updateFn: number | ((prev: number) => number)) => {
+    setFiatBalanceState(prev => {
+      const updated = typeof updateFn === 'function' ? updateFn(prev) : updateFn
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('wallet_fiatBalance', JSON.stringify(updated))
+      }
+      return updated
+    })
+  }, [])
+
+  // Load wallet state from localStorage on mount
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('wallet_isBackedUp')
-      if (saved !== null) {
-        try {
-          setIsBackedUpState(JSON.parse(saved))
-        } catch (e) {
-          console.error('Failed to parse saved backup state:', e)
+      try {
+        const savedBackup = localStorage.getItem('wallet_isBackedUp')
+        if (savedBackup !== null) {
+          setIsBackedUpState(JSON.parse(savedBackup))
         }
+        
+        const savedTokens = localStorage.getItem('wallet_tokenBalances')
+        if (savedTokens !== null) {
+          setTokenBalancesState(JSON.parse(savedTokens))
+        }
+        
+        const savedFiat = localStorage.getItem('wallet_fiatBalance')
+        if (savedFiat !== null) {
+          setFiatBalanceState(JSON.parse(savedFiat))
+        }
+      } catch (e) {
+        console.error('Failed to restore wallet state:', e)
       }
     }
   }, [])
