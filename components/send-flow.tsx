@@ -392,17 +392,15 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                       ) : null}
                     </div>
                     <p className="text-sm font-medium text-foreground break-all">{address}</p>
+                    {addressChecked && addressRisk === "risky" && (
+                      <p className="text-xs text-[#f59e0b] flex items-center gap-1.5 mt-2">
+                        <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                        {t("send.riskyAddressWarning")}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
-
-              {/* Risk warning */}
-              {addressChecked && addressRisk === "risky" && (
-                <p className="text-xs text-[#f59e0b] flex items-center gap-1.5 px-4 py-2 mb-3">
-                  <AlertTriangle className="w-4 h-4 shrink-0" />
-                  {t("send.riskyAddressWarning")}
-                </p>
-              )}
 
               {/* Dangerous: AI block banner */}
               {addressChecked && addressRisk === "dangerous" ? (
