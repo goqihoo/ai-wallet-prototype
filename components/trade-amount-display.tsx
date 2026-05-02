@@ -4,14 +4,12 @@ interface TradeAmountDisplayProps {
   amount: string
   currencySymbol: string
   availableBalance: string
-  availableLabel?: string
 }
 
 export function TradeAmountDisplay({
   amount,
   currencySymbol,
-  availableBalance,
-  availableLabel = "available"
+  availableBalance
 }: TradeAmountDisplayProps) {
   const displayAmount = amount || "0"
 
@@ -21,7 +19,7 @@ export function TradeAmountDisplay({
         {currencySymbol}{displayAmount}
       </p>
       <p className="text-base text-on-surface-variant mt-3">
-        {availableBalance} {availableLabel}
+        {availableBalance}
       </p>
     </div>
   )
