@@ -20,9 +20,8 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding-top: max(env(safe-area-inset-top), 0);
-  padding-bottom: max(env(safe-area-inset-bottom), 0);
-  /* Don't add left/right padding - let body fill full width */
+  margin: 0;
+  padding: 0;
 }
 
 /* Light themes - no shadow needed */
