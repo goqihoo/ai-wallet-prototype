@@ -249,12 +249,13 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               <HelpTip title={t("home.stableAssets")} description={t("home.stableAssetsHelp")} closeLabel={t("common.close") || "Close"} />
             </div>
             <div className="space-y-2 mb-5">
-              {displayStablecoins.map((token) => (
+              {displayStablecoins.map((token, i) => (
                 <TokenCard
                   key={token.symbol}
                   href={`/token/${token.symbol}`}
                   token={{ ...token, verified: isWhitelisted(token.symbol) }}
                   quantity={token.amount}
+                  isLast={i === displayStablecoins.length - 1}
                   right={
                     <p className="text-sm font-medium text-foreground">{formatCurrency(token.valueUSD)}</p>
                   }
@@ -272,12 +273,13 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               <HelpTip title={t("home.investmentAssets")} description={t("home.investmentAssetsHelp")} closeLabel={t("common.close") || "Close"} />
             </div>
             <div className="space-y-2">
-              {displayCryptoAssets.map((token) => (
+              {displayCryptoAssets.map((token, i) => (
                 <TokenCard
                   key={token.symbol}
                   href={`/token/${token.symbol}`}
                   token={{ ...token, verified: isWhitelisted(token.symbol) }}
                   quantity={token.amount}
+                  isLast={i === displayCryptoAssets.length - 1}
                   right={
                     <div>
                       <p className="text-sm font-medium text-foreground mb-1">{formatCurrency(token.valueUSD)}</p>
