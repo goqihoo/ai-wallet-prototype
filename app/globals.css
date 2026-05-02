@@ -11,6 +11,13 @@ html {
   background: var(--background, #0B0F14);
 }
 
+html.theme-frost,
+html.theme-dusk,
+html.theme-sky,
+html.theme-fuchsia {
+  background: var(--background, #ffffff);
+}
+
 body {
   height: 100dvh;
   height: 100%;
