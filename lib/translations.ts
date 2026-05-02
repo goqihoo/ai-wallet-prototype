@@ -341,6 +341,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.txTime": "Transaction Time",
     "send.networkFeeLabel": "Network Fee",
     "send.done": "Done",
+    "send.noTokensToSend": "No tokens available to send",
     // settings
     "settings.about": "About",
     "settings.aboutApp": "About App",
@@ -608,7 +609,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "backup.risk2Link": "ถอนเงินทั้งหมดของคุณ",
     "backup.risk2Title": "ป้องก���นการถูกขโมย",
     "backup.risk3Desc1": "หากสูญหาย ไม่มีใครกู้คืนให้คุณได้ —",
-    "backup.risk3Link": "เก็บอ���ฟไลน์อย่างปลอดภัย",
+    "backup.risk3Link": "���ก็บอ���ฟไลน์อย่างปลอดภัย",
     "backup.risk3Title": "ไม่สามารถย้อนกลับได้",
     "backup.securityRisk": "คำเ���ือนความเสี่ยงด้านความปลอดภัย",
     "backup.showMnemonic": "แสดงวลีกู้คืน",
@@ -805,7 +806,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "receive.copyAddress": "คัดลอกที่อยู่",
     "receive.myAddress": "ที่อยู่��องฉัน",
     "receive.scanToSend": "สแกน QR Code เ��ื่อโอนมายังที่อยู่นี้",
-    "receive.shareAddress": "แชร์ที่อยู่",
+    "receive.shareAddress": "แชร์���ี่อยู่",
     "receive.title": "รับ",
     "receive.backupFirst": "กรุณาสำรองกระเป๋าก่อน",
     "receive.backupFirstDesc": "เพื่อปกป้องทรัพย์สินของคุณ กรุณาสำรองวลีกู้คืนก่อน คุณสามารถดูที่อยู่รับเงินได้หลังจากสำรอง",
@@ -877,6 +878,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.txTime": "เวลาทำธุรกรรม",
     "send.networkFeeLabel": "ค่าธรรมเนียมเครือข่าย",
     "send.done": "เสร็จสิ้น",
+    "send.noTokensToSend": "ไม่มีโทเค็นที่พร้อมส่ง",
     // settings
     "settings.about": "เกี่ยวกับ",
     "settings.aboutApp": "เกี่ยวกับแอป",
@@ -1412,6 +1414,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.txTime": "Thời gian giao dịch",
     "send.networkFeeLabel": "Phí mạng",
     "send.done": "Hoàn tất",
+    "send.noTokensToSend": "Không có token nào để gửi",
     // settings
     "settings.about": "Giới thiệu",
     "settings.aboutApp": "Về ứng dụng",
@@ -1945,6 +1948,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.txTime": "Waktu Transaksi",
     "send.networkFeeLabel": "Biaya Jaringan",
     "send.done": "Selesai",
+    "send.noTokensToSend": "Tidak ada token yang tersedia untuk dikirim",
     // settings
     "settings.about": "Tentang",
     "settings.aboutApp": "Tentang Aplikasi",
@@ -2477,6 +2481,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.txTime": "Masa Transaksi",
     "send.networkFeeLabel": "Yuran Rangkaian",
     "send.done": "Selesai",
+    "send.noTokensToSend": "Tidak ada token yang tersedia untuk dikirim",
     // settings
     "settings.about": "Tentang",
     "settings.aboutApp": "Tentang Aplikasi",
@@ -3011,6 +3016,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.txTime": "交易时间",
     "send.networkFeeLabel": "网络手续费",
     "send.done": "完成",
+    "send.noTokensToSend": "暂无可发送的代币",
     // settings
     "settings.about": "关于",
     "settings.aboutApp": "关于应用",
@@ -3075,7 +3081,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "theme.pearl": "珠光",
     "theme.pearlDesc": "靛紫色 — 优雅精致的气质",
     "theme.dusk": "暮紫",
-    "theme.duskDesc": "深紫色 — 神秘深邃的力量感",
+    "theme.duskDesc": "深紫色 — 神���深邃的力量感",
     // success
     "success.backupMnemonic": "备份钱包",
     "success.enterWallet": "进入钱包",

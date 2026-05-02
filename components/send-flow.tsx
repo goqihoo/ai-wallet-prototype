@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, ShieldCheck, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TradeAmountDisplay } from "@/components/trade-amount-display"
@@ -8,7 +8,8 @@ import { NumericKeypad } from "@/components/numeric-keypad"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
-import { WHITELIST_TOKENS, isStablecoin } from "@/lib/whitelist-tokens"
+import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
+import { useWallet } from "@/lib/wallet-context"
 
 interface SendFlowProps {
   open: boolean
@@ -17,25 +18,6 @@ interface SendFlowProps {
 }
 
 type RiskLevel = "safe" | "risky" | "dangerous"
-
-// Holdings for display in send token list — values in USD for conversion
-const holdingsMap: Record<string, { balance: string; valueUSD: number }> = {
-  ETH:     { balance: "0.00",    valueUSD: 0 },
-  USDC:    { balance: "542.00",  valueUSD: 542.00 },
-  WETH:    { balance: "2.14",    valueUSD: 4461.41 },
-  cbBTC:   { balance: "0.024",   valueUSD: 1707.07 },
-  AERO:    { balance: "98.00",   valueUSD: 85.46 },
-  VIRTUAL: { balance: "31.00",   valueUSD: 56.73 },
-}
-
-const tokens = WHITELIST_TOKENS.map((t) => ({
-  symbol:   t.symbol,
-  name:     t.name,
-  logo:     t.logo,
-  price:    t.priceNum,
-  balance:  holdingsMap[t.symbol]?.balance  ?? "0.00",
-  valueUSD: holdingsMap[t.symbol]?.valueUSD ?? 0,
-}))
 
 const contacts = [
   { name: "王小明 (Binance)",   address: "0x742d...f44e1A", shortAddr: "0x742d...f44e1A", risk: "safe"      as RiskLevel, txRisk: "safe"      as RiskLevel },
@@ -47,6 +29,21 @@ const contacts = [
 export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const { t } = useTranslation()
   const { currency, convertFromUSD, formatCurrency, formatNative } = useCurrency()
+  const { tokenBalances, sellToken } = useWallet()
+
+  // Build token list from wallet context — only tokens with balance > 0
+  const tokens = useMemo(() => {
+    return Object.values(tokenBalances)
+      .filter(tb => tb.balance > 0)
+      .map(tb => ({
+        symbol:   tb.symbol,
+        name:     tb.name,
+        logo:     tb.icon,
+        price:    tb.price,
+        balance:  tb.balance.toFixed(tb.balance < 1 ? 6 : 4),
+        valueUSD: tb.usdValue,
+      }))
+  }, [tokenBalances])
 
   // If preselectedToken provided, skip step 1 (token selection)
   const initialToken = preselectedToken ? tokens.find(t => t.symbol === preselectedToken) || null : null
@@ -139,7 +136,14 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
     }
   }
 
-  const handleConfirmSend = () => { setStep(5) }
+  const handleConfirmSend = () => {
+    if (selectedToken) {
+      const tokenAmt = parseFloat(getTokenAmount())
+      const usdValue = tokenAmt * selectedToken.price
+      sellToken(selectedToken.symbol, tokenAmt, usdValue)
+    }
+    setStep(5)
+  }
 
   const handleKeyPress = (key: string) => {
     if (addressRisk === "dangerous") return
@@ -252,6 +256,12 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               </div>
             </div>
             <div className="flex-1 overflow-auto px-4 space-y-1 py-2">
+              {filteredTokens.length === 0 && (
+                <div className="flex flex-col items-center justify-center py-16 gap-3">
+                  <Wallet className="w-12 h-12 text-on-surface-variant/30" />
+                  <p className="text-sm text-on-surface-variant">{t("send.noTokensToSend")}</p>
+                </div>
+              )}
               {filteredTokens.map((token) => (
                 <button key={token.symbol} onClick={() => handleSelectToken(token)}
                   className="phantom-row w-full flex items-center gap-3">
