@@ -53,6 +53,7 @@ export function TokenSelectContent({
     : listTokens
 
   const showRecommended = !search.trim() && recommended.length > 0
+  const showPopularLabel = !search.trim() && showRecommended && filteredList.length > 0
 
   return (
     <>
@@ -99,48 +100,48 @@ export function TokenSelectContent({
         )}
 
         {/* Popular label */}
-        {showRecommended && filteredList.length > 0 && (
+        {showPopularLabel && (
           <p className="text-xs text-on-surface-variant mb-3">{t("buy.popular")}</p>
         )}
 
         {/* List */}
-        <div className="space-y-1">
-          {filteredList.length === 0 ? (
-            emptyNode ?? <p className="text-sm text-on-surface-variant text-center py-8">{t("markets.noResults")}</p>
-          ) : (
-            filteredList.map((token) => (
+        {filteredList.length === 0 ? (
+          emptyNode ?? <p className="text-sm text-on-surface-variant text-center py-8">{t("markets.noResults")}</p>
+        ) : (
+          <div className="grid grid-cols-2 gap-3">
+            {filteredList.map((token) => (
               <button
                 key={token.symbol}
                 onClick={() => { onSelect(token); onClose() }}
-                className={`w-full flex items-center gap-3 px-3 py-3 rounded-2xl transition-colors text-left ${
+                className={`flex flex-col items-center gap-3 p-4 rounded-2xl transition-colors ${
                   selectedSymbol === token.symbol
-                    ? "bg-primary-container/15"
-                    : "hover:bg-surface-container-high"
+                    ? "bg-primary-container/15 ring-1 ring-primary-container/40"
+                    : "bg-surface-container-high hover:bg-surface-container-highest"
                 }`}
               >
-                <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
-                  <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
+                <div className="w-12 h-12 rounded-full overflow-hidden shrink-0">
+                  <Image src={token.logo} alt={token.name} width={48} height={48} className="w-full h-full object-cover" />
                 </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1.5 mb-0.5">
+                <div className="text-center">
+                  <div className="flex items-center gap-1 justify-center mb-0.5">
                     <span className="text-sm font-medium text-foreground">{token.name}</span>
                     {token.verified && (
-                      <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
+                      <ShieldCheck className="w-3 h-3 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
                     )}
                   </div>
-                  <span className="text-xs text-on-surface-variant">{token.symbol}</span>
+                  <p className="text-xs text-on-surface-variant">{token.symbol}</p>
                 </div>
                 {renderRight ? (
-                  <div className="shrink-0 text-right">{renderRight(token)}</div>
+                  <div className="text-right">{renderRight(token)}</div>
                 ) : (
                   selectedSymbol === token.symbol && (
-                    <Check className="w-4 h-4 text-primary-container shrink-0" strokeWidth={2.5} />
+                    <Check className="w-4 h-4 text-primary-container" strokeWidth={2.5} />
                   )
                 )}
               </button>
-            ))
-          )}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </>
   )
