@@ -18,6 +18,7 @@ import { BottomNav } from '@/components/bottom-nav'
 import { BackupFlow } from '@/components/backup-flow'
 import type { ThemeDefinition } from '@/lib/theme-context'
 import { SearchInput } from '@/components/search-input'
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerFooter } from '@/components/ui/drawer'
 
 // ─── ThemeCard sub-component ──────────────────────────────────────────────────
 
@@ -149,46 +150,41 @@ function AddContactSheet({ onClose, onSave, t }: {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] flex flex-col">
-        <div className="flex justify-center pt-3 pb-1">
-          <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
-        </div>
-        <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
-          <div className="w-8" />
-          <h2 className="text-base font-semibold text-foreground">{t("contacts.addContact")}</h2>
-          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
-            <X className="w-5 h-5 text-foreground" strokeWidth={2} />
-          </button>
-        </div>
-        <div className="px-5 py-5 flex flex-col gap-4">
+    <Drawer open onOpenChange={(open) => !open && onClose()}>
+      <DrawerContent className="bg-surface-container rounded-t-[28px] max-w-[430px] mx-auto">
+        <DrawerHeader className="border-b border-outline-variant px-5 py-4">
+          <DrawerTitle className="text-center text-base">{t("contacts.addContact")}</DrawerTitle>
+        </DrawerHeader>
+
+        <div className="px-5 py-5 flex flex-col gap-5">
           <div>
             <label className="text-xs font-medium text-on-surface-variant mb-2 block">{t("contacts.name")}</label>
-            <div className="flex items-center px-4 h-12 rounded-[12px] bg-surface-container-high border border-outline-variant focus-within:border-outline transition-colors">
+            <div className="flex items-center gap-3 px-4 h-12 rounded-2xl bg-surface-container-high border border-outline-variant focus-within:border-primary-container transition-colors">
               <input
                 type="text"
                 placeholder={t("contacts.namePlaceholder")}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="flex-1 bg-transparent text-sm text-foreground placeholder-on-surface-variant/50 outline-none"
+                className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant/50 outline-none"
               />
             </div>
           </div>
           <div>
             <label className="text-xs font-medium text-on-surface-variant mb-2 block">{t("contacts.address")}</label>
-            <div className={`flex items-center gap-3 px-4 h-12 rounded-[12px] bg-surface-container-high border transition-colors ${addressError ? "border-color-negative" : "border-outline-variant focus-within:border-outline"}`}>
+            <div className={`flex items-center gap-3 px-4 h-12 rounded-2xl bg-surface-container-high border transition-colors ${addressError ? "border-negative" : "border-outline-variant focus-within:border-primary-container"}`}>
               <input
                 type="text"
                 placeholder={t("contacts.addressPlaceholder")}
                 value={address}
                 onChange={(e) => { setAddress(e.target.value); setAddressError(null) }}
-                className="flex-1 bg-transparent text-sm text-foreground placeholder-on-surface-variant/50 outline-none"
+                className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant/50 outline-none"
               />
-              <QrCode className="w-5 h-5 text-primary-container shrink-0" strokeWidth={1.8} />
+              <button className="shrink-0">
+                <QrCode className="w-5 h-5 text-primary-container" strokeWidth={1.8} />
+              </button>
             </div>
             {addressError ? (
-              <p className="text-xs text-color-negative mt-1.5">{addressError}</p>
+              <p className="text-xs text-negative mt-1.5">{addressError}</p>
             ) : (
               <div className="flex justify-end mt-2">
                 <button
@@ -203,17 +199,18 @@ function AddContactSheet({ onClose, onSave, t }: {
             )}
           </div>
         </div>
-        <div className="px-5 pb-10 pt-2">
+
+        <DrawerFooter className="px-5 pb-10 pt-2">
           <button
             disabled={!canSave}
             onClick={handleSave}
-            className={`w-full h-14 rounded-[14px] text-base font-semibold transition-all active:scale-[0.98] ${canSave ? "bg-primary-container text-on-primary-container" : "bg-primary-container/30 text-on-primary-container/40"}`}
+            className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${canSave ? "bg-primary-container text-on-primary-container" : "bg-primary-weak text-primary-container/50"}`}
           >
             {t("contacts.saveContact")}
           </button>
-        </div>
-      </div>
-    </div>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
   )
 }
 
@@ -224,42 +221,26 @@ function EditContactSheet({ contact, onClose, onSave, t }: {
   t: (k: string) => string
 }) {
   const [name, setName] = useState(contact.name)
-  const [saved, setSaved] = useState(false)
   const canSave = name.trim().length > 0 && name.trim() !== contact.name
 
-  function handleSave() {
-    if (canSave) {
-      onSave(contact.id, name.trim())
-      setSaved(true)
-      setTimeout(() => {
-        setSaved(false)
-        onClose()
-      }, 600)
-    }
-  }
-
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] flex flex-col">
-        <div className="flex justify-center pt-3 pb-1">
-          <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
-        </div>
-        <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
-          <div className="w-8" />
-          <h2 className="text-base font-semibold text-foreground">{t("contacts.editContact")}</h2>
-          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
-            <X className="w-5 h-5 text-foreground" strokeWidth={2} />
-          </button>
-        </div>
-        <div className="px-5 py-5 flex flex-col gap-4">
+    <Drawer open onOpenChange={(open) => !open && onClose()}>
+      <DrawerContent className="bg-surface-container rounded-t-[28px] max-w-[430px] mx-auto">
+        <DrawerHeader className="border-b border-outline-variant px-5 py-4">
+          <DrawerTitle className="text-center text-base">{t("contacts.editContact")}</DrawerTitle>
+        </DrawerHeader>
+
+        <div className="px-5 py-5 flex flex-col gap-5">
           <div>
             <p className="text-xs font-medium text-on-surface-variant mb-1">{t("contacts.address")}</p>
-            <p className="text-xs text-on-surface-variant/60 break-all leading-relaxed">{contact.address}</p>
+            <p className="text-xs text-on-surface-variant break-all leading-relaxed">{contact.address}</p>
           </div>
+
           <div>
-            <label className="text-xs font-medium text-on-surface-variant mb-2 block">{t("contacts.name")}</label>
-            <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-surface-container-high border border-outline-variant focus-within:border-outline transition-colors">
+            <label className="text-xs font-medium text-on-surface-variant mb-2 block">
+              {t("contacts.name")}
+            </label>
+            <div className="flex items-center gap-3 px-4 h-12 rounded-2xl bg-surface-container-high border border-outline-variant focus-within:border-primary-container transition-colors">
               <input
                 type="text"
                 value={name}
@@ -275,30 +256,22 @@ function EditContactSheet({ contact, onClose, onSave, t }: {
             </div>
           </div>
         </div>
-        <div className="px-5 pb-10 pt-2">
+
+        <DrawerFooter className="px-5 pb-10 pt-2">
           <button
-            disabled={!canSave || saved}
-            onClick={handleSave}
-            className={`w-full h-14 rounded-[14px] text-base font-semibold transition-all active:scale-[0.98] flex items-center justify-center gap-2 ${
-              saved
-                ? "bg-positive/20 text-positive"
-                : canSave
+            disabled={!canSave}
+            onClick={() => canSave && onSave(contact.id, name.trim())}
+            className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
+              canSave
                 ? "bg-primary-container text-on-primary-container"
-                : "bg-primary-container/30 text-on-primary-container/40"
+                : "bg-primary-weak text-primary-container/50"
             }`}
           >
-            {saved ? (
-              <>
-                <Check className="w-5 h-5" strokeWidth={2.5} />
-                {t("common.saved")}
-              </>
-            ) : (
-              t("common.save")
-            )}
+            {t("common.save")}
           </button>
-        </div>
-      </div>
-    </div>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
   )
 }
 
@@ -344,7 +317,7 @@ function DeleteContactDialog({ contact, onCancel, onConfirm, t }: {
   )
 }
 
-// ─── Contacts Bottom Sheet ───────────────────────────────────────────────────���
+// ─── Contacts Bottom Sheet ────────────────────────────────────────────────��──���
 
 function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => string }) {
   const [contacts, setContacts] = useState<Contact[]>(INITIAL_CONTACTS)
