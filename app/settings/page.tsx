@@ -20,6 +20,7 @@ import type { ThemeDefinition } from '@/lib/theme-context'
 import { SearchInput } from '@/components/search-input'
 import { Sheet, SheetContent } from '@/components/ui/sheet'
 import { SettingsList } from '@/components/settings-list'
+import { ContactItem } from '@/components/contact-item'
 
 import { Empty, EmptyMedia, EmptyHeader, EmptyDescription } from '@/components/ui/empty'
 
@@ -376,6 +377,8 @@ function SwipeableContactCard({
 // ─── Contacts Bottom Sheet ────────────────────────────────────────────────────
 
 function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => string }) {
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
   const [contacts, setContacts] = useState<Contact[]>(INITIAL_CONTACTS)
   const [search, setSearch] = useState("")
   const [copied, setCopied] = useState<string | null>(null)
@@ -453,16 +456,16 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
                 </EmptyHeader>
               </Empty>
             ) : (
-              <div className="flex flex-col gap-2">
-                {[...filteredSafe, ...filteredRisky].map((contact) => (
-                  <SwipeableContactCard
+              <div className={isLightMode ? "rounded-3xl overflow-hidden" : "flex flex-col gap-2"}>
+                {[...filteredSafe, ...filteredRisky].map((contact, i) => (
+                  <ContactItem
                     key={contact.id}
                     contact={contact}
+                    isLast={i === [...filteredSafe, ...filteredRisky].length - 1}
                     copied={copied}
                     onEdit={setEditTarget}
                     onCopy={handleCopy}
                     onDelete={setDeleteTarget}
-                    t={t}
                   />
                 ))}
               </div>
@@ -527,8 +530,8 @@ export default function SettingsPage() {
   const [cacheCleared, setCacheCleared] = useState(false)
   const [showContactsSheet, setShowContactsSheet] = useState(false)
 
-  const chevron = <ChevronRight className="w-5 h-5 text-outline-variant shrink-0" strokeWidth={1.5} />
-  const extLink = <ExternalLink className="w-4 h-4 text-outline-variant shrink-0" strokeWidth={1.5} />
+  const chevron = <ChevronRight className="w-5 h-5 shrink-0" style={{ color: "var(--divider-variant)" }} strokeWidth={1.5} />
+  const extLink = <ExternalLink className="w-4 h-4 shrink-0" style={{ color: "var(--divider-variant)" }} strokeWidth={1.5} />
 
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-background">
@@ -555,7 +558,7 @@ export default function SettingsPage() {
                   <span className="w-3 h-3 rounded-full border border-black/10" style={{ background: currentDef.swatches[1] }} />
                   <span className="text-xs text-on-surface-variant">{currentDef.id.charAt(0).toUpperCase() + currentDef.id.slice(1)}</span>
                 </span>
-                <ChevronRight className="w-5 h-5 text-outline-variant" strokeWidth={1.5} />
+                <ChevronRight className="w-5 h-5" style={{ color: "var(--divider-variant)" }} strokeWidth={1.5} />
               </span>
             ), onClick: () => setShowThemeSheet(true) },
           ]} />
@@ -723,7 +726,7 @@ export default function SettingsPage() {
                   </div>
 
                   {/* Arrow */}
-                  <ChevronRight className="w-5 h-5 text-on-surface-variant" />
+                  <ChevronRight className="w-5 h-5" style={{ color: "var(--divider-variant)" }} />
                 </button>
               ))}
             </div>
