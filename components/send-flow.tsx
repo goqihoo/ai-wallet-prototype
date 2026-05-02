@@ -365,12 +365,33 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               <div className={`px-4 py-4 bg-surface-container-high rounded-[18px] mb-8 relative overflow-visible transition-all min-h-[80px] flex flex-col justify-center ${scanBorderClass()}`}>
                 {addressChecking && (
                   <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[18px]">
-                    <div className="scan-line absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#a078ff] to-transparent" />
+                    {/* scan line */}
+                    <div className="scan-line absolute left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[var(--color-primary-container)] to-transparent opacity-90" />
+                    {/* glow trail */}
+                    <div className="scan-trail absolute left-0 right-0 h-16 bg-gradient-to-b from-[var(--color-primary-container)]/20 to-transparent" />
+                    {/* top & bottom edge pulse */}
+                    <div className="absolute inset-x-0 top-0 h-[1px] bg-[var(--color-primary-container)]/40 scan-pulse" />
+                    <div className="absolute inset-x-0 bottom-0 h-[1px] bg-[var(--color-primary-container)]/40 scan-pulse" />
                   </div>
                 )}
                 <style>{`
-                  @keyframes scanLine { 0% { top: 0%; } 100% { top: 100%; } }
-                  .scan-line { animation: scanLine 1s linear infinite; }
+                  @keyframes scanLine {
+                    0%   { top: -4px; opacity: 0; }
+                    5%   { opacity: 1; }
+                    95%  { opacity: 1; }
+                    100% { top: calc(100% + 4px); opacity: 0; }
+                  }
+                  @keyframes scanTrail {
+                    0%   { top: -64px; }
+                    100% { top: 100%; }
+                  }
+                  @keyframes scanPulse {
+                    0%, 100% { opacity: 0.2; }
+                    50%      { opacity: 0.7; }
+                  }
+                  .scan-line  { animation: scanLine  1.4s cubic-bezier(0.4,0,0.6,1) infinite; }
+                  .scan-trail { animation: scanTrail 1.4s cubic-bezier(0.4,0,0.6,1) infinite; }
+                  .scan-pulse { animation: scanPulse 1.4s ease-in-out infinite; }
                 `}</style>
                 <div className="flex items-center gap-3">
                   <div className={`w-12 h-12 rounded-[12px] shrink-0 flex items-center justify-center ${addressChecked && addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressChecked && addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-primary-container/20"}`}>
@@ -379,11 +400,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <p className="text-xs text-on-surface-variant">{t("send.recipientAddress")}</p>
-                      {addressChecking ? (
-                        <div className="flex items-center gap-1 text-primary-container">
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                        </div>
-                      ) : addressChecked && addressRisk === "safe" ? (
+                      {addressChecked && addressRisk === "safe" ? (
                         <div className="flex items-center gap-1 text-[#22c55e]">
                           <Shield className="w-4 h-4" />
                           <span className="text-xs">{t("send.noRisk")}</span>
