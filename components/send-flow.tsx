@@ -362,7 +362,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             <div className="px-4 py-2 flex flex-col flex-1 overflow-y-auto">
 
               {/* Recipient address card */}
-              <div className={`px-4 py-3 bg-surface-container-high rounded-[18px] mb-3 relative overflow-hidden transition-all min-h-[72px] flex items-center ${scanBorderClass()}`}>
+              <div className={`px-4 py-3 bg-surface-container-high rounded-[18px] mb-3 relative overflow-hidden transition-all min-h-[100px] flex flex-col justify-center ${scanBorderClass()}`}>
                 {addressChecking && (
                   <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[18px]">
                     <div className="scan-line absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#a078ff] to-transparent" />
@@ -372,7 +372,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   @keyframes scanLine { 0% { top: 0%; } 100% { top: 100%; } }
                   .scan-line { animation: scanLine 1s linear infinite; }
                 `}</style>
-                <div className="flex items-center gap-3 flex-1">
+                <div className="flex items-center gap-3 flex-1 mb-2">
                   <div className={`w-12 h-12 rounded-[12px] shrink-0 flex items-center justify-center ${addressChecked && addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressChecked && addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-primary-container/20"}`}>
                     <Wallet className={`w-6 h-6 ${addressChecked && addressRisk === "dangerous" ? "text-[#ef4444]" : addressChecked && addressRisk === "risky" ? "text-[#f59e0b]" : "text-primary-container"}`} />
                   </div>
@@ -391,7 +391,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   ) : null}
                 </div>
                 {addressChecked && addressRisk === "risky" && (
-                  <p className="text-xs text-[#f59e0b] mt-2 flex items-center gap-1.5">
+                  <p className="text-xs text-[#f59e0b] flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                     {t("send.riskyAddressWarning")}
                   </p>
