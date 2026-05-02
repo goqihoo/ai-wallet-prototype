@@ -100,9 +100,8 @@ export default function MarketsPage() {
     })
   }, [search, sortField, sortDir, activeTab, favorites])
 
-  const divider = isLightMode
-    ? "border-b border-outline-variant/30"
-    : "border-b border-outline-variant/15"
+  const divider = `border-b`
+  const dividerStyle = { borderColor: "var(--divider-variant)" }
 
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-background">
@@ -143,7 +142,7 @@ export default function MarketsPage() {
       </div>
 
       {/* Column headers */}
-      <div className={`px-5 py-2 shrink-0 ${divider}`}>
+      <div className={`px-5 py-3 shrink-0 ${divider}`} style={dividerStyle}>
         <div className="flex items-center gap-4">
           {/* Icon placeholder */}
           <div className="w-9 shrink-0" />
@@ -187,11 +186,11 @@ export default function MarketsPage() {
               {filtered.map((token) => {
               const isUp = token.change >= 0
               return (
-                <div key={token.symbol} className={`${divider} last:border-b-0`}>
+                <div key={token.symbol} className={`${divider} last:border-b-0`} style={dividerStyle}>
                   <Link
                     href={`/token/${token.symbol}`}
                     prefetch={true}
-                    className={`flex items-center gap-4 px-5 py-4 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
+                    className={`flex items-center gap-4 px-5 py-[18px] transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
                   >
                     {/* Token icon */}
                     {token.logo ? (
