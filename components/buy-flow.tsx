@@ -234,7 +234,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               </div>
 
               {/* Keypad */}
-              <div className="flex-1 min-h-0 flex flex-col justify-end px-4 pb-4">
+              <div className="flex-1 min-h-0 flex flex-col justify-end pb-2">
                 <NumericKeypad onKeyPress={handleKeyPress} showDecimal={true} />
               </div>
             </div>
