@@ -25,8 +25,7 @@ export function SettingsList({ items, className }: SettingsListProps) {
 
         const inner = (
           <div
-            className={`flex items-center gap-3 px-4 py-[14px] ${!isLast ? "border-b" : ""}`}
-            style={!isLast ? { borderColor: "var(--divider-variant)" } : undefined}
+            className={`flex items-center gap-3 px-4 py-[14px] ${!isLast ? "border-b border-outline-variant/30" : ""}`}
           >
             <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0">
               <Icon className="w-[18px] h-[18px] text-primary-container" strokeWidth={1.8} />
