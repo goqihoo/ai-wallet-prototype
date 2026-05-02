@@ -838,40 +838,42 @@ export default function SettingsPage() {
             </div>
 
             {/* Options */}
-            <div className="px-4 py-4 space-y-2 max-h-[60vh] overflow-y-auto">
-              {(Object.keys(languageNames) as Language[]).map((lang) => (
-                <button
-                  key={lang}
-                  onClick={() => {
-                    setLanguage(lang)
-                    setShowLanguageSheet(false)
-                  }}
-                  className={`w-full flex items-center gap-3 p-4 rounded-2xl transition-all ${
-                    language === lang
-                      ? "bg-primary-subtle border-2 border-primary-container"
-                      : "bg-surface-container-high hover:bg-surface-container-highest"
-                  }`}
-                >
-                  {/* Icon - Country flag */}
-                  <div className="text-4xl">
-                    {languageFlags[lang]}
-                  </div>
-
-                  {/* Info */}
-                  <div className="flex-1 text-left">
-                    <p className="text-sm font-medium text-foreground">{languageNames[lang]}</p>
-                  </div>
-
-                  {/* Selection indicator */}
-                  {language === lang ? (
-                    <div className="w-6 h-6 rounded-full bg-primary-container glow-primary flex items-center justify-center">
-                      <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
+            <div className="px-4 py-4 max-h-[60vh] overflow-y-auto">
+              <div className="bg-surface-container-high rounded-2xl overflow-hidden divide-y divide-outline-variant/20">
+                {(Object.keys(languageNames) as Language[]).map((lang) => (
+                  <button
+                    key={lang}
+                    onClick={() => {
+                      setLanguage(lang)
+                      setShowLanguageSheet(false)
+                    }}
+                    className={`w-full flex items-center gap-3 px-4 py-3 transition-colors ${
+                      language === lang
+                        ? "bg-primary-subtle"
+                        : "hover:bg-surface-container-highest"
+                    }`}
+                  >
+                    {/* Icon - Country flag */}
+                    <div className="text-2xl shrink-0">
+                      {languageFlags[lang]}
                     </div>
-                  ) : (
-                    <div className="w-6 h-6 rounded-full border-2 border-outline-variant" />
-                  )}
-                </button>
-              ))}
+
+                    {/* Info */}
+                    <div className="flex-1 text-left min-w-0">
+                      <p className="text-sm font-medium text-foreground">{languageNames[lang]}</p>
+                    </div>
+
+                    {/* Selection indicator */}
+                    {language === lang ? (
+                      <div className="w-6 h-6 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
+                        <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
+                      </div>
+                    ) : (
+                      <div className="w-6 h-6 rounded-full border-2 border-outline-variant/40 shrink-0" />
+                    )}
+                  </button>
+                ))}
+              </div>
             </div>
 
             {/* Bottom padding */}
