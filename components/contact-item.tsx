@@ -86,7 +86,7 @@ export function ContactItem({
       {/* Copy button */}
       <button
         onClick={() => onCopy(contact.id, contact.address)}
-        className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-highest active:scale-90 transition-transform"
+        className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg active:scale-90 transition-transform"
       >
         {copied === contact.id ? (
           <Check className="w-4 h-4 text-safe" strokeWidth={2} />
