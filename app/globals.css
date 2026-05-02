@@ -72,6 +72,9 @@ body {
   /* Primary gradient endpoints for special elements */
   --primary-gradient-start: #c084fc;
   --primary-gradient-end: #A78BFA;
+  
+  /* Glow color — used by .glow-primary, override per theme */
+  --glow-primary-color: 167, 139, 250;
 
   /* ═══════════════════════════════════════════════════════════════
      ONBOARDING EFFECTS — Customizable glow for each theme
@@ -263,6 +266,7 @@ body {
   --primary-gradient-start: #a78bfa;
   --primary-gradient-end: #7C3AED;
   --icon-container-bg: #1A2230;
+  --glow-primary-color: 124, 58, 237;
 
   /* Onboarding effects */
   --onboarding-glow-light: rgba(124, 58, 237, 0.25);
@@ -346,6 +350,7 @@ body {
   --primary-gradient-start: #60a5fa;
   --primary-gradient-end: #3b82f6;
   --icon-container-bg: #1A2230;
+  --glow-primary-color: 96, 165, 250;
 
   /* Onboarding effects */
   --onboarding-glow-light: rgba(96, 165, 250, 0.35);
@@ -435,6 +440,7 @@ body {
   --surface-tint: #06b6d4;
   --primary-gradient-start: #22d3ee;
   --primary-gradient-end: #06b6d4;
+  --glow-primary-color: 56, 189, 248;
 
   /* Onboarding effects */
   --onboarding-glow-light: rgba(56, 189, 248, 0.35);
@@ -519,6 +525,7 @@ body {
   --surface-tint: #dbeafe;
   --primary-gradient-start: #1c60d4;
   --primary-gradient-end: #0052cc;
+  --glow-primary-color: 28, 96, 212;
   
   /* Primary tier system */
   --primary-strong: #1C60D4;
@@ -608,6 +615,7 @@ body {
   --surface-tint: #ccfbf1;
   --primary-gradient-start: #14b8a6;
   --primary-gradient-end: #0d9488;
+  --glow-primary-color: 13, 148, 136;
   
   /* Primary tier system */
   --primary-strong: #0D9488;
@@ -697,6 +705,7 @@ body {
   --surface-tint: #e8e9ff;
   --primary-gradient-start: #6366f1;
   --primary-gradient-end: #494fdf;
+  --glow-primary-color: 73, 79, 223;
   
   /* Primary tier system */
   --primary-strong: #494FDF;
@@ -785,6 +794,7 @@ body {
   --surface-tint: #ede9fe;
   --primary-gradient-start: #a78bfa;
   --primary-gradient-end: #6d28d9;
+  --glow-primary-color: 109, 40, 217;
   
   /* Primary tier system */
   --primary-strong: #6D28D9;
@@ -891,15 +901,15 @@ body {
 ═══════════════════════════════════════════════════════════════ */
 .glow-primary {
   box-shadow: 
-    0 0 20px rgba(139, 92, 246, 0.25),
-    0 0 40px rgba(139, 92, 246, 0.10);
+    0 0 20px rgba(var(--glow-primary-color), 0.25),
+    0 0 40px rgba(var(--glow-primary-color), 0.10);
 }
 
 .glow-primary-intense {
   box-shadow: 
-    0 0 24px rgba(139, 92, 246, 0.35),
-    0 0 48px rgba(139, 92, 246, 0.15),
-    0 0 80px rgba(139, 92, 246, 0.08);
+    0 0 24px rgba(var(--glow-primary-color), 0.35),
+    0 0 48px rgba(var(--glow-primary-color), 0.15),
+    0 0 80px rgba(var(--glow-primary-color), 0.08);
 }
 
 .glow-safe {
@@ -1253,8 +1263,8 @@ body {
 /* Glow effects — For accent highlights on primary actions */
 .glow-primary {
   box-shadow: 
-    0 0 20px var(--primary-container-alpha, rgba(139, 92, 246, 0.25)),
-    0 8px 24px var(--primary-container-alpha, rgba(139, 92, 246, 0.15));
+    0 0 20px rgba(var(--glow-primary-color), 0.25),
+    0 8px 24px rgba(var(--glow-primary-color), 0.15);
 }
 
 .glow-safe {
@@ -1384,7 +1394,7 @@ body {
   overflow: hidden;
 }
 
-/* ═══════════════════���═══════════════════════════════════════════
+/* ════════��══════════���═══════════════════════════════════════════
    PHANTOM-STYLE CARD SYSTEM — Minimal, borderless, depth via bg
 ═══════════════════════════════════════════════════════════════ */
 
