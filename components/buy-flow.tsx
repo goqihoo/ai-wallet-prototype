@@ -263,7 +263,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             <div className="flex flex-col items-center text-center mb-6 py-4">
               <p className="text-sm text-on-surface-variant mb-2">{t("buy.estimatedReceive")}</p>
               <p className="text-[48px] font-bold text-primary-container mb-1">
-                {tokenAmountDisplay}
+                {tokenAmount}
               </p>
               <p className="text-base font-medium text-foreground">{selectedToken?.symbol || "ETH"}</p>
             </div>
