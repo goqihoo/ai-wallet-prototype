@@ -393,9 +393,9 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                     <p className="text-sm font-medium text-foreground break-all">{address}</p>
                   </div>
                 </div>
-                {/* Risk warning - positioned below address */}
+                {/* Risk warning - floats below the box */}
                 {addressChecked && addressRisk === "risky" && (
-                  <p className="absolute -bottom-6 left-4 right-4 text-xs text-[#f59e0b] flex items-center gap-1.5 bg-surface-container-high px-2 py-1 rounded z-10">
+                  <p className="absolute top-full left-0 right-0 text-xs text-[#f59e0b] flex items-center gap-1.5 pt-2 px-1 z-10">
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                     {t("send.riskyAddressWarning")}
                   </p>
