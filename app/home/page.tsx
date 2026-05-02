@@ -25,6 +25,7 @@ import {
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
+import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { ExchangeWithdrawFlow } from "@/components/exchange-withdraw-flow"
 import { TransactionHistorySheet } from "@/components/transaction-history-sheet"
 import { BackupReminderSheet } from "@/components/backup-reminder-sheet"
