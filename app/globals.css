@@ -51,6 +51,7 @@ body {
   --on-surface-variant: #9ca3af;
   --outline: #6b7280;
   --outline-variant: #374151;
+  --divider-variant: #4b5563;
   
   /* ═══════════════════════════════════════════════════════════════
      PRIMARY — Vibrant Lavender #A78BFA (Three-tier system)
@@ -253,6 +254,7 @@ body {
   --on-surface-variant: #9ca3af;
   --outline: #6b7280;
   --outline-variant: #374151;
+  --divider-variant: #4b5563;
 
   /* Primary tier system - Light Violet */
   --primary: #e9d5ff;
@@ -340,6 +342,7 @@ body {
   --on-surface-variant: #9ca3af;
   --outline: #6b7280;
   --outline-variant: #374151;
+  --divider-variant: #4b5563;
   
   /* Primary tier system - Ledger Cool Blue */
   --primary: #93c5fd;
@@ -426,6 +429,7 @@ body {
   --on-surface-variant: #9ca3af;
   --outline: #6b7280;
   --outline-variant: #374151;
+  --divider-variant: #4b5563;
 
   --primary: #67e8f9;
   --on-primary: #003545;
@@ -513,6 +517,7 @@ body {
   --on-surface-variant: #9ca3af;
   --outline: #6b7280;
   --outline-variant: #374151;
+  --divider-variant: #4b5563;
 
   /* Primary tier system - Bright Blue */
   --primary: #60a5fa;
@@ -601,6 +606,7 @@ body {
   --on-surface-variant: #9ca3af;
   --outline: #6b7280;
   --outline-variant: #374151;
+  --divider-variant: #4b5563;
 
   /* Primary tier system - Coral Pink */
   --primary: #ec7063;
