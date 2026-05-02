@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { ChevronLeft, ChevronRight, Check, Shield, KeyRound, KeySquare, EyeOff, ShieldAlert, X } from "lucide-react"
+import { ChevronLeft, Check, Shield, KeyRound, ShieldAlert, X } from "lucide-react"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"
@@ -121,83 +121,40 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
         {/* Step 0: Security Warning */}
         {step === 0 && (
           <div className="flex flex-col flex-1 min-h-0">
-            {/* Scrollable content - centered */}
-            <div className="flex-1 overflow-auto flex flex-col items-center justify-center px-6 py-6">
+            {/* Content - centered */}
+            <div className="flex-1 flex flex-col items-center justify-center px-6">
               {/* Hero icon */}
-              <div className="w-20 h-20 rounded-full bg-primary-container/10 flex items-center justify-center mb-5">
+              <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center mb-6">
                 <div className="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center">
                   <ShieldAlert className="w-7 h-7 text-primary-container" strokeWidth={1.5} />
                 </div>
               </div>
 
               {/* Title */}
-              <p className="text-xs font-medium text-primary-container tracking-wide uppercase mb-2">
-                {t("backup.securityRisk")}
-              </p>
-              <h2 className="text-xl font-bold text-foreground text-center mb-6 leading-tight text-balance">
-                {t("backup.warningTitle1")}
-                <span className="text-primary-container">{t("backup.warningTitle2")}</span>
+              <h2 className="text-xl font-bold text-foreground text-center mb-3 text-balance">
+                {t("backup.warningTitle")}
               </h2>
 
-              {/* Risk items - simple vertical list */}
-              <div className="w-full max-w-[260px] space-y-5">
-                {/* Item 1 */}
-                <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-full bg-primary-container/10 flex items-center justify-center shrink-0">
-                    <KeySquare className="w-[18px] h-[18px] text-primary-container" strokeWidth={1.5} />
-                  </div>
-                  <div className="flex-1 min-w-0 pt-0.5">
-                    <p className="text-[13px] font-semibold text-foreground mb-0.5">{t("backup.risk1Title")}</p>
-                    <p className="text-xs text-on-surface-variant leading-relaxed">
-                      {t("backup.risk1Desc1")}<span className="text-primary-container">{t("backup.risk1Link")}</span>
-                    </p>
-                  </div>
-                </div>
-
-                {/* Item 2 */}
-                <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-full bg-primary-container/10 flex items-center justify-center shrink-0">
-                    <EyeOff className="w-[18px] h-[18px] text-primary-container" strokeWidth={1.5} />
-                  </div>
-                  <div className="flex-1 min-w-0 pt-0.5">
-                    <p className="text-[13px] font-semibold text-foreground mb-0.5">{t("backup.risk2Title")}</p>
-                    <p className="text-xs text-on-surface-variant leading-relaxed">
-                      {t("backup.risk2Desc1")}<span className="text-primary-container">{t("backup.risk2Link")}</span>
-                    </p>
-                  </div>
-                </div>
-
-                {/* Item 3 */}
-                <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-full bg-primary-container/10 flex items-center justify-center shrink-0">
-                    <Shield className="w-[18px] h-[18px] text-primary-container" strokeWidth={1.5} />
-                  </div>
-                  <div className="flex-1 min-w-0 pt-0.5">
-                    <p className="text-[13px] font-semibold text-foreground mb-0.5">{t("backup.risk3Title")}</p>
-                    <p className="text-xs text-on-surface-variant leading-relaxed">
-                      {t("backup.risk3Desc1")}<span className="text-primary-container">{t("backup.risk3Link")}</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
+              {/* Simple description */}
+              <p className="text-sm text-on-surface-variant text-center leading-relaxed text-pretty max-w-[280px]">
+                {t("backup.warningDesc")}
+              </p>
             </div>
 
             {/* Fixed bottom: Checkbox + CTA */}
-            <div className="px-5 pb-8 pt-5 shrink-0 border-t border-outline-variant/20">
+            <div className="px-5 pb-8 pt-5 shrink-0">
               {/* Checkbox */}
               <button
                 onClick={() => setUnderstood(v => !v)}
-                className="flex items-start gap-3 w-full text-left mb-5"
+                className="flex items-center gap-3 w-full text-left mb-5"
               >
-                <div className={`w-5 h-5 rounded border-2 shrink-0 mt-0.5 flex items-center justify-center transition-all ${
+                <div className={`w-5 h-5 rounded border-2 shrink-0 flex items-center justify-center transition-all ${
                   understood ? "bg-primary-container border-primary-container" : "border-outline-variant"
                 }`}>
                   {understood && <Check className="w-3 h-3 text-on-primary-container" strokeWidth={3} />}
                 </div>
-                <p className="text-[13px] text-on-surface-variant leading-snug">
-                  {t("backup.checkboxText1")}
-                  <span className="text-foreground font-medium">{t("backup.checkboxHighlight")}</span>
-                  {t("backup.checkboxText2")}
+                <p className="text-sm text-on-surface-variant">
+                  {t("backup.checkboxSimple")}
                 </p>
               </button>
 
