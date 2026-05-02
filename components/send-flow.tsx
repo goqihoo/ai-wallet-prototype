@@ -361,9 +361,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
           <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
             <div className="px-4 py-2 flex flex-col flex-1 overflow-y-auto">
 
-              {/* Recipient address label */}
-              <p className="text-xs text-on-surface-variant mb-2">{t("send.recipientAddress")}</p>
-
               {/* Recipient address card */}
               <div className={`px-4 py-3 bg-surface-container-high rounded-[18px] mb-3 relative overflow-hidden transition-all min-h-[100px] flex flex-col justify-center ${scanBorderClass()}`}>
                 {addressChecking && (
@@ -375,7 +372,10 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   @keyframes scanLine { 0% { top: 0%; } 100% { top: 100%; } }
                   .scan-line { animation: scanLine 1s linear infinite; }
                 `}</style>
-                <div className="flex items-center gap-3 flex-1 mb-2">
+                {/* Recipient address label */}
+                <p className="text-xs text-on-surface-variant mb-2">{t("send.recipientAddress")}</p>
+                
+                <div className="flex items-center gap-3 flex-1">
                   <div className={`w-12 h-12 rounded-[12px] shrink-0 flex items-center justify-center ${addressChecked && addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressChecked && addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-primary-container/20"}`}>
                     <Wallet className={`w-6 h-6 ${addressChecked && addressRisk === "dangerous" ? "text-[#ef4444]" : addressChecked && addressRisk === "risky" ? "text-[#f59e0b]" : "text-primary-container"}`} />
                   </div>
