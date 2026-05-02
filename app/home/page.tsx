@@ -4,7 +4,6 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import {
-  ChevronRight,
   DollarSign,
   Building2,
   Send,
@@ -19,6 +18,7 @@ import {
   Gift,
   Settings,
   ChevronLeft,
+  ChevronRight,
   ShieldCheck,
   ClockIcon,
 } from "lucide-react"
@@ -32,6 +32,7 @@ import { BackupFlow } from "@/components/backup-flow"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { HelpTip } from "@/components/help-tip"
+import { ActionCard } from "@/components/action-card"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
@@ -40,27 +41,6 @@ import { isWhitelisted, isStablecoin } from "@/lib/whitelist-tokens"
 import Image from "next/image"
 
 type WalletEntryType = "new" | "exchange" | "import"
-
-// Whitelisted tokens shown in the main asset list - values in USD
-const tokens = [
-  { symbol: "USDC",    name: "USD Coin",             amount: "542.00",  valueUSD: 542.00,    profit: 0,      logo: "/tokens/usdc.png" },
-  { symbol: "USDT",    name: "Tether USD",           amount: "1200.00", valueUSD: 1200.00,   profit: 0,      logo: "/tokens/usdt.png" },
-  { symbol: "WETH",    name: "Wrapped Ether",         amount: "2.14",   valueUSD: 4461.41,   profit: -1.44,  logo: "/tokens/weth.png" },
-  { symbol: "cbBTC",   name: "Coinbase Wrapped BTC",  amount: "0.024",  valueUSD: 1707.07,   profit: 45.23,  logo: "/tokens/cbbtc.png" },
-  { symbol: "AERO",    name: "Aerodrome Finance",     amount: "98.00",  valueUSD: 85.46,     profit: -2.15,  logo: "/tokens/aero.png" },
-  { symbol: "VIRTUAL", name: "Virtuals Protocol",     amount: "31.00",  valueUSD: 56.73,     profit: 8.90,   logo: "/tokens/virtual.png" },
-]
-
-// Split tokens using whitelist stablecoin flag
-const stablecoins = tokens.filter(t => isStablecoin(t.symbol))
-const cryptoAssets = tokens.filter(t => !isStablecoin(t.symbol))
-
-// Non-whitelisted tokens shown in the hidden section
-const hiddenTokens = [
-  { symbol: "O3",      name: "O3 Swap",      amount: "120.00", logo: null },
-  { symbol: "XSGD",   name: "XSGD Token",   amount: "45.00",  logo: null },
-  { symbol: "PEPE2",  name: "Pepe 2.0",     amount: "88000",  logo: null },
-]
 
 
 function EmptyWalletHome({ 
@@ -130,7 +110,7 @@ function EmptyWalletHome({
         </p>
         <button 
           onClick={isFromExchange ? onExchangeWithdrawClick : onReceiveClick}
-          className="inline-flex items-center gap-1 px-5 py-3 rounded-xl bg-primary-container glow-primary text-primary-foreground text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all btn-elevated"
+          className="inline-flex items-center gap-1 px-5 py-3 rounded-xl bg-primary-container glow-primary text-on-primary-container text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all btn-elevated"
         >
           {isFromExchange ? t("home.startTransfer") : t("home.receiveTransfer")}
           <ChevronRight className="w-4 h-4" />
@@ -139,42 +119,47 @@ function EmptyWalletHome({
 
       {/* Secondary action rows */}
       <div className="mx-5 space-y-2 mb-24">
-        <button 
+        <ActionCard
+          icon={<DollarSign className="w-5 h-5 text-primary-container" />}
+          label={t("home.cashBuy")}
           onClick={onBuyClick}
-          className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
-        >
-          <div className="icon-container bg-surface-container-highest">
-            <DollarSign className="w-5 h-5 text-primary-container" />
-          </div>
-          <span className="flex-1 text-left text-sm font-medium text-foreground">{t("home.cashBuy")}</span>
-          <ChevronRight className="w-5 h-5 text-on-surface-variant" />
-        </button>
-        <button 
+          isLightMode={isLightMode}
+          isPhantomRow={!isLightMode}
+        />
+        <ActionCard
+          icon={isFromExchange
+            ? <QrCode className="w-5 h-5 text-primary-container" />
+            : <Building2 className="w-5 h-5 text-primary-container" />}
+          label={isFromExchange ? t("home.receiveQR") : t("home.exchangeTransferTitle")}
           onClick={onReceiveClick}
-          className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
-        >
-          <div className="icon-container bg-surface-container-highest">
-            {isFromExchange
-              ? <QrCode className="w-5 h-5 text-primary-container" />
-              : <Building2 className="w-5 h-5 text-primary-container" />}
-          </div>
-          <span className="flex-1 text-left text-sm font-medium text-foreground">
-            {isFromExchange ? t("home.receiveQR") : t("home.exchangeTransferTitle")}
-          </span>
-          <ChevronRight className="w-5 h-5 text-on-surface-variant" />
-        </button>
+          isLightMode={isLightMode}
+          isPhantomRow={!isLightMode}
+        />
       </div>
     </>
   )
 }
 
-function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, onHistoryClick, balance = 4852.35, hasAssets = true, entryType = "import" }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; onHistoryClick: () => void; balance?: number; hasAssets?: boolean; entryType?: WalletEntryType }) {
+interface TokenDisplay {
+  symbol: string
+  name: string
+  amount: string
+  valueUSD: number
+  profit: number
+  logo: string
+}
+
+function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, onHistoryClick, balance = 4852.35, hasAssets = true, entryType = "import", displayTokens = [] }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; onHistoryClick: () => void; balance?: number; hasAssets?: boolean; entryType?: WalletEntryType; displayTokens?: TokenDisplay[] }) {
   const { currentDef } = useAppTheme()
   const { formatCurrency } = useCurrency()
   const isLightMode = currentDef?.mode === 'light'
   const { t } = useTranslation()
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(false)
+
+  // Split display tokens using whitelist stablecoin flag
+  const displayStablecoins = displayTokens.filter(t => isStablecoin(t.symbol))
+  const displayCryptoAssets = displayTokens.filter(t => !isStablecoin(t.symbol))
 
   return (
     <>
@@ -209,7 +194,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             </p>
             <button
               onClick={entryType === "exchange" ? onExchangeWithdrawClick : onReceiveClick}
-              className="inline-flex items-center gap-1 px-5 py-3 rounded-xl bg-primary-container glow-primary text-primary-foreground text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all btn-elevated"
+              className="inline-flex items-center gap-1 px-5 py-3 rounded-xl bg-primary-container glow-primary text-on-primary-container text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all btn-elevated"
             >
               {entryType === "exchange" ? t("home.startTransfer") : t("home.receiveTransfer")}
               <ChevronRight className="w-4 h-4" />
@@ -217,27 +202,21 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           </div>
           {/* Secondary entries */}
           <div className="mx-5 space-y-2 mb-4">
-            <button
+            <ActionCard
+              icon={<DollarSign className="w-5 h-5 text-primary-container" />}
+              label={t("home.cashBuy")}
               onClick={onBuyClick}
-              className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
-            >
-              <div className="icon-container bg-surface-container-highest">
-                <DollarSign className="w-5 h-5 text-primary-container" />
-              </div>
-              <span className="flex-1 text-left text-sm font-medium text-foreground">{t("home.cashBuy")}</span>
-              <ChevronRight className="w-5 h-5 text-on-surface-variant" />
-            </button>
+              isLightMode={isLightMode}
+              isPhantomRow={!isLightMode}
+            />
             {entryType === "exchange" && (
-              <button
+              <ActionCard
+                icon={<QrCode className="w-5 h-5 text-primary-container" />}
+                label={t("home.receiveQR")}
                 onClick={onReceiveClick}
-                className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
-              >
-                <div className="icon-container bg-surface-container-highest">
-                  <QrCode className="w-5 h-5 text-primary-container" />
-                </div>
-                <span className="flex-1 text-left text-sm font-medium text-foreground">{t("home.receiveQR")}</span>
-                <ChevronRight className="w-5 h-5 text-on-surface-variant" />
-              </button>
+                isLightMode={isLightMode}
+                isPhantomRow={!isLightMode}
+              />
             )}
           </div>
         </>
@@ -247,7 +226,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         {[
           { icon: Send, labelKey: "home.send", onClick: onSendClick, href: null },
           { icon: QrCode, labelKey: "home.receive", onClick: onReceiveClick, href: null },
-          { icon: DollarSign, labelKey: "home.buy", onClick: onBuyClick, href: null },
+          { icon: DollarSign, labelKey: "home.cashBuy", onClick: onBuyClick, href: null },
           { icon: ClockIcon, labelKey: "home.history", onClick: onHistoryClick, href: null },
         ].map((action) => (
           action.href ? (
@@ -274,14 +253,14 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
 
       {hasAssets && <div className="mx-5 mb-4">
         {/* Stable Assets Section */}
-        {stablecoins.length > 0 && (
+        {displayStablecoins.length > 0 && (
           <>
             <div className="flex items-center gap-2 mb-4">
               <h3 className="text-base font-semibold text-foreground leading-none">{t("home.stableAssets")}</h3>
               <HelpTip title={t("home.stableAssets")} description={t("home.stableAssetsHelp")} closeLabel={t("common.close") || "Close"} />
             </div>
             <div className={isLightMode ? "space-y-0 mb-5" : "space-y-2 mb-5"}>
-              {stablecoins.map((token) => (
+              {displayStablecoins.map((token) => (
                 <Link
                   key={token.symbol}
                   href={`/token/${token.symbol}`}
@@ -317,14 +296,14 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         )}
 
         {/* Investment Assets Section */}
-        {cryptoAssets.length > 0 && (
+        {displayCryptoAssets.length > 0 && (
           <>
             <div className="flex items-center gap-2 mb-4">
               <h3 className="text-base font-semibold text-foreground leading-none">{t("home.investmentAssets")}</h3>
               <HelpTip title={t("home.investmentAssets")} description={t("home.investmentAssetsHelp")} closeLabel={t("common.close") || "Close"} />
             </div>
             <div className={isLightMode ? "space-y-0" : "space-y-2"}>
-              {cryptoAssets.map((token) => (
+              {displayCryptoAssets.map((token) => (
                 <Link
                   key={token.symbol}
                   href={`/token/${token.symbol}`}
@@ -429,7 +408,7 @@ export default function HomePage() {
   const [showBackupReminder, setShowBackupReminder] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const [pendingActionAfterBackup, setPendingActionAfterBackup] = useState<"buy" | "withdraw" | null>(null)
-  const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance, isBackedUp } = useWallet()
+  const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance, isBackedUp, tokenBalances, totalBalance: walletTotalBalance } = useWallet()
   const { formatCurrency } = useCurrency()
 
   useEffect(() => {
@@ -446,15 +425,33 @@ export default function HomePage() {
       setOnboardingMethod("import")
       setIsBackedUp(true)
       if (onboardingMethod !== "import") setUserType("normal")
+    } else {
+      // No fromParam — restore from localStorage (e.g. navigating within the app)
+      const saved = typeof window !== 'undefined' ? localStorage.getItem('wallet_onboardingMethod') : null
+      if (saved === "exchange") setEntryType("exchange")
+      else if (saved === "new") setEntryType("new")
+      else if (saved === "import") setEntryType("import")
     }
-    // If no fromParam, keep the current entryType (e.g. navigating back from settings)
   }, [fromParam]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Use wallet context balances for new/exchange, mock data for import
   const hasAssets = entryType === "import" || contextHasBalance
 
-  // Calculate total balance from tokens
-  const displayTokens = hasAssets ? tokens : []
-  const totalBalanceUSD = displayTokens.reduce((sum, token) => sum + token.valueUSD, 0)
+  // Build token list from wallet context or use mock data for imported wallets
+  // Only include tokens with balance > 0
+  const walletTokenList = Object.values(tokenBalances)
+    .filter(tb => tb.balance > 0)
+    .map(tb => ({
+      symbol: tb.symbol,
+      name: tb.name,
+      amount: tb.balance.toFixed(tb.balance < 1 ? 6 : 2),
+      valueUSD: tb.usdValue,
+      profit: tb.change24h,
+      logo: tb.icon
+    }))
+  
+  const displayTokens = walletTokenList
+  const totalBalanceUSD = walletTotalBalance
 
   return (
     <div className="h-full overflow-y-auto bg-background pb-20">
@@ -476,6 +473,7 @@ export default function HomePage() {
         balance={totalBalanceUSD}
         hasAssets={hasAssets}
         entryType={entryType}
+        displayTokens={displayTokens}
         onExchangeWithdrawClick={() => {
           // Show backup reminder if not backed up and coming from exchange
           if (entryType === "exchange" && !isBackedUp) {

@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react"
 import { ChevronRight, Download, Plus, Grid2x2, ChevronDown } from "lucide-react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { Logo } from "@/components/logo"
 import { ImportDrawer } from "@/components/import-drawer"
 import { useTranslation } from "@/lib/language-context"
@@ -287,6 +288,25 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
+function OnboardingRedirect() {
+  const router = useRouter()
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const savedMethod = localStorage.getItem('wallet_onboardingMethod')
+      if (savedMethod === 'new') {
+        router.replace('/home?from=new')
+      } else if (savedMethod === 'exchange') {
+        router.replace('/home?from=exchange')
+      } else if (savedMethod === 'import') {
+        router.replace('/home?from=import')
+      }
+    }
+  }, [router])
+
+  return null
+}
+
 export default function OnboardingPage() {
   const { t } = useTranslation()
 
@@ -314,6 +334,9 @@ export default function OnboardingPage() {
 
   return (
     <div className="h-screen flex flex-col bg-surface-container overflow-hidden">
+
+      {/* Auto-redirect if wallet already exists */}
+      <OnboardingRedirect />
 
       {/* ── Full-height background with animations ── */}
       <div className="absolute inset-0 z-0">

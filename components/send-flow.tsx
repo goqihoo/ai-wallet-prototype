@@ -1,13 +1,15 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Delete, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, ShieldCheck, X } from "lucide-react"
+import { useState, useEffect, useMemo } from "react"
+import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, ShieldCheck, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { AmountInput } from "@/components/amount-input"
+import { TradeAmountDisplay } from "@/components/trade-amount-display"
+import { NumericKeypad } from "@/components/numeric-keypad"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
-import { WHITELIST_TOKENS, isStablecoin } from "@/lib/whitelist-tokens"
+import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
+import { useWallet } from "@/lib/wallet-context"
 
 interface SendFlowProps {
   open: boolean
@@ -16,25 +18,6 @@ interface SendFlowProps {
 }
 
 type RiskLevel = "safe" | "risky" | "dangerous"
-
-// Holdings for display in send token list — values in USD for conversion
-const holdingsMap: Record<string, { balance: string; valueUSD: number }> = {
-  ETH:     { balance: "0.00",    valueUSD: 0 },
-  USDC:    { balance: "542.00",  valueUSD: 542.00 },
-  WETH:    { balance: "2.14",    valueUSD: 4461.41 },
-  cbBTC:   { balance: "0.024",   valueUSD: 1707.07 },
-  AERO:    { balance: "98.00",   valueUSD: 85.46 },
-  VIRTUAL: { balance: "31.00",   valueUSD: 56.73 },
-}
-
-const tokens = WHITELIST_TOKENS.map((t) => ({
-  symbol:   t.symbol,
-  name:     t.name,
-  logo:     t.logo,
-  price:    t.priceNum,
-  balance:  holdingsMap[t.symbol]?.balance  ?? "0.00",
-  valueUSD: holdingsMap[t.symbol]?.valueUSD ?? 0,
-}))
 
 const contacts = [
   { name: "王小明 (Binance)",   address: "0x742d...f44e1A", shortAddr: "0x742d...f44e1A", risk: "safe"      as RiskLevel, txRisk: "safe"      as RiskLevel },
@@ -46,6 +29,21 @@ const contacts = [
 export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const { t } = useTranslation()
   const { currency, convertFromUSD, formatCurrency, formatNative } = useCurrency()
+  const { tokenBalances, sellToken } = useWallet()
+
+  // Build token list from wallet context — only tokens with balance > 0
+  const tokens = useMemo(() => {
+    return Object.values(tokenBalances)
+      .filter(tb => tb.balance > 0)
+      .map(tb => ({
+        symbol:   tb.symbol,
+        name:     tb.name,
+        logo:     tb.icon,
+        price:    tb.price,
+        balance:  tb.balance.toFixed(tb.balance < 1 ? 6 : 4),
+        valueUSD: tb.usdValue,
+      }))
+  }, [tokenBalances])
 
   // If preselectedToken provided, skip step 1 (token selection)
   const initialToken = preselectedToken ? tokens.find(t => t.symbol === preselectedToken) || null : null
@@ -138,7 +136,14 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
     }
   }
 
-  const handleConfirmSend = () => { setStep(5) }
+  const handleConfirmSend = () => {
+    if (selectedToken) {
+      const tokenAmt = parseFloat(getTokenAmount())
+      const usdValue = tokenAmt * selectedToken.price
+      sellToken(selectedToken.symbol, tokenAmt, usdValue)
+    }
+    setStep(5)
+  }
 
   const handleKeyPress = (key: string) => {
     if (addressRisk === "dangerous") return
@@ -155,6 +160,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
     }
   }
 
+  // Filter tokens for searching/display
   const filteredTokens = tokens.filter(t =>
     t.name.toLowerCase().includes(searchToken.toLowerCase()) ||
     t.symbol.toLowerCase().includes(searchToken.toLowerCase())
@@ -251,6 +257,12 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               </div>
             </div>
             <div className="flex-1 overflow-auto px-4 space-y-1 py-2">
+              {filteredTokens.length === 0 && (
+                <div className="flex flex-col items-center justify-center py-16 gap-3">
+                  <Wallet className="w-12 h-12 text-on-surface-variant/30" />
+                  <p className="text-sm text-on-surface-variant">{t("send.noTokensToSend")}</p>
+                </div>
+              )}
               {filteredTokens.map((token) => (
                 <button key={token.symbol} onClick={() => handleSelectToken(token)}
                   className="phantom-row w-full flex items-center gap-3">
@@ -404,72 +416,37 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </div>
                 </div>
               ) : (
-                <>
-                  {/* Amount title */}
-                  <p className="text-xs text-on-surface-variant mt-4 mb-2">{t("send.sendAmount")}</p>
-                  <AmountInput
-                    amount={amount}
-                    displayAmount={getDisplayAmount()}
-                    secondaryAmount={getSecondaryAmount()}
-                    unitLabel={getUnitLabel()}
-                    onKeyPress={handleKeyPress}
-                    onToggleUnit={() => { setShowInFiat(v => !v); setAmount("") }}
-                    showToggle={false}
-                    availableBalance={selectedToken?.balance}
-                    selectedSymbol={selectedToken?.symbol}
-                    onMaxClick={() => { if (selectedToken) setAmount(selectedToken.balance) }}
-                    hideAvailableBalance={true}
-                    showKeypad={false}
-                    size="small"
-                    t={t}
-                  />
-                </>
+                <TradeAmountDisplay
+                  amount={getDisplayAmount()}
+                  currencySymbol={showInFiat ? (currency.length <= 1 ? currency : "") : ""}
+                  availableBalance={selectedToken ? `${selectedToken.balance} ${selectedToken.symbol} ${t("send.available")}` : ""}
+                />
               )}
             </div>
 
             {/* Bottom section */}
-            <div className="px-4 pb-6 shrink-0 flex flex-col gap-3">
-              {/* Available balance - at the top of bottom section */}
-              {selectedToken && (
-                <div className="flex items-center justify-between px-1">
-                  <span className="text-xs text-on-surface-variant">
-                    {selectedToken.balance} {selectedToken.symbol} {t("send.available")}
-                  </span>
-                  <button onClick={() => { if (selectedToken) setAmount(selectedToken.balance) }} className="text-xs text-primary-container font-medium">
-                    {t("send.max")}
+            {!(addressChecked && addressRisk === "dangerous") && (
+              <div className="flex flex-col">
+                <NumericKeypad onKeyPress={handleKeyPress} />
+
+                <div className="px-5 pb-6 pt-3">
+                  <button onClick={handleAmountSubmit}
+                    disabled={!amount || parseFloat(amount) <= 0}
+                    className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${amount && parseFloat(amount) > 0 ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
+                    {t("send.continue")}
                   </button>
                 </div>
-              )}
+              </div>
+            )}
 
-              {!(addressChecked && addressRisk === "dangerous") && (
-                <div className="grid grid-cols-3 gap-1.5">
-                  {["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "delete"].map((key) => (
-                    <button
-                      key={key}
-                      onClick={() => handleKeyPress(key)}
-                      className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
-                    >
-                      {key === "delete"
-                        ? <Delete className="w-4 h-4 text-on-surface-variant" />
-                        : <span className="text-lg font-semibold text-foreground">{key}</span>
-                      }
-                    </button>
-                  ))}
-                </div>
-              )}
-              {addressChecked && addressRisk === "dangerous" ? (
+            {addressChecked && addressRisk === "dangerous" && (
+              <div className="px-5 pb-6">
                 <button onClick={handleBack}
-                  className="w-full py-4 rounded-2xl text-base font-semibold bg-surface-container-high text-foreground">
+                  className="w-full h-14 rounded-2xl text-base font-semibold bg-surface-container-high text-foreground">
                   {t("send.cancelTransfer")}
                 </button>
-              ) : (
-                <button onClick={handleAmountSubmit}
-                  disabled={!amount || parseFloat(amount) <= 0}
-                  className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${amount && parseFloat(amount) > 0 ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
-                  {t("send.continue")}
-                </button>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         )}
 
@@ -622,7 +599,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
           </div>
         )}
 
-        {/* ── Step 5: Success ── */}
+        {/* ��─ Step 5: Success ── */}
         {step === 5 && (
           <div className="flex flex-col flex-1 min-h-0">
             <div className="flex-1 flex flex-col items-center px-4 py-10 overflow-y-auto">

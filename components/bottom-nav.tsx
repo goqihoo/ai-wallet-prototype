@@ -52,7 +52,7 @@ export function BottomNav({ active }: { active: NavTab }) {
             className="relative active:scale-90 transition-transform"
           >
             <div className="w-12 h-12 rounded-[14px] bg-primary-container flex items-center justify-center shadow-[0_6px_20px_-3px_rgba(0,0,0,0.35)]">
-              <Gift className="w-6 h-6 text-on-primary-container" strokeWidth={1.8} />
+              <Gift className="w-6 h-6" style={{ color: "var(--on-primary-container)" }} strokeWidth={1.8} />
             </div>
             {/* Notification badge */}
             <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
