@@ -157,7 +157,7 @@ export default function MarketsPage() {
             onClick={() => handleSort("price")}
             className="w-28 flex items-center justify-end gap-0.5 text-xs text-on-surface-variant font-medium"
           >
-            {t("markets.price")}
+            {t("markets.price")} <span className="text-on-surface-variant/60">({currencyInfo.symbol})</span>
             <SortIcon field="price" sortField={sortField} sortDir={sortDir} />
           </button>
 
