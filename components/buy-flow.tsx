@@ -178,6 +178,23 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
         {/* Step 2: Input Amount */}
         {step === 2 && (
           <div className="flex flex-col flex-1 px-4 pt-5 pb-6 min-h-0">
+            {/* Payment Channel */}
+            <div className="mb-5">
+              <p className="text-xs text-on-surface-variant mb-2">{t("buy.paymentChannel")}</p>
+              <button className="w-full flex items-center justify-between p-3 bg-surface-container-high hover:bg-surface-container-highest rounded-2xl transition-colors">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full flex items-center justify-center">
+                    <Wallet className="w-5 h-5 text-primary-container" />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-medium text-foreground">MoonPay</span>
+                    <span className="text-[11px] text-primary-container bg-primary-container/10 px-2 py-0.5 rounded-lg">{t("buy.recommended")}</span>
+                  </div>
+                </div>
+                <ChevronRight className="w-5 h-5 text-on-surface-variant" />
+              </button>
+            </div>
+
             {/* Amount Input Card */}
             <div className="mb-5">
               <AmountInput
@@ -195,25 +212,8 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               />
             </div>
 
-            {/* Spacer to push payment channel down */}
+            {/* Spacer to push presets and keypad down */}
             <div className="flex-1" />
-
-            {/* Payment Channel */}
-            <div className="mb-3">
-              <p className="text-xs text-on-surface-variant mb-2">{t("buy.paymentChannel")}</p>
-              <button className="w-full flex items-center justify-between p-3 bg-surface-container-high hover:bg-surface-container-highest rounded-2xl transition-colors">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full flex items-center justify-center">
-                    <Wallet className="w-5 h-5 text-primary-container" />
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-medium text-foreground">MoonPay</span>
-                    <span className="text-[11px] text-primary-container bg-primary-container/10 px-2 py-0.5 rounded-lg">{t("buy.recommended")}</span>
-                  </div>
-                </div>
-                <ChevronRight className="w-5 h-5 text-on-surface-variant" />
-              </button>
-            </div>
 
             {/* Presets + Keypad */}
             <div className="flex flex-col gap-1.5 min-h-0">
