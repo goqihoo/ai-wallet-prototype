@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, ChevronRight, Check, Copy, Wallet, ShieldCheck } from "lucide-react"
+import { ChevronLeft, ChevronRight, Check, Copy, Wallet, ShieldCheck, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { AmountInput } from "@/components/amount-input"
 import { TokenSelectContent } from "@/components/token-select-sheet"
