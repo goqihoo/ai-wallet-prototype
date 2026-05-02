@@ -95,7 +95,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
         </header>
 
         {/* Content */}
-        <div className="px-5 pb-8 flex flex-col items-center gap-6 overflow-y-auto">
+        <div className="px-5 pt-6 pb-8 flex flex-col items-center gap-6 overflow-y-auto">
           {/* QR Code - Large and prominent */}
           <div className="rounded-3xl bg-white p-6 shadow-lg w-full max-w-sm">
             <svg
