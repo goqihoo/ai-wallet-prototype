@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowUpDown, ChevronDown } from "lucide-react"
+import { SlidersHorizontal, ChevronDown } from "lucide-react"
 import Image from "next/image"
 
 interface PaymentMethodSelectorProps {
@@ -44,7 +44,7 @@ export function PaymentMethodSelector({
           onClick={onSwap}
           className="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center transition-colors hover:bg-surface-container-highest active:scale-95"
         >
-          <ArrowUpDown className="w-5 h-5 text-on-surface-variant" />
+          <SlidersHorizontal className="w-5 h-5 text-on-surface-variant" />
         </button>
       )}
     </div>
