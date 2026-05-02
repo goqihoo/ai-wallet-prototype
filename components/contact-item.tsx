@@ -40,8 +40,8 @@ export function ContactItem({
   const isSafe = contact.status === "safe"
 
   const containerClass = isLightMode
-    ? `w-full flex items-center gap-4 px-4 py-3.5 transition-colors text-left ${!isLast ? "border-b" : ""} hover:bg-surface-container-lowest`
-    : `w-full flex items-center gap-4 px-5 py-4 rounded-3xl bg-surface-container-high hover:bg-surface-container-highest transition-colors`
+    ? `px-4 py-3.5 transition-colors text-left ${!isLast ? "border-b" : ""} hover:bg-surface-container-lowest`
+    : `px-5 py-4 rounded-3xl bg-surface-container-high hover:bg-surface-container-highest transition-colors`
 
   return (
     <div className={`flex items-center ${!isLightMode ? "gap-2" : ""}`}>
@@ -57,9 +57,9 @@ export function ContactItem({
         </button>
       )}
 
-      {/* Main row - outer layer applies all styles */}
+      {/* Main row */}
       <div
-        className={`flex-1 min-w-0 flex items-center gap-4 ${containerClass}`}
+        className={`w-full flex items-center gap-4 ${containerClass}`}
         style={isLightMode && !isLast ? { borderColor: "var(--token-card-divider)" } : undefined}
       >
         {/* Status indicator */}
