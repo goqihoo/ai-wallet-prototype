@@ -473,52 +473,26 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         {step === 4 && (
           <div className="flex flex-col h-[calc(100%-60px)] overflow-hidden">
             <div className="flex-1 overflow-auto px-5 py-5">
-              {/* Status Hero */}
-              <div className="flex flex-col items-center mb-6">
-                {aiResult === "checking" && (
-                  <>
-                    <div className="w-20 h-20 rounded-full bg-primary-container/10 flex items-center justify-center mb-4">
-                      <div className="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center">
-                        <Loader2 className="w-7 h-7 text-primary-container animate-spin" />
-                      </div>
-                    </div>
-                    <p className="text-lg font-bold text-foreground mb-1">{t("send.aiChecking")}</p>
-                    <p className="text-sm text-on-surface-variant">{t("send.aiCheckingDesc")}</p>
-                  </>
-                )}
-                {aiResult === "safe" && (
-                  <>
-                    <div className="w-20 h-20 rounded-full bg-[#22c55e]/10 flex items-center justify-center mb-4">
-                      <div className="w-14 h-14 rounded-full bg-[#22c55e]/20 flex items-center justify-center">
-                        <ShieldCheck className="w-7 h-7 text-[#22c55e]" />
-                      </div>
-                    </div>
-                    <p className="text-lg font-bold text-foreground mb-1">{t("send.aiSafe")}</p>
-                    <p className="text-sm text-on-surface-variant">{t("send.aiSafeDesc")}</p>
-                  </>
-                )}
-                {aiResult === "risky" && (
-                  <>
-                    <div className="w-20 h-20 rounded-full bg-[#f59e0b]/10 flex items-center justify-center mb-4">
-                      <div className="w-14 h-14 rounded-full bg-[#f59e0b]/20 flex items-center justify-center">
-                        <AlertTriangle className="w-7 h-7 text-[#f59e0b]" />
-                      </div>
-                    </div>
-                    <p className="text-lg font-bold text-foreground mb-1">{t("send.aiRisky")}</p>
-                    <p className="text-sm text-on-surface-variant">{t("send.aiRiskyDesc")}</p>
-                  </>
-                )}
-                {aiResult === "dangerous" && (
-                  <>
-                    <div className="w-20 h-20 rounded-full bg-[#ef4444]/10 flex items-center justify-center mb-4">
-                      <div className="w-14 h-14 rounded-full bg-[#ef4444]/20 flex items-center justify-center">
-                        <XCircle className="w-7 h-7 text-[#ef4444]" />
-                      </div>
-                    </div>
-                    <p className="text-lg font-bold text-foreground mb-1">{t("send.aiDangerous")}</p>
-                    <p className="text-sm text-on-surface-variant">{t("send.aiDangerousDesc")}</p>
-                  </>
-                )}
+              {/* Status Header */}
+              <div className="flex items-center gap-2 mb-5">
+                {aiResult === "checking" && <Loader2 className="w-5 h-5 text-primary-container animate-spin shrink-0" />}
+                {aiResult === "safe" && <ShieldCheck className="w-5 h-5 shrink-0" style={{ color: "var(--color-positive)" }} />}
+                {aiResult === "risky" && <AlertTriangle className="w-5 h-5 shrink-0" style={{ color: "var(--color-warning)" }} />}
+                {aiResult === "dangerous" && <XCircle className="w-5 h-5 shrink-0" style={{ color: "var(--color-negative)" }} />}
+                <div>
+                  <p className="text-base font-semibold text-foreground leading-tight">
+                    {aiResult === "checking" && t("send.aiChecking")}
+                    {aiResult === "safe" && t("send.aiSafe")}
+                    {aiResult === "risky" && t("send.aiRisky")}
+                    {aiResult === "dangerous" && t("send.aiDangerous")}
+                  </p>
+                  <p className="text-xs text-on-surface-variant">
+                    {aiResult === "checking" && t("send.aiCheckingDesc")}
+                    {aiResult === "safe" && t("send.aiSafeDesc")}
+                    {aiResult === "risky" && t("send.aiRiskyDesc")}
+                    {aiResult === "dangerous" && t("send.aiDangerousDesc")}
+                  </p>
+                </div>
               </div>
 
               {/* Transaction Summary Card */}
@@ -552,24 +526,14 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
               {/* Risk Warning Banner — risky */}
               {aiResult === "risky" && (
-                <div className="rounded-2xl border border-[#f59e0b]/30 overflow-hidden mb-4">
-                  <div className="p-4 bg-[#f59e0b]/10">
-                    <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-full bg-[#f59e0b]/20 flex items-center justify-center shrink-0">
-                        <AlertTriangle className="w-4 h-4 text-[#f59e0b]" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold text-[#f59e0b] mb-1">{t("send.riskWarningTitle")}</p>
-                        <p className="text-xs text-[#f59e0b]/80 leading-relaxed">{t("send.riskWarningDesc")}</p>
-                      </div>
-                    </div>
-                  </div>
+                <div className="rounded-2xl p-4 mb-4" style={{ background: "color-mix(in srgb, var(--color-warning) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--color-warning) 25%, transparent)" }}>
+                  <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--color-warning)" }}>{t("send.riskWarningDesc")}</p>
                   <button
                     onClick={() => setRiskAcknowledged(v => !v)}
-                    className="w-full flex items-center gap-3 p-4 bg-surface-container-high border-t border-[#f59e0b]/20"
+                    className="flex items-center gap-2"
                   >
-                    <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${riskAcknowledged ? "bg-[#f59e0b] border-[#f59e0b]" : "border-outline-variant"}`}>
-                      {riskAcknowledged && <Check className="w-3 h-3 text-white" strokeWidth={3} />}
+                    <div className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-all shrink-0`} style={riskAcknowledged ? { background: "var(--color-warning)", borderColor: "var(--color-warning)" } : { borderColor: "var(--color-warning)" }}>
+                      {riskAcknowledged && <Check className="w-2.5 h-2.5 text-white" strokeWidth={3} />}
                     </div>
                     <span className="text-sm text-foreground">{t("send.riskAcknowledge")}</span>
                   </button>
@@ -578,18 +542,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
               {/* Dangerous Reason Banner */}
               {aiResult === "dangerous" && (
-                <div className="rounded-2xl border border-[#ef4444]/30 overflow-hidden mb-4">
-                  <div className="p-4 bg-[#ef4444]/10">
-                    <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-full bg-[#ef4444]/20 flex items-center justify-center shrink-0">
-                        <AlertTriangle className="w-4 h-4 text-[#ef4444]" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold text-[#ef4444] mb-1">{t("send.dangerousTitle")}</p>
-                        <p className="text-xs text-[#ef4444]/80 leading-relaxed">{t("send.dangerousDesc")}</p>
-                      </div>
-                    </div>
-                  </div>
+                <div className="rounded-2xl p-4 mb-4" style={{ background: "color-mix(in srgb, var(--color-negative) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--color-negative) 25%, transparent)" }}>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--color-negative)" }}>{t("send.dangerousDesc")}</p>
                 </div>
               )}
             </div>
