@@ -203,7 +203,7 @@ export default function MarketsPage() {
                     {/* Name + Full Name */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5 mb-1">
-                        <span className="text-base font-bold text-foreground">{token.symbol}</span>
+                        <span className="text-sm font-medium text-foreground">{token.symbol}</span>
                         {token.verified && (
                           <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 flex-shrink-0" strokeWidth={1.5} />
                         )}
@@ -215,7 +215,7 @@ export default function MarketsPage() {
 
                     {/* Price */}
                     <div className="w-24 text-right shrink-0">
-                      <p className="text-base font-semibold text-foreground">
+                      <p className="text-sm font-medium text-foreground">
                         {formatCurrency(token.priceUSD, { showSymbol: false })}
                       </p>
                     </div>
