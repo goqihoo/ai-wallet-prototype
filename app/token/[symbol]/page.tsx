@@ -315,7 +315,7 @@ export default function TokenDetailPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-surface-container flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
       <header className="flex items-center justify-between px-5 pt-14 pb-4 shrink-0">
         <button
