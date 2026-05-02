@@ -82,13 +82,20 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
         <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
           <div className="w-8" />
           <h2 className="text-base font-semibold text-foreground flex-1 text-center">{t("receive.receiveToken")}</h2>
-          <button onClick={onClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
-            <X className="w-5 h-5 text-foreground" />
-          </button>
+          <div className="flex items-center gap-2">
+            <button className="p-2 rounded-lg hover:bg-surface-container-high transition-colors">
+              <svg className="w-5 h-5 text-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M3 3h6v6H3z M15 3h6v6h-6z M3 15h6v6H3z M15 15h6v6h-6z" />
+              </svg>
+            </button>
+            <button onClick={onClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+              <X className="w-5 h-5 text-foreground" />
+            </button>
+          </div>
         </header>
 
         {/* Content */}
-        <div className="px-5 pb-8 flex flex-col items-center gap-6">
+        <div className="px-5 pb-8 flex flex-col items-center gap-6 overflow-y-auto">
           {/* Token selector dropdown */}
           <button className="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high text-foreground font-medium text-sm">
             <div className="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center text-xs font-bold text-white">◀</div>
@@ -99,13 +106,13 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           </button>
 
           {/* QR Code - Large and prominent */}
-          <div className="rounded-3xl bg-white p-6 shadow-lg">
+          <div className="rounded-3xl bg-white p-6 shadow-lg w-full max-w-sm">
             <svg
-              width="240"
-              height="240"
+              width="100%"
               viewBox="0 0 180 180"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
+              className="aspect-square"
             >
               <rect width="180" height="180" fill="white" />
               {/* Top-left finder */}
@@ -144,9 +151,9 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           </div>
 
           {/* Address display with copy button */}
-          <div className="flex items-center gap-2 w-full px-4 py-3 rounded-xl bg-surface-container-high text-center">
-            <span className="font-mono text-sm text-foreground flex-1 truncate">{address}</span>
-            <button onClick={handleCopy} className="flex-shrink-0 p-2 hover:bg-surface-container-highest rounded-lg transition-colors">
+          <div className="flex items-center gap-2 justify-center">
+            <span className="font-mono text-sm text-foreground">{address}</span>
+            <button onClick={handleCopy} className="p-1.5 hover:bg-surface-container-high rounded-lg transition-colors">
               <Copy className="w-4 h-4 text-on-surface-variant" strokeWidth={1.5} />
             </button>
           </div>
@@ -156,17 +163,17 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
             {t("receive.networkWarning")}
           </p>
 
-          {/* Action buttons - Full width stacked */}
-          <div className="w-full flex flex-col gap-2">
+          {/* Action buttons - Side by side */}
+          <div className="w-full flex gap-3">
             <button
               onClick={handleCopy}
-              className="w-full py-4 rounded-2xl font-semibold text-sm bg-surface-container-high text-foreground hover:bg-surface-container-highest transition-colors active:scale-95"
+              className="flex-1 py-3.5 rounded-2xl font-semibold text-sm bg-surface-container-high text-foreground hover:bg-surface-container-highest transition-colors active:scale-95"
             >
               {t("receive.copyAddress")}
             </button>
             <button
               onClick={() => {}}
-              className="w-full py-4 rounded-2xl font-semibold text-sm bg-primary-container text-on-primary-container active:scale-95 transition-all"
+              className="flex-1 py-3.5 rounded-2xl font-semibold text-sm bg-primary-container text-on-primary-container active:scale-95 transition-all"
             >
               {t("receive.shareQR")}
             </button>
