@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext, useState, ReactNode, useCallback } from "react"
+import { createContext, useContext, useState, ReactNode, useCallback, useEffect } from "react"
 
 export type OnboardingMethod = "exchange" | "new" | "import" | null
 export type UserType = "beginner" | "normal" | "professional"
@@ -75,7 +75,7 @@ const defaultAccount: Account = {
 
 export function WalletProvider({ children }: { children: ReactNode }) {
   const [onboardingMethod, setOnboardingMethod] = useState<OnboardingMethod>(null)
-  const [isBackedUp, setIsBackedUp] = useState(false)
+  const [isBackedUp, setIsBackedUpState] = useState(false)
   const [userType, setUserType] = useState<UserType>("beginner")
   const [currentChain, setCurrentChain] = useState<ChainType>("base")
   const [currentAccount, setCurrentAccount] = useState<Account>(defaultAccount)
@@ -83,6 +83,28 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const [tokenBalances, setTokenBalances] = useState<Record<string, TokenBalance>>({})
   const [totalBalance, setTotalBalance] = useState(0)
   const [fiatBalance, setFiatBalance] = useState(10000) // Start with $10,000 simulated fiat
+
+  // Persist isBackedUp to localStorage
+  const setIsBackedUp = useCallback((value: boolean) => {
+    setIsBackedUpState(value)
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('wallet_isBackedUp', JSON.stringify(value))
+    }
+  }, [])
+
+  // Load isBackedUp from localStorage on mount
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('wallet_isBackedUp')
+      if (saved !== null) {
+        try {
+          setIsBackedUpState(JSON.parse(saved))
+        } catch (e) {
+          console.error('Failed to parse saved backup state:', e)
+        }
+      }
+    }
+  }, [])
 
   // Calculate total balance from all tokens
   const recalculateTotalBalance = useCallback((balances: Record<string, TokenBalance>) => {
