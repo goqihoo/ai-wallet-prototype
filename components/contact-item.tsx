@@ -20,6 +20,8 @@ interface ContactItemProps {
   onCopy: (id: string, address: string) => void
   onDelete?: (contact: Contact) => void
   onClick?: () => void
+  /** Custom right-side content (replaces default edit/copy buttons) */
+  right?: React.ReactNode
 }
 
 const truncateAddress = (address: string) => {
@@ -35,6 +37,7 @@ export function ContactItem({
   onCopy,
   onDelete,
   onClick,
+  right,
 }: ContactItemProps) {
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === "light"
@@ -71,25 +74,32 @@ export function ContactItem({
         </p>
       </div>
 
-      {/* Edit button */}
-      <button
-        onClick={() => onEdit(contact)}
-        className="shrink-0 p-0.5 rounded active:scale-90 transition-transform"
-      >
-        <Pencil className="w-4 h-4 text-on-surface-variant" strokeWidth={1.8} />
-      </button>
+      {/* Right content */}
+      {right !== undefined ? (
+        right
+      ) : (
+        <>
+          {/* Default: Edit button */}
+          <button
+            onClick={() => onEdit(contact)}
+            className="shrink-0 p-0.5 rounded active:scale-90 transition-transform"
+          >
+            <Pencil className="w-4 h-4 text-on-surface-variant" strokeWidth={1.8} />
+          </button>
 
-      {/* Copy button */}
-      <button
-        onClick={() => onCopy(contact.id, contact.address)}
-        className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg active:scale-90 transition-transform"
-      >
-        {copied === contact.id ? (
-          <Check className="w-4 h-4 text-safe" strokeWidth={2} />
-        ) : (
-          <Copy className="w-4 h-4 text-on-surface-variant" strokeWidth={1.8} />
-        )}
-      </button>
+          {/* Default: Copy button */}
+          <button
+            onClick={() => onCopy(contact.id, contact.address)}
+            className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg active:scale-90 transition-transform"
+          >
+            {copied === contact.id ? (
+              <Check className="w-4 h-4 text-safe" strokeWidth={2} />
+            ) : (
+              <Copy className="w-4 h-4 text-on-surface-variant" strokeWidth={1.8} />
+            )}
+          </button>
+        </>
+      )}
     </>
   )
 

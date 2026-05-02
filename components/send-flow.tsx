@@ -321,6 +321,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                       onCopy={() => {}}
                       onEdit={() => {}}
                       onClick={() => handleSelectContact(contact)}
+                      right={<ChevronRight className="w-5 h-5 text-on-surface-variant shrink-0" strokeWidth={1.5} />}
                     />
                   ))}
                 </div>
