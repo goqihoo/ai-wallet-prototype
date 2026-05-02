@@ -192,12 +192,11 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     amount: number,
     price: number,
     change24h: number,
-    usdSpent: number
+    usdValue: number  // This is the USD value to add to balance (amount * price should equal this)
   ) => {
     setTokenBalances(prev => {
       const existing = prev[symbol]
       const newBalance = existing ? existing.balance + amount : amount
-      const newUsdValue = newBalance * price
       
       const updated = {
         ...prev,
@@ -206,7 +205,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
           name,
           icon,
           balance: newBalance,
-          usdValue: newUsdValue,
+          usdValue: usdValue,  // Use the provided USD value directly
           price,
           change24h
         }
@@ -216,7 +215,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       return updated
     })
     
-    setFiatBalance(prev => Math.max(0, prev - usdSpent))
+    setFiatBalance(prev => Math.max(0, prev - usdValue))
   }, [recalculateTotalBalance, setTokenBalances, setFiatBalance])
 
   // Sell token action (for SendFlow - transfer out, receive fiat)

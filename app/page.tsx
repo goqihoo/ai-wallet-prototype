@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation"
 import { Logo } from "@/components/logo"
 import { ImportDrawer } from "@/components/import-drawer"
 import { useTranslation } from "@/lib/language-context"
+import { useWallet } from "@/lib/wallet-context"
 import { Language, languageNames } from "@/lib/translations"
 
 const LANGUAGES = Object.keys(languageNames) as Language[]
@@ -292,19 +293,14 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
 
 function OnboardingRedirect() {
   const router = useRouter()
+  const { onboardingMethod } = useWallet()
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const savedMethod = localStorage.getItem('wallet_onboardingMethod')
-      if (savedMethod === 'new') {
-        router.replace('/home?from=new')
-      } else if (savedMethod === 'exchange') {
-        router.replace('/home?from=exchange')
-      } else if (savedMethod === 'import') {
-        router.replace('/home?from=import')
-      }
+    // If user has already completed onboarding (has an onboarding method set), redirect to home
+    if (onboardingMethod) {
+      router.replace('/home')
     }
-  }, [router])
+  }, [onboardingMethod, router])
 
   return null
 }
