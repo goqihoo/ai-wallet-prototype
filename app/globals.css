@@ -252,34 +252,34 @@ body {
   --outline: #6b7280;
   --outline-variant: #374151;
 
-  /* Primary tier system - Violet Indigo */
-  --primary: #a78bfa;
-  --on-primary: #2e1065;
-  --primary-container: #7C3AED !important;
-  --on-primary-container: #ffffff;
-  --primary-strong: #7C3AED !important;
-  --primary-weak: rgba(124, 58, 237, 0.12);
-  --primary-weak-hover: rgba(124, 58, 237, 0.08);
-  --primary-accent: rgba(124, 58, 237, 0.40);
+  /* Primary tier system - Light Violet */
+  --primary: #e9d5ff;
+  --on-primary: #3b0764;
+  --primary-container: #D8B4FE !important;
+  --on-primary-container: #2d0a54;
+  --primary-strong: #D8B4FE !important;
+  --primary-weak: rgba(216, 180, 254, 0.12);
+  --primary-weak-hover: rgba(216, 180, 254, 0.08);
+  --primary-accent: rgba(216, 180, 254, 0.40);
   --inverse-primary: #6d28d9;
-  --surface-tint: #c4b5fd;
-  --primary-gradient-start: #a78bfa;
-  --primary-gradient-end: #7C3AED;
+  --surface-tint: #f3e8ff;
+  --primary-gradient-start: #e9d5ff;
+  --primary-gradient-end: #D8B4FE;
   --icon-container-bg: #1A2230;
-  --glow-primary-color: 124, 58, 237;
+  --glow-primary-color: 216, 180, 254;
 
   /* Onboarding effects */
-  --onboarding-glow-light: rgba(124, 58, 237, 0.25);
-  --onboarding-glow-dark: rgba(80, 30, 180, 0.10);
-  --onboarding-glow-bright: rgba(160, 90, 255, 0.40);
-  --onboarding-ripple-1: rgba(124, 58, 237, 0.4);
-  --onboarding-ripple-2: rgba(100, 40, 200, 0.25);
-  --onboarding-ripple-3: rgba(120, 50, 220, 0.2);
-  --onboarding-cube-border: rgba(150, 90, 255, 0.5);
-  --onboarding-cube-bg: rgba(120, 60, 220, 0.1);
-  --onboarding-cube-shadow: rgba(124, 58, 237, 0.2);
-  --onboarding-star-shadow: rgba(160, 110, 255, 0.4);
-  --onboarding-bottom-gradient: rgba(124, 58, 237, 0.08);
+  --onboarding-glow-light: rgba(216, 180, 254, 0.25);
+  --onboarding-glow-dark: rgba(147, 51, 234, 0.10);
+  --onboarding-glow-bright: rgba(229, 217, 255, 0.40);
+  --onboarding-ripple-1: rgba(216, 180, 254, 0.4);
+  --onboarding-ripple-2: rgba(196, 124, 244, 0.25);
+  --onboarding-ripple-3: rgba(217, 145, 255, 0.2);
+  --onboarding-cube-border: rgba(232, 204, 255, 0.5);
+  --onboarding-cube-bg: rgba(216, 180, 254, 0.1);
+  --onboarding-cube-shadow: rgba(216, 180, 254, 0.2);
+  --onboarding-star-shadow: rgba(243, 232, 255, 0.4);
+  --onboarding-bottom-gradient: rgba(216, 180, 254, 0.08);
 
   --secondary: #6a7a90;
   --on-secondary: #0d2830;

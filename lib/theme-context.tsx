@@ -33,7 +33,7 @@ export const THEMES: ThemeDefinition[] = [
     nameKey: 'theme.violet',
     descKey: 'theme.violetDesc',
     mode: 'dark',
-    swatches: ['#0B0F14', '#4F46E5', '#0CA678'],
+    swatches: ['#0B0F14', '#D8B4FE', '#0CA678'],
     className: 'theme-violet',
     htmlBg: '#0B0F14',
 
