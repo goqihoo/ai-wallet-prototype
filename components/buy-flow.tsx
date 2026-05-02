@@ -195,6 +195,9 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               />
             </div>
 
+            {/* Spacer to push payment channel down */}
+            <div className="flex-1" />
+
             {/* Payment Channel */}
             <div className="mb-3">
               <p className="text-xs text-on-surface-variant mb-2">{t("buy.paymentChannel")}</p>
