@@ -513,7 +513,7 @@ function SettingRow({
 
 export default function SettingsPage() {
   const router = useRouter()
-  const { userType, setUserType, onboardingMethod, setOnboardingMethod } = useWallet()
+  const { userType, setUserType, onboardingMethod, setOnboardingMethod, clearWalletData } = useWallet()
   const { language, setLanguage, t, languageNames, languageFlags } = useTranslation()
   const { currency, setCurrency } = useCurrency()
 
@@ -662,7 +662,10 @@ export default function SettingsPage() {
 
           {/* Group 5: Danger */}
           <div className="bg-surface-container-high rounded-2xl overflow-hidden">
-            <button onClick={() => router.push("/")} className="w-full flex items-center gap-3 px-4 py-3.5 hover:bg-surface-container-highest/50 transition-colors">
+            <button onClick={() => {
+              clearWalletData()
+              router.push("/")
+            }} className="w-full flex items-center gap-3 px-4 py-3.5 hover:bg-surface-container-highest/50 transition-colors">
               <div className="w-8 h-8 rounded-full bg-destructive/15 flex items-center justify-center shrink-0">
                 <LogOut className="w-[18px] h-[18px] text-destructive" strokeWidth={1.8} />
               </div>

@@ -77,6 +77,9 @@ interface WalletState {
     toIcon: string,
     toPrice: number
   ) => void
+
+  // Clear all wallet data (for logout)
+  clearWalletData: () => void
 }
 
 const WalletContext = createContext<WalletState | undefined>(undefined)
@@ -295,6 +298,26 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     })
   }, [recalculateTotalBalance, setTokenBalances])
 
+  // Clear all wallet data (for logout)
+  const clearWalletData = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('wallet_onboardingMethod')
+      localStorage.removeItem('wallet_isBackedUp')
+      localStorage.removeItem('wallet_tokenBalances')
+      localStorage.removeItem('wallet_fiatBalance')
+    }
+    // Reset all state to initial values
+    setOnboardingMethodState(null)
+    setIsBackedUpState(false)
+    setTokenBalancesState({})
+    setTotalBalance(0)
+    setHasBalance(false)
+    setFiatBalanceState(10000)
+    setUserType("beginner")
+    setCurrentChain("base")
+    setCurrentAccount(defaultAccount)
+  }, [])
+
   return (
     <WalletContext.Provider value={{
       onboardingMethod,
@@ -316,6 +339,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       buyToken,
       sellToken,
       swapTokens,
+      clearWalletData,
     }}>
       {children}
     </WalletContext.Provider>
