@@ -104,7 +104,7 @@ export function ContactItem({
   )
 
   // 暗色模式：返回一个单独卡片；亮色模式：返回一个列表行
-  const style = isLightMode && !isLast ? { borderColor: "var(--token-card-divider)" } : undefined
+  const style = isLightMode && !isLast ? { borderColor: "var(--divider-variant)" } : undefined
 
   if (onClick) {
     return (

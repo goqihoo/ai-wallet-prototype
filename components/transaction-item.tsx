@@ -88,7 +88,7 @@ export function TransactionItem({ tx, isLast, onClick }: TransactionItemProps) {
     <button
       onClick={onClick}
       className={`w-full text-left ${containerClass}`}
-      style={isLightMode && !isLast ? { borderColor: "var(--token-card-divider)" } : undefined}
+      style={isLightMode && !isLast ? { borderColor: "var(--divider-variant)" } : undefined}
     >
       {inner}
     </button>

@@ -77,13 +77,13 @@ export function TokenCard({ token, selected, onClick, href, quantity, right, cla
   
   if (href) {
     return (
-      <Link href={href} prefetch={true} className={cardClassName(selected, isLightMode, isLast, className)} style={isLightMode && !isLast ? { borderColor: "var(--token-card-divider)" } : undefined}>
+      <Link href={href} prefetch={true} className={cardClassName(selected, isLightMode, isLast, className)} style={isLightMode && !isLast ? { borderColor: "var(--divider-variant)" } : undefined}>
         <TokenCardInner token={token} quantity={quantity} right={right} />
       </Link>
     )
   }
   return (
-    <button onClick={onClick} className={cardClassName(selected, isLightMode, isLast, className)} style={isLightMode && !isLast ? { borderColor: "var(--token-card-divider)" } : undefined}>
+    <button onClick={onClick} className={cardClassName(selected, isLightMode, isLast, className)} style={isLightMode && !isLast ? { borderColor: "var(--divider-variant)" } : undefined}>
       <TokenCardInner token={token} quantity={quantity} right={right} />
     </button>
   )
