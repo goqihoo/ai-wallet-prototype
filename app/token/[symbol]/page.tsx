@@ -288,7 +288,7 @@ export default function TokenDetailPage() {
             <Image src={token.logo} alt={token.name} width={32} height={32} className="w-full h-full object-cover" />
           </div>
           <span className="text-base font-semibold text-foreground">{token.name}</span>
-          {isWhitelisted(symbol) && <ShieldCheck className="w-4 h-4 text-primary-container" />}
+          {isWhitelisted(symbol) && <ShieldCheck className="w-4 h-4 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />}
         </div>
 
         <button
