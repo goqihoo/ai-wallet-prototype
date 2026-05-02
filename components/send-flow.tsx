@@ -372,27 +372,23 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   @keyframes scanLine { 0% { top: 0%; } 100% { top: 100%; } }
                   .scan-line { animation: scanLine 1s linear infinite; }
                 `}</style>
-                <div className="flex items-center gap-3 py-4">
+                <div className="flex items-center gap-3 py-3">
                   <div className={`w-12 h-12 rounded-[12px] shrink-0 flex items-center justify-center ${addressChecked && addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressChecked && addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-primary-container/20"}`}>
                     <Wallet className={`w-6 h-6 ${addressChecked && addressRisk === "dangerous" ? "text-[#ef4444]" : addressChecked && addressRisk === "risky" ? "text-[#f59e0b]" : "text-primary-container"}`} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2 mb-0.5">
-                      <p className="text-xs text-on-surface-variant">{t("send.recipientAddress")}</p>
-                      {addressChecking ? (
-                        <div className="flex items-center gap-1 text-primary-container">
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          <span className="text-xs">{t("send.checking")}</span>
-                        </div>
-                      ) : addressChecked && addressRisk === "safe" ? (
-                        <div className="flex items-center gap-1 text-[#22c55e]">
-                          <Shield className="w-4 h-4" />
-                          <span className="text-xs">{t("send.noRisk")}</span>
-                        </div>
-                      ) : null}
-                    </div>
                     <p className="text-sm font-medium text-foreground break-all">{address}</p>
                   </div>
+                  {addressChecking ? (
+                    <div className="flex items-center gap-1 text-primary-container shrink-0">
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    </div>
+                  ) : addressChecked && addressRisk === "safe" ? (
+                    <div className="flex items-center gap-1 text-[#22c55e] shrink-0">
+                      <Shield className="w-4 h-4" />
+                      <span className="text-xs hidden sm:inline">{t("send.noRisk")}</span>
+                    </div>
+                  ) : null}
                 </div>
                 {addressChecked && addressRisk === "risky" && (
                   <p className="text-xs text-[#f59e0b] mt-2 flex items-center gap-1.5">
