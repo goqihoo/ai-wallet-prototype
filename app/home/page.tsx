@@ -19,7 +19,7 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
-  ClockIcon,
+
 } from "lucide-react"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
@@ -40,6 +40,7 @@ import { useAppTheme } from "@/lib/theme-context"
 import { isWhitelisted, isStablecoin } from "@/lib/whitelist-tokens"
 import Image from "next/image"
 import { TokenCard } from "@/components/token-card"
+import { ActionButton } from "@/components/action-button"
 
 type WalletEntryType = "new" | "exchange" | "import"
 
@@ -231,42 +232,14 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         </>
       )}
 
-      {hasAssets && <div className="mx-5 mb-6 flex gap-3">
-        {[
-          { icon: Send, labelKey: "home.send", onClick: onSendClick, href: null },
-          { icon: QrCode, labelKey: "home.receive", onClick: onReceiveClick, href: null },
-          { icon: DollarSign, labelKey: "home.cashBuy", onClick: onBuyClick, href: null },
-          { icon: ClockIcon, labelKey: "home.history", onClick: onHistoryClick, href: null },
-        ].map((action) => (
-          action.href ? (
-            <Link
-              key={action.labelKey}
-              href={action.href}
-              className={`flex-1 ${isLightMode
-                ? "flex flex-col items-center gap-2.5 py-4 px-2 rounded-2xl active:scale-95 transition-all"
-                : "phantom-action-btn"
-              }`}
-              style={isLightMode ? { backgroundColor: 'var(--primary-weak)' } : undefined}
-            >
-              <action.icon className="w-6 h-6 text-primary-container" />
-              <span className="text-xs font-semibold text-primary-container">{t(action.labelKey)}</span>
-            </Link>
-          ) : (
-            <button
-              key={action.labelKey}
-              onClick={action.onClick}
-              className={`flex-1 ${isLightMode
-                ? "flex flex-col items-center gap-2.5 py-4 px-2 rounded-2xl active:scale-95 transition-all"
-                : "phantom-action-btn"
-              }`}
-              style={isLightMode ? { backgroundColor: 'var(--primary-weak)' } : undefined}
-            >
-              <action.icon className="w-6 h-6 text-primary-container" />
-              <span className={`text-xs font-semibold ${isLightMode ? "text-primary-container" : "text-on-surface-variant/60"}`}>{t(action.labelKey)}</span>
-            </button>
-          )
-        ))}
-      </div>}
+      {hasAssets && (
+        <div className="mx-5 mb-6 flex gap-3">
+          <ActionButton icon={Send}      label={t("home.send")}    onClick={onSendClick}    isLightMode={isLightMode} />
+          <ActionButton icon={ArrowLeftRight} label={t("home.swap")}    href="/swap"             isLightMode={isLightMode} />
+          <ActionButton icon={QrCode}    label={t("home.receive")} onClick={onReceiveClick} isLightMode={isLightMode} />
+          <ActionButton icon={DollarSign} label={t("home.cashBuy")} onClick={onBuyClick}     isLightMode={isLightMode} />
+        </div>
+      )}
 
       {hasAssets && <div className="mx-5 mb-4">
         {/* Stable Assets Section */}
