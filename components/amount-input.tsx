@@ -2,6 +2,7 @@
 
 import { ArrowUpDown } from "lucide-react"
 import { NumericKeypad } from "@/components/numeric-keypad"
+import { PercentageButtons } from "@/components/percentage-buttons"
 
 interface AmountInputProps {
   amount: string
@@ -18,6 +19,8 @@ interface AmountInputProps {
   showKeypad?: boolean
   size?: 'small' | 'large'
   t: (key: string) => string
+  percentageOptions?: number[]
+  onPercentageSelect?: (percentage: number) => void
 }
 
 export function AmountInput({
@@ -35,6 +38,8 @@ export function AmountInput({
   showKeypad = true,
   size = 'large',
   t,
+  percentageOptions,
+  onPercentageSelect,
 }: AmountInputProps) {
   return (
     <div className="space-y-3">
@@ -70,6 +75,15 @@ export function AmountInput({
             </button>
           )}
         </div>
+      )}
+
+      {/* Percentage Buttons */}
+      {percentageOptions && onPercentageSelect && (
+        <PercentageButtons
+          options={percentageOptions}
+          onSelect={onPercentageSelect}
+          maxLabel="Max"
+        />
       )}
 
       {/* Keypad */}
