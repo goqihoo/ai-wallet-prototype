@@ -17,6 +17,7 @@ import { TradeAmountDisplay } from "@/components/trade-amount-display"
 import { PaymentMethodSelector } from "@/components/payment-method-selector"
 import { PercentageButtons } from "@/components/percentage-buttons"
 import { NumericKeypad } from "@/components/numeric-keypad"
+import { TokenSelectorSheet } from "@/components/token-selector-sheet"
 import Image from "next/image"
 
 // Build a lookup map from the whitelist
@@ -120,6 +121,12 @@ export default function TokenDetailPage() {
   const [tradeType, setTradeType] = useState<"buy" | "sell">("buy")
   const [showBuyFlow, setShowBuyFlow] = useState(false)
   const [copied, setCopied] = useState(false)
+
+  // Pay token selector
+  const [showPayTokenSelector, setShowPayTokenSelector] = useState(false)
+  const [payToken, setPayToken] = useState<{ symbol: string; name: string; logo: string }>({ symbol: "USDT", name: "Tether USD", logo: "/tokens/usdt.png" })
+  const [showReceiveTokenSelector, setShowReceiveTokenSelector] = useState(false)
+  const [receiveToken, setReceiveToken] = useState<{ symbol: string; name: string; logo: string }>({ symbol: "USDC", name: "USD Coin", logo: "/tokens/usdc.png" })
   
   // Mock available balance for trading
   const availableUsdt = 2000.00
@@ -471,11 +478,11 @@ export default function TokenDetailPage() {
 
               {/* Payment Method Selector */}
               <PaymentMethodSelector
-                tokenSymbol={buyInputMode === "usdt" ? currencyInfo.code : token.symbol}
-                tokenIcon={buyInputMode === "token" ? token.icon : undefined}
+                tokenSymbol={payToken.symbol}
+                tokenLogo={payToken.logo}
                 label={t("token.pay")}
-                onToggle={() => { setBuyInputMode(m => m === "usdt" ? "token" : "usdt"); setBuyAmount("") }}
-                onSwap={() => { setBuyInputMode(m => m === "usdt" ? "token" : "usdt"); setBuyAmount("") }}
+                onOpenSelector={() => setShowPayTokenSelector(true)}
+                onSwap={() => { setBuyAmount("") }}
               />
 
               {/* Percentage Buttons */}
@@ -586,11 +593,11 @@ export default function TokenDetailPage() {
 
               {/* Payment Method Selector */}
               <PaymentMethodSelector
-                tokenSymbol={sellInputMode === "token" ? token.symbol : currencyInfo.code}
-                tokenIcon={sellInputMode === "token" ? token.icon : undefined}
-                label={t("token.sell")}
-                onToggle={() => { setSellInputMode(m => m === "token" ? "usdt" : "token"); setSellAmount("") }}
-                onSwap={() => { setSellInputMode(m => m === "token" ? "usdt" : "token"); setSellAmount("") }}
+                tokenSymbol={receiveToken.symbol}
+                tokenLogo={receiveToken.logo}
+                label={t("token.receive")}
+                onOpenSelector={() => setShowReceiveTokenSelector(true)}
+                onSwap={() => { setSellAmount("") }}
               />
 
               {/* Percentage Buttons */}
@@ -743,6 +750,24 @@ export default function TokenDetailPage() {
       <ReceiveSheet
         open={showReceiveSheet}
         onClose={() => setShowReceiveSheet(false)}
+      />
+
+      {/* Pay Token Selector */}
+      <TokenSelectorSheet
+        open={showPayTokenSelector}
+        onClose={() => setShowPayTokenSelector(false)}
+        onSelect={(sym, name, logo) => { setPayToken({ symbol: sym, name, logo }); setBuyAmount("") }}
+        title={t("token.youPay")}
+        excludeSymbol={token.symbol}
+      />
+
+      {/* Receive Token Selector */}
+      <TokenSelectorSheet
+        open={showReceiveTokenSelector}
+        onClose={() => setShowReceiveTokenSelector(false)}
+        onSelect={(sym, name, logo) => { setReceiveToken({ symbol: sym, name, logo }); setSellAmount("") }}
+        title={t("token.youReceive")}
+        excludeSymbol={token.symbol}
       />
     </div>
   )
