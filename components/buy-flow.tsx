@@ -164,7 +164,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               const found = allTokens.find(t => t.symbol === token.symbol)
               if (found) handleSelectToken(found)
             }}
-            onClose={onClose}
+            onClose={() => {}} // Don't close the sheet when selecting, handleSelectToken advances to step 2
             tokens={allTokens.map(t => ({ ...t, verified: true }))}
             selectedSymbol={selectedToken?.symbol}
             recommendedCount={2}
