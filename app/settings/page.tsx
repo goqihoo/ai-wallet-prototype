@@ -94,12 +94,13 @@ function validateAddress(addr: string, t: (k: string) => string): string | null 
 // ─── Contacts sub-components ─────────────────────────────────────────────────
 
 function ContactRow({
-  contact, onEdit, onCopy, copied,
+  contact, onEdit, onCopy, copied, t
 }: {
   contact: Contact
   onEdit: (c: Contact) => void
   onCopy: (id: string, address: string) => void
   copied: string | null
+  t: (k: string) => string
 }) {
   const isSafe = contact.status === "safe"
   return (
@@ -415,7 +416,7 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
                       </button>
                     )}
                     <div className="flex-1 min-w-0">
-                      <ContactRow contact={contact} onEdit={setEditTarget} onCopy={handleCopy} copied={copied} />
+                      <ContactRow contact={contact} onEdit={setEditTarget} onCopy={handleCopy} copied={copied} t={t} />
                     </div>
                   </div>
                 ))}
@@ -574,7 +575,6 @@ export default function SettingsPage() {
               <SettingRow
                 icon={Trash2}
                 label={t("settings.clearCache")}
-                right={<span className="flex items-center gap-1 text-xs font-medium text-primary-container">{cacheCleared ? t("common.done") : t("common.clear")}</span>}
                 divider={false}
               />
             </button>
