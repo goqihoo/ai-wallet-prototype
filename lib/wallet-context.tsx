@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext, useState, ReactNode } from "react"
+import { createContext, useContext, useState, ReactNode, useCallback } from "react"
 
 export type OnboardingMethod = "exchange" | "new" | "import" | null
 export type UserType = "beginner" | "normal" | "professional"
@@ -10,6 +10,17 @@ export interface Account {
   name: string
   address: string
   shortAddress: string
+}
+
+// Token balance record
+export interface TokenBalance {
+  symbol: string
+  name: string
+  balance: number      // Token amount
+  usdValue: number     // USD value
+  icon: string
+  price: number        // Current price per token
+  change24h: number    // 24h change percentage
 }
 
 interface WalletState {
@@ -36,6 +47,22 @@ interface WalletState {
   // Whether the wallet has received funds (controls which home view is shown)
   hasBalance: boolean
   setHasBalance: (has: boolean) => void
+
+  // Token balances map (symbol -> TokenBalance)
+  tokenBalances: Record<string, TokenBalance>
+  
+  // Total portfolio value in USD
+  totalBalance: number
+
+  // Available fiat balance for buying (simulated)
+  fiatBalance: number
+  setFiatBalance: (amount: number) => void
+
+  // Buy token action
+  buyToken: (symbol: string, name: string, icon: string, amount: number, price: number, change24h: number, usdSpent: number) => void
+  
+  // Sell token action
+  sellToken: (symbol: string, amount: number, usdReceived: number) => void
 }
 
 const WalletContext = createContext<WalletState | undefined>(undefined)
@@ -53,6 +80,81 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const [currentChain, setCurrentChain] = useState<ChainType>("base")
   const [currentAccount, setCurrentAccount] = useState<Account>(defaultAccount)
   const [hasBalance, setHasBalance] = useState(false)
+  const [tokenBalances, setTokenBalances] = useState<Record<string, TokenBalance>>({})
+  const [totalBalance, setTotalBalance] = useState(0)
+  const [fiatBalance, setFiatBalance] = useState(10000) // Start with $10,000 simulated fiat
+
+  // Calculate total balance from all tokens
+  const recalculateTotalBalance = useCallback((balances: Record<string, TokenBalance>) => {
+    const total = Object.values(balances).reduce((sum, token) => sum + token.usdValue, 0)
+    setTotalBalance(total)
+    setHasBalance(total > 0)
+  }, [])
+
+  // Buy token action
+  const buyToken = useCallback((
+    symbol: string,
+    name: string,
+    icon: string,
+    amount: number,
+    price: number,
+    change24h: number,
+    usdSpent: number
+  ) => {
+    setTokenBalances(prev => {
+      const existing = prev[symbol]
+      const newBalance = existing ? existing.balance + amount : amount
+      const newUsdValue = newBalance * price
+      
+      const updated = {
+        ...prev,
+        [symbol]: {
+          symbol,
+          name,
+          icon,
+          balance: newBalance,
+          usdValue: newUsdValue,
+          price,
+          change24h
+        }
+      }
+      
+      recalculateTotalBalance(updated)
+      return updated
+    })
+    
+    setFiatBalance(prev => Math.max(0, prev - usdSpent))
+  }, [recalculateTotalBalance])
+
+  // Sell token action
+  const sellToken = useCallback((symbol: string, amount: number, usdReceived: number) => {
+    setTokenBalances(prev => {
+      const existing = prev[symbol]
+      if (!existing) return prev
+      
+      const newBalance = Math.max(0, existing.balance - amount)
+      
+      if (newBalance === 0) {
+        const { [symbol]: _, ...rest } = prev
+        recalculateTotalBalance(rest)
+        return rest
+      }
+      
+      const updated = {
+        ...prev,
+        [symbol]: {
+          ...existing,
+          balance: newBalance,
+          usdValue: newBalance * existing.price
+        }
+      }
+      
+      recalculateTotalBalance(updated)
+      return updated
+    })
+    
+    setFiatBalance(prev => prev + usdReceived)
+  }, [recalculateTotalBalance])
 
   return (
     <WalletContext.Provider value={{
@@ -68,6 +170,12 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       setCurrentAccount,
       hasBalance,
       setHasBalance,
+      tokenBalances,
+      totalBalance,
+      fiatBalance,
+      setFiatBalance,
+      buyToken,
+      sellToken,
     }}>
       {children}
     </WalletContext.Provider>

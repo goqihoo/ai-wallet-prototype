@@ -12,6 +12,7 @@ import { TransactionHistorySheet } from "@/components/transaction-history-sheet"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
 import { WHITELIST_TOKENS, isWhitelisted } from "@/lib/whitelist-tokens"
+import { useWallet } from "@/lib/wallet-context"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TradeAmountDisplay } from "@/components/trade-amount-display"
 import { PaymentMethodSelector } from "@/components/payment-method-selector"
@@ -97,6 +98,7 @@ export default function TokenDetailPage() {
   const router = useRouter()
   const { t } = useTranslation()
   const { currency, currencyInfo, formatCurrency, formatNative } = useCurrency()
+  const { buyToken, sellToken, fiatBalance } = useWallet()
   const symbol = (params.symbol as string).toUpperCase()
   const token = tokenData[symbol] || tokenData["USDC"]
   
@@ -129,7 +131,7 @@ export default function TokenDetailPage() {
   const [receiveToken, setReceiveToken] = useState<{ symbol: string; name: string; logo: string }>({ symbol: "USDC", name: "USD Coin", logo: "/tokens/usdc.png" })
   
   // Mock available balance for trading
-  const availableUsdt = 2000.00
+  const availableUsdt = fiatBalance
   const availableToken = 1.5000
 
   const chartData = generateCandlestickData(token.priceNum, activePeriod)
@@ -201,6 +203,26 @@ export default function TokenDetailPage() {
   }
 
   function handleConfirmTrade() {
+    if (tradeType === "buy" && buyUsdtSpent > 0) {
+      // Call buyToken to update wallet state
+      buyToken(
+        token.symbol,
+        token.name,
+        token.icon,
+        parseFloat(buyTokenReceive),
+        token.usdtRate,
+        token.change24h,
+        buyUsdtSpent
+      )
+    } else if (tradeType === "sell" && sellTokenAmount > 0) {
+      // Call sellToken to update wallet state
+      sellToken(
+        token.symbol,
+        sellTokenAmount,
+        parseFloat(sellUsdtAmount)
+      )
+    }
+    
     setShowBuyConfirm(false)
     setShowSellConfirm(false)
     setShowTradeSuccess(true)

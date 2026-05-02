@@ -52,10 +52,6 @@ const tokens = [
   { symbol: "VIRTUAL", name: "Virtuals Protocol",     amount: "31.00",  valueUSD: 56.73,     profit: 8.90,   logo: "/tokens/virtual.png" },
 ]
 
-// Split tokens using whitelist stablecoin flag
-const stablecoins = tokens.filter(t => isStablecoin(t.symbol))
-const cryptoAssets = tokens.filter(t => !isStablecoin(t.symbol))
-
 // Non-whitelisted tokens shown in the hidden section
 const hiddenTokens = [
   { symbol: "O3",      name: "O3 Swap",      amount: "120.00", logo: null },
@@ -161,13 +157,26 @@ function EmptyWalletHome({
   )
 }
 
-function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, onHistoryClick, balance = 4852.35, hasAssets = true, entryType = "import" }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; onHistoryClick: () => void; balance?: number; hasAssets?: boolean; entryType?: WalletEntryType }) {
+interface TokenDisplay {
+  symbol: string
+  name: string
+  amount: string
+  valueUSD: number
+  profit: number
+  logo: string
+}
+
+function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, onHistoryClick, balance = 4852.35, hasAssets = true, entryType = "import", displayTokens = [] }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; onHistoryClick: () => void; balance?: number; hasAssets?: boolean; entryType?: WalletEntryType; displayTokens?: TokenDisplay[] }) {
   const { currentDef } = useAppTheme()
   const { formatCurrency } = useCurrency()
   const isLightMode = currentDef?.mode === 'light'
   const { t } = useTranslation()
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(false)
+
+  // Split display tokens using whitelist stablecoin flag
+  const displayStablecoins = displayTokens.filter(t => isStablecoin(t.symbol))
+  const displayCryptoAssets = displayTokens.filter(t => !isStablecoin(t.symbol))
 
   return (
     <>
@@ -261,14 +270,14 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
 
       {hasAssets && <div className="mx-5 mb-4">
         {/* Stable Assets Section */}
-        {stablecoins.length > 0 && (
+        {displayStablecoins.length > 0 && (
           <>
             <div className="flex items-center gap-2 mb-4">
               <h3 className="text-base font-semibold text-foreground leading-none">{t("home.stableAssets")}</h3>
               <HelpTip title={t("home.stableAssets")} description={t("home.stableAssetsHelp")} closeLabel={t("common.close") || "Close"} />
             </div>
             <div className={isLightMode ? "space-y-0 mb-5" : "space-y-2 mb-5"}>
-              {stablecoins.map((token) => (
+              {displayStablecoins.map((token) => (
                 <Link
                   key={token.symbol}
                   href={`/token/${token.symbol}`}
@@ -304,14 +313,14 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         )}
 
         {/* Investment Assets Section */}
-        {cryptoAssets.length > 0 && (
+        {displayCryptoAssets.length > 0 && (
           <>
             <div className="flex items-center gap-2 mb-4">
               <h3 className="text-base font-semibold text-foreground leading-none">{t("home.investmentAssets")}</h3>
               <HelpTip title={t("home.investmentAssets")} description={t("home.investmentAssetsHelp")} closeLabel={t("common.close") || "Close"} />
             </div>
             <div className={isLightMode ? "space-y-0" : "space-y-2"}>
-              {cryptoAssets.map((token) => (
+              {displayCryptoAssets.map((token) => (
                 <Link
                   key={token.symbol}
                   href={`/token/${token.symbol}`}
@@ -416,7 +425,7 @@ export default function HomePage() {
   const [showBackupReminder, setShowBackupReminder] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const [pendingActionAfterBackup, setPendingActionAfterBackup] = useState<"buy" | "withdraw" | null>(null)
-  const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance, isBackedUp } = useWallet()
+  const { setOnboardingMethod, setIsBackedUp, setUserType, onboardingMethod, hasBalance: contextHasBalance, isBackedUp, tokenBalances, totalBalance: walletTotalBalance } = useWallet()
   const { formatCurrency } = useCurrency()
 
   useEffect(() => {
@@ -437,11 +446,21 @@ export default function HomePage() {
     // If no fromParam, keep the current entryType (e.g. navigating back from settings)
   }, [fromParam]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Use wallet context balances for new/exchange, mock data for import
   const hasAssets = entryType === "import" || contextHasBalance
 
-  // Calculate total balance from tokens
-  const displayTokens = hasAssets ? tokens : []
-  const totalBalanceUSD = displayTokens.reduce((sum, token) => sum + token.valueUSD, 0)
+  // Build token list from wallet context or use mock data for imported wallets
+  const walletTokenList = Object.values(tokenBalances).map(tb => ({
+    symbol: tb.symbol,
+    name: tb.name,
+    amount: tb.balance.toFixed(tb.balance < 1 ? 6 : 2),
+    valueUSD: tb.usdValue,
+    profit: tb.change24h,
+    logo: tb.icon
+  }))
+  
+  const displayTokens = entryType === "import" ? tokens : walletTokenList
+  const totalBalanceUSD = entryType === "import" ? tokens.reduce((sum, token) => sum + token.valueUSD, 0) : walletTotalBalance
 
   return (
     <div className="h-full overflow-y-auto bg-background pb-20">
@@ -463,6 +482,7 @@ export default function HomePage() {
         balance={totalBalanceUSD}
         hasAssets={hasAssets}
         entryType={entryType}
+        displayTokens={displayTokens}
         onExchangeWithdrawClick={() => {
           // Show backup reminder if not backed up and coming from exchange
           if (entryType === "exchange" && !isBackedUp) {
