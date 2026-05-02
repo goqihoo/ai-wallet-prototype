@@ -1,4 +1,5 @@
 import React from "react"
+import Link from "next/link"
 import Image from "next/image"
 import { ShieldCheck } from "lucide-react"
 
@@ -9,26 +10,30 @@ export interface TokenCardToken {
   verified?: boolean
 }
 
-interface TokenCardProps {
+interface TokenCardBaseProps {
   token: TokenCardToken
   selected?: boolean
-  onClick: () => void
   /** Quantity of the token to display before the symbol. */
   quantity?: string | number
   /** Content rendered on the right side of the card. */
   right?: React.ReactNode
+  className?: string
 }
 
-export function TokenCard({ token, selected, onClick, quantity, right }: TokenCardProps) {
+type TokenCardProps =
+  | (TokenCardBaseProps & { href: string; onClick?: never })
+  | (TokenCardBaseProps & { onClick: () => void; href?: never })
+
+const cardClassName = (selected?: boolean, extra?: string) =>
+  `w-full flex items-center gap-3 p-3 rounded-2xl transition-colors text-left ${
+    selected
+      ? "bg-primary-container/15 ring-1 ring-primary-container/40"
+      : "bg-surface-container-high hover:bg-surface-container-highest"
+  } ${extra ?? ""}`
+
+function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "token" | "quantity" | "right">) {
   return (
-    <button
-      onClick={onClick}
-      className={`w-full flex items-center gap-3 p-3 rounded-2xl transition-colors text-left ${
-        selected
-          ? "bg-primary-container/15 ring-1 ring-primary-container/40"
-          : "bg-surface-container-high hover:bg-surface-container-highest"
-      }`}
-    >
+    <>
       <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
         <Image
           src={token.logo}
@@ -46,7 +51,7 @@ export function TokenCard({ token, selected, onClick, quantity, right }: TokenCa
           )}
         </div>
         <div className="flex items-center gap-1">
-          {quantity && (
+          {quantity !== undefined && quantity !== "" && (
             <span className="text-xs text-on-surface-variant">{quantity}</span>
           )}
           <span className="text-xs text-on-surface-variant">{token.symbol}</span>
@@ -55,6 +60,21 @@ export function TokenCard({ token, selected, onClick, quantity, right }: TokenCa
       {right !== undefined && (
         <div className="shrink-0 text-right">{right}</div>
       )}
+    </>
+  )
+}
+
+export function TokenCard({ token, selected, onClick, href, quantity, right, className }: TokenCardProps) {
+  if (href) {
+    return (
+      <Link href={href} prefetch={true} className={cardClassName(selected, className)}>
+        <TokenCardInner token={token} quantity={quantity} right={right} />
+      </Link>
+    )
+  }
+  return (
+    <button onClick={onClick} className={cardClassName(selected, className)}>
+      <TokenCardInner token={token} quantity={quantity} right={right} />
     </button>
   )
 }
