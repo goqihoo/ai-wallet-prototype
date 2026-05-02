@@ -570,7 +570,13 @@ export default function SettingsPage() {
               <SettingRow icon={Wallet} label={t("settings.backupWallet")} sub={t("settings.backupDesc")} right={chevron} />
             </button>
             <button onClick={() => setShowContactsSheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow icon={Users} label={t("settings.contacts")} sub={t("settings.contactsDesc")} right={chevron} divider={false} />
+              <SettingRow icon={Users} label={t("settings.contacts")} sub={t("settings.contactsDesc")} right={chevron} />
+            </button>
+            <button onClick={() => setShowUserLevelSheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
+              <SettingRow icon={BadgeCheck} label={t("settings.userLevel")} right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{userTypeLabelMap[userType]} {chevron}</span>} />
+            </button>
+            <button onClick={() => setShowHomeSwitchSheet(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
+              <SettingRow icon={LayoutGrid} label={t("settings.walletState")} right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{currentOnboardingLabel} {chevron}</span>} divider={false} />
             </button>
           </div>
 
