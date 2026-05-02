@@ -37,11 +37,11 @@ body {
   ═══════════════════════════════════════════════════════════════ */
   --background: #000000;
   --surface-container-lowest: #000000;
-  --surface-container-low: #0a0a0c;
-  --surface-container: #121215;
-  --surface-container-high: #1c1c1e;
-  --surface-container-highest: #2c2c2e;
-  --surface-bright: #3a3a3c;
+  --surface-container-low: #121214;
+  --surface-container: #1a1a1c;
+  --surface-container-high: #2c2c2e;
+  --surface-container-highest: #3a3a3c;
+  --surface-bright: #48484a;
   
   /* ═══════════════════════════════════════════════════════════════
      TEXT — High contrast for readability and trust
@@ -243,11 +243,11 @@ body {
 .theme-violet {
   --background: #000000;
   --surface-container-lowest: #000000;
-  --surface-container-low: #0a0a0c;
-  --surface-container: #121215;
-  --surface-container-high: #1c1c1e;
-  --surface-container-highest: #2c2c2e;
-  --surface-bright: #3a3a3c;
+  --surface-container-low: #121214;
+  --surface-container: #1a1a1c;
+  --surface-container-high: #2c2c2e;
+  --surface-container-highest: #3a3a3c;
+  --surface-bright: #48484a;
 
   --on-surface: #f9fafb;
   --on-surface-variant: #9ca3af;
@@ -332,11 +332,11 @@ body {
 .theme-azure {
   --background: #000000;
   --surface-container-lowest: #000000;
-  --surface-container-low: #0a0a0c;
-  --surface-container: #121215;
-  --surface-container-high: #1c1c1e;
-  --surface-container-highest: #2c2c2e;
-  --surface-bright: #3a3a3c;
+  --surface-container-low: #121214;
+  --surface-container: #1a1a1c;
+  --surface-container-high: #2c2c2e;
+  --surface-container-highest: #3a3a3c;
+  --surface-bright: #48484a;
 
   --on-surface: #f9fafb;
   --on-surface-variant: #9ca3af;
@@ -419,11 +419,11 @@ body {
 .theme-cyan {
   --background: #000000;
   --surface-container-lowest: #000000;
-  --surface-container-low: #0a0a0c;
-  --surface-container: #121215;
-  --surface-container-high: #1c1c1e;
-  --surface-container-highest: #2c2c2e;
-  --surface-bright: #3a3a3c;
+  --surface-container-low: #121214;
+  --surface-container: #1a1a1c;
+  --surface-container-high: #2c2c2e;
+  --surface-container-highest: #3a3a3c;
+  --surface-bright: #48484a;
 
   --on-surface: #f9fafb;
   --on-surface-variant: #9ca3af;
@@ -507,11 +507,11 @@ body {
 .theme-midnight {
   --background: #000000;
   --surface-container-lowest: #000000;
-  --surface-container-low: #0a0a0c;
-  --surface-container: #121215;
-  --surface-container-high: #1c1c1e;
-  --surface-container-highest: #2c2c2e;
-  --surface-bright: #3a3a3c;
+  --surface-container-low: #121214;
+  --surface-container: #1a1a1c;
+  --surface-container-high: #2c2c2e;
+  --surface-container-highest: #3a3a3c;
+  --surface-bright: #48484a;
 
   --on-surface: #f9fafb;
   --on-surface-variant: #9ca3af;
@@ -596,11 +596,11 @@ body {
 .theme-coral {
   --background: #000000;
   --surface-container-lowest: #000000;
-  --surface-container-low: #0a0a0c;
-  --surface-container: #121215;
-  --surface-container-high: #1c1c1e;
-  --surface-container-highest: #2c2c2e;
-  --surface-bright: #3a3a3c;
+  --surface-container-low: #121214;
+  --surface-container: #1a1a1c;
+  --surface-container-high: #2c2c2e;
+  --surface-container-highest: #3a3a3c;
+  --surface-bright: #48484a;
 
   --on-surface: #f9fafb;
   --on-surface-variant: #9ca3af;
