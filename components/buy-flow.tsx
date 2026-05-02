@@ -3,9 +3,9 @@
 import { useState, useEffect } from "react"
 import { ChevronLeft, ChevronRight, Check, Copy, Wallet, ShieldCheck, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { AmountInput } from "@/components/amount-input"
 import { TokenSelectContent } from "@/components/token-select-sheet"
 import { NumericKeypad } from "@/components/numeric-keypad"
+import { TradeAmountDisplay } from "@/components/trade-amount-display"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
@@ -177,10 +177,9 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
         {/* Step 2: Input Amount */}
         {step === 2 && (
-          <div className="flex flex-col flex-1 px-4 pt-5 pb-6 min-h-0">
+          <div className="flex flex-col flex-1 min-h-0">
             {/* Payment Channel */}
-            <div className="mb-5">
-              <p className="text-xs text-on-surface-variant mb-2">{t("buy.paymentChannel")}</p>
+            <div className="px-4 pt-4">
               <button className="w-full flex items-center justify-between p-3 bg-surface-container-high hover:bg-surface-container-highest rounded-2xl transition-colors">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-full flex items-center justify-center">
@@ -195,29 +194,19 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               </button>
             </div>
 
-            {/* Amount Input Card */}
-            <div className="mb-5">
-              <AmountInput
-                amount={amount}
-                displayAmount={showInFiat ? `${getCurrencySymbol()}${parseFloat(amount).toLocaleString('en-US', { maximumFractionDigits: 2 })}` : `${parseFloat(amount).toLocaleString('en-US', { maximumFractionDigits: 2 })} ${selectedToken?.symbol || "ETH"}`}
-                secondaryAmount={showInFiat ? `≈ ${tokenAmount} ${selectedToken?.symbol || "ETH"}` : `≈ ${getCurrencySymbol()}${(parseFloat(amount) * (EXCHANGE_RATES[currency] || 1) / (showInFiat ? 1 : selectedToken?.price || 1)).toFixed(2)}`}
-                unitLabel={showInFiat ? getCurrencySymbol() : selectedToken?.symbol || "ETH"}
-                onKeyPress={handleKeyPress}
-                onToggleUnit={() => { setShowInFiat(v => !v); setAmount("100") }}
-                showToggle={true}
-                hideAvailableBalance={true}
-                showKeypad={false}
-                size="large"
-                t={t}
+            {/* Amount display */}
+            <div className="flex-1 flex items-center justify-center">
+              <TradeAmountDisplay
+                amount={amount || "0"}
+                currencySymbol={getCurrencySymbol()}
+                availableBalance={`≈ ${tokenAmount} ${selectedToken?.symbol || "ETH"}`}
               />
             </div>
 
-            {/* Spacer to push presets and keypad down */}
-            <div className="flex-1" />
-
-            {/* Presets + Keypad */}
-            <div className="flex flex-col gap-1.5 min-h-0">
-              <div className="flex gap-2">
+            {/* Bottom: presets + keypad + CTA */}
+            <div className="flex flex-col">
+              {/* Preset amounts */}
+              <div className="flex gap-2 px-4 mb-3">
                 {presetAmounts.map((preset) => {
                   const convertedAmount = convertFromUSD(preset)
                   return (
@@ -237,23 +226,23 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               </div>
 
               {/* Keypad */}
-              <div className="flex-1 min-h-0 flex flex-col justify-end pb-2">
-                <NumericKeypad onKeyPress={handleKeyPress} showDecimal={true} />
+              <NumericKeypad onKeyPress={handleKeyPress} showDecimal={true} />
+
+              {/* CTA */}
+              <div className="px-4 pb-6 pt-3">
+                <button
+                  onClick={handleContinue}
+                  disabled={!amount || parseFloat(amount) <= 0}
+                  className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
+                    amount && parseFloat(amount) > 0
+                      ? "bg-primary-container glow-primary text-on-primary-container"
+                      : "bg-surface-container-highest text-on-surface-variant"
+                  }`}
+                >
+                  {t("common.continue")}
+                </button>
               </div>
             </div>
-
-            {/* CTA */}
-            <button
-              onClick={handleContinue}
-              disabled={!amount || parseFloat(amount) <= 0}
-              className={`w-full py-4 rounded-2xl text-base font-semibold transition-all mt-4 ${
-                amount && parseFloat(amount) > 0
-                  ? "bg-primary-container glow-primary text-on-primary-container"
-                  : "bg-surface-container-highest text-on-surface-variant"
-              }`}
-            >
-              {t("common.continue")}
-            </button>
           </div>
         )}
 
