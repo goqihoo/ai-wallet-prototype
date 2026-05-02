@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Wallet, Copy, Check } from "lucide-react"
+import { CircleUser, Copy, Check } from "lucide-react"
 import Image from "next/image"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
@@ -45,7 +45,7 @@ export function WalletHeader() {
           onKeyDown={(e) => canSwitch && (e.key === "Enter" || e.key === " ") && setShowAccountSheet(true)}
         >
           <div className="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center">
-            <Wallet className="w-6 h-6 text-primary-container" />
+            <CircleUser className="w-6 h-6 text-primary-container" />
           </div>
           <div className="text-left">
             <div className="flex items-center gap-2 mb-0.5">
