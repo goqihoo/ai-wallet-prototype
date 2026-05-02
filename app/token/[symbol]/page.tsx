@@ -542,14 +542,18 @@ export default function TokenDetailPage() {
               <div className="px-5 pb-6 pt-2 shrink-0">
                 <button
                   onClick={handleBuyProceed}
-                  disabled={!buyAmount || buyUsdtSpent <= 0 || buyUsdtSpent > availableUsdt}
+                  disabled={!buyAmount || buyUsdtSpent <= 0}
                   className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
-                    buyAmount && buyUsdtSpent > 0 && buyUsdtSpent <= availableUsdt
-                      ? "bg-primary-container text-on-primary-container glow-primary"
+                    buyAmount && buyUsdtSpent > 0
+                      ? buyUsdtSpent > availableUsdt
+                        ? "bg-destructive/80 text-on-error"
+                        : "bg-primary-container text-on-primary-container glow-primary"
                       : "bg-surface-container-highest text-on-surface-variant"
                   }`}
                 >
-                  {t("token.buyTitle")}
+                  {buyAmount && buyUsdtSpent > availableUsdt
+                    ? t("token.insufficientBalance")
+                    : t("token.buyTitle")}
                 </button>
               </div>
             </div>
@@ -657,14 +661,18 @@ export default function TokenDetailPage() {
               <div className="px-5 pb-6 pt-2 shrink-0">
                 <button
                   onClick={handleSellProceed}
-                  disabled={!sellAmount || sellTokenAmount <= 0 || sellTokenAmount > availableToken}
+                  disabled={!sellAmount || sellTokenAmount <= 0}
                   className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
-                    sellAmount && sellTokenAmount > 0 && sellTokenAmount <= availableToken
-                      ? "bg-primary-container text-on-primary-container glow-primary"
+                    sellAmount && sellTokenAmount > 0
+                      ? sellTokenAmount > availableToken
+                        ? "bg-destructive/80 text-on-error"
+                        : "bg-primary-container text-on-primary-container glow-primary"
                       : "bg-surface-container-highest text-on-surface-variant"
                   }`}
                 >
-                  {t("token.sellTitle")}
+                  {sellAmount && sellTokenAmount > availableToken
+                    ? t("token.insufficientBalance")
+                    : t("token.sellTitle")}
                 </button>
               </div>
             </div>
