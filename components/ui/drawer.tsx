@@ -65,7 +65,6 @@ function DrawerContent({
         )}
         {...props}
       >
-        <div className="bg-outline-variant/40 mx-auto mt-4 hidden h-1.5 w-12 shrink-0 rounded-full group-data-[vaul-drawer-direction=bottom]/drawer-content:block" />
         {children}
       </DrawerPrimitive.Content>
     </DrawerPortal>
