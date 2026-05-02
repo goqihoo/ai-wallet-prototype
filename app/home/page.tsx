@@ -143,7 +143,7 @@ function EmptyWalletHome({
           onClick={onBuyClick}
           className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
         >
-          <div className="icon-container">
+          <div style={{ backgroundColor: 'transparent' }} className="flex items-center justify-center w-10 h-10 flex-shrink-0">
             <DollarSign className="w-5 h-5 text-primary-container" />
           </div>
           <span className="flex-1 text-left text-sm font-medium text-foreground">{t("home.cashBuy")}</span>
@@ -153,7 +153,7 @@ function EmptyWalletHome({
           onClick={onReceiveClick}
           className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
         >
-          <div className="icon-container">
+          <div style={{ backgroundColor: 'transparent' }} className="flex items-center justify-center w-10 h-10 flex-shrink-0">
             {isFromExchange
               ? <QrCode className="w-5 h-5 text-primary-container" />
               : <Building2 className="w-5 h-5 text-primary-container" />}
@@ -221,7 +221,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               onClick={onBuyClick}
               className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
             >
-              <div className="icon-container">
+              <div style={{ backgroundColor: 'transparent' }} className="flex items-center justify-center w-10 h-10 flex-shrink-0">
                 <DollarSign className="w-5 h-5 text-primary-container" />
               </div>
               <span className="flex-1 text-left text-sm font-medium text-foreground">{t("home.cashBuy")}</span>
@@ -232,7 +232,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
                 onClick={onReceiveClick}
                 className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
               >
-                <div className="icon-container">
+                <div style={{ backgroundColor: 'transparent' }} className="flex items-center justify-center w-10 h-10 flex-shrink-0">
                   <QrCode className="w-5 h-5 text-primary-container" />
                 </div>
                 <span className="flex-1 text-left text-sm font-medium text-foreground">{t("home.receiveQR")}</span>
