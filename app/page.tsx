@@ -295,13 +295,12 @@ function OnboardingRedirect() {
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
+      // Check if wallet already exists (has been created or imported)
       const savedMethod = localStorage.getItem('wallet_onboardingMethod')
-      if (savedMethod === 'new') {
-        router.replace('/home?from=new')
-      } else if (savedMethod === 'exchange') {
-        router.replace('/home?from=exchange')
-      } else if (savedMethod === 'import') {
-        router.replace('/home?from=import')
+      
+      // If user has completed onboarding in any way, redirect to home
+      if (savedMethod === 'new' || savedMethod === 'exchange' || savedMethod === 'import') {
+        router.replace('/home')
       }
     }
   }, [router])
