@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { X, Copy, Share2, Info } from "lucide-react"
+import { X, Copy, Share2, Info, Check } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
@@ -17,8 +17,8 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
   const { t } = useTranslation()
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === 'light'
-  const [copied, setCopied] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
+  const [copied, setCopied] = useState(false)
   const { isBackedUp, onboardingMethod } = useWallet()
   
   // Only require backup for newly created wallets, not imported ones
@@ -26,9 +26,34 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
   const address = "0x742d...12B44e"
   const fullAddress = "0x742dF6e5e8A2B5B3C1D4E9F0A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5D612B44e"
 
-  const handleCopy = () => {
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(fullAddress)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch (err) {
+      console.error("Failed to copy address:", err)
+    }
+  }
+
+  const handleShare = async () => {
+    // Check if Web Share API is available
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: t("receive.receiveToken"),
+          text: `${t("receive.networkWarning")}\n\n${fullAddress}`,
+        })
+      } catch (err) {
+        // User cancelled or share failed - fall back to copy
+        if ((err as Error).name !== "AbortError") {
+          handleCopy()
+        }
+      }
+    } else {
+      // Fallback: copy address to clipboard
+      handleCopy()
+    }
   }
 
   // If needs backup, show backup flow first
@@ -79,97 +104,100 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent side="bottom" className="bg-background rounded-t-[28px] p-0 border-0 outline-none">
         {/* Header */}
-        <header className="flex items-center justify-between px-4 py-4">
+        <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
           <div className="w-8" />
-          <h1 className="text-base font-semibold text-foreground flex-1 text-center">{t("receive.receiveToken")}</h1>
-          <button onClick={onClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
-            <X className="w-6 h-6 text-foreground" />
-          </button>
+          <h2 className="text-base font-semibold text-foreground flex-1 text-center">{t("receive.receiveToken")}</h2>
+          <div className="flex items-center gap-2">
+            <button className="p-2 rounded-lg hover:bg-surface-container-high transition-colors">
+              <svg className="w-5 h-5 text-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M3 3h6v6H3z M15 3h6v6h-6z M3 15h6v6H3z M15 15h6v6h-6z" />
+              </svg>
+            </button>
+            <button onClick={onClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+              <X className="w-5 h-5 text-foreground" />
+            </button>
+          </div>
         </header>
 
         {/* Content */}
-        <div className="px-5 pb-8 flex flex-col items-center">
-          {/* Network badge */}
-          <div className="flex items-center gap-1.5 mb-6">
-            <div className="w-2 h-2 rounded-full bg-safe" />
-            <span className="text-xs text-on-surface-variant">{t("receive.baseAddress")}</span>
+        <div className="px-5 pt-6 pb-8 flex flex-col items-center gap-6 overflow-y-auto">
+          {/* QR Code - Large and prominent */}
+          <div className="rounded-3xl bg-white p-6 shadow-lg w-full max-w-sm">
+            <svg
+              width="100%"
+              viewBox="0 0 180 180"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="aspect-square"
+            >
+              <rect width="180" height="180" fill="white" />
+              {/* Top-left finder */}
+              <rect x="10" y="10" width="50" height="50" rx="4" fill="#1a1721" />
+              <rect x="18" y="18" width="34" height="34" rx="2" fill="white" />
+              <rect x="24" y="24" width="22" height="22" rx="1" fill="#1a1721" />
+              {/* Top-right finder */}
+              <rect x="120" y="10" width="50" height="50" rx="4" fill="#1a1721" />
+              <rect x="128" y="18" width="34" height="34" rx="2" fill="white" />
+              <rect x="134" y="24" width="22" height="22" rx="1" fill="#1a1721" />
+              {/* Bottom-left finder */}
+              <rect x="10" y="120" width="50" height="50" rx="4" fill="#1a1721" />
+              <rect x="18" y="128" width="34" height="34" rx="2" fill="white" />
+              <rect x="24" y="134" width="22" height="22" rx="1" fill="#1a1721" />
+              {/* Data modules */}
+              {[70,78,86,94,102,110].map((x) =>
+                [10,18,26,34,42,50,58].map((y) => {
+                  const hash = (x * 7 + y * 13) % 10
+                  return hash > 4 ? <rect key={`${x}-${y}`} x={x} y={y} width="6" height="6" fill="#1a1721" /> : null
+                })
+              )}
+              {[10,18,26,34,42,50,58,66,74,82,90,98,106,114,122,130,138,146,154,162].map((x) =>
+                [70,78,86,94,102,110,118,126,134,142,150,158,166].map((y) => {
+                  const hash = (x * 13 + y * 7) % 10
+                  return hash > 4 ? <rect key={`d-${x}-${y}`} x={x} y={y} width="6" height="6" fill="#1a1721" /> : null
+                })
+              )}
+              {/* Timing patterns */}
+              {[68,76,84,92,100,108,116].map((x, i) =>
+                i % 2 === 0 ? <rect key={`t-${x}`} x={x} y="62" width="6" height="6" fill="#1a1721" /> : null
+              )}
+              {[68,76,84,92,100,108,116].map((y, i) =>
+                i % 2 === 0 ? <rect key={`tv-${y}`} x="62" y={y} width="6" height="6" fill="#1a1721" /> : null
+              )}
+            </svg>
           </div>
 
-          {/* QR Code */}
-          <div className="relative mb-6">
-            <div className="rounded-2xl bg-white p-4">
-              <svg
-                width="180"
-                height="180"
-                viewBox="0 0 180 180"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <rect width="180" height="180" fill="white" />
-                {/* Top-left finder */}
-                <rect x="10" y="10" width="50" height="50" rx="4" fill="#1a1721" />
-                <rect x="18" y="18" width="34" height="34" rx="2" fill="white" />
-                <rect x="24" y="24" width="22" height="22" rx="1" fill="#1a1721" />
-                {/* Top-right finder */}
-                <rect x="120" y="10" width="50" height="50" rx="4" fill="#1a1721" />
-                <rect x="128" y="18" width="34" height="34" rx="2" fill="white" />
-                <rect x="134" y="24" width="22" height="22" rx="1" fill="#1a1721" />
-                {/* Bottom-left finder */}
-                <rect x="10" y="120" width="50" height="50" rx="4" fill="#1a1721" />
-                <rect x="18" y="128" width="34" height="34" rx="2" fill="white" />
-                <rect x="24" y="134" width="22" height="22" rx="1" fill="#1a1721" />
-                {/* Data modules */}
-                {[70,78,86,94,102,110].map((x) =>
-                  [10,18,26,34,42,50,58].map((y) => {
-                    const hash = (x * 7 + y * 13) % 10
-                    return hash > 4 ? <rect key={`${x}-${y}`} x={x} y={y} width="6" height="6" fill="#1a1721" /> : null
-                  })
-                )}
-                {[10,18,26,34,42,50,58,66,74,82,90,98,106,114,122,130,138,146,154,162].map((x) =>
-                  [70,78,86,94,102,110,118,126,134,142,150,158,166].map((y) => {
-                    const hash = (x * 13 + y * 7) % 10
-                    return hash > 4 ? <rect key={`d-${x}-${y}`} x={x} y={y} width="6" height="6" fill="#1a1721" /> : null
-                  })
-                )}
-                {/* Timing patterns */}
-                {[68,76,84,92,100,108,116].map((x, i) =>
-                  i % 2 === 0 ? <rect key={`t-${x}`} x={x} y="62" width="6" height="6" fill="#1a1721" /> : null
-                )}
-                {[68,76,84,92,100,108,116].map((y, i) =>
-                  i % 2 === 0 ? <rect key={`tv-${y}`} x="62" y={y} width="6" height="6" fill="#1a1721" /> : null
-                )}
-              </svg>
-            </div>
+          {/* Address display with copy button */}
+          <div className="flex items-center gap-2 justify-center">
+            <span className="font-mono text-sm text-foreground">{address}</span>
+            <button onClick={handleCopy} className="p-1.5 hover:bg-surface-container-high rounded-lg transition-colors">
+              <Copy className="w-4 h-4 text-on-surface-variant" strokeWidth={1.5} />
+            </button>
           </div>
 
-          {/* Address display */}
-          <p className="font-mono text-sm text-foreground text-center mb-2 px-4 break-all">{fullAddress}</p>
-          
-          {/* Copy feedback */}
-          {copied && (
-            <p className="text-xs text-safe mb-2">{t("receive.copied")}</p>
-          )}
-
-          {/* Warning text */}
-          <p className="text-xs text-on-surface-variant/60 text-center mb-8 flex items-center gap-1.5">
-            <Info className="w-3.5 h-3.5 text-[#f5a836]" strokeWidth={1.5} />
+          {/* Network warning */}
+          <p className="text-xs text-on-surface-variant text-center leading-relaxed">
             {t("receive.networkWarning")}
           </p>
 
-          {/* Action buttons */}
-          <div className="w-full grid grid-cols-2 gap-3">
+          {/* Action buttons - Side by side */}
+          <div className="w-full flex gap-3">
             <button
               onClick={handleCopy}
-              className={`flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-sm transition-all active:scale-95 ${isLightMode ? 'bg-surface-container border border-outline-variant/50 text-foreground' : 'bg-surface-container-high text-foreground'}`}
+              className="flex-1 py-3.5 rounded-2xl font-semibold text-sm bg-surface-container-high text-foreground hover:bg-surface-container-highest transition-colors active:scale-95 flex items-center justify-center gap-2"
             >
-              <Copy className="w-4 h-4" strokeWidth={1.5} />
-              {t("receive.copyAddress")}
+              {copied ? (
+                <>
+                  <Check className="w-4 h-4" />
+                  {t("receive.copied")}
+                </>
+              ) : (
+                t("receive.copyAddress")
+              )}
             </button>
             <button
-              onClick={() => {}}
-              className="flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-sm bg-primary-container text-on-primary-container active:scale-95 transition-all"
+              onClick={handleShare}
+              className="flex-1 py-3.5 rounded-2xl font-semibold text-sm bg-primary-container text-on-primary-container active:scale-95 transition-all"
             >
-              <Share2 className="w-4 h-4" strokeWidth={1.5} />
               {t("receive.shareQR")}
             </button>
           </div>
