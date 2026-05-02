@@ -146,9 +146,9 @@ export default function MarketsPage() {
 
       {/* Column headers */}
       <div className={`px-5 py-2 shrink-0 ${divider}`}>
-        <div className="flex items-center gap-2">
-          {/* Star col header placeholder */}
-          {showStarCol && <div className="w-8 shrink-0" />}
+        <div className="flex items-center gap-4">
+          {/* Star col + Icon placeholder */}
+          <div className={`shrink-0 ${showStarCol ? "w-[70px]" : "w-9"}`} />
 
           {/* Name col */}
           <div className="flex-1 text-left text-xs text-on-surface-variant font-medium">{t("markets.name")}</div>
@@ -156,7 +156,7 @@ export default function MarketsPage() {
           {/* Price col */}
           <button
             onClick={() => handleSort("price")}
-            className="w-28 flex items-center justify-end gap-0.5 text-xs text-on-surface-variant font-medium"
+            className="w-24 flex items-center justify-end gap-0.5 text-xs text-on-surface-variant font-medium"
           >
             {t("markets.price")} <span className="text-on-surface-variant/60 text-xs">({currencyInfo.symbol})</span>
             <SortIcon field="price" sortField={sortField} sortDir={sortDir} />
@@ -189,28 +189,28 @@ export default function MarketsPage() {
               const isStarred = starred.includes(token.symbol)
               return (
                 <div key={token.symbol} className={`${divider} last:border-b-0 flex items-center`}>
-                  {/* Per-row star button */}
-                  {showStarCol && (
-                    <button
-                      onClick={() => toggleStar(token.symbol)}
-                      className="w-10 h-10 flex items-center justify-center shrink-0 transition-transform active:scale-90"
-                    >
-                      <Star
-                        className="w-4 h-4 transition-colors"
-                        strokeWidth={1.8}
-                        style={{
-                          fill: isStarred ? "var(--color-warning)" : "transparent",
-                          color: isStarred ? "var(--color-warning)" : "var(--on-surface-variant)",
-                        }}
-                      />
-                    </button>
-                  )}
-
                   <Link
                     href={`/token/${token.symbol}`}
                     prefetch={true}
                     className={`flex-1 flex items-center gap-4 px-5 py-4 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
                   >
+                    {/* Per-row star button */}
+                    {showStarCol && (
+                      <button
+                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleStar(token.symbol) }}
+                        className="w-8 h-8 flex items-center justify-center shrink-0 transition-transform active:scale-90"
+                      >
+                        <Star
+                          className="w-4 h-4 transition-colors"
+                          strokeWidth={1.8}
+                          style={{
+                            fill: isStarred ? "var(--color-warning)" : "transparent",
+                            color: isStarred ? "var(--color-warning)" : "var(--on-surface-variant)",
+                          }}
+                        />
+                      </button>
+                    )}
+
                     {/* Token icon */}
                     {token.logo ? (
                       <Image
@@ -240,7 +240,7 @@ export default function MarketsPage() {
                     </div>
 
                     {/* Price */}
-                    <div className="w-24 text-right shrink-0">
+                    <div className="w-24 text-right shrink-0 pr-1">
                       <p className="text-sm font-medium text-foreground">
                         {formatCurrency(token.priceUSD, { showSymbol: false })}
                       </p>
