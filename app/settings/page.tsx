@@ -624,14 +624,14 @@ export default function SettingsPage() {
                 label={t("settings.appTheme")}
                 right={
                   <span className="flex items-center gap-2 shrink-0">
-                    <span className="flex gap-1">
-                      {currentDef.swatches.map((color, i) => (
-                        <span
-                          key={i}
-                          className="w-3 h-3 rounded-full border border-white/10"
-                          style={{ background: color }}
-                        />
-                      ))}
+                    <span className="flex items-center gap-1.5">
+                      <span
+                        className="w-3 h-3 rounded-full border border-black/10"
+                        style={{ background: currentDef.swatches[1] }}
+                      />
+                      <span className="text-xs text-on-surface-variant">
+                        {currentDef.id.charAt(0).toUpperCase() + currentDef.id.slice(1)}
+                      </span>
                     </span>
                     <ChevronRight className="w-5 h-5 text-outline-variant" strokeWidth={1.5} />
                   </span>
