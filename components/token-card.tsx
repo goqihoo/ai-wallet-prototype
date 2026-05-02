@@ -2,6 +2,7 @@ import React from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { ShieldCheck } from "lucide-react"
+import { useAppTheme } from "@/lib/theme-context"
 
 export interface TokenCardToken {
   symbol: string
@@ -24,12 +25,20 @@ type TokenCardProps =
   | (TokenCardBaseProps & { href: string; onClick?: never })
   | (TokenCardBaseProps & { onClick: () => void; href?: never })
 
-const cardClassName = (selected?: boolean, extra?: string) =>
-  `w-full flex items-center gap-4 px-5 py-4 rounded-3xl transition-colors text-left ${
+const cardClassName = (selected?: boolean, isLightMode?: boolean, extra?: string) => {
+  if (isLightMode) {
+    // 亮色模式：列表样式，无背景卡片，底部分隔线
+    return `w-full flex items-center gap-4 px-4 py-3.5 transition-colors text-left border-b ${
+      selected ? "bg-surface-container/10" : "hover:bg-surface-container-lowest"
+    } ${extra ?? ""}`
+  }
+  // 暗色模式：保持原有卡片样式
+  return `w-full flex items-center gap-4 px-5 py-4 rounded-3xl transition-colors text-left ${
     selected
       ? "bg-primary-container/15 ring-1 ring-primary-container/40"
       : "bg-surface-container-high hover:bg-surface-container-highest"
   } ${extra ?? ""}`
+}
 
 function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "token" | "quantity" | "right">) {
   return (
@@ -60,15 +69,18 @@ function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "to
 }
 
 export function TokenCard({ token, selected, onClick, href, quantity, right, className }: TokenCardProps) {
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
+  
   if (href) {
     return (
-      <Link href={href} prefetch={true} className={cardClassName(selected, className)}>
+      <Link href={href} prefetch={true} className={cardClassName(selected, isLightMode, className)} style={isLightMode ? { borderColor: "var(--divider-variant)" } : undefined}>
         <TokenCardInner token={token} quantity={quantity} right={right} />
       </Link>
     )
   }
   return (
-    <button onClick={onClick} className={cardClassName(selected, className)}>
+    <button onClick={onClick} className={cardClassName(selected, isLightMode, className)} style={isLightMode ? { borderColor: "var(--divider-variant)" } : undefined}>
       <TokenCardInner token={token} quantity={quantity} right={right} />
     </button>
   )
