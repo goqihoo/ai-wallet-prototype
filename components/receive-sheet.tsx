@@ -79,10 +79,11 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent side="bottom" className="bg-background rounded-t-[28px] p-0 border-0 outline-none">
         {/* Header */}
-        <header className="flex items-center justify-between px-5 py-4">
-          <h1 className="text-xl font-semibold text-foreground">{t("receive.receiveToken")}</h1>
+        <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
+          <div className="w-8" />
+          <h2 className="text-base font-semibold text-foreground flex-1 text-center">{t("receive.receiveToken")}</h2>
           <button onClick={onClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
-            <X className="w-6 h-6 text-foreground" />
+            <X className="w-5 h-5 text-foreground" />
           </button>
         </header>
 
