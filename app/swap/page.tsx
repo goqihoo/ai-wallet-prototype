@@ -12,6 +12,7 @@ import { TokenSelectSheet, type SelectableToken } from "@/components/token-selec
 import { useCurrency } from "@/lib/currency-context"
 import { useWallet } from "@/lib/wallet-context"
 import Image from "next/image"
+import { SwapCard } from "@/components/swap-card"
 
 // All tokens (for To selector)
 const ALL_TOKENS = WHITELIST_TOKENS.map((t) => ({
@@ -84,8 +85,7 @@ export default function SwapPage() {
         <div className="relative mt-4">
 
           {/* Pay Card */}
-          <div className="bg-surface-container-high rounded-2xl p-4 mb-5 mt-3">
-            <p className="text-sm text-on-surface-variant mb-2">{t("swap.from")}</p>
+          <SwapCard label={t("swap.from")} className="mb-3">
             <div className="flex items-center justify-between mb-3">
               <input
                 type="number"
@@ -94,8 +94,6 @@ export default function SwapPage() {
                 className="bg-transparent text-[36px] font-semibold text-foreground w-[55%] outline-none"
                 placeholder="0"
               />
-
-              {/* Pay token selector */}
               <button
                 onClick={() => setShowPaySheet(true)}
                 className="flex items-center gap-2 px-3 py-2 bg-surface-container-highest hover:brightness-110 rounded-full transition-all active:scale-95"
@@ -108,10 +106,10 @@ export default function SwapPage() {
             <p className="text-sm text-on-surface-variant">
               {t("swap.balance")}: {payAmount ? `${payAmount} ${payToken.symbol}` : `0 ${payToken.symbol}`}
             </p>
-          </div>
+          </SwapCard>
 
           {/* Swap Direction Button */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-[calc(50%-20px)] z-10">
+          <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-10">
             <button
               onClick={handleSwapDirection}
               className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-container glow-primary hover:opacity-90 active:scale-95 transition-all"
@@ -121,12 +119,9 @@ export default function SwapPage() {
           </div>
 
           {/* Receive Card */}
-          <div className="bg-surface-container-high rounded-2xl p-4 mt-5">
-            <p className="text-sm text-on-surface-variant mb-2">{t("swap.to")}</p>
+          <SwapCard label={t("swap.to")} className="mt-3">
             <div className="flex items-center justify-between mb-3">
               <p className="text-[36px] font-semibold text-foreground">{receiveAmount}</p>
-
-              {/* Receive token selector */}
               <button
                 onClick={() => setShowReceiveSheet(true)}
                 className="flex items-center gap-2 px-3 py-2 bg-surface-container-highest hover:brightness-110 rounded-full transition-all active:scale-95"
@@ -139,7 +134,7 @@ export default function SwapPage() {
             <p className="text-sm text-on-surface-variant">
               1 {receiveToken.symbol} ≈ {(1 / receiveToken.rate).toFixed(2)} {payToken.symbol}
             </p>
-          </div>
+          </SwapCard>
         </div>
 
         {/* Fee Estimate */}

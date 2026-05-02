@@ -17,7 +17,7 @@ const innerContent = (icon: LucideIcon, label: string, isLightMode?: boolean) =>
   const Icon = icon
   return (
     <div
-      className={`w-full aspect-square flex flex-col items-center justify-center rounded-3xl gap-1.5 bg-surface-container-high`}
+      className={`w-full aspect-square flex flex-col items-center justify-center rounded-3xl gap-1.5 bg-surface-container-high hover:bg-surface-container-highest transition-colors cursor-pointer`}
       style={isLightMode ? { backgroundColor: "var(--primary-weak)" } : undefined}
     >
       <Icon

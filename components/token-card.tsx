@@ -25,7 +25,7 @@ type TokenCardProps =
   | (TokenCardBaseProps & { onClick: () => void; href?: never })
 
 const cardClassName = (selected?: boolean, extra?: string) =>
-  `w-full flex items-center gap-4 px-4 py-3.5 rounded-3xl transition-colors text-left ${
+  `w-full flex items-center gap-4 px-5 py-4 rounded-3xl transition-colors text-left ${
     selected
       ? "bg-primary-container/15 ring-1 ring-primary-container/40"
       : "bg-surface-container-high hover:bg-surface-container-highest"
