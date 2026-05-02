@@ -20,6 +20,7 @@ const tokens = WHITELIST_TOKENS
     rank: i + 1,
     symbol: t.symbol,
     name: t.name,
+    logo: t.logo,
     volume: t.volume,
     priceUSD: t.priceNum,
     change: t.change,
@@ -194,10 +195,9 @@ export default function MarketsPage() {
                   >
                     {/* Token icon */}
                     {(() => {
-                      const logo = WHITELIST_TOKENS.find(t => t.symbol === token.symbol)?.logo
-                      return logo ? (
+                      return token.logo ? (
                         <Image
-                          src={logo}
+                          src={token.logo}
                           alt={token.symbol}
                           width={36}
                           height={36}
@@ -208,7 +208,7 @@ export default function MarketsPage() {
                           {token.symbol.charAt(0)}
                         </div>
                       )
-                    })}
+                    })()
 
                     {/* Name + Full Name */}
                     <div className="flex-1 min-w-0">
