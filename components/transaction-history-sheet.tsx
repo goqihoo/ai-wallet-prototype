@@ -1,11 +1,12 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowDownLeft, ArrowUpRight, RefreshCw, Check, X } from "lucide-react"
+import { RefreshCw, X } from "lucide-react"
 import { SearchInput } from "@/components/search-input"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
+import { TransactionItem } from "@/components/transaction-item"
 
 interface Transaction {
   id: string
@@ -39,7 +40,6 @@ export function TransactionHistorySheet({
 }) {
   const { t } = useTranslation()
   const { formatCurrency } = useCurrency()
-  const isLightMode = false
   const [filter, setFilter] = useState<"all" | "transfer" | "swap" | "cashBuy">("all")
   const [searchQuery, setSearchQuery] = useState("")
 
@@ -58,15 +58,6 @@ export function TransactionHistorySheet({
     acc[tx.group].push(tx)
     return acc
   }, {} as Record<string, Transaction[]>)
-
-  const getIcon = (type: Transaction["type"]) => {
-    switch (type) {
-      case "receive": return <ArrowDownLeft className="w-4 h-4 text-primary-container" />
-      case "send": return <ArrowUpRight className="w-4 h-4 text-primary-container" />
-      case "buy":
-      case "sell": return <RefreshCw className="w-4 h-4 text-primary-container" />
-    }
-  }
 
   const getTypeLabel = (type: Transaction["type"]) => {
     switch (type) {
@@ -135,51 +126,19 @@ export function TransactionHistorySheet({
           {Object.entries(groupedTx).map(([group, txs]) => (
             <div key={group} className="mb-6">
               <p className="text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-3">{getGroupLabel(group)}</p>
-              <div className={isLightMode ? "flex flex-col gap-0" : "flex flex-col gap-2"}>
-                {txs.map((tx) => (
-                  <div
+              <div className="flex flex-col gap-2">
+                {txs.map((tx, i) => (
+                  <TransactionItem
                     key={tx.id}
-                    className={
-                      isLightMode
-                        ? "flex items-center justify-between px-1 py-4 border-b border-outline-variant/30 last:border-b-0"
-                        : "phantom-row flex items-center justify-between"
-                    }
-                  >
-                    <div className="flex items-center gap-3">
-                      {/* Icon */}
-                      <div className="w-10 h-10 rounded-full bg-primary-weak flex items-center justify-center relative shrink-0">
-                        {getIcon(tx.type)}
-                        {tx.status === "success" && (
-                          <div className="absolute -bottom-0.5 -right-0.5">
-                            <Check className="w-3.5 h-3.5" style={{ color: "var(--color-positive)" }} strokeWidth={3} />
-                          </div>
-                        )}
-                        {tx.status === "failed" && (
-                          <div className="absolute -bottom-0.5 -right-0.5">
-                            <X className="w-3.5 h-3.5" style={{ color: "var(--color-negative)" }} strokeWidth={3} />
-                          </div>
-                        )}
-                      </div>
-                      {/* Info */}
-                      <div>
-                        <div className="flex items-center gap-2 mb-0.5">
-                          <span className="text-sm font-semibold text-foreground">{getTypeLabel(tx.type)}</span>
-                          {tx.status === "pending" && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-color-warning-bg text-color-warning font-medium">{t("tx.pending")}</span>
-                          )}
-                        </div>
-                        <p className="text-xs text-on-surface-variant">{tx.type === "send" ? t("tx.sentTo") : t("tx.from")} {tx.from}</p>
-                        <p className="text-xs text-on-surface-variant/60 mt-0.5">{tx.date}</p>
-                      </div>
-                    </div>
-                    {/* Amount */}
-                    <div className="text-right shrink-0">
-                      <p className={`text-sm font-bold ${tx.amount.startsWith("+") ? "text-color-positive" : "text-foreground"}`}>
-                        {tx.amount} {tx.symbol}
-                      </p>
-                      <p className="text-xs text-on-surface-variant mt-0.5">≈ {formatCurrency(tx.usdValue)}</p>
-                    </div>
-                  </div>
+                    isLast={i === txs.length - 1}
+                    tx={{
+                      ...tx,
+                      usdValue: formatCurrency(tx.usdValue),
+                      typeLabel: getTypeLabel(tx.type),
+                      fromLabel: tx.type === "send" ? t("tx.sentTo") : t("tx.from"),
+                      pendingLabel: t("tx.pending"),
+                    }}
+                  />
                 ))}
               </div>
             </div>
