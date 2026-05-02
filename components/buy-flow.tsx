@@ -77,16 +77,16 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   )
 
   const tokenPrice = selectedToken?.price || 3000
-  // User input amount is the TOTAL PAYMENT they will make (including fees)
-  // Calculate: received amount = total payment - fee
-  const totalPaymentUSD = amount ? parseFloat(amount) / (EXCHANGE_RATES[currency] || 1) : 0
+  // User input amount is what they want to RECEIVE (in local currency)
+  const receivedAmountInCurrency = amount ? parseFloat(amount) : 0
+  const receivedAmountUSD = receivedAmountInCurrency / (EXCHANGE_RATES[currency] || 1)
   
   // MoonPay fee: 0.07% on top of received amount
-  // totalPayment = receivedAmount * (1 + 0.07%)
-  // So: receivedAmount = totalPayment / (1 + 0.0007)
+  // Total payment = received amount * (1 + fee%)
   const moonPayFeePercent = 0.0007
-  const receivedAmountUSD = totalPaymentUSD > 0 ? totalPaymentUSD / (1 + moonPayFeePercent) : 0
-  const feeAmountUSD = totalPaymentUSD - receivedAmountUSD
+  const feeAmountUSD = receivedAmountUSD * moonPayFeePercent
+  const totalPaymentUSD = receivedAmountUSD + feeAmountUSD
+  const totalPaymentInCurrency = totalPaymentUSD * (EXCHANGE_RATES[currency] || 1)
   
   const tokenAmountRaw = receivedAmountUSD > 0 ? receivedAmountUSD / tokenPrice : 0
   const tokenAmount = tokenAmountRaw > 0 ? (tokenAmountRaw >= 1 ? tokenAmountRaw.toFixed(2) : tokenAmountRaw.toFixed(4)) : "0"
@@ -289,7 +289,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-on-surface-variant font-medium">{t("buy.payAmount")}</span>
-                <span className="text-sm font-semibold text-foreground">{formatCurrency(parseFloat(amount))}</span>
+                <span className="text-sm font-semibold text-foreground">{formatCurrency(totalPaymentInCurrency)}</span>
               </div>
             </div>
 
@@ -302,7 +302,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                 onClick={handleContinue}
                 className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container"
               >
-                {t("buy.confirmPayment")} {formatCurrency(parseFloat(amount))}
+                {t("buy.confirmPayment")} {formatCurrency(totalPaymentInCurrency)}
               </button>
               <button
                 onClick={() => setStep(2)}
@@ -335,7 +335,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               <p className="text-4xl font-bold text-foreground">
                 +{tokenAmount} {selectedToken?.symbol || "ETH"}
               </p>
-              <p className="text-sm text-on-surface-variant mt-1">≈ {formatCurrency(receivedAmountUSD * (EXCHANGE_RATES[currency] || 1))}</p>
+              <p className="text-sm text-on-surface-variant mt-1">≈ {formatCurrency(receivedAmountInCurrency)}</p>
 
               {/* Receipt card */}
               <div className="w-full bg-surface-container-high rounded-2xl p-4 mt-8 space-y-3">
