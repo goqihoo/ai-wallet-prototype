@@ -4,7 +4,6 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import {
-  ChevronRight,
   DollarSign,
   Building2,
   Send,
@@ -32,6 +31,7 @@ import { BackupFlow } from "@/components/backup-flow"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { HelpTip } from "@/components/help-tip"
+import { ActionCard } from "@/components/action-card"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
@@ -139,30 +139,22 @@ function EmptyWalletHome({
 
       {/* Secondary action rows */}
       <div className="mx-5 space-y-2 mb-24">
-        <button 
+        <ActionCard
+          icon={<DollarSign className="w-5 h-5 text-primary-container" />}
+          label={t("home.cashBuy")}
           onClick={onBuyClick}
-          className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
-        >
-          <div style={{ backgroundColor: 'transparent' }} className="flex items-center justify-center w-10 h-10 flex-shrink-0">
-            <DollarSign className="w-5 h-5 text-primary-container" />
-          </div>
-          <span className="flex-1 text-left text-sm font-medium text-foreground">{t("home.cashBuy")}</span>
-          <ChevronRight className="w-5 h-5 text-on-surface-variant" />
-        </button>
-        <button 
+          isLightMode={isLightMode}
+          isPhantomRow={!isLightMode}
+        />
+        <ActionCard
+          icon={isFromExchange
+            ? <QrCode className="w-5 h-5 text-primary-container" />
+            : <Building2 className="w-5 h-5 text-primary-container" />}
+          label={isFromExchange ? t("home.receiveQR") : t("home.exchangeTransferTitle")}
           onClick={onReceiveClick}
-          className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
-        >
-          <div style={{ backgroundColor: 'transparent' }} className="flex items-center justify-center w-10 h-10 flex-shrink-0">
-            {isFromExchange
-              ? <QrCode className="w-5 h-5 text-primary-container" />
-              : <Building2 className="w-5 h-5 text-primary-container" />}
-          </div>
-          <span className="flex-1 text-left text-sm font-medium text-foreground">
-            {isFromExchange ? t("home.receiveQR") : t("home.exchangeTransferTitle")}
-          </span>
-          <ChevronRight className="w-5 h-5 text-on-surface-variant" />
-        </button>
+          isLightMode={isLightMode}
+          isPhantomRow={!isLightMode}
+        />
       </div>
     </>
   )
@@ -217,27 +209,21 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
           </div>
           {/* Secondary entries */}
           <div className="mx-5 space-y-2 mb-4">
-            <button
+            <ActionCard
+              icon={<DollarSign className="w-5 h-5 text-primary-container" />}
+              label={t("home.cashBuy")}
               onClick={onBuyClick}
-              className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
-            >
-              <div style={{ backgroundColor: 'transparent' }} className="flex items-center justify-center w-10 h-10 flex-shrink-0">
-                <DollarSign className="w-5 h-5 text-primary-container" />
-              </div>
-              <span className="flex-1 text-left text-sm font-medium text-foreground">{t("home.cashBuy")}</span>
-              <ChevronRight className="w-5 h-5 text-on-surface-variant" />
-            </button>
+              isLightMode={isLightMode}
+              isPhantomRow={!isLightMode}
+            />
             {entryType === "exchange" && (
-              <button
+              <ActionCard
+                icon={<QrCode className="w-5 h-5 text-primary-container" />}
+                label={t("home.receiveQR")}
                 onClick={onReceiveClick}
-                className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] ${isLightMode ? "bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high" : "phantom-row"}`}
-              >
-                <div style={{ backgroundColor: 'transparent' }} className="flex items-center justify-center w-10 h-10 flex-shrink-0">
-                  <QrCode className="w-5 h-5 text-primary-container" />
-                </div>
-                <span className="flex-1 text-left text-sm font-medium text-foreground">{t("home.receiveQR")}</span>
-                <ChevronRight className="w-5 h-5 text-on-surface-variant" />
-              </button>
+                isLightMode={isLightMode}
+                isPhantomRow={!isLightMode}
+              />
             )}
           </div>
         </>
