@@ -552,7 +552,9 @@ export default function TokenDetailPage() {
                     maxLabel="Max"
                   />
                 </div>
-                <NumericKeypad onKeyPress={handleBuyKeyPress} />
+                <div className="px-5">
+                  <NumericKeypad onKeyPress={handleBuyKeyPress} />
+                </div>
                 <div className="px-5 pb-6 pt-3">
                   <button
                     onClick={handleBuyProceed}
@@ -669,7 +671,9 @@ export default function TokenDetailPage() {
                     maxLabel="Max"
                   />
                 </div>
-                <NumericKeypad onKeyPress={handleSellKeyPress} />
+                <div className="px-5">
+                  <NumericKeypad onKeyPress={handleSellKeyPress} />
+                </div>
                 <div className="px-5 pb-6 pt-3">
                   <button
                     onClick={handleSellProceed}
