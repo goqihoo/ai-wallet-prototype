@@ -8,15 +8,17 @@ import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { TokenSelectSheet, type SelectableToken } from "@/components/token-select-sheet"
+import { TokenTradeSelectSheet, type TradeToken } from "@/components/token-select-sheet"
+import { useCurrency } from "@/lib/currency-context"
 import Image from "next/image"
 
-const ALL_TOKENS = WHITELIST_TOKENS.map((t) => ({
+const ALL_TOKENS: TradeToken[] = WHITELIST_TOKENS.map((t) => ({
   symbol: t.symbol,
   name: t.name,
   logo: t.logo,
   rate: 1 / t.priceNum,
   verified: true,
+  priceUSD: t.priceNum,
 }))
 
 function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: string; size?: string }) {
@@ -30,6 +32,7 @@ function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: s
 export default function SwapPage() {
   const { t } = useTranslation()
   const { currentDef } = useAppTheme()
+  const { formatCurrency } = useCurrency()
 
   const [payAmount, setPayAmount] = useState("1208.43")
   const [payToken, setPayToken] = useState(ALL_TOKENS.find(t => t.symbol === "USDT") || ALL_TOKENS[0])
@@ -152,23 +155,23 @@ export default function SwapPage() {
       <BottomNav active="swap" />
 
       {/* Pay token select sheet */}
-      <TokenSelectSheet
+      <TokenTradeSelectSheet
         open={showPaySheet}
         onClose={() => setShowPaySheet(false)}
         onSelect={(token) => setPayToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || payToken)}
         tokens={ALL_TOKENS}
         selectedSymbol={payToken.symbol}
-        recommendedCount={2}
+        formatPrice={(price) => formatCurrency(price)}
       />
 
       {/* Receive token select sheet */}
-      <TokenSelectSheet
+      <TokenTradeSelectSheet
         open={showReceiveSheet}
         onClose={() => setShowReceiveSheet(false)}
         onSelect={(token) => setReceiveToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || receiveToken)}
         tokens={ALL_TOKENS}
         selectedSymbol={receiveToken.symbol}
-        recommendedCount={2}
+        formatPrice={(price) => formatCurrency(price)}
       />
 
       {/* Success Bottom Sheet */}

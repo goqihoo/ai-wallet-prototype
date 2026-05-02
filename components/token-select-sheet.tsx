@@ -156,7 +156,7 @@ interface TokenSelectSheetProps {
   recommendedCount?: number
 }
 
-/** Standalone sheet wrapper — used by Swap page */
+/** Standalone sheet wrapper — used by Buy flow */
 export function TokenSelectSheet({
   open,
   onClose,
@@ -199,6 +199,130 @@ export function TokenSelectSheet({
           search={search}
           onSearchChange={setSearch}
         />
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Trade Token Select Sheet — for Swap page (shows price, no recommended)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+export interface TradeToken extends SelectableToken {
+  priceUSD: number
+  rate?: number
+}
+
+interface TokenTradeSelectSheetProps {
+  open: boolean
+  onClose: () => void
+  onSelect: (token: TradeToken) => void
+  tokens: TradeToken[]
+  selectedSymbol?: string
+  title?: string
+  formatPrice: (price: number) => string
+}
+
+/** Trade token select sheet — used by Swap page, shows token price */
+export function TokenTradeSelectSheet({
+  open,
+  onClose,
+  onSelect,
+  tokens,
+  selectedSymbol,
+  title,
+  formatPrice,
+}: TokenTradeSelectSheetProps) {
+  const { t } = useTranslation()
+  const [search, setSearch] = useState("")
+
+  useEffect(() => {
+    if (open) setSearch("")
+  }, [open])
+
+  const filteredList = search.trim()
+    ? tokens.filter(
+        (tk) =>
+          tk.symbol.toLowerCase().includes(search.toLowerCase()) ||
+          tk.name.toLowerCase().includes(search.toLowerCase())
+      )
+    : tokens
+
+  return (
+    <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
+      <SheetContent
+        side="bottom"
+        className="h-[85vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col"
+        onOpenAutoFocus={(e) => e.preventDefault()}
+      >
+        <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
+          <div className="w-8" />
+          <h1 className="text-base font-semibold text-foreground flex-1 text-center">
+            {title ?? t("buy.selectToken")}
+          </h1>
+          <button onClick={onClose} className="p-1">
+            <X className="w-6 h-6 text-foreground" />
+          </button>
+        </header>
+
+        {/* Search */}
+        <div className="px-4 pt-4 pb-2 shrink-0">
+          <div className="flex items-center gap-2 px-4 py-3 bg-surface-container-high rounded-2xl">
+            <Search className="w-5 h-5 text-on-surface-variant shrink-0" />
+            <input
+              type="text"
+              placeholder={t("markets.searchPlaceholder")}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant outline-none"
+            />
+            {search && (
+              <button onClick={() => setSearch("")}>
+                <X className="w-4 h-4 text-on-surface-variant" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Token list with price */}
+        <div className="flex-1 overflow-y-auto px-4 pb-8">
+          <div className="space-y-1">
+            {filteredList.length === 0 ? (
+              <p className="text-sm text-on-surface-variant text-center py-8">{t("markets.noResults")}</p>
+            ) : (
+              filteredList.map((token) => (
+                <button
+                  key={token.symbol}
+                  onClick={() => { onSelect(token); onClose() }}
+                  className={`w-full flex items-center gap-3 px-3 py-3 rounded-2xl transition-colors text-left ${
+                    selectedSymbol === token.symbol
+                      ? "bg-primary-container/15"
+                      : "hover:bg-surface-container-high"
+                  }`}
+                >
+                  <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
+                    <Image src={token.logo} alt={token.name} width={40} height={40} className="w-full h-full object-cover" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1.5 mb-0.5">
+                      <span className="text-sm font-medium text-foreground">{token.symbol}</span>
+                      {token.verified && (
+                        <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
+                      )}
+                    </div>
+                    <span className="text-xs text-on-surface-variant">{token.name}</span>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <p className="text-sm font-medium text-foreground">{formatPrice(token.priceUSD)}</p>
+                  </div>
+                  {selectedSymbol === token.symbol && (
+                    <Check className="w-4 h-4 text-primary-container shrink-0" strokeWidth={2.5} />
+                  )}
+                </button>
+              ))
+            )}
+          </div>
+        </div>
       </SheetContent>
     </Sheet>
   )
