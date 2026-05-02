@@ -182,7 +182,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             <span className="text-sm font-semibold" style={{ color: 'var(--color-positive)' }}>
               +{formatCurrency(245)}
             </span>
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ backgroundColor: 'var(--color-positive-bg)', color: 'var(--color-positive)' }}>
+            <span className="text-sm font-semibold px-2.5 py-1 rounded-full" style={{ backgroundColor: 'var(--color-positive-bg)', color: 'var(--color-positive)' }}>
               +5.05%
             </span>
           </div>
@@ -265,7 +265,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         {displayStablecoins.length > 0 && (
           <>
             <div className="flex items-center gap-2 mb-4">
-              <h3 className="text-base font-semibold text-foreground leading-none">{t("home.stableAssets")}</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant leading-none">{t("home.stableAssets")}</h3>
               <HelpTip title={t("home.stableAssets")} description={t("home.stableAssetsHelp")} closeLabel={t("common.close") || "Close"} />
             </div>
             <div className={isLightMode ? "space-y-0 mb-5" : "space-y-2 mb-5"}>
@@ -285,7 +285,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
                     <Image src={token.logo} alt={token.name} width={44} height={44} className="w-11 h-11 rounded-full object-cover shrink-0" />
                     <div className="flex-1 text-left min-w-0">
                       <div className="flex items-center gap-1.5 mb-1">
-                        <span className="text-sm font-bold text-foreground truncate">{token.name}</span>
+                        <span className="text-sm font-medium text-foreground truncate">{token.name}</span>
                         {isWhitelisted(token.symbol) && (
                           <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 flex-shrink-0" strokeWidth={1.5} />
                         )}
@@ -296,7 +296,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
 
                   {/* Right: Value only (no profit for stablecoins) */}
                   <div className="text-right shrink-0">
-                    <p className="text-sm font-semibold text-foreground">{formatCurrency(token.valueUSD)}</p>
+                    <p className="text-sm font-medium text-foreground">{formatCurrency(token.valueUSD)}</p>
                   </div>
                 </Link>
               ))}
@@ -308,7 +308,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         {displayCryptoAssets.length > 0 && (
           <>
             <div className="flex items-center gap-2 mb-4">
-              <h3 className="text-base font-semibold text-foreground leading-none">{t("home.investmentAssets")}</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-on-surface-variant leading-none">{t("home.investmentAssets")}</h3>
               <HelpTip title={t("home.investmentAssets")} description={t("home.investmentAssetsHelp")} closeLabel={t("common.close") || "Close"} />
             </div>
             <div className={isLightMode ? "space-y-0" : "space-y-2"}>
@@ -328,7 +328,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
                     <Image src={token.logo} alt={token.name} width={44} height={44} className="w-11 h-11 rounded-full object-cover shrink-0" />
                     <div className="flex-1 text-left min-w-0">
                       <div className="flex items-center gap-1.5 mb-1">
-                        <span className="text-sm font-bold text-foreground truncate">{token.name}</span>
+                        <span className="text-sm font-medium text-foreground truncate">{token.name}</span>
                         {isWhitelisted(token.symbol) && (
                           <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 flex-shrink-0" strokeWidth={1.5} />
                         )}
@@ -339,8 +339,8 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
 
                   {/* Right: Value + Profit/Loss */}
                   <div className="text-right shrink-0">
-                    <p className="text-sm font-semibold text-foreground mb-1">{formatCurrency(token.valueUSD)}</p>
-                    <p className="text-xs font-medium h-4">
+                    <p className="text-sm font-medium text-foreground mb-1">{formatCurrency(token.valueUSD)}</p>
+                    <p className="text-xs h-4">
                       {token.profit !== 0 && (
                         <span style={{ color: token.profit > 0 ? 'var(--color-positive)' : 'var(--color-negative)' }}>
                           {token.profit > 0 ? '+' : '-'}{formatCurrency(Math.abs(token.profit))}
@@ -383,7 +383,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
                       {token.symbol[0]}
                     </div>
                     <div className="flex-1 text-left min-w-0">
-                      <span className="text-sm font-bold text-foreground block mb-1">{token.name}</span>
+                      <span className="text-sm font-medium text-foreground block mb-1">{token.name}</span>
                       <span className="text-xs text-on-surface-variant">{token.amount} {token.symbol}</span>
                     </div>
                   </div>
