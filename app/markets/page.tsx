@@ -102,7 +102,7 @@ export default function MarketsPage() {
 
   const divider = isLightMode
     ? "border-b border-outline-variant/30"
-    : "border-b border-outline-variant/15"
+    : "border-b border-outline-variant/30"
 
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-background">
