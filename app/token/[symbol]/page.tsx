@@ -139,10 +139,10 @@ export default function TokenDetailPage() {
   // Buy computed values
   const buyAmountNum = parseFloat(buyAmount) || 0
   const buyUsdtSpent = buyInputMode === "usdt"
-    ? buyAmountNum / (EXCHANGE_RATES[currency] || 1)
+    ? buyAmountNum
     : buyAmountNum * token.usdtRate
   const buyTokenReceive = buyInputMode === "usdt"
-    ? (buyUsdtSpent / token.usdtRate).toFixed(6)
+    ? (buyAmountNum / token.usdtRate).toFixed(6)
     : buyAmountNum.toFixed(6)
   const buyUsdtAmount = buyUsdtSpent
 
