@@ -1,6 +1,5 @@
 import React from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { ShieldCheck } from "lucide-react"
 import { useAppTheme } from "@/lib/theme-context"
 
@@ -46,13 +45,14 @@ const cardClassName = (selected?: boolean, isLightMode?: boolean, isLast?: boole
 function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "token" | "quantity" | "right">) {
   return (
     <>
-      <div className="w-11 h-11 rounded-full overflow-hidden shrink-0">
-        <Image
+      <div className="w-11 h-11 rounded-full overflow-hidden shrink-0 bg-surface-container-highest">
+        <img
           src={token.logo}
           alt={token.name}
           width={44}
           height={44}
           className="w-full h-full object-cover"
+          loading="eager"
         />
       </div>
       <div className="flex-1 min-w-0">
