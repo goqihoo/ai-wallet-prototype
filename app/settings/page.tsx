@@ -622,11 +622,7 @@ export default function SettingsPage() {
               <SettingRow icon={LayoutGrid} label={t("settings.walletState")} right={<span className="flex items-center gap-1 text-xs text-on-surface-variant">{currentOnboardingLabel} {chevron}</span>} />
             </button>
             <button onClick={() => setShowClearCacheConfirm(true)} className="w-full text-left hover:bg-surface-container-highest/50 transition-colors">
-              <SettingRow
-                icon={Trash2}
-                label={t("settings.clearCache")}
-                divider={false}
-              />
+              <SettingRow icon={Trash2} label={t("settings.clearCache")} />
             </button>
             <div className="hover:bg-surface-container-highest/50 transition-colors">
               <SettingRow
