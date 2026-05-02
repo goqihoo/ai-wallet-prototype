@@ -425,8 +425,13 @@ export default function HomePage() {
       setOnboardingMethod("import")
       setIsBackedUp(true)
       if (onboardingMethod !== "import") setUserType("normal")
+    } else {
+      // No fromParam — restore from localStorage (e.g. navigating within the app)
+      const saved = typeof window !== 'undefined' ? localStorage.getItem('wallet_onboardingMethod') : null
+      if (saved === "exchange") setEntryType("exchange")
+      else if (saved === "new") setEntryType("new")
+      else if (saved === "import") setEntryType("import")
     }
-    // If no fromParam, keep the current entryType (e.g. navigating back from settings)
   }, [fromParam]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Use wallet context balances for new/exchange, mock data for import

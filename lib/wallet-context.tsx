@@ -88,7 +88,7 @@ const defaultAccount: Account = {
 }
 
 export function WalletProvider({ children }: { children: ReactNode }) {
-  const [onboardingMethod, setOnboardingMethod] = useState<OnboardingMethod>(null)
+  const [onboardingMethod, setOnboardingMethodState] = useState<OnboardingMethod>(null)
   const [isBackedUp, setIsBackedUpState] = useState(false)
   const [userType, setUserType] = useState<UserType>("beginner")
   const [currentChain, setCurrentChain] = useState<ChainType>("base")
@@ -97,6 +97,18 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const [tokenBalances, setTokenBalancesState] = useState<Record<string, TokenBalance>>({})
   const [totalBalance, setTotalBalance] = useState(0)
   const [fiatBalance, setFiatBalanceState] = useState(10000) // Start with $10,000 simulated fiat
+
+  // Persist onboardingMethod to localStorage
+  const setOnboardingMethod = useCallback((method: OnboardingMethod) => {
+    setOnboardingMethodState(method)
+    if (typeof window !== 'undefined') {
+      if (method !== null) {
+        localStorage.setItem('wallet_onboardingMethod', method)
+      } else {
+        localStorage.removeItem('wallet_onboardingMethod')
+      }
+    }
+  }, [])
 
   // Persist isBackedUp to localStorage
   const setIsBackedUp = useCallback((value: boolean) => {
@@ -132,6 +144,11 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       try {
+        const savedMethod = localStorage.getItem('wallet_onboardingMethod')
+        if (savedMethod !== null) {
+          setOnboardingMethodState(savedMethod as OnboardingMethod)
+        }
+
         const savedBackup = localStorage.getItem('wallet_isBackedUp')
         if (savedBackup !== null) {
           setIsBackedUpState(JSON.parse(savedBackup))
