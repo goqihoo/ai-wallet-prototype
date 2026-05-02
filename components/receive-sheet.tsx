@@ -143,7 +143,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           </div>
 
           {/* Address display */}
-          <p className="font-mono text-sm text-foreground text-center mb-2 px-4">{fullAddress}</p>
+          <p className="font-mono text-sm text-foreground text-center mb-2 px-4 break-all">{fullAddress}</p>
           
           {/* Copy feedback */}
           {copied && (
