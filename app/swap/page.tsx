@@ -221,10 +221,6 @@ export default function SwapPage() {
             </div>
           )
         }}
-              </p>
-            </div>
-          )
-        }}
       />
 
       {/* Success Bottom Sheet */}
