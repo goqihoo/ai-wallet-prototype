@@ -190,30 +190,30 @@ export default function MarketsPage() {
                   <Link
                     href={`/token/${token.symbol}`}
                     prefetch={true}
-                    className={`flex items-center gap-3 px-5 py-3.5 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
+                    className={`flex items-center gap-4 px-5 py-4 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
                   >
-                    {/* Token icon - small */}
+                    {/* Token icon */}
                     {(() => {
                       const logo = WHITELIST_TOKENS.find(t => t.symbol === token.symbol)?.logo
                       return logo ? (
                         <Image
                           src={logo}
                           alt={token.symbol}
-                          width={28}
-                          height={28}
-                          className="w-7 h-7 shrink-0 rounded-full"
+                          width={36}
+                          height={36}
+                          className="w-9 h-9 shrink-0 rounded-full"
                         />
                       ) : (
-                        <div className="w-7 h-7 shrink-0 rounded-full bg-surface-container-highest flex items-center justify-center text-xs font-bold text-on-surface-variant">
+                        <div className="w-9 h-9 shrink-0 rounded-full bg-surface-container-highest flex items-center justify-center text-sm font-bold text-on-surface-variant">
                           {token.symbol.charAt(0)}
                         </div>
                       )
-                    })()}
+                    })}
 
                     {/* Name + Full Name */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5 mb-1">
-                        <span className="text-[15px] font-bold text-foreground tracking-tight">{token.symbol}</span>
+                        <span className="text-base font-bold text-foreground">{token.symbol}</span>
                         {token.verified && (
                           <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 flex-shrink-0" strokeWidth={1.5} />
                         )}
@@ -224,19 +224,16 @@ export default function MarketsPage() {
                     </div>
 
                     {/* Price */}
-                    <div className="w-28 text-right shrink-0">
-                      <p className="text-[15px] font-semibold text-foreground leading-tight">
+                    <div className="w-24 text-right shrink-0">
+                      <p className="text-base font-semibold text-foreground">
                         {formatCurrency(token.priceUSD, { showSymbol: false })}
-                      </p>
-                      <p className="text-xs text-on-surface-variant mt-0.5">
-                        ${token.priceUSD.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </p>
                     </div>
 
                     {/* Change badge */}
                     <div className="w-20 flex justify-end shrink-0">
                       <span
-                        className={`inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg text-xs font-semibold`}
+                        className={`inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-sm font-semibold`}
                         style={{
                           color: isUp ? "var(--color-positive)" : "var(--color-negative)",
                           backgroundColor: isUp ? "var(--color-positive-bg)" : "var(--color-negative-bg)"
