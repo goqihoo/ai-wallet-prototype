@@ -19,6 +19,7 @@ interface ContactItemProps {
   onEdit: (contact: Contact) => void
   onCopy: (id: string, address: string) => void
   onDelete?: (contact: Contact) => void
+  onClick?: () => void
 }
 
 const truncateAddress = (address: string) => {
@@ -33,6 +34,7 @@ export function ContactItem({
   onEdit,
   onCopy,
   onDelete,
+  onClick,
 }: ContactItemProps) {
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === "light"
@@ -92,11 +94,22 @@ export function ContactItem({
   )
 
   // 暗色模式：返回一个单独卡片；亮色模式：返回一个列表行
+  const style = isLightMode && !isLast ? { borderColor: "var(--token-card-divider)" } : undefined
+
+  if (onClick) {
+    return (
+      <button
+        className={containerClass}
+        style={style}
+        onClick={onClick}
+      >
+        {innerContent}
+      </button>
+    )
+  }
+
   return (
-    <div
-      className={containerClass}
-      style={isLightMode && !isLast ? { borderColor: "var(--token-card-divider)" } : undefined}
-    >
+    <div className={containerClass} style={style}>
       {innerContent}
     </div>
   )

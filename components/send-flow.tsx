@@ -11,6 +11,7 @@ import { useCurrency } from "@/lib/currency-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
 import { TokenCard } from "@/components/token-card"
+import { ContactItem } from "@/components/contact-item"
 
 interface SendFlowProps {
   open: boolean
@@ -306,24 +307,21 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   <Clock className="w-4 h-4 text-on-surface-variant" />
                   <span className="text-sm text-on-surface-variant">{t("send.frequentContacts")}</span>
                 </div>
-                <div className="space-y-2">
+                <div className="flex flex-col gap-2">
                   {contacts.map((contact, i) => (
-                    <button key={i} onClick={() => handleSelectContact(contact)}
-                      className="phantom-row w-full flex items-center gap-3 rounded-2xl px-4 py-3">
-                      <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${contact.risk === "dangerous" ? "bg-[#ef4444]/20" : contact.risk === "risky" ? "bg-[#f59e0b]/20" : "bg-primary-weak"}`}>
-                        {contact.risk === "dangerous"
-                          ? <XCircle className="w-5 h-5 text-[#ef4444]" />
-                          : contact.risk === "risky"
-                          ? <AlertTriangle className="w-5 h-5 text-[#f59e0b]" />
-                          : <Wallet className="w-5 h-5 text-primary-container" />
-                        }
-                      </div>
-                      <div className="flex-1 min-w-0 text-left">
-                        <p className="text-sm font-medium text-foreground truncate">{contact.name}</p>
-                        <p className="text-xs text-on-surface-variant truncate">{contact.shortAddr}</p>
-                      </div>
-                      <ChevronLeft className="w-5 h-5 text-on-surface-variant rotate-180 shrink-0" />
-                    </button>
+                    <ContactItem
+                      key={i}
+                      contact={{
+                        id: String(i),
+                        name: contact.name,
+                        address: contact.address,
+                        status: contact.risk === "dangerous" ? "risky" : contact.risk,
+                      }}
+                      isLast={i === contacts.length - 1}
+                      onCopy={() => {}}
+                      onEdit={() => {}}
+                      onClick={() => handleSelectContact(contact)}
+                    />
                   ))}
                 </div>
               </div>
