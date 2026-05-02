@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, ArrowDownLeft, ArrowUpRight, RefreshCw, CheckCircle2, X } from "lucide-react"
+import { ChevronDown, ArrowDownLeft, ArrowUpRight, RefreshCw, Check, X } from "lucide-react"
 import { SearchInput } from "@/components/search-input"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
@@ -154,16 +154,16 @@ export function TransactionHistorySheet({
                   >
                     <div className="flex items-center gap-3">
                       {/* Icon */}
-                      <div className="w-12 h-12 rounded-full bg-primary-weak flex items-center justify-center relative shrink-0">
-                        <div className="scale-110">{getIcon(tx.type)}</div>
+                      <div className="w-10 h-10 rounded-full bg-primary-weak flex items-center justify-center relative shrink-0">
+                        {getIcon(tx.type)}
                         {tx.status === "success" && (
-                          <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#22c55e] flex items-center justify-center border-2 border-background">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+                          <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-color-positive flex items-center justify-center border-[1.5px] border-background">
+                            <Check className="w-2.5 h-2.5 text-white" strokeWidth={3} />
                           </div>
                         )}
                         {tx.status === "failed" && (
-                          <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#ef4444] flex items-center justify-center border-2 border-background">
-                            <X className="w-3 h-3 text-white" />
+                          <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-color-negative flex items-center justify-center border-[1.5px] border-background">
+                            <X className="w-2.5 h-2.5 text-white" strokeWidth={3} />
                           </div>
                         )}
                       </div>
@@ -172,7 +172,7 @@ export function TransactionHistorySheet({
                         <div className="flex items-center gap-2 mb-0.5">
                           <span className="text-sm font-semibold text-foreground">{getTypeLabel(tx.type)}</span>
                           {tx.status === "pending" && (
-                            <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#f59e0b]/20 text-[#f59e0b]">{t("tx.pending")}</span>
+                            <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-color-warning-bg text-color-warning font-medium">{t("tx.pending")}</span>
                           )}
                         </div>
                         <p className="text-xs text-on-surface-variant">{tx.type === "send" ? t("tx.sentTo") : t("tx.from")} {tx.from}</p>
@@ -181,7 +181,7 @@ export function TransactionHistorySheet({
                     </div>
                     {/* Amount */}
                     <div className="text-right shrink-0">
-                      <p className={`text-sm font-bold ${tx.amount.startsWith("+") ? "text-safe" : "text-foreground"}`}>
+                      <p className={`text-sm font-bold ${tx.amount.startsWith("+") ? "text-color-positive" : "text-foreground"}`}>
                         {tx.amount} {tx.symbol}
                       </p>
                       <p className="text-xs text-on-surface-variant mt-0.5">≈ {formatCurrency(tx.usdValue)}</p>
