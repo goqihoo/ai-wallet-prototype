@@ -6,17 +6,14 @@ import { useTranslation } from "@/lib/language-context"
 import {
   Minus,
   Plus,
-  Pencil,
-  Copy,
   X,
-  Check,
-  ShieldAlert,
   QrCode,
   ClipboardPaste,
   Trash2,
 } from "lucide-react"
 import { SearchInput } from "@/components/search-input"
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerFooter } from "@/components/ui/drawer"
+import { ContactItem } from "@/components/contact-item"
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -116,65 +113,6 @@ function DeleteConfirmDialog({
           </button>
         </div>
       </div>
-    </div>
-  )
-}
-
-// ─── Sub-components ───────────────────────────────────────────────────────────
-
-function ContactRow({
-  contact,
-  onEdit,
-  onCopy,
-  copied,
-}: {
-  contact: Contact
-  onEdit: (c: Contact) => void
-  onCopy: (id: string, address: string) => void
-  copied: string | null
-}) {
-  const isSafe = contact.status === "safe"
-
-  return (
-    <div className="flex items-center gap-3 px-4 py-4 border-b border-outline-variant last:border-b-0">
-      {/* Status indicator */}
-      <div className="shrink-0">
-        {isSafe ? (
-          <div className="w-5 h-5 rounded-full border-2 border-outline-variant" />
-        ) : (
-          <div className="w-6 h-6 rounded-full bg-color-negative-bg flex items-center justify-center">
-            <ShieldAlert className="w-3.5 h-3.5 text-color-negative" strokeWidth={2} />
-          </div>
-        )}
-      </div>
-
-      {/* Info */}
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-1.5">
-          <span className="text-sm font-medium text-foreground truncate">{contact.name}</span>
-          <button
-            onClick={() => onEdit(contact)}
-            className="shrink-0 p-0.5 rounded active:scale-90 transition-transform"
-          >
-            <Pencil className="w-3.5 h-3.5 text-on-surface-variant" strokeWidth={1.8} />
-          </button>
-        </div>
-        <p className="text-xs text-on-surface-variant/60 mt-0.5 truncate">
-          {truncateAddress(contact.address)}
-        </p>
-      </div>
-
-      {/* Copy */}
-      <button
-        onClick={() => onCopy(contact.id, contact.address)}
-        className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-high active:scale-90 transition-transform"
-      >
-        {copied === contact.id ? (
-          <Check className="w-4 h-4 text-safe" strokeWidth={2} />
-        ) : (
-          <Copy className="w-4 h-4 text-on-surface-variant" strokeWidth={1.8} />
-        )}
-      </button>
     </div>
   )
 }
@@ -455,28 +393,18 @@ export default function ContactsPage() {
             {filteredSafe.length > 0 && (
               <div>
                 <p className="text-xs font-medium text-on-surface-variant mb-2 px-1">{t("contacts.savedAddresses")}</p>
-                <div className="bg-surface-container-high rounded-xl overflow-hidden border border-outline-variant">
-                  {filteredSafe.map((contact) => (
-                    <div key={contact.id} className="flex items-center">
-                      {deleteMode && (
-                        <button
-                          onClick={() => setDeleteTarget(contact)}
-                          className="pl-4 shrink-0"
-                        >
-                          <div className="w-6 h-6 rounded-full bg-negative flex items-center justify-center">
-                            <Minus className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
-                          </div>
-                        </button>
-                      )}
-                      <div className="flex-1 min-w-0">
-                        <ContactRow
-                          contact={contact}
-                          onEdit={setEditTarget}
-                          onCopy={handleCopy}
-                          copied={copied}
-                        />
-                      </div>
-                    </div>
+                <div className="bg-surface-container-high rounded-3xl overflow-hidden">
+                  {filteredSafe.map((contact, i) => (
+                    <ContactItem
+                      key={contact.id}
+                      contact={contact}
+                      isLast={i === filteredSafe.length - 1}
+                      deleteMode={deleteMode}
+                      copied={copied}
+                      onEdit={setEditTarget}
+                      onCopy={handleCopy}
+                      onDelete={setDeleteTarget}
+                    />
                   ))}
                 </div>
               </div>
@@ -486,28 +414,18 @@ export default function ContactsPage() {
             {filteredRisky.length > 0 && (
               <div>
                 <p className="text-xs font-medium text-on-surface-variant mb-2 px-1">{t("contacts.riskyAddresses")}</p>
-                <div className="bg-surface-container-high rounded-xl overflow-hidden border border-negative/20">
-                  {filteredRisky.map((contact) => (
-                    <div key={contact.id} className="flex items-center">
-                      {deleteMode && (
-                        <button
-                          onClick={() => setDeleteTarget(contact)}
-                          className="pl-4 shrink-0"
-                        >
-                          <div className="w-6 h-6 rounded-full bg-negative flex items-center justify-center">
-                            <Minus className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
-                          </div>
-                        </button>
-                      )}
-                      <div className="flex-1 min-w-0">
-                        <ContactRow
-                          contact={contact}
-                          onEdit={setEditTarget}
-                          onCopy={handleCopy}
-                          copied={copied}
-                        />
-                      </div>
-                    </div>
+                <div className="bg-surface-container-high rounded-3xl overflow-hidden">
+                  {filteredRisky.map((contact, i) => (
+                    <ContactItem
+                      key={contact.id}
+                      contact={contact}
+                      isLast={i === filteredRisky.length - 1}
+                      deleteMode={deleteMode}
+                      copied={copied}
+                      onEdit={setEditTarget}
+                      onCopy={handleCopy}
+                      onDelete={setDeleteTarget}
+                    />
                   ))}
                 </div>
               </div>
