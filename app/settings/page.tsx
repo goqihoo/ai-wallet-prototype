@@ -104,18 +104,15 @@ function ContactRow({
   const isSafe = contact.status === "safe"
   return (
     <Item size="sm" className="border-b border-outline-variant/30 last:border-b-0 rounded-none px-4 py-3.5">
-      <div className="shrink-0">
-        {isSafe ? (
-          <div className="w-5 h-5 rounded-full border-2 border-outline-variant" />
-        ) : (
-          <div className="w-6 h-6 rounded-full bg-color-negative-bg flex items-center justify-center">
-            <ShieldAlert className="w-3.5 h-3.5 text-color-negative" strokeWidth={2} />
-          </div>
-        )}
-      </div>
       <ItemContent>
-        <ItemTitle className="gap-1.5">
+        <ItemTitle className="gap-1.5 flex-wrap">
           <span className="truncate">{contact.name}</span>
+          {!isSafe && (
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-color-negative-bg text-color-negative text-[10px] font-medium shrink-0">
+              <ShieldAlert className="w-3 h-3" strokeWidth={2} />
+              {t("contacts.suspicious")}
+            </span>
+          )}
           <button onClick={() => onEdit(contact)} className="shrink-0 p-0.5 rounded active:scale-90 transition-transform">
             <Pencil className="w-3.5 h-3.5 text-on-surface-variant" strokeWidth={1.8} />
           </button>
@@ -407,49 +404,21 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
                 </EmptyHeader>
               </Empty>
             ) : (
-              <div className="flex flex-col gap-3">
-                {filteredSafe.length > 0 && (
-                  <div>
-                    <p className="text-xs font-medium text-on-surface-variant mb-2 px-1">{t("contacts.savedAddresses")}</p>
-                    <div className="bg-surface-container-high rounded-2xl overflow-hidden">
-                      {filteredSafe.map((contact) => (
-                        <div key={contact.id} className="flex items-center">
-                          {deleteMode && (
-                            <button onClick={() => setDeleteTarget(contact)} className="pl-4 shrink-0">
-                              <div className="w-6 h-6 rounded-full bg-color-negative flex items-center justify-center">
-                                <Minus className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
-                              </div>
-                            </button>
-                          )}
-                          <div className="flex-1 min-w-0">
-                            <ContactRow contact={contact} onEdit={setEditTarget} onCopy={handleCopy} copied={copied} />
-                          </div>
+              <div className="bg-surface-container-high rounded-2xl overflow-hidden">
+                {[...filteredSafe, ...filteredRisky].map((contact) => (
+                  <div key={contact.id} className="flex items-center">
+                    {deleteMode && (
+                      <button onClick={() => setDeleteTarget(contact)} className="pl-4 shrink-0">
+                        <div className="w-6 h-6 rounded-full bg-color-negative flex items-center justify-center">
+                          <Minus className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
                         </div>
-                      ))}
+                      </button>
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <ContactRow contact={contact} onEdit={setEditTarget} onCopy={handleCopy} copied={copied} />
                     </div>
                   </div>
-                )}
-                {filteredRisky.length > 0 && (
-                  <div>
-                    <p className="text-xs font-medium text-on-surface-variant mb-2 px-1">{t("contacts.riskyAddresses")}</p>
-                    <div className="bg-surface-container-high rounded-2xl overflow-hidden border border-color-negative/20">
-                      {filteredRisky.map((contact) => (
-                        <div key={contact.id} className="flex items-center">
-                          {deleteMode && (
-                            <button onClick={() => setDeleteTarget(contact)} className="pl-4 shrink-0">
-                              <div className="w-6 h-6 rounded-full bg-color-negative flex items-center justify-center">
-                                <Minus className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
-                              </div>
-                            </button>
-                          )}
-                          <div className="flex-1 min-w-0">
-                            <ContactRow contact={contact} onEdit={setEditTarget} onCopy={handleCopy} copied={copied} />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                ))}
               </div>
             )}
           </div>
