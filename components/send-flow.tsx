@@ -382,7 +382,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                       {addressChecking ? (
                         <div className="flex items-center gap-1 text-primary-container">
                           <Loader2 className="w-4 h-4 animate-spin" />
-                          <span className="text-xs">{t("send.checking")}</span>
                         </div>
                       ) : addressChecked && addressRisk === "safe" ? (
                         <div className="flex items-center gap-1 text-[#22c55e]">
