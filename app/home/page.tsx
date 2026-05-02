@@ -441,14 +441,17 @@ export default function HomePage() {
   // Only include tokens with balance > 0
   const walletTokenList = Object.values(tokenBalances)
     .filter(tb => tb.balance > 0)
-    .map(tb => ({
-      symbol: tb.symbol,
-      name: tb.name,
-      amount: tb.balance.toFixed(tb.balance < 1 ? 6 : 2),
-      valueUSD: tb.usdValue,
-      profit: tb.change24h,
-      logo: tb.icon
-    }))
+    .map(tb => {
+      const whitelistToken = WHITELIST_TOKENS.find(t => t.symbol === tb.symbol)
+      return {
+        symbol: tb.symbol,
+        name: tb.name,
+        amount: tb.balance.toFixed(tb.balance < 1 ? 6 : 2),
+        valueUSD: tb.usdValue,
+        profit: whitelistToken?.profit || 0,
+        logo: tb.icon
+      }
+    })
   
   const displayTokens = walletTokenList
   const totalBalanceUSD = walletTotalBalance
