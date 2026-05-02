@@ -151,7 +151,7 @@ export default function MarketsPage() {
           <div className={`shrink-0 ${showStarCol ? "w-[70px]" : "w-9"}`} />
 
           {/* Name col */}
-          <div className="flex-1 text-left text-xs text-on-surface-variant font-medium">{t("markets.name")}</div>
+          <div className="flex-1 max-w-xs text-left text-xs text-on-surface-variant font-medium truncate">{t("markets.name")}</div>
 
           {/* Price col */}
           <button
@@ -227,9 +227,9 @@ export default function MarketsPage() {
                     )}
 
                     {/* Name + Full Name */}
-                    <div className="flex-1 min-w-0">
+                    <div className="flex-1 min-w-0 max-w-xs">
                       <div className="flex items-center gap-1.5 mb-1">
-                        <span className="text-sm font-medium text-foreground">{token.symbol}</span>
+                        <span className="text-sm font-medium text-foreground truncate">{token.symbol}</span>
                         {token.verified && (
                           <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 flex-shrink-0" strokeWidth={1.5} />
                         )}
