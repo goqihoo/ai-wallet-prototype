@@ -8,7 +8,14 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--background);
+  background: var(--background, #0B0F14);
+}
+
+html.theme-frost,
+html.theme-dusk,
+html.theme-sky,
+html.theme-fuchsia {
+  background: var(--background, #ffffff);
 }
 
 body {
@@ -1497,7 +1504,7 @@ body {
   background: linear-gradient(180deg, var(--card-gradient-start-hover, rgba(255, 255, 255, 0.06)) 0%, var(--card-gradient-end-hover, rgba(255, 255, 255, 0.02)) 100%);
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════���═══
    PRIMARY COLOR SYSTEM — Three tiers for different use cases
 ═══════════════════════════════════════════════════════════════ */
 

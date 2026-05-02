@@ -60,7 +60,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: '#15121b',
+  themeColor: '#0B0F14',
   viewportFit: 'cover',
 }
 
@@ -70,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="zh-CN" className={`${inter.variable} ${manrope.variable} bg-background`}>
+    <html lang="zh-CN" className={`${inter.variable} ${manrope.variable} bg-background`} style={{ background: '#0B0F14' }}>
       <body className="font-sans antialiased min-h-screen bg-background">
         <AppThemeProvider>
           <LanguageProvider>
