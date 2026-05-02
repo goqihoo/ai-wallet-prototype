@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
-import { ShieldCheck, Check } from "lucide-react"
+import { ShieldCheck, Check, X } from "lucide-react"
 import { SearchInput } from "@/components/search-input"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { useTranslation } from "@/lib/language-context"
