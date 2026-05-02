@@ -7,10 +7,14 @@ export type AppTheme =
   | 'lavender'
   | 'azure'
   | 'cyan'
+  | 'ember'
+  | 'jade'
   | 'frost'
   | 'sage'
   | 'pearl'
   | 'dusk'
+  | 'rose'
+  | 'amber'
 
 export interface ThemeDefinition {
   id: AppTheme
@@ -21,8 +25,6 @@ export interface ThemeDefinition {
   swatches: [string, string, string]
   className: string
   htmlBg: string
-  /** Preview image path shown in the theme selector card */
-  previewImage: string
 }
 
 export const THEMES: ThemeDefinition[] = [
@@ -35,7 +37,7 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#0B0F14', '#4F46E5', '#0CA678'],
     className: 'theme-violet',
     htmlBg: '#0B0F14',
-    previewImage: '/themes/violet.jpg',
+
   },
   {
     id: 'lavender',
@@ -45,7 +47,7 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#0B0F14', '#A78BFA', '#0CA678'],
     className: '',
     htmlBg: '#0B0F14',
-    previewImage: '/themes/lavender.jpg',
+
   },
   {
     id: 'azure',
@@ -55,7 +57,7 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#0B0F14', '#60A5FA', '#0CA678'],
     className: 'theme-azure',
     htmlBg: '#0B0F14',
-    previewImage: '/themes/azure.jpg',
+
   },
   {
     id: 'cyan',
@@ -65,7 +67,27 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#0B0F14', '#38BDF8', '#0CA678'],
     className: 'theme-cyan',
     htmlBg: '#0B0F14',
-    previewImage: '/themes/cyan.jpg',
+
+  },
+  {
+    id: 'ember',
+    nameKey: 'theme.ember',
+    descKey: 'theme.emberDesc',
+    mode: 'dark',
+    swatches: ['#0B0F14', '#F59E0B', '#0CA678'],
+    className: 'theme-ember',
+    htmlBg: '#0B0F14',
+
+  },
+  {
+    id: 'jade',
+    nameKey: 'theme.jade',
+    descKey: 'theme.jadeDesc',
+    mode: 'dark',
+    swatches: ['#0B0F14', '#10B981', '#0CA678'],
+    className: 'theme-jade',
+    htmlBg: '#0B0F14',
+
   },
   // ── Light themes ─────────────────────────────────────────────
   {
@@ -76,7 +98,7 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#ffffff', '#1C60D4', '#0CA678'],
     className: 'theme-frost',
     htmlBg: '#ffffff',
-    previewImage: '/themes/frost.jpg',
+
   },
   {
     id: 'sage',
@@ -86,7 +108,7 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#ffffff', '#0D9488', '#0CA678'],
     className: 'theme-sage',
     htmlBg: '#ffffff',
-    previewImage: '/themes/sage.jpg',
+
   },
   {
     id: 'pearl',
@@ -96,7 +118,7 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#ffffff', '#494FDF', '#0CA678'],
     className: 'theme-pearl',
     htmlBg: '#ffffff',
-    previewImage: '/themes/pearl.jpg',
+
   },
   {
     id: 'dusk',
@@ -106,7 +128,27 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#ffffff', '#6D28D9', '#0CA678'],
     className: 'theme-dusk',
     htmlBg: '#ffffff',
-    previewImage: '/themes/dusk.jpg',
+
+  },
+  {
+    id: 'rose',
+    nameKey: 'theme.rose',
+    descKey: 'theme.roseDesc',
+    mode: 'light',
+    swatches: ['#ffffff', '#E11D48', '#0CA678'],
+    className: 'theme-rose',
+    htmlBg: '#ffffff',
+
+  },
+  {
+    id: 'amber',
+    nameKey: 'theme.amber',
+    descKey: 'theme.amberDesc',
+    mode: 'light',
+    swatches: ['#fffbf5', '#D97706', '#0CA678'],
+    className: 'theme-amber',
+    htmlBg: '#fffbf5',
+
   },
 ]
 
