@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import {
   ChevronRight, ExternalLink, Settings,
   Shield, Users, Globe, DollarSign, Moon, BadgeCheck, Trash2, LayoutGrid, Code2, FileText, Lock, Info, LogOut, X, Check, Wallet, Palette,
-  Minus, Plus, Pencil, Copy, ShieldAlert, QrCode, ClipboardPaste, ChevronLeft,
+  Minus, Plus, Pencil, Copy, Search, ShieldAlert, QrCode, ClipboardPaste, ChevronLeft,
   ArrowLeftRight, Sparkles, KeyRound,
 } from 'lucide-react'
 import { useWallet, UserType } from '@/lib/wallet-context'
@@ -344,7 +344,7 @@ function DeleteContactDialog({ contact, onCancel, onConfirm, t }: {
   )
 }
 
-// ─── Contacts Bottom Sheet ────────────────────────────────────────────────────
+// ─── Contacts Bottom Sheet ───────────────────────────────────────────────────���
 
 function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => string }) {
   const [contacts, setContacts] = useState<Contact[]>(INITIAL_CONTACTS)
@@ -419,7 +419,6 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
               onChange={setSearch}
               placeholder={t("contacts.searchPlaceholder")}
             />
-            </div>
           </div>
 
           {/* Add button */}
