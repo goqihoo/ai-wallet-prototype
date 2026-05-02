@@ -248,42 +248,6 @@ export default function MarketsPage() {
 
                   </Link>
                 </div>
-                    )}
-
-                    {/* Name + Full Name */}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-1.5 mb-1">
-                        <span className="text-sm font-medium text-foreground">{token.symbol}</span>
-                        {token.verified && (
-                          <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 flex-shrink-0" strokeWidth={1.5} />
-                        )}
-                      </div>
-                      <span className="text-xs text-on-surface-variant block truncate" title={token.name}>
-                        {truncateMiddle(token.name, 28)}
-                      </span>
-                    </div>
-
-                    {/* Price */}
-                    <div className="w-24 text-right shrink-0">
-                      <p className="text-sm font-medium text-foreground">
-                        {formatCurrency(token.priceUSD, { showSymbol: false })}
-                      </p>
-                    </div>
-
-                    {/* Change badge */}
-                    <div className="w-20 flex justify-end shrink-0">
-                      <span
-                        className={`inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-sm font-semibold`}
-                        style={{
-                          color: isUp ? "var(--color-positive)" : "var(--color-negative)",
-                          backgroundColor: isUp ? "var(--color-positive-bg)" : "var(--color-negative-bg)"
-                        }}
-                      >
-                        {isUp ? "+" : ""}{token.change.toFixed(2)}%
-                      </span>
-                    </div>
-                  </Link>
-                </div>
               )
             })}
           </div>
