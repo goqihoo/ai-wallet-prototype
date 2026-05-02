@@ -194,21 +194,19 @@ export default function MarketsPage() {
                     className={`flex items-center gap-4 px-5 py-4 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
                   >
                     {/* Token icon */}
-                    {(() => {
-                      return token.logo ? (
-                        <Image
-                          src={token.logo}
-                          alt={token.symbol}
-                          width={36}
-                          height={36}
-                          className="w-9 h-9 shrink-0 rounded-full"
-                        />
-                      ) : (
-                        <div className="w-9 h-9 shrink-0 rounded-full bg-surface-container-highest flex items-center justify-center text-sm font-bold text-on-surface-variant">
-                          {token.symbol.charAt(0)}
-                        </div>
-                      )
-                    })()
+                    {token.logo ? (
+                      <Image
+                        src={token.logo}
+                        alt={token.symbol}
+                        width={36}
+                        height={36}
+                        className="w-9 h-9 shrink-0 rounded-full"
+                      />
+                    ) : (
+                      <div className="w-9 h-9 shrink-0 rounded-full bg-surface-container-highest flex items-center justify-center text-sm font-bold text-on-surface-variant">
+                        {token.symbol.charAt(0)}
+                      </div>
+                    )}
 
                     {/* Name + Full Name */}
                     <div className="flex-1 min-w-0">
