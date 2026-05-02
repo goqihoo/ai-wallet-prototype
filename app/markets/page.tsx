@@ -156,6 +156,9 @@ export default function MarketsPage() {
             {t("markets.change")}
             <SortIcon field="change" sortField={sortField} sortDir={sortDir} />
           </button>
+
+          {/* Star col header */}
+          <div className="w-8" />
         </div>
       </div>
 
@@ -174,11 +177,11 @@ export default function MarketsPage() {
               const isUp = token.change >= 0
               const isStarred = starred.includes(token.symbol)
               return (
-                <div key={token.symbol} className={`${divider} last:border-b-0`}>
+                <div key={token.symbol} className={`${divider} last:border-b-0 flex items-center pr-3`}>
                   <Link
                     href={`/token/${token.symbol}`}
                     prefetch={true}
-                    className={`flex items-center gap-4 px-5 py-4 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
+                    className={`flex-1 flex items-center gap-4 px-5 py-4 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
                   >
                     {/* Token icon */}
                     {token.logo ? (
@@ -193,6 +196,57 @@ export default function MarketsPage() {
                       <div className="w-9 h-9 shrink-0 rounded-full bg-surface-container-highest flex items-center justify-center text-sm font-bold text-on-surface-variant">
                         {token.symbol.charAt(0)}
                       </div>
+                    )}
+
+                    {/* Name + Full Name */}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-1.5 mb-1">
+                        <span className="text-sm font-medium text-foreground">{token.symbol}</span>
+                        {token.verified && (
+                          <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 flex-shrink-0" strokeWidth={1.5} />
+                        )}
+                      </div>
+                      <span className="text-xs text-on-surface-variant block truncate" title={token.name}>
+                        {truncateMiddle(token.name, 28)}
+                      </span>
+                    </div>
+
+                    {/* Price */}
+                    <div className="w-24 text-right shrink-0">
+                      <p className="text-sm font-medium text-foreground">
+                        {formatCurrency(token.priceUSD, { showSymbol: false })}
+                      </p>
+                    </div>
+
+                    {/* Change badge */}
+                    <div className="w-20 flex justify-end shrink-0">
+                      <span
+                        className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-sm font-semibold"
+                        style={{
+                          color: isUp ? "var(--color-positive)" : "var(--color-negative)",
+                          backgroundColor: isUp ? "var(--color-positive-bg)" : "var(--color-negative-bg)"
+                        }}
+                      >
+                        {isUp ? "+" : ""}{token.change.toFixed(2)}%
+                      </span>
+                    </div>
+                  </Link>
+
+                  {/* Star button */}
+                  <button
+                    onClick={() => toggleStar(token.symbol)}
+                    className="w-8 h-8 flex items-center justify-center shrink-0 transition-transform active:scale-90"
+                  >
+                    <Star
+                      className="w-4 h-4 transition-colors"
+                      strokeWidth={1.8}
+                      style={{
+                        fill: isStarred ? "var(--color-warning)" : "transparent",
+                        color: isStarred ? "var(--color-warning)" : "var(--on-surface-variant)",
+                      }}
+                    />
+                  </button>
+                </div>
                     )}
 
                     {/* Name + Full Name */}
