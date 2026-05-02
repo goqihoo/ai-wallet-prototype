@@ -96,7 +96,17 @@ export default function RootLayout({
                   } else {
                     html.classList.add('dark');
                   }
-                } catch (e) {}
+                  // Debug: 页面加载后检查背景色
+                  setTimeout(function() {
+                    var computedBg = getComputedStyle(html).backgroundColor;
+                    var bodyBg = getComputedStyle(document.body).backgroundColor;
+                    console.log('[v0] Theme:', theme || 'default (dark)');
+                    console.log('[v0] HTML class:', html.className);
+                    console.log('[v0] HTML background:', computedBg);
+                    console.log('[v0] Body background:', bodyBg);
+                    console.log('[v0] Match:', computedBg === bodyBg ? 'YES' : 'NO - 有差异!');
+                  }, 100);
+                } catch (e) { console.log('[v0] Theme init error:', e); }
               })();
             `,
           }}
