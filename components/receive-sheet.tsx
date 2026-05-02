@@ -1,13 +1,12 @@
 "use client"
 
 import { useState } from "react"
-import { X, Copy, Share2, Info } from "lucide-react"
+import { X, Copy, Share2, Info, Check } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"
-import { useToast } from "@/hooks/use-toast"
 
 interface ReceiveSheetProps {
   open: boolean
@@ -17,9 +16,9 @@ interface ReceiveSheetProps {
 export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
   const { t } = useTranslation()
   const { currentDef } = useAppTheme()
-  const { toast } = useToast()
   const isLightMode = currentDef?.mode === 'light'
   const [showBackupFlow, setShowBackupFlow] = useState(false)
+  const [copied, setCopied] = useState(false)
   const { isBackedUp, onboardingMethod } = useWallet()
   
   // Only require backup for newly created wallets, not imported ones
@@ -29,13 +28,11 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
 
   const handleCopy = async () => {
     try {
-      console.log("[v0] handleCopy called, fullAddress:", fullAddress)
       await navigator.clipboard.writeText(fullAddress)
-      console.log("[v0] Copied to clipboard, showing toast")
-      toast({ description: t("receive.copied") })
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
     } catch (err) {
-      console.error("[v0] Failed to copy address:", err)
-      toast({ description: "Failed to copy", variant: "destructive" })
+      console.error("Failed to copy address:", err)
     }
   }
 
@@ -186,9 +183,16 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           <div className="w-full flex gap-3">
             <button
               onClick={handleCopy}
-              className="flex-1 py-3.5 rounded-2xl font-semibold text-sm bg-surface-container-high text-foreground hover:bg-surface-container-highest transition-colors active:scale-95"
+              className="flex-1 py-3.5 rounded-2xl font-semibold text-sm bg-surface-container-high text-foreground hover:bg-surface-container-highest transition-colors active:scale-95 flex items-center justify-center gap-2"
             >
-              {t("receive.copyAddress")}
+              {copied ? (
+                <>
+                  <Check className="w-4 h-4" />
+                  {t("receive.copied")}
+                </>
+              ) : (
+                t("receive.copyAddress")
+              )}
             </button>
             <button
               onClick={handleShare}
