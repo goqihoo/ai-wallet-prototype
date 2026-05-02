@@ -8,6 +8,7 @@ import Image from "next/image"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { SearchInput } from "@/components/search-input"
 import { useCurrency } from "@/lib/currency-context"
 import { formatVolume } from "@/lib/format-volume"
@@ -39,6 +40,8 @@ const DEFAULT_STARRED: string[] = []
 
 export default function MarketsPage() {
   const { t, language } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
   const { formatCurrency, currencyInfo } = useCurrency()
   const [search, setSearch] = useState("")
   const [starred, setStarred] = useState<string[]>(DEFAULT_STARRED)
