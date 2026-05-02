@@ -115,8 +115,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
       // When moving from step 3 to step 4 (success), call buyToken
       if (step === 3 && selectedToken) {
         const tokenAmountNum = parseFloat(tokenAmount)
-        // amount is in local currency — convert to USD for storage
-        const usdAmount = parseFloat(amount) / (EXCHANGE_RATES[currency] || 1)
+        // receivedAmountUSD is the amount user wants to receive (in USD)
         buyToken(
           selectedToken.symbol,
           selectedToken.name,
@@ -124,7 +123,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
           tokenAmountNum,
           selectedToken.price,
           0,
-          usdAmount
+          receivedAmountUSD
         )
       }
       setStep(step + 1)
