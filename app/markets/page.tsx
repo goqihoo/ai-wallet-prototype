@@ -241,7 +241,6 @@ export default function MarketsPage() {
                         </span>
                       </div>
                     </Link>
-                  </div>
                 </div>
               )
             })}
