@@ -147,16 +147,19 @@ export default function MarketsPage() {
       {/* Column headers */}
       <div className={`px-5 py-2 shrink-0 ${divider}`}>
         <div className="flex items-center gap-4">
-          {/* Star col + Icon placeholder */}
-          <div className={`shrink-0 ${showStarCol ? "w-[70px]" : "w-9"}`} />
+          {/* Star col placeholder - same as row button */}
+          {showStarCol && <div className="w-8 shrink-0" />}
+
+          {/* Icon placeholder - same as row icon */}
+          <div className="w-9 shrink-0" />
 
           {/* Name col */}
-          <div className="flex-1 max-w-xs text-left text-xs text-on-surface-variant font-medium truncate">{t("markets.name")}</div>
+          <div className="flex-1 min-w-0 text-left text-xs text-on-surface-variant font-medium">{t("markets.name")}</div>
 
           {/* Price col */}
           <button
             onClick={() => handleSort("price")}
-            className="w-24 flex items-center justify-end gap-0.5 text-xs text-on-surface-variant font-medium"
+            className="w-24 shrink-0 flex items-center justify-end gap-0.5 text-xs text-on-surface-variant font-medium"
           >
             {t("markets.price")} <span className="text-on-surface-variant/60 text-xs">({currencyInfo.symbol})</span>
             <SortIcon field="price" sortField={sortField} sortDir={sortDir} />
@@ -165,7 +168,7 @@ export default function MarketsPage() {
           {/* Change col */}
           <button
             onClick={() => handleSort("change")}
-            className="w-20 flex items-center justify-end gap-0.5 text-xs text-on-surface-variant font-medium"
+            className="w-20 shrink-0 flex items-center justify-end gap-0.5 text-xs text-on-surface-variant font-medium"
           >
             {t("markets.change")}
             <SortIcon field="change" sortField={sortField} sortDir={sortDir} />
@@ -227,9 +230,9 @@ export default function MarketsPage() {
                     )}
 
                     {/* Name + Full Name */}
-                    <div className="flex-1 min-w-0 max-w-xs">
+                    <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5 mb-1">
-                        <span className="text-sm font-medium text-foreground truncate">{token.symbol}</span>
+                        <span className="text-sm font-medium text-foreground">{token.symbol}</span>
                         {token.verified && (
                           <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 flex-shrink-0" strokeWidth={1.5} />
                         )}
@@ -240,14 +243,14 @@ export default function MarketsPage() {
                     </div>
 
                     {/* Price */}
-                    <div className="w-24 text-right shrink-0 pr-1">
+                    <div className="w-24 shrink-0 text-right">
                       <p className="text-sm font-medium text-foreground">
                         {formatCurrency(token.priceUSD, { showSymbol: false })}
                       </p>
                     </div>
 
                     {/* Change badge */}
-                    <div className="w-20 flex justify-end shrink-0">
+                    <div className="w-20 shrink-0 flex justify-end">
                       <span
                         className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-sm font-semibold"
                         style={{
