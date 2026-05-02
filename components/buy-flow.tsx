@@ -196,7 +196,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             </div>
 
             {/* Payment Channel */}
-            <div className="mb-5">
+            <div className="mb-3">
               <p className="text-xs text-on-surface-variant mb-2">{t("buy.paymentChannel")}</p>
               <button className="w-full flex items-center justify-between p-3 bg-surface-container-high hover:bg-surface-container-highest rounded-2xl transition-colors">
                 <div className="flex items-center gap-3">
@@ -213,7 +213,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             </div>
 
             {/* Presets + Keypad */}
-            <div className="flex-1 flex flex-col gap-3 min-h-0">
+            <div className="flex-1 flex flex-col gap-1.5 min-h-0">
               <div className="flex gap-2">
                 {presetAmounts.map((preset) => {
                   const convertedAmount = convertFromUSD(preset)
