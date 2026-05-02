@@ -22,8 +22,7 @@ body {
   overflow: hidden;
   padding-top: max(env(safe-area-inset-top), 0);
   padding-bottom: max(env(safe-area-inset-bottom), 0);
-  padding-left: max(env(safe-area-inset-left), 0);
-  padding-right: max(env(safe-area-inset-right), 0);
+  /* Don't add left/right padding - let body fill full width */
 }
 
 /* Light themes - no shadow needed */
