@@ -104,25 +104,43 @@ export default function MarketsPage() {
       </div>
 
       {/* Tabs */}
-      <div className="px-5 pb-3 shrink-0 flex items-center gap-3">
-        {(["hot", "favorites"] as const).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
-              activeTab === tab
-                ? "bg-primary-container/15 text-primary-container"
-                : "text-on-surface-variant"
-            }`}
-          >
-            {tab === "hot" ? t("markets.hot") : t("markets.favorites")}
-            {tab === "favorites" && starred.length > 0 && (
-              <span className={`ml-1.5 text-xs ${activeTab === "favorites" ? "text-primary-container" : "text-on-surface-variant/50"}`}>
-                {starred.length}
-              </span>
-            )}
-          </button>
-        ))}
+      <div className="px-5 pb-3 shrink-0 flex items-center justify-between gap-3">
+        {/* Tab buttons */}
+        <div className="flex items-center gap-3">
+          {(["hot", "favorites"] as const).map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
+                activeTab === tab
+                  ? "bg-primary-container/15 text-primary-container"
+                  : "text-on-surface-variant"
+              }`}
+            >
+              {tab === "hot" ? t("markets.hot") : t("markets.favorites")}
+              {tab === "favorites" && starred.length > 0 && (
+                <span className={`ml-1.5 text-xs ${activeTab === "favorites" ? "text-primary-container" : "text-on-surface-variant/50"}`}>
+                  {starred.length}
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+
+        {/* Star button */}
+        <button
+          onClick={() => setActiveTab(activeTab === "favorites" ? "hot" : "favorites")}
+          className="w-9 h-9 flex items-center justify-center shrink-0 transition-transform active:scale-90 rounded-full hover:bg-surface-container-high"
+        >
+          <Star
+            className="w-5 h-5 transition-colors"
+            strokeWidth={1.8}
+            style={{
+              fill: starred.length > 0 ? "var(--color-warning)" : "transparent",
+              color: starred.length > 0 ? "var(--color-warning)" : "var(--on-surface-variant)",
+            }}
+          />
+        </button>
       </div>
 
       {/* Column headers */}
@@ -156,9 +174,6 @@ export default function MarketsPage() {
             {t("markets.change")}
             <SortIcon field="change" sortField={sortField} sortDir={sortDir} />
           </button>
-
-          {/* Star col header */}
-          <div className="w-8" />
         </div>
       </div>
 
@@ -177,11 +192,11 @@ export default function MarketsPage() {
               const isUp = token.change >= 0
               const isStarred = starred.includes(token.symbol)
               return (
-                <div key={token.symbol} className={`${divider} last:border-b-0 flex items-center pr-3`}>
+                <div key={token.symbol} className={`${divider} last:border-b-0`}>
                   <Link
                     href={`/token/${token.symbol}`}
                     prefetch={true}
-                    className={`flex-1 flex items-center gap-4 px-5 py-4 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
+                    className={`flex items-center gap-4 px-5 py-4 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
                   >
                     {/* Token icon */}
                     {token.logo ? (
@@ -230,22 +245,8 @@ export default function MarketsPage() {
                         {isUp ? "+" : ""}{token.change.toFixed(2)}%
                       </span>
                     </div>
-                  </Link>
 
-                  {/* Star button */}
-                  <button
-                    onClick={() => toggleStar(token.symbol)}
-                    className="w-8 h-8 flex items-center justify-center shrink-0 transition-transform active:scale-90"
-                  >
-                    <Star
-                      className="w-4 h-4 transition-colors"
-                      strokeWidth={1.8}
-                      style={{
-                        fill: isStarred ? "var(--color-warning)" : "transparent",
-                        color: isStarred ? "var(--color-warning)" : "var(--on-surface-variant)",
-                      }}
-                    />
-                  </button>
+                  </Link>
                 </div>
                     )}
 
