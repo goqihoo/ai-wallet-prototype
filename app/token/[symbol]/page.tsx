@@ -523,15 +523,8 @@ export default function TokenDetailPage() {
 
           {buyStep === "input" ? (
             <div className="flex flex-col flex-1 min-h-0">
-              <div className="flex-1 overflow-y-auto">
-                {/* Amount Display */}
-                <TradeAmountDisplay
-                  amount={buyInputMode === "usdt" ? buyAmount : (buyAmountNum > 0 ? buyTokenReceive : "0")}
-                  currencySymbol={buyInputMode === "usdt" ? currencyInfo.symbol : ""}
-                  availableBalance={`${formatCurrency(availableUsdt)} ${t("token.available")}`}
-                />
-
-                {/* Payment Method Selector */}
+              {/* Payment Method Selector */}
+              <div className="px-5 pt-3 shrink-0">
                 <PaymentMethodSelector
                   tokenSymbol={payToken.symbol}
                   tokenLogo={payToken.logo}
@@ -539,39 +532,44 @@ export default function TokenDetailPage() {
                   onOpenSelector={() => setShowPayTokenSelector(true)}
                   onSwap={() => { setBuyAmount("") }}
                 />
+              </div>
 
-                {/* Percentage Buttons */}
-                <div className="mt-3 px-5">
+              {/* Amount Display - centered */}
+              <div className="flex-1 flex items-center justify-center">
+                <TradeAmountDisplay
+                  amount={buyInputMode === "usdt" ? buyAmount : (buyAmountNum > 0 ? buyTokenReceive : "0")}
+                  currencySymbol={buyInputMode === "usdt" ? currencyInfo.symbol : ""}
+                  availableBalance={`${formatCurrency(availableUsdt)} ${t("token.available")}`}
+                />
+              </div>
+
+              {/* Bottom: percentage + keypad + button */}
+              <div className="shrink-0">
+                <div className="px-5 mb-3">
                   <PercentageButtons
                     options={[25, 50, 75, 100]}
                     onSelect={handleBuyAmountPercent}
                     maxLabel="Max"
                   />
                 </div>
-
-                {/* Numeric Keypad */}
-                <div className="mt-6">
-                  <NumericKeypad onKeyPress={handleBuyKeyPress} />
+                <NumericKeypad onKeyPress={handleBuyKeyPress} />
+                <div className="px-5 pb-6 pt-3">
+                  <button
+                    onClick={handleBuyProceed}
+                    disabled={!buyAmount || buyUsdtSpent <= 0}
+                    className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
+                      buyAmount && buyUsdtSpent > 0
+                        ? buyUsdtSpent > availableUsdt
+                          ? "bg-destructive/80 text-on-error"
+                          : "bg-primary-container text-on-primary-container glow-primary"
+                        : "bg-surface-container-highest text-on-surface-variant"
+                    }`}
+                  >
+                    {buyAmount && buyUsdtSpent > availableUsdt
+                      ? t("token.insufficientBalance")
+                      : t("token.buyTitle")}
+                  </button>
                 </div>
-              </div>
-
-              {/* Buy Button - Fixed at bottom */}
-              <div className="px-5 pb-6 pt-2 shrink-0">
-                <button
-                  onClick={handleBuyProceed}
-                  disabled={!buyAmount || buyUsdtSpent <= 0}
-                  className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
-                    buyAmount && buyUsdtSpent > 0
-                      ? buyUsdtSpent > availableUsdt
-                        ? "bg-destructive/80 text-on-error"
-                        : "bg-primary-container text-on-primary-container glow-primary"
-                      : "bg-surface-container-highest text-on-surface-variant"
-                  }`}
-                >
-                  {buyAmount && buyUsdtSpent > availableUsdt
-                    ? t("token.insufficientBalance")
-                    : t("token.buyTitle")}
-                </button>
               </div>
             </div>
           ) : (
@@ -642,15 +640,8 @@ export default function TokenDetailPage() {
 
           {sellStep === "input" ? (
             <div className="flex flex-col flex-1 min-h-0">
-              <div className="flex-1 overflow-y-auto">
-                {/* Amount Display */}
-                <TradeAmountDisplay
-                  amount={sellInputMode === "token" ? sellAmount : (sellAmountNum > 0 ? sellTokenAmount.toFixed(6) : "0")}
-                  currencySymbol={sellInputMode === "usdt" ? currencyInfo.symbol : ""}
-                  availableBalance={`${availableToken.toFixed(4)} ${token.symbol} ${t("token.available")}`}
-                />
-
-                {/* Payment Method Selector */}
+              {/* Receive Token Selector */}
+              <div className="px-5 pt-3 shrink-0">
                 <PaymentMethodSelector
                   tokenSymbol={receiveToken.symbol}
                   tokenLogo={receiveToken.logo}
@@ -658,39 +649,44 @@ export default function TokenDetailPage() {
                   onOpenSelector={() => setShowReceiveTokenSelector(true)}
                   onSwap={() => { setSellAmount("") }}
                 />
+              </div>
 
-                {/* Percentage Buttons */}
-                <div className="mt-3 px-5">
+              {/* Amount Display - centered */}
+              <div className="flex-1 flex items-center justify-center">
+                <TradeAmountDisplay
+                  amount={sellInputMode === "token" ? sellAmount : (sellAmountNum > 0 ? sellTokenAmount.toFixed(6) : "0")}
+                  currencySymbol={sellInputMode === "usdt" ? currencyInfo.symbol : ""}
+                  availableBalance={`${availableToken.toFixed(4)} ${token.symbol} ${t("token.available")}`}
+                />
+              </div>
+
+              {/* Bottom: percentage + keypad + button */}
+              <div className="shrink-0">
+                <div className="px-5 mb-3">
                   <PercentageButtons
                     options={[25, 50, 75, 100]}
                     onSelect={handleSellAmountPercent}
                     maxLabel="Max"
                   />
                 </div>
-
-                {/* Numeric Keypad */}
-                <div className="mt-6">
-                  <NumericKeypad onKeyPress={handleSellKeyPress} />
+                <NumericKeypad onKeyPress={handleSellKeyPress} />
+                <div className="px-5 pb-6 pt-3">
+                  <button
+                    onClick={handleSellProceed}
+                    disabled={!sellAmount || sellTokenAmount <= 0}
+                    className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
+                      sellAmount && sellTokenAmount > 0
+                        ? sellTokenAmount > availableToken
+                          ? "bg-destructive/80 text-on-error"
+                          : "bg-primary-container text-on-primary-container glow-primary"
+                        : "bg-surface-container-highest text-on-surface-variant"
+                    }`}
+                  >
+                    {sellAmount && sellTokenAmount > availableToken
+                      ? t("token.insufficientBalance")
+                      : t("token.sellTitle")}
+                  </button>
                 </div>
-              </div>
-
-              {/* Sell Button - Fixed at bottom */}
-              <div className="px-5 pb-6 pt-2 shrink-0">
-                <button
-                  onClick={handleSellProceed}
-                  disabled={!sellAmount || sellTokenAmount <= 0}
-                  className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
-                    sellAmount && sellTokenAmount > 0
-                      ? sellTokenAmount > availableToken
-                        ? "bg-destructive/80 text-on-error"
-                        : "bg-primary-container text-on-primary-container glow-primary"
-                      : "bg-surface-container-highest text-on-surface-variant"
-                  }`}
-                >
-                  {sellAmount && sellTokenAmount > availableToken
-                    ? t("token.insufficientBalance")
-                    : t("token.sellTitle")}
-                </button>
               </div>
             </div>
           ) : (
