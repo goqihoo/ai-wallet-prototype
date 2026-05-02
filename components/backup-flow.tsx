@@ -296,7 +296,7 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
                     <Check className="w-9 h-9 text-primary-container" strokeWidth={2.5} />
                   </div>
                 </div>
-                <div className="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-background border-2 border-outline-variant flex items-center justify-center">
+                <div className="absolute -bottom-1 -right-1 w-9 h-9 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--surface-container)', border: '2px solid var(--outline-variant)' }}>
                   <KeyRound className="w-4 h-4 text-primary-container" strokeWidth={1.8} />
                 </div>
               </div>
