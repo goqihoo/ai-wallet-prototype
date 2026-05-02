@@ -229,7 +229,7 @@ export default function TokenDetailPage() {
   const actionButtons = [
     { icon: Send, labelKey: "home.send", onClick: () => setShowSendFlow(true) },
     { icon: QrCode, labelKey: "home.receive", onClick: () => setShowReceiveSheet(true) },
-    { icon: DollarSign, labelKey: "home.buy", onClick: () => setShowBuyFlow(true) },
+    { icon: DollarSign, labelKey: "home.cashBuy", onClick: () => setShowBuyFlow(true) },
     { icon: ClockIcon, labelKey: "home.history", onClick: () => setShowTxHistory(true) },
   ]
 

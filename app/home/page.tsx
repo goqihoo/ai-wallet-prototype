@@ -247,7 +247,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         {[
           { icon: Send, labelKey: "home.send", onClick: onSendClick, href: null },
           { icon: QrCode, labelKey: "home.receive", onClick: onReceiveClick, href: null },
-          { icon: DollarSign, labelKey: "home.buy", onClick: onBuyClick, href: null },
+          { icon: DollarSign, labelKey: "home.cashBuy", onClick: onBuyClick, href: null },
           { icon: ClockIcon, labelKey: "home.history", onClick: onHistoryClick, href: null },
         ].map((action) => (
           action.href ? (
