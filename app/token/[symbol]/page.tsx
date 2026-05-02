@@ -203,9 +203,7 @@ export default function TokenDetailPage() {
   }
 
   function handleConfirmTrade() {
-    console.log("[v0] handleConfirmTrade called:", { tradeType, buyUsdtSpent, buyTokenReceive })
     if (tradeType === "buy" && buyUsdtSpent > 0) {
-      console.log("[v0] Calling buyToken")
       // Call buyToken to update wallet state
       buyToken(
         token.symbol,
@@ -302,7 +300,7 @@ export default function TokenDetailPage() {
               </div>
               <div className="flex items-center gap-1 mt-1">
                 <span className={`text-sm font-medium ${token.changePositive ? "text-positive" : "text-negative"}`}>
-                  {token.changePositive ? "↗" : "↘"} {token.change} ({t("token.today")})
+                  {token.changePositive ? "��" : "↘"} {token.change} ({t("token.today")})
                 </span>
               </div>
             </div>
