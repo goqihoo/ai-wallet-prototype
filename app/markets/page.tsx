@@ -186,47 +186,27 @@ export default function MarketsPage() {
           <div>
               {filtered.map((token) => {
               const isUp = token.change >= 0
-              const isFavorite = favorites.includes(token.symbol)
               return (
                 <div key={token.symbol} className={`${divider} last:border-b-0`}>
-                  <div className={`flex items-center gap-3 px-5 py-4 transition-colors ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}>
-                    {/* Favorite button */}
-                    <button
-                      onClick={(e) => {
-                        e.preventDefault()
-                        e.stopPropagation()
-                        toggleFavorite(token.symbol)
-                      }}
-                      className="shrink-0 p-1 -ml-1 active:scale-90 transition-transform"
-                    >
-                      <Star
-                        className={`w-5 h-5 transition-colors ${
-                          isFavorite
-                            ? "fill-amber-400 text-amber-400"
-                            : "text-on-surface-variant/40"
-                        }`}
+                  <Link
+                    href={`/token/${token.symbol}`}
+                    prefetch={true}
+                    className={`flex items-center gap-4 px-5 py-4 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
+                  >
+                    {/* Token icon */}
+                    {token.logo ? (
+                      <Image
+                        src={token.logo}
+                        alt={token.symbol}
+                        width={36}
+                        height={36}
+                        className="w-9 h-9 shrink-0 rounded-full"
                       />
-                    </button>
-
-                    <Link
-                      href={`/token/${token.symbol}`}
-                      prefetch={true}
-                      className="flex-1 flex items-center gap-3 active:opacity-70"
-                    >
-                      {/* Token icon */}
-                      {token.logo ? (
-                        <Image
-                          src={token.logo}
-                          alt={token.symbol}
-                          width={36}
-                          height={36}
-                          className="w-9 h-9 shrink-0 rounded-full"
-                        />
-                      ) : (
-                        <div className="w-9 h-9 shrink-0 rounded-full bg-surface-container-highest flex items-center justify-center text-sm font-bold text-on-surface-variant">
-                          {token.symbol.charAt(0)}
-                        </div>
-                      )}
+                    ) : (
+                      <div className="w-9 h-9 shrink-0 rounded-full bg-surface-container-highest flex items-center justify-center text-sm font-bold text-on-surface-variant">
+                        {token.symbol.charAt(0)}
+                      </div>
+                    )}
 
                       {/* Name + Full Name */}
                       <div className="flex-1 min-w-0">
