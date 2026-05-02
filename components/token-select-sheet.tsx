@@ -1,11 +1,13 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
-import { ShieldCheck, Check, X } from "lucide-react"
+import { Check, X } from "lucide-react"
+
 import { SearchInput } from "@/components/search-input"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { useTranslation } from "@/lib/language-context"
 import Image from "next/image"
+import { TokenCard } from "@/components/token-card"
 
 export interface SelectableToken {
   symbol: string
@@ -108,37 +110,21 @@ export function TokenSelectContent({
         {filteredList.length === 0 ? (
           emptyNode ?? <p className="text-sm text-on-surface-variant text-center py-8">{t("markets.noResults")}</p>
         ) : (
-          <div className="grid grid-cols-2 gap-3">
+          <div className="space-y-2">
             {filteredList.map((token) => (
-              <button
+              <TokenCard
                 key={token.symbol}
+                token={token}
+                selected={selectedSymbol === token.symbol}
                 onClick={() => { onSelect(token); onClose() }}
-                className={`flex flex-col items-center gap-3 p-4 rounded-2xl transition-colors ${
-                  selectedSymbol === token.symbol
-                    ? "bg-primary-container/15 ring-1 ring-primary-container/40"
-                    : "bg-surface-container-high hover:bg-surface-container-highest"
-                }`}
-              >
-                <div className="w-12 h-12 rounded-full overflow-hidden shrink-0">
-                  <Image src={token.logo} alt={token.name} width={48} height={48} className="w-full h-full object-cover" />
-                </div>
-                <div className="text-center">
-                  <div className="flex items-center gap-1 justify-center mb-0.5">
-                    <span className="text-sm font-medium text-foreground">{token.name}</span>
-                    {token.verified && (
-                      <ShieldCheck className="w-3 h-3 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
-                    )}
-                  </div>
-                  <p className="text-xs text-on-surface-variant">{token.symbol}</p>
-                </div>
-                {renderRight ? (
-                  <div className="text-right">{renderRight(token)}</div>
-                ) : (
-                  selectedSymbol === token.symbol && (
-                    <Check className="w-4 h-4 text-primary-container" strokeWidth={2.5} />
-                  )
-                )}
-              </button>
+                right={
+                  renderRight
+                    ? renderRight(token)
+                    : selectedSymbol === token.symbol
+                      ? <Check className="w-4 h-4 text-primary-container" strokeWidth={2.5} />
+                      : undefined
+                }
+              />
             ))}
           </div>
         )}
