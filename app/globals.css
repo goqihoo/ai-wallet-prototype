@@ -35,13 +35,13 @@ body {
   padding-right: max(env(safe-area-inset-right), 0);
 }
 
-/* Light theme body shadow - subtle for light backgrounds */
+/* Light theme body shadow - no shadow for clean appearance */
 html.theme-frost body,
 html.theme-pearl body,
 html.theme-dusk body,
 html.theme-sky body,
 html.theme-fuchsia body {
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 }
 
 @custom-variant dark (&:is(.dark *));
