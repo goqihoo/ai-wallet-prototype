@@ -8,6 +8,7 @@ import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
+import { useWallet } from "@/lib/wallet-context"
 
 interface BuyFlowProps {
   open: boolean
@@ -30,6 +31,7 @@ const popularTokens = allWhitelistTokens.slice(2)
 export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   const { t } = useTranslation()
   const { formatCurrency, getCurrencySymbol, convertFromUSD } = useCurrency()
+  const { buyToken } = useWallet()
   const allTokens = [...recommendedTokens, ...popularTokens]
   
   // If preselectedToken provided, skip step 1 (token selection)
@@ -94,7 +96,24 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   }
 
   const handleContinue = () => {
-    if (step < 4) setStep(step + 1)
+    if (step < 4) {
+      // When moving from step 3 to step 4 (success), call buyToken
+      if (step === 3 && selectedToken) {
+        const tokenAmountNum = parseFloat(tokenAmount)
+        const usdAmount = parseFloat(amount)
+        console.log("[v0] BuyFlow calling buyToken:", { symbol: selectedToken.symbol, amount: tokenAmountNum, usdAmount })
+        buyToken(
+          selectedToken.symbol,
+          selectedToken.name,
+          selectedToken.logo,
+          tokenAmountNum,
+          selectedToken.price,
+          0, // change24h
+          usdAmount
+        )
+      }
+      setStep(step + 1)
+    }
   }
 
   const handleCopyOrder = () => {

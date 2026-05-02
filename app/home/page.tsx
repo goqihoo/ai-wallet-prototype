@@ -448,6 +448,8 @@ export default function HomePage() {
 
   // Use wallet context balances for new/exchange, mock data for import
   const hasAssets = entryType === "import" || contextHasBalance
+  
+  console.log("[v0] Home page render:", { entryType, contextHasBalance, hasAssets, tokenBalances, walletTotalBalance })
 
   // Build token list from wallet context or use mock data for imported wallets
   const walletTokenList = Object.values(tokenBalances).map(tb => ({

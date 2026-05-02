@@ -155,7 +155,9 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     change24h: number,
     usdSpent: number
   ) => {
+    console.log("[v0] buyToken called:", { symbol, name, amount, price, usdSpent })
     setTokenBalances(prev => {
+      console.log("[v0] setTokenBalances prev:", prev)
       const existing = prev[symbol]
       const newBalance = existing ? existing.balance + amount : amount
       const newUsdValue = newBalance * price
@@ -173,12 +175,13 @@ export function WalletProvider({ children }: { children: ReactNode }) {
         }
       }
       
+      console.log("[v0] setTokenBalances updated:", updated)
       recalculateTotalBalance(updated)
       return updated
     })
     
     setFiatBalance(prev => Math.max(0, prev - usdSpent))
-  }, [recalculateTotalBalance])
+  }, [recalculateTotalBalance, setTokenBalances, setFiatBalance])
 
   // Sell token action
   const sellToken = useCallback((symbol: string, amount: number, usdReceived: number) => {

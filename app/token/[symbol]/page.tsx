@@ -203,7 +203,9 @@ export default function TokenDetailPage() {
   }
 
   function handleConfirmTrade() {
+    console.log("[v0] handleConfirmTrade called:", { tradeType, buyUsdtSpent, buyTokenReceive })
     if (tradeType === "buy" && buyUsdtSpent > 0) {
+      console.log("[v0] Calling buyToken")
       // Call buyToken to update wallet state
       buyToken(
         token.symbol,
