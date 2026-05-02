@@ -450,14 +450,17 @@ export default function HomePage() {
   const hasAssets = entryType === "import" || contextHasBalance
 
   // Build token list from wallet context or use mock data for imported wallets
-  const walletTokenList = Object.values(tokenBalances).map(tb => ({
-    symbol: tb.symbol,
-    name: tb.name,
-    amount: tb.balance.toFixed(tb.balance < 1 ? 6 : 2),
-    valueUSD: tb.usdValue,
-    profit: tb.change24h,
-    logo: tb.icon
-  }))
+  // Only include tokens with balance > 0
+  const walletTokenList = Object.values(tokenBalances)
+    .filter(tb => tb.balance > 0)
+    .map(tb => ({
+      symbol: tb.symbol,
+      name: tb.name,
+      amount: tb.balance.toFixed(tb.balance < 1 ? 6 : 2),
+      valueUSD: tb.usdValue,
+      profit: tb.change24h,
+      logo: tb.icon
+    }))
   
   const displayTokens = entryType === "import" ? tokens : walletTokenList
   const totalBalanceUSD = entryType === "import" ? tokens.reduce((sum, token) => sum + token.valueUSD, 0) : walletTotalBalance
