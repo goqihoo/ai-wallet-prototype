@@ -184,14 +184,15 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
               </p>
 
               {/* Mnemonic Grid */}
-              <div className="bg-surface-container-high rounded-2xl p-4 mb-4">
+              <div className="rounded-2xl p-4 mb-4" style={{ backgroundColor: 'var(--primary-weak)' }}>
                 <div className="grid grid-cols-3 gap-2">
                   {mnemonicWords.map((word, index) => (
                     <div
                       key={index}
-                      className="bg-background border border-outline-variant/60 rounded-xl py-2.5 px-2 flex items-center gap-2"
+                      className="rounded-xl py-2.5 px-2 flex items-center gap-2"
+                      style={{ backgroundColor: 'var(--surface-container)', border: '1px solid var(--primary-accent)' }}
                     >
-                      <span className="text-[10px] font-medium text-on-surface-variant w-4 shrink-0 text-right">
+                      <span className="text-[10px] font-semibold w-4 shrink-0 text-right" style={{ color: 'var(--primary-container)' }}>
                         {index + 1}
                       </span>
                       <span className="text-sm font-semibold text-foreground leading-none">{word}</span>
@@ -201,10 +202,9 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
               </div>
 
               {/* Warning Banner */}
-              <div className="flex items-start gap-3 p-4 rounded-2xl border"
-                style={{ backgroundColor: 'var(--color-negative-bg, rgba(239,68,68,0.08))', borderColor: 'rgba(239,68,68,0.2)' }}>
-                <Shield className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--color-negative, #ef4444)' }} />
-                <p className="text-xs leading-relaxed" style={{ color: 'var(--color-negative, #ef4444)' }}>
+              <div className="flex items-start gap-3 p-4 rounded-2xl bg-negative/10 border border-negative/20">
+                <Shield className="w-4 h-4 shrink-0 mt-0.5 text-negative" />
+                <p className="text-xs leading-relaxed text-negative">
                   {t("backup.warningBanner")}
                 </p>
               </div>
@@ -233,8 +233,8 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
               {/* Quiz Questions */}
               <div className="space-y-5">
                 {quizPositions.map((pos) => (
-                  <div key={pos} className="bg-surface-container-high rounded-2xl p-4">
-                    <p className="text-xs font-medium text-on-surface-variant mb-3">
+                  <div key={pos} className="rounded-2xl p-4" style={{ backgroundColor: 'var(--primary-weak)' }}>
+                    <p className="text-xs font-semibold mb-3" style={{ color: 'var(--primary-container)' }}>
                       {t("backup.wordPosition", { pos })}
                     </p>
                     <div className="grid grid-cols-3 gap-2">
@@ -242,11 +242,16 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
                         <button
                           key={option}
                           onClick={() => setAnswers(prev => ({ ...prev, [pos]: option }))}
-                          className={`py-3 rounded-xl text-sm font-medium transition-all ${
-                            answers[pos] === option
-                              ? "bg-primary-container/15 border-2 border-primary-container text-primary-container"
-                              : "bg-background border border-outline-variant text-foreground"
-                          }`}
+                          className="py-3 rounded-xl text-sm font-medium transition-all"
+                          style={answers[pos] === option ? {
+                            backgroundColor: 'var(--primary-container)',
+                            color: 'var(--on-primary-container)',
+                            border: '2px solid var(--primary-container)',
+                          } : {
+                            backgroundColor: 'var(--surface-container)',
+                            color: 'var(--on-surface)',
+                            border: '1px solid var(--primary-accent)',
+                          }}
                         >
                           {option}
                         </button>
