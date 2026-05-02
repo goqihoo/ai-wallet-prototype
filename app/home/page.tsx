@@ -161,6 +161,9 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
   // Split display tokens using whitelist stablecoin flag
   const displayStablecoins = displayTokens.filter(t => isStablecoin(t.symbol))
   const displayCryptoAssets = displayTokens.filter(t => !isStablecoin(t.symbol))
+  
+  // Hidden tokens - placeholder for tokens that are hidden from the main view
+  const hiddenTokens: TokenDisplay[] = []
 
   return (
     <>
@@ -347,10 +350,12 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
         )}
 
         <div className="mt-4 pt-4">
-          <button onClick={() => setShowHidden(!showHidden)} className="flex items-center justify-center gap-1.5 w-full py-2 text-xs text-on-surface-variant/60 hover:text-on-surface-variant transition-colors">
-            <span>{t("home.hiddenTokens")}</span>
-            <ChevronLeft className={`w-3.5 h-3.5 transition-transform ${showHidden ? '-rotate-90' : 'rotate-90'}`} />
-          </button>
+          {hiddenTokens.length > 0 && (
+            <button onClick={() => setShowHidden(!showHidden)} className="flex items-center justify-center gap-1.5 w-full py-2 text-xs text-on-surface-variant/60 hover:text-on-surface-variant transition-colors">
+              <span>{t("home.hiddenTokens", { count: hiddenTokens.length })}</span>
+              <ChevronLeft className={`w-3.5 h-3.5 transition-transform ${showHidden ? '-rotate-90' : 'rotate-90'}`} />
+            </button>
+          )}
         {showHidden && (
           <div>
             <div className="flex items-center gap-2 mt-3 p-3 rounded-lg bg-surface-container">
