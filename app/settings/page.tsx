@@ -1,11 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import {
   ChevronRight, ExternalLink, Settings,
   Shield, Users, Globe, DollarSign, Moon, BadgeCheck, Trash2, LayoutGrid, Code2, FileText, Lock, Info, LogOut, X, Check, Wallet, Palette,
-  Minus, Plus, Pencil, Copy, Search, ShieldAlert, QrCode, ClipboardPaste, ChevronLeft,
+  Plus, Pencil, Copy, Search, ShieldAlert, QrCode, ClipboardPaste, ChevronLeft,
   ArrowLeftRight, Sparkles, KeyRound,
 } from 'lucide-react'
 import { useWallet, UserType } from '@/lib/wallet-context'
@@ -282,7 +282,97 @@ function DeleteContactDialog({ contact, onCancel, onConfirm, t }: {
   )
 }
 
-// ─── Contacts Bottom Sheet ────────────────────────────────────────────────��──���
+// ─── Swipeable Contact Card ───────────────────────────────────────────────────
+
+function SwipeableContactCard({
+  contact, copied, onEdit, onCopy, onDelete, t,
+}: {
+  contact: Contact
+  copied: string | null
+  onEdit: (c: Contact) => void
+  onCopy: (id: string, address: string) => void
+  onDelete: (c: Contact) => void
+  t: (k: string) => string
+}) {
+  const [offset, setOffset] = useState(0)
+  const startX = useRef(0)
+  const isDragging = useRef(false)
+  const DELETE_WIDTH = 72
+
+  function onTouchStart(e: React.TouchEvent) {
+    startX.current = e.touches[0].clientX
+    isDragging.current = true
+  }
+
+  function onTouchMove(e: React.TouchEvent) {
+    if (!isDragging.current) return
+    const dx = e.touches[0].clientX - startX.current
+    const next = Math.min(0, Math.max(-DELETE_WIDTH, offset + dx))
+    setOffset(next)
+    startX.current = e.touches[0].clientX
+  }
+
+  function onTouchEnd() {
+    isDragging.current = false
+    setOffset(offset < -DELETE_WIDTH / 2 ? -DELETE_WIDTH : 0)
+  }
+
+  return (
+    <div className="relative overflow-hidden rounded-2xl">
+      {/* Delete button underneath */}
+      <div className="absolute inset-y-0 right-0 w-[72px] flex items-center justify-center bg-color-negative rounded-2xl">
+        <button
+          onClick={() => onDelete(contact)}
+          className="flex flex-col items-center justify-center gap-1 w-full h-full"
+        >
+          <Trash2 className="w-4 h-4 text-white" strokeWidth={2} />
+          <span className="text-[10px] font-medium text-white">{t("common.delete")}</span>
+        </button>
+      </div>
+
+      {/* Card */}
+      <div
+        className="relative bg-surface-container-high rounded-2xl px-4 py-3 flex items-center gap-3 transition-transform duration-150 ease-out"
+        style={{ transform: `translateX(${offset}px)` }}
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+      >
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <span className="text-sm font-semibold text-foreground truncate">{contact.name}</span>
+            {contact.status === "risky" && (
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-color-negative-bg text-color-negative text-[10px] font-medium shrink-0">
+                <ShieldAlert className="w-3 h-3" strokeWidth={2} />
+                {t("contacts.suspicious")}
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-on-surface-variant mt-0.5 font-mono">{truncateAddress(contact.address)}</p>
+        </div>
+        <div className="flex items-center gap-1 shrink-0">
+          <button
+            onClick={() => onEdit(contact)}
+            className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-surface-container-highest transition-colors"
+          >
+            <Pencil className="w-3.5 h-3.5 text-on-surface-variant" strokeWidth={1.8} />
+          </button>
+          <button
+            onClick={() => onCopy(contact.id, contact.address)}
+            className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-surface-container-highest transition-colors"
+          >
+            {copied === contact.id
+              ? <Check className="w-4 h-4 text-color-positive" strokeWidth={2} />
+              : <Copy className="w-4 h-4 text-on-surface-variant" strokeWidth={1.8} />
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ─── Contacts Bottom Sheet ────────────────────────────────────────────────────
 
 function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => string }) {
   const [contacts, setContacts] = useState<Contact[]>(INITIAL_CONTACTS)
@@ -290,7 +380,6 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
   const [copied, setCopied] = useState<string | null>(null)
   const [showAdd, setShowAdd] = useState(false)
   const [editTarget, setEditTarget] = useState<Contact | null>(null)
-  const [deleteMode, setDeleteMode] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState<Contact | null>(null)
 
   const safeContacts = contacts.filter((c) => c.status === "safe")
@@ -332,12 +421,7 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
         <SheetContent side="bottom" className="h-[85vh] bg-background rounded-t-[28px] p-0 border-0 flex flex-col">
           {/* Header */}
           <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
-            <button
-              onClick={() => setDeleteMode((v) => !v)}
-              className={`w-8 h-8 flex items-center justify-center rounded-full transition-colors ${deleteMode ? "bg-color-negative-bg" : "hover:bg-surface-container-high"}`}
-            >
-              <Minus className={`w-4 h-4 ${deleteMode ? "text-color-negative" : "text-on-surface-variant"}`} strokeWidth={2} />
-            </button>
+            <div className="w-8" />
             <h2 className="text-base font-semibold text-foreground">{t("contacts.title")}</h2>
             <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
               <X className="w-4 h-4 text-on-surface-variant" strokeWidth={2} />
@@ -370,46 +454,15 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
             ) : (
               <div className="flex flex-col gap-2">
                 {[...filteredSafe, ...filteredRisky].map((contact) => (
-                  <div key={contact.id} className="flex items-center gap-2">
-                    {deleteMode && (
-                      <button onClick={() => setDeleteTarget(contact)} className="shrink-0">
-                        <div className="w-6 h-6 rounded-full bg-color-negative flex items-center justify-center">
-                          <Minus className="w-3 h-3 text-white" strokeWidth={2.5} />
-                        </div>
-                      </button>
-                    )}
-                    <div className="flex-1 min-w-0 bg-surface-container-high rounded-2xl px-4 py-3 flex items-center gap-3">
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-sm font-semibold text-foreground truncate">{contact.name}</span>
-                          {contact.status === "risky" && (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-color-negative-bg text-color-negative text-[10px] font-medium shrink-0">
-                              <ShieldAlert className="w-3 h-3" strokeWidth={2} />
-                              {t("contacts.suspicious")}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs text-on-surface-variant mt-0.5 font-mono">{truncateAddress(contact.address)}</p>
-                      </div>
-                      <div className="flex items-center gap-1 shrink-0">
-                        <button
-                          onClick={() => setEditTarget(contact)}
-                          className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-surface-container-highest transition-colors"
-                        >
-                          <Pencil className="w-3.5 h-3.5 text-on-surface-variant" strokeWidth={1.8} />
-                        </button>
-                        <button
-                          onClick={() => handleCopy(contact.id, contact.address)}
-                          className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-surface-container-highest transition-colors"
-                        >
-                          {copied === contact.id
-                            ? <Check className="w-4 h-4 text-color-positive" strokeWidth={2} />
-                            : <Copy className="w-4 h-4 text-on-surface-variant" strokeWidth={1.8} />
-                          }
-                        </button>
-                      </div>
-                    </div>
-                  </div>
+                  <SwipeableContactCard
+                    key={contact.id}
+                    contact={contact}
+                    copied={copied}
+                    onEdit={setEditTarget}
+                    onCopy={handleCopy}
+                    onDelete={setDeleteTarget}
+                    t={t}
+                  />
                 ))}
               </div>
             )}
