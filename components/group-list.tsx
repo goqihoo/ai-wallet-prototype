@@ -18,12 +18,12 @@ export function GroupList({ items, className }: GroupListProps) {
       {items.map((item, i) => (
         <div
           key={i}
-          className={`flex items-center justify-between px-4 py-3.5 ${
-            i < items.length - 1 ? "border-b border-outline-variant/30" : ""
+          className={`flex items-center justify-between px-5 py-4 ${
+            i < items.length - 1 ? "border-b border-outline-variant/20" : ""
           }`}
         >
           <span className="text-sm text-on-surface-variant">{item.label}</span>
-          <span className="text-sm font-medium text-foreground text-right">{item.value}</span>
+          <span className="text-sm font-semibold text-foreground text-right">{item.value}</span>
         </div>
       ))}
     </div>
