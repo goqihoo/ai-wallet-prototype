@@ -4,7 +4,6 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { useTranslation } from "@/lib/language-context"
 import {
-  ChevronLeft,
   Minus,
   Plus,
   Pencil,
@@ -17,6 +16,7 @@ import {
   Trash2,
 } from "lucide-react"
 import { SearchInput } from "@/components/search-input"
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerFooter } from "@/components/ui/drawer"
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -190,143 +190,83 @@ function AddContactSheet({
   onSave: (name: string, address: string) => void
   t: (key: string) => string
 }) {
-  const [step, setStep] = useState<1 | 2>(1)
   const [address, setAddress] = useState("")
   const [name, setName] = useState("")
   const [addressError, setAddressError] = useState<string | null>(null)
   const addressValid = validateAddress(address, t) === null
   const canSave = addressValid && name.trim().length > 0
 
-  function handleNextStep() {
-    const error = validateAddress(address, t)
-    if (error) {
-      setAddressError(error)
-      return
-    }
-    setAddressError(null)
-    setStep(2)
-  }
-
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
-      <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative bg-surface-container rounded-t-[28px] w-full max-w-[430px] flex flex-col">
-        {/* Drag handle */}
-        <div className="flex justify-center pt-3 pb-1 shrink-0">
-          <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
-        </div>
+    <Drawer open onOpenChange={(open) => !open && onClose()}>
+      <DrawerContent className="bg-surface-container rounded-t-[28px] max-w-[430px] mx-auto">
+        <DrawerHeader className="border-b border-outline-variant px-5 py-4">
+          <DrawerTitle className="text-center text-base">{t("contacts.addContact")}</DrawerTitle>
+        </DrawerHeader>
 
-        {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant shrink-0">
-          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
-            <ChevronLeft className="w-5 h-5 text-foreground" strokeWidth={2} />
-          </button>
-          <h2 className="text-base font-semibold text-foreground">{t("contacts.addContact")}</h2>
-          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
-            <X className="w-5 h-5 text-foreground" strokeWidth={2} />
-          </button>
-        </div>
-
-        {/* Body */}
         <div className="px-5 py-5 flex flex-col gap-5">
-          {step === 1 ? (
-            <>
-              {/* Step 1: enter address first */}
-              <div>
-                <label className="text-xs font-medium text-on-surface-variant mb-2 block">{t("contacts.name")}</label>
-                <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-surface-container-high border border-outline-variant">
-                  <input
-                    type="text"
-                    placeholder={t("contacts.namePlaceholder")}
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant/50 outline-none"
-                  />
-                </div>
+          <div>
+            <label className="text-xs font-medium text-on-surface-variant mb-2 block">{t("contacts.name")}</label>
+            <div className="flex items-center gap-3 px-4 h-12 rounded-2xl bg-surface-container-high border border-outline-variant focus-within:border-primary-container transition-colors">
+              <input
+                type="text"
+                placeholder={t("contacts.namePlaceholder")}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant/50 outline-none"
+              />
+            </div>
+          </div>
+          <div>
+            <label className="text-xs font-medium text-on-surface-variant mb-2 block">{t("contacts.address")}</label>
+            <div className={`flex items-center gap-3 px-4 h-12 rounded-2xl bg-surface-container-high border transition-colors ${addressError ? "border-negative" : "border-outline-variant focus-within:border-primary-container"}`}>
+              <input
+                type="text"
+                placeholder={t("contacts.addressPlaceholder")}
+                value={address}
+                onChange={(e) => { setAddress(e.target.value); setAddressError(null) }}
+                className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant/50 outline-none"
+              />
+              <button className="shrink-0">
+                <QrCode className="w-5 h-5 text-primary-container" strokeWidth={1.8} />
+              </button>
+            </div>
+            {addressError ? (
+              <p className="text-xs text-negative mt-1.5">{addressError}</p>
+            ) : (
+              <div className="flex justify-end mt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard.readText().then((text) => {
+                      setAddress(text)
+                      setAddressError(null)
+                    }).catch(() => {})
+                  }}
+                  className="flex items-center gap-1.5 text-xs text-primary-container"
+                >
+                  <ClipboardPaste className="w-3.5 h-3.5" strokeWidth={1.8} />
+                  {t("common.paste")}
+                </button>
               </div>
-              <div>
-                <label className="text-xs font-medium text-on-surface-variant mb-2 block">{t("contacts.address")}</label>
-                <div className={`flex items-center gap-3 px-4 h-12 rounded-[12px] bg-surface-container-high border transition-colors ${addressError ? "border-color-negative" : "border-outline-variant focus-within:border-outline"}`}>
-                  <input
-                    type="text"
-                    placeholder={t("contacts.addressPlaceholder")}
-                    value={address}
-                    onChange={(e) => { setAddress(e.target.value); setAddressError(null) }}
-                    className="flex-1 bg-transparent text-sm text-foreground placeholder-on-surface-variant/50 outline-none"
-                  />
-                  <button className="shrink-0">
-                    <QrCode className="w-5 h-5 text-primary-container" strokeWidth={1.8} />
-                  </button>
-                </div>
-                {addressError ? (
-                  <p className="text-xs text-color-negative mt-1.5">{addressError}</p>
-                ) : (
-                  <div className="flex justify-end mt-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        navigator.clipboard.readText().then((text) => {
-                          setAddress(text)
-                          setAddressError(null)
-                        }).catch(() => {})
-                      }}
-                      className="flex items-center gap-1.5 text-xs text-primary-container"
-                    >
-                      <ClipboardPaste className="w-3.5 h-3.5" strokeWidth={1.8} />
-                      {t("common.paste")}
-                    </button>
-                  </div>
-                )}
-              </div>
-            </>
-          ) : (
-            <>
-              {/* Step 2: address confirmed, enter name */}
-              <div>
-                <p className="text-xs font-medium text-primary-container mb-1">{t("contacts.address")}</p>
-                <p className="text-sm font-medium text-foreground break-all leading-relaxed">{address}</p>
-              </div>
-              <div>
-                <label className="text-xs font-medium text-primary-container mb-2 block">
-                  {t("contacts.name")} <span className="text-color-negative">*</span>
-                </label>
-                <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-surface-container-high border border-primary-container/40 focus-within:border-primary-container transition-colors">
-                  <input
-                    type="text"
-                    placeholder={t("contacts.namePlaceholder")}
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    autoFocus
-                    className="flex-1 bg-transparent text-sm text-foreground placeholder-on-surface-variant/50 outline-none"
-                  />
-                </div>
-              </div>
-            </>
-          )}
+            )}
+          </div>
         </div>
 
-        {/* Footer */}
-        <div className="px-5 pb-10 pt-2">
+        <DrawerFooter className="px-5 pb-10 pt-2">
           <button
-            disabled={step === 2 && !canSave}
-            onClick={() => {
-              if (step === 1) {
-                handleNextStep()
-              } else if (step === 2 && canSave) {
-                onSave(name.trim(), address.trim())
-              }
-            }}
-            className={`w-full h-14 rounded-[14px] text-base font-semibold transition-all active:scale-[0.98] ${
-              step === 2 && !canSave
-                ? "bg-primary-weak text-primary-container/50"
-                : "bg-primary-container text-on-primary-container"
+            disabled={!canSave}
+            onClick={() => canSave && onSave(name.trim(), address.trim())}
+            className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
+              canSave
+                ? "bg-primary-container text-on-primary-container"
+                : "bg-primary-weak text-primary-container/50"
             }`}
           >
-            {step === 1 ? t("contacts.addContact") : t("contacts.saveContact")}
+            {t("contacts.saveContact")}
           </button>
-        </div>
-      </div>
-    </div>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
   )
 }
 
@@ -347,39 +287,23 @@ function EditContactSheet({
   const canSave = name.trim().length > 0 && name.trim() !== contact.name
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
-      <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative bg-surface-container rounded-t-[28px] w-full max-w-[430px] flex flex-col">
-        {/* Drag handle */}
-        <div className="flex justify-center pt-3 pb-1 shrink-0">
-          <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
-        </div>
+    <Drawer open onOpenChange={(open) => !open && onClose()}>
+      <DrawerContent className="bg-surface-container rounded-t-[28px] max-w-[430px] mx-auto">
+        <DrawerHeader className="border-b border-outline-variant px-5 py-4">
+          <DrawerTitle className="text-center text-base">{t("contacts.editContact")}</DrawerTitle>
+        </DrawerHeader>
 
-        {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant shrink-0">
-          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
-            <ChevronLeft className="w-5 h-5 text-foreground" strokeWidth={2} />
-          </button>
-          <h2 className="text-base font-semibold text-foreground">{t("contacts.editContact")}</h2>
-          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
-            <X className="w-5 h-5 text-foreground" strokeWidth={2} />
-          </button>
-        </div>
-
-        {/* Body */}
         <div className="px-5 py-5 flex flex-col gap-5">
-          {/* Address (read-only) */}
           <div>
             <p className="text-xs font-medium text-on-surface-variant mb-1">{t("contacts.address")}</p>
             <p className="text-xs text-on-surface-variant break-all leading-relaxed">{contact.address}</p>
           </div>
 
-          {/* Name field */}
           <div>
-            <label className="text-xs font-medium text-primary-container mb-2 block">
+            <label className="text-xs font-medium text-on-surface-variant mb-2 block">
               {t("contacts.name")}
             </label>
-            <div className="flex items-center gap-3 px-4 h-12 rounded-[12px] bg-surface-container-high border border-primary-container/40 focus-within:border-primary-container transition-colors">
+            <div className="flex items-center gap-3 px-4 h-12 rounded-2xl bg-surface-container-high border border-outline-variant focus-within:border-primary-container transition-colors">
               <input
                 type="text"
                 value={name}
@@ -396,12 +320,11 @@ function EditContactSheet({
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="px-5 pb-10 pt-2">
+        <DrawerFooter className="px-5 pb-10 pt-2">
           <button
             disabled={!canSave}
             onClick={() => canSave && onSave(contact.id, name.trim())}
-            className={`w-full h-14 rounded-[14px] text-base font-semibold transition-all active:scale-[0.98] ${
+            className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
               canSave
                 ? "bg-primary-container text-on-primary-container"
                 : "bg-primary-weak text-primary-container/50"
@@ -409,9 +332,9 @@ function EditContactSheet({
           >
             {t("common.save")}
           </button>
-        </div>
-      </div>
-    </div>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
   )
 }
 
