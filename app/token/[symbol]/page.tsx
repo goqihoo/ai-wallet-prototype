@@ -11,6 +11,7 @@ import { BuyFlow } from "@/components/buy-flow"
 import { TransactionHistorySheet } from "@/components/transaction-history-sheet"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS, isWhitelisted } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
@@ -105,6 +106,8 @@ export default function TokenDetailPage() {
   const { t } = useTranslation()
   const { currency, currencyInfo, formatCurrency, formatNative } = useCurrency()
   const { buyToken, sellToken, swapTokens, fiatBalance, tokenBalances } = useWallet()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
   const symbol = (params.symbol as string).toUpperCase()
   const token = getTokenData(tokenBalances, symbol)
   
@@ -397,10 +400,16 @@ export default function TokenDetailPage() {
             <button
               key={action.labelKey}
               onClick={action.onClick}
-              className="phantom-action-btn flex-1"
+              className={`flex-1 ${isLightMode
+                ? "flex flex-col items-center gap-2.5 py-4 px-2 rounded-2xl active:scale-95 transition-all"
+                : "phantom-action-btn"
+              }`}
+              style={isLightMode ? { backgroundColor: 'var(--primary-weak)' } : undefined}
             >
               <action.icon className="w-6 h-6 text-primary-container" strokeWidth={1.5} />
-              <span className="text-xs font-medium text-on-surface-variant leading-tight text-center">{t(action.labelKey)}</span>
+              <span className={`text-xs font-semibold leading-tight text-center ${isLightMode ? "text-primary-container" : "text-on-surface-variant"}`}>
+                {t(action.labelKey)}
+              </span>
             </button>
           ))}
         </div>
