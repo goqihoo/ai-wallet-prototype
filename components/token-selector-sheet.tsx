@@ -2,9 +2,9 @@
 
 import { useState } from "react"
 import { X, Search } from "lucide-react"
-import Image from "next/image"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
+import { TokenCard } from "@/components/token-card"
 
 // Mock balances for each token
 const TOKEN_BALANCES: Record<string, { amount: number; usdValue: number }> = {
@@ -87,48 +87,22 @@ export function TokenSelectorSheet({
               const change = token.change ?? 0
 
               return (
-                <button
+                <TokenCard
                   key={token.symbol}
+                  token={{ ...token, verified: true }}
+                  quantity={amount > 0 ? amount : 0}
                   onClick={() => handleSelect(token.symbol, token.name, token.logo)}
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-surface-container-high active:scale-[0.98] transition-all text-left"
-                >
-                  {/* Token icon */}
-                  <div className="relative shrink-0">
-                    <div className="w-11 h-11 rounded-full overflow-hidden bg-surface-container-highest">
-                      <Image
-                        src={token.logo}
-                        alt={token.symbol}
-                        width={44}
-                        height={44}
-                        className="w-full h-full object-cover"
-                      />
+                  right={
+                    <div className="text-right">
+                      <p className="text-sm font-semibold text-foreground">
+                        {usdVal > 0 ? `$${usdVal.toFixed(2)}` : "-"}
+                      </p>
+                      <p className={`text-xs font-medium ${change >= 0 ? "text-green-400" : "text-red-400"}`}>
+                        {change >= 0 ? "+" : ""}{change.toFixed(2)}%
+                      </p>
                     </div>
-                    {/* ETH chain badge */}
-                    <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full border-2 border-surface-container-high overflow-hidden bg-surface-container-highest">
-                      <Image src="/tokens/eth.png" alt="ETH" width={20} height={20} className="w-full h-full object-cover" />
-                    </div>
-                  </div>
-
-                  {/* Name & balance amount */}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-base font-semibold text-foreground">{token.name}</span>
-                    </div>
-                    <span className="text-sm text-on-surface-variant">
-                      {amount > 0 ? `${amount} ${token.symbol}` : `0 ${token.symbol}`}
-                    </span>
-                  </div>
-
-                  {/* USD value & change */}
-                  <div className="text-right shrink-0">
-                    <p className="text-base font-semibold text-foreground">
-                      {usdVal > 0 ? `$${usdVal.toFixed(2)}` : "-"}
-                    </p>
-                    <p className={`text-sm font-medium ${change >= 0 ? "text-green-400" : "text-red-400"}`}>
-                      {change >= 0 ? "+" : ""}{change.toFixed(2)}%
-                    </p>
-                  </div>
-                </button>
+                  }
+                />
               )
             })}
           </div>
