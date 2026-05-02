@@ -491,12 +491,12 @@ body {
    Inspired by Revolut — #0075EB on white. Clean, institutional.
    "Coinbase-style: bgPrimary white, Blue70 primary, Slate neutrals." */
 .theme-frost {
-  --background: #ffffff;
+  --background: #fafafa;
   --surface-container-lowest: #ffffff;
-  --surface-container-low: #f9f9f9;
-  --surface-container: #f5f5f5;
-  --surface-container-high: #f0f0f0;
-  --surface-container-highest: #ececec;
+  --surface-container-low: #ffffff;
+  --surface-container: #ffffff;
+  --surface-container-high: #f5f5f5;
+  --surface-container-highest: #f0f0f0;
   --surface-bright: #ffffff;
 
   --on-surface: #111111;
@@ -1090,7 +1090,7 @@ body {
 
 /* ═══════════════════════════════════════════════════════════════
    PROFESSIONAL TYPOGRAPHY SCALE — Elevation system for hierarchy
-═══════════════════════════════════════════════════════════════ */
+══════════════════��════════════════════════════════════════════ */
 
 /* Display sizes — For premium headings */
 .text-display-lg {
