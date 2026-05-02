@@ -482,7 +482,7 @@ export default function TokenDetailPage() {
       </div>
 
       {/* Sticky bottom buttons */}
-      <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-5 pb-10 pt-4 border-t border-outline-variant/30 flex gap-4" style={{ backgroundColor: 'var(--surface-container)' }}>
+      <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-5 pb-10 pt-4 border-t border-outline-variant/30 flex gap-4 bg-background">
         <button
           onClick={handleBuyClick}
           className="flex-1 h-12 rounded-2xl text-sm font-semibold transition-all active:scale-[0.98]"
