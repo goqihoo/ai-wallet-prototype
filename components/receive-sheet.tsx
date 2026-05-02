@@ -26,9 +26,34 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
   const address = "0x742d...12B44e"
   const fullAddress = "0x742dF6e5e8A2B5B3C1D4E9F0A1B2C3D4E5F6A7B8C9D0E1F2A3B4C5D612B44e"
 
-  const handleCopy = () => {
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(fullAddress)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch (err) {
+      console.error("Failed to copy address:", err)
+    }
+  }
+
+  const handleShare = async () => {
+    // Check if Web Share API is available
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: t("receive.receiveToken"),
+          text: `${t("receive.networkWarning")}\n\n${fullAddress}`,
+        })
+      } catch (err) {
+        // User cancelled or share failed - fall back to copy
+        if ((err as Error).name !== "AbortError") {
+          handleCopy()
+        }
+      }
+    } else {
+      // Fallback: copy address to clipboard
+      handleCopy()
+    }
   }
 
   // If needs backup, show backup flow first
@@ -148,6 +173,11 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
               <Copy className="w-4 h-4 text-on-surface-variant" strokeWidth={1.5} />
             </button>
           </div>
+          
+          {/* Copy feedback */}
+          {copied && (
+            <p className="text-xs text-safe animate-in fade-in">{t("receive.copied")}</p>
+          )}
 
           {/* Network warning */}
           <p className="text-xs text-on-surface-variant text-center leading-relaxed">
@@ -163,7 +193,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
               {t("receive.copyAddress")}
             </button>
             <button
-              onClick={() => {}}
+              onClick={handleShare}
               className="flex-1 py-3.5 rounded-2xl font-semibold text-sm bg-primary-container text-on-primary-container active:scale-95 transition-all"
             >
               {t("receive.shareQR")}
