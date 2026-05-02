@@ -158,7 +158,13 @@ body {
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--on-primary);
+  --color-on-primary: var(--on-primary);
   --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-weak: var(--primary-weak);
+  --color-primary-accent: var(--primary-accent);
+  --color-icon-container-bg: var(--icon-container-bg);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--on-secondary);
   --color-muted: var(--muted);
