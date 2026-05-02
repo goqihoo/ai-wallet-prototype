@@ -64,7 +64,7 @@ function EmptyWalletHome({
   return (
     <>
       {/* Balance card */}
-      <div className={`mx-5 mb-4 p-6 rounded-2xl ${isLightMode ? "bg-surface-container border border-outline-variant/50 shadow-elevation-1" : "card-premium"}`}>
+      <div className={`mx-5 mb-4 p-6 rounded-2xl ${isLightMode ? "bg-background border border-outline-variant/50 shadow-elevation-1" : "card-premium"}`}>
         <p className="text-xs text-on-surface-variant uppercase tracking-wider font-medium mb-3 text-center">{t("home.totalAssets")}</p>
         <div className="mb-3">
           <p className="text-5xl font-bold text-foreground text-center tracking-tighter">{formatCurrency(0)}</p>
@@ -100,7 +100,7 @@ function EmptyWalletHome({
       </div>
 
       {/* Main CTA card */}
-      <div className={`mx-5 mb-4 p-5 rounded-2xl ${isLightMode ? "bg-surface-container border border-outline-variant/50 shadow-elevation-1" : "phantom-card"}`}>
+      <div className={`mx-5 mb-4 p-5 rounded-2xl ${isLightMode ? "bg-background border border-outline-variant/50 shadow-elevation-1" : "phantom-card"}`}>
         <h3 className="text-base font-semibold text-foreground mb-2">
           {isFromExchange ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
         </h3>
@@ -192,7 +192,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
       {!hasAssets && (
         <>
           {/* Main guidance card */}
-          <div className={`mx-5 mb-4 p-5 rounded-2xl ${isLightMode ? "bg-surface-container border border-outline-variant/50 shadow-elevation-1" : "phantom-card"}`}>
+          <div className={`mx-5 mb-4 p-5 rounded-2xl ${isLightMode ? "bg-background border border-outline-variant/50 shadow-elevation-1" : "phantom-card"}`}>
             <h3 className="text-base font-semibold text-foreground mb-2">
               {entryType === "exchange" ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
             </h3>
@@ -249,12 +249,13 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               <HelpTip title={t("home.stableAssets")} description={t("home.stableAssetsHelp")} closeLabel={t("common.close") || "Close"} />
             </div>
             <div className="space-y-2 mb-5">
-              {displayStablecoins.map((token) => (
+              {displayStablecoins.map((token, i) => (
                 <TokenCard
                   key={token.symbol}
                   href={`/token/${token.symbol}`}
                   token={{ ...token, verified: isWhitelisted(token.symbol) }}
                   quantity={token.amount}
+                  isLast={i === displayStablecoins.length - 1}
                   right={
                     <p className="text-sm font-medium text-foreground">{formatCurrency(token.valueUSD)}</p>
                   }
@@ -272,12 +273,13 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               <HelpTip title={t("home.investmentAssets")} description={t("home.investmentAssetsHelp")} closeLabel={t("common.close") || "Close"} />
             </div>
             <div className="space-y-2">
-              {displayCryptoAssets.map((token) => (
+              {displayCryptoAssets.map((token, i) => (
                 <TokenCard
                   key={token.symbol}
                   href={`/token/${token.symbol}`}
                   token={{ ...token, verified: isWhitelisted(token.symbol) }}
                   quantity={token.amount}
+                  isLast={i === displayCryptoAssets.length - 1}
                   right={
                     <div>
                       <p className="text-sm font-medium text-foreground mb-1">{formatCurrency(token.valueUSD)}</p>
