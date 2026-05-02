@@ -7,6 +7,7 @@ import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"
+import { toast } from "@/hooks/use-toast"
 
 interface ReceiveSheetProps {
   open: boolean
@@ -29,10 +30,10 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(fullAddress)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      toast({ description: t("receive.copied") })
     } catch (err) {
       console.error("Failed to copy address:", err)
+      toast({ description: "Failed to copy", variant: "destructive" })
     }
   }
 
@@ -173,11 +174,6 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
               <Copy className="w-4 h-4 text-on-surface-variant" strokeWidth={1.5} />
             </button>
           </div>
-          
-          {/* Copy feedback */}
-          {copied && (
-            <p className="text-xs text-safe animate-in fade-in">{t("receive.copied")}</p>
-          )}
 
           {/* Network warning */}
           <p className="text-xs text-on-surface-variant text-center leading-relaxed">
