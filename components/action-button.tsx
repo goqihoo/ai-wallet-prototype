@@ -18,10 +18,8 @@ const innerContent = (icon: LucideIcon, label: string, isLightMode?: boolean) =>
   return (
     <>
       <div
-        className={`w-12 h-12 flex items-center justify-center rounded-2xl mb-1 ${
-          isLightMode ? "" : "bg-surface-container-high"
-        }`}
-        style={isLightMode ? { backgroundColor: "var(--primary-weak)" } : undefined}
+        className="w-14 h-14 flex items-center justify-center rounded-3xl mb-2"
+        style={isLightMode ? { backgroundColor: "var(--primary-weak)" } : { backgroundColor: "var(--surface-container-high)" }}
       >
         <Icon
           className={`w-6 h-6 ${isLightMode ? "text-primary-container" : "text-on-surface-variant"}`}
