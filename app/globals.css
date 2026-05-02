@@ -22,14 +22,6 @@ html.theme-fuchsia {
   box-shadow: none;
 }
 
-html.theme-frost,
-html.theme-pearl,
-html.theme-dusk,
-html.theme-sky,
-html.theme-fuchsia {
-  background: var(--background, #ffffff);
-}
-
 body {
   height: 100dvh;
   height: 100%;
@@ -1609,7 +1601,7 @@ body {
 
 /* ═══════════════════════════════════════════════════════════���═══
    PRIMARY COLOR SYSTEM — Three tiers for different use cases
-═══════════════════════════════════════════════════════════════ */
+════════════════��══════════════════════════════════════════════ */
 
 /* Tier 1: Strong Primary — High emphasis actions (buttons, CTAs) */
 .bg-primary-strong {

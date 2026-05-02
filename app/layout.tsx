@@ -102,7 +102,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans antialiased min-h-screen bg-background" suppressHydrationWarning>
+      <body className="font-sans antialiased min-h-screen" suppressHydrationWarning>
         <AppThemeProvider>
           <LanguageProvider>
             <CurrencyProvider>
