@@ -77,11 +77,11 @@ export function ContactItem({
       {/* Right content */}
       {right !== undefined ? (
         right
-      ) : (
+      ) : !onClick ? (
         <>
-          {/* Default: Edit button */}
+          {/* Default: Edit button (only when no onClick, to avoid button nesting) */}
           <button
-            onClick={() => onEdit(contact)}
+            onClick={(e) => { e.stopPropagation(); onEdit(contact) }}
             className="shrink-0 p-0.5 rounded active:scale-90 transition-transform"
           >
             <Pencil className="w-4 h-4 text-on-surface-variant" strokeWidth={1.8} />
@@ -89,7 +89,7 @@ export function ContactItem({
 
           {/* Default: Copy button */}
           <button
-            onClick={() => onCopy(contact.id, contact.address)}
+            onClick={(e) => { e.stopPropagation(); onCopy(contact.id, contact.address) }}
             className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg active:scale-90 transition-transform"
           >
             {copied === contact.id ? (
@@ -99,7 +99,7 @@ export function ContactItem({
             )}
           </button>
         </>
-      )}
+      ) : null}
     </>
   )
 

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useMemo } from "react"
-import { ChevronLeft, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TradeAmountDisplay } from "@/components/trade-amount-display"
 import { NumericKeypad } from "@/components/numeric-keypad"
