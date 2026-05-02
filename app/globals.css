@@ -688,7 +688,7 @@ body {
    Inspired by Revolut — #0075EB on white. Clean, institutional.
    "Coinbase-style: bgPrimary white, Blue70 primary, Slate neutrals." */
 .theme-frost {
-  --background: #f2f2f7;
+  --background: #ffffff;
   --surface-container-lowest: #ffffff;
   --surface-container-low: #f8f8f8;
   --surface-container: #f4f4f4;
@@ -779,7 +779,7 @@ body {
    Classic financial trust. Revolut Light (#f4f4f4) + Brand Blue.
    Navy on off-white: the "pinstriped suit" that never fails. */
 .theme-pearl {
-  --background: #f2f2f7;
+  --background: #ffffff;
   --surface-container-lowest: #ffffff;
   --surface-container-low: #f8f8f8;
   --surface-container: #f4f4f4;
@@ -958,7 +958,7 @@ body {
 /* THEME: Sky (Sky Blue × White)
    Clean, light, modern sky blue aesthetic */
 .theme-sky {
-  --background: #f2f2f7;
+  --background: #ffffff;
   --surface-container-lowest: #ffffff;
   --surface-container-low: #f8f8f8;
   --surface-container: #f4f4f4;
@@ -1048,7 +1048,7 @@ body {
 /* THEME: Fuchsia (Fuchsia × White)
    Bold, modern fuchsia/magenta aesthetic */
 .theme-fuchsia {
-  --background: #f2f2f7;
+  --background: #ffffff;
   --surface-container-lowest: #ffffff;
   --surface-container-low: #f8f8f8;
   --surface-container: #f4f4f4;
