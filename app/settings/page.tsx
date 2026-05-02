@@ -18,8 +18,8 @@ import { BottomNav } from '@/components/bottom-nav'
 import { BackupFlow } from '@/components/backup-flow'
 import type { ThemeDefinition } from '@/lib/theme-context'
 import { SearchInput } from '@/components/search-input'
-import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerFooter } from '@/components/ui/drawer'
-import { Item, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemGroup } from '@/components/ui/item'
+import { Sheet, SheetContent } from '@/components/ui/sheet'
+
 import { Empty, EmptyMedia, EmptyHeader, EmptyDescription } from '@/components/ui/empty'
 
 // ─── ThemeCard sub-component ──────────────────────────────────────────────────
@@ -93,47 +93,6 @@ function validateAddress(addr: string, t: (k: string) => string): string | null 
 
 // ─── Contacts sub-components ─────────────────────────────────────────────────
 
-function ContactRow({
-  contact, onEdit, onCopy, copied, t
-}: {
-  contact: Contact
-  onEdit: (c: Contact) => void
-  onCopy: (id: string, address: string) => void
-  copied: string | null
-  t: (k: string) => string
-}) {
-  const isSafe = contact.status === "safe"
-  return (
-    <Item size="sm" className="border-b border-outline-variant/30 last:border-b-0 rounded-none px-4 py-3.5">
-      <ItemContent>
-        <ItemTitle className="gap-1.5 flex-wrap">
-          <span className="truncate">{contact.name}</span>
-          {!isSafe && (
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-color-negative-bg text-color-negative text-[10px] font-medium shrink-0">
-              <ShieldAlert className="w-3 h-3" strokeWidth={2} />
-              {t("contacts.suspicious")}
-            </span>
-          )}
-          <button onClick={() => onEdit(contact)} className="shrink-0 p-0.5 rounded active:scale-90 transition-transform">
-            <Pencil className="w-3.5 h-3.5 text-on-surface-variant" strokeWidth={1.8} />
-          </button>
-        </ItemTitle>
-        <ItemDescription className="text-xs truncate">{truncateAddress(contact.address)}</ItemDescription>
-      </ItemContent>
-      <ItemActions>
-        <button
-          onClick={() => onCopy(contact.id, contact.address)}
-          className="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-highest active:scale-90 transition-transform"
-        >
-          {copied === contact.id
-            ? <Check className="w-4 h-4 text-color-positive" strokeWidth={2} />
-            : <Copy className="w-4 h-4 text-on-surface-variant" strokeWidth={1.8} />
-          }
-        </button>
-      </ItemActions>
-    </Item>
-  )
-}
 
 function AddContactSheet({ onClose, onSave, t }: {
   onClose: () => void
@@ -152,11 +111,15 @@ function AddContactSheet({ onClose, onSave, t }: {
   }
 
   return (
-    <Drawer open onOpenChange={(open) => !open && onClose()}>
-      <DrawerContent>
-        <DrawerHeader className="border-b border-outline-variant px-5 py-4">
-          <DrawerTitle className="text-center text-base">{t("contacts.addContact")}</DrawerTitle>
-        </DrawerHeader>
+    <Sheet open onOpenChange={(open) => !open && onClose()}>
+      <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 flex flex-col">
+        <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
+          <div className="w-8" />
+          <h2 className="text-base font-semibold text-foreground flex-1 text-center">{t("contacts.addContact")}</h2>
+          <button onClick={onClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+            <X className="w-5 h-5 text-foreground" />
+          </button>
+        </header>
 
         <div className="px-5 py-5 flex flex-col gap-5">
           <div>
@@ -173,7 +136,7 @@ function AddContactSheet({ onClose, onSave, t }: {
           </div>
           <div>
             <label className="text-xs font-medium text-on-surface-variant mb-2 block">{t("contacts.address")}</label>
-            <div className={`flex items-center gap-3 px-4 h-12 rounded-2xl bg-surface-container-high border transition-colors ${addressError ? "border-negative" : "border-outline-variant focus-within:border-primary-container"}`}>
+            <div className={`flex items-center gap-3 px-4 h-12 rounded-2xl bg-surface-container-high border transition-colors ${addressError ? "border-color-negative" : "border-outline-variant focus-within:border-primary-container"}`}>
               <input
                 type="text"
                 placeholder={t("contacts.addressPlaceholder")}
@@ -186,7 +149,7 @@ function AddContactSheet({ onClose, onSave, t }: {
               </button>
             </div>
             {addressError ? (
-              <p className="text-xs text-negative mt-1.5">{addressError}</p>
+              <p className="text-xs text-color-negative mt-1.5">{addressError}</p>
             ) : (
               <div className="flex justify-end mt-2">
                 <button
@@ -202,7 +165,7 @@ function AddContactSheet({ onClose, onSave, t }: {
           </div>
         </div>
 
-        <DrawerFooter className="px-5 pb-10 pt-2">
+        <div className="px-5 pb-10 pt-2">
           <button
             disabled={!canSave}
             onClick={handleSave}
@@ -210,9 +173,9 @@ function AddContactSheet({ onClose, onSave, t }: {
           >
             {t("contacts.saveContact")}
           </button>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
+        </div>
+      </SheetContent>
+    </Sheet>
   )
 }
 
@@ -226,16 +189,20 @@ function EditContactSheet({ contact, onClose, onSave, t }: {
   const canSave = name.trim().length > 0 && name.trim() !== contact.name
 
   return (
-    <Drawer open onOpenChange={(open) => !open && onClose()}>
-      <DrawerContent>
-        <DrawerHeader className="border-b border-outline-variant px-5 py-4">
-          <DrawerTitle className="text-center text-base">{t("contacts.editContact")}</DrawerTitle>
-        </DrawerHeader>
+    <Sheet open onOpenChange={(open) => !open && onClose()}>
+      <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 flex flex-col">
+        <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
+          <div className="w-8" />
+          <h2 className="text-base font-semibold text-foreground flex-1 text-center">{t("contacts.editContact")}</h2>
+          <button onClick={onClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+            <X className="w-5 h-5 text-foreground" />
+          </button>
+        </header>
 
         <div className="px-5 py-5 flex flex-col gap-5">
-          <div>
+          <div className="px-4 py-3 rounded-2xl bg-surface-container-high">
             <p className="text-xs font-medium text-on-surface-variant mb-1">{t("contacts.address")}</p>
-            <p className="text-xs text-on-surface-variant break-all leading-relaxed">{contact.address}</p>
+            <p className="text-xs text-foreground break-all leading-relaxed font-mono">{contact.address}</p>
           </div>
 
           <div>
@@ -259,7 +226,7 @@ function EditContactSheet({ contact, onClose, onSave, t }: {
           </div>
         </div>
 
-        <DrawerFooter className="px-5 pb-10 pt-2">
+        <div className="px-5 pb-10 pt-2">
           <button
             disabled={!canSave}
             onClick={() => canSave && onSave(contact.id, name.trim())}
@@ -271,9 +238,9 @@ function EditContactSheet({ contact, onClose, onSave, t }: {
           >
             {t("common.save")}
           </button>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
+        </div>
+      </SheetContent>
+    </Sheet>
   )
 }
 
@@ -284,9 +251,9 @@ function DeleteContactDialog({ contact, onCancel, onConfirm, t }: {
   t: (k: string) => string
 }) {
   return (
-    <Drawer open onOpenChange={(open) => !open && onCancel()}>
-      <DrawerContent>
-        <div className="flex flex-col items-center px-5 pt-6 pb-4">
+    <Sheet open onOpenChange={(open) => !open && onCancel()}>
+      <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 flex flex-col">
+        <div className="flex flex-col items-center px-5 pt-8 pb-4">
           <div className="w-14 h-14 rounded-full bg-color-negative-bg flex items-center justify-center mb-4">
             <Trash2 className="w-7 h-7 text-color-negative" strokeWidth={1.8} />
           </div>
@@ -296,7 +263,7 @@ function DeleteContactDialog({ contact, onCancel, onConfirm, t }: {
           </p>
           <p className="text-xs text-on-surface-variant/50 text-center mt-1">{truncateAddress(contact.address)}</p>
         </div>
-        <DrawerFooter className="flex-row gap-3 px-5 pb-10 pt-2">
+        <div className="flex gap-3 px-5 pb-10 pt-2">
           <button
             onClick={onCancel}
             className="flex-1 h-14 rounded-2xl bg-surface-container-high text-foreground text-sm font-medium transition-all active:scale-[0.98]"
@@ -309,9 +276,9 @@ function DeleteContactDialog({ contact, onCancel, onConfirm, t }: {
           >
             {t("common.delete")}
           </button>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
+        </div>
+      </SheetContent>
+    </Sheet>
   )
 }
 
@@ -361,23 +328,21 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
 
   return (
     <>
-      <Drawer open onOpenChange={(open) => !open && onClose()}>
-        <DrawerContent className="h-[92vh] flex flex-col">
+      <Sheet open onOpenChange={(open) => !open && onClose()}>
+        <SheetContent side="bottom" className="h-[85vh] bg-background rounded-t-[28px] p-0 border-0 flex flex-col">
           {/* Header */}
-          <DrawerHeader className="flex-row items-center justify-between px-5 pt-5 pb-4 border-b border-outline-variant/30 shrink-0">
-            <DrawerTitle className="text-base">{t("contacts.title")}</DrawerTitle>
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => setDeleteMode((v) => !v)}
-                className={`w-8 h-8 flex items-center justify-center rounded-full transition-colors ${deleteMode ? "bg-color-negative-bg" : "hover:bg-surface-container-high"}`}
-              >
-                <Minus className={`w-4 h-4 ${deleteMode ? "text-color-negative" : "text-on-surface-variant"}`} strokeWidth={2} />
-              </button>
-              <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
-                <X className="w-4 h-4 text-on-surface-variant" strokeWidth={2} />
-              </button>
-            </div>
-          </DrawerHeader>
+          <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
+            <button
+              onClick={() => setDeleteMode((v) => !v)}
+              className={`w-8 h-8 flex items-center justify-center rounded-full transition-colors ${deleteMode ? "bg-color-negative-bg" : "hover:bg-surface-container-high"}`}
+            >
+              <Minus className={`w-4 h-4 ${deleteMode ? "text-color-negative" : "text-on-surface-variant"}`} strokeWidth={2} />
+            </button>
+            <h2 className="text-base font-semibold text-foreground">{t("contacts.title")}</h2>
+            <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+              <X className="w-4 h-4 text-on-surface-variant" strokeWidth={2} />
+            </button>
+          </header>
 
           {/* Search + Add */}
           <div className="px-4 pt-3 pb-3 flex flex-col gap-2 shrink-0">
@@ -403,26 +368,54 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
                 </EmptyHeader>
               </Empty>
             ) : (
-              <ItemGroup className="rounded-2xl overflow-hidden bg-surface-container-high">
+              <div className="flex flex-col gap-2">
                 {[...filteredSafe, ...filteredRisky].map((contact) => (
-                  <div key={contact.id} className="flex items-center border-b border-outline-variant/20 last:border-b-0">
+                  <div key={contact.id} className="flex items-center gap-2">
                     {deleteMode && (
-                      <button onClick={() => setDeleteTarget(contact)} className="pl-4 shrink-0">
-                        <div className="w-5 h-5 rounded-full bg-color-negative flex items-center justify-center">
+                      <button onClick={() => setDeleteTarget(contact)} className="shrink-0">
+                        <div className="w-6 h-6 rounded-full bg-color-negative flex items-center justify-center">
                           <Minus className="w-3 h-3 text-white" strokeWidth={2.5} />
                         </div>
                       </button>
                     )}
-                    <div className="flex-1 min-w-0">
-                      <ContactRow contact={contact} onEdit={setEditTarget} onCopy={handleCopy} copied={copied} t={t} />
+                    <div className="flex-1 min-w-0 bg-surface-container-high rounded-2xl px-4 py-3 flex items-center gap-3">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="text-sm font-semibold text-foreground truncate">{contact.name}</span>
+                          {contact.status === "risky" && (
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-color-negative-bg text-color-negative text-[10px] font-medium shrink-0">
+                              <ShieldAlert className="w-3 h-3" strokeWidth={2} />
+                              {t("contacts.suspicious")}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs text-on-surface-variant mt-0.5 font-mono">{truncateAddress(contact.address)}</p>
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          onClick={() => setEditTarget(contact)}
+                          className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-surface-container-highest transition-colors"
+                        >
+                          <Pencil className="w-3.5 h-3.5 text-on-surface-variant" strokeWidth={1.8} />
+                        </button>
+                        <button
+                          onClick={() => handleCopy(contact.id, contact.address)}
+                          className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-surface-container-highest transition-colors"
+                        >
+                          {copied === contact.id
+                            ? <Check className="w-4 h-4 text-color-positive" strokeWidth={2} />
+                            : <Copy className="w-4 h-4 text-on-surface-variant" strokeWidth={1.8} />
+                          }
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
-              </ItemGroup>
+              </div>
             )}
           </div>
-        </DrawerContent>
-      </Drawer>
+        </SheetContent>
+      </Sheet>
 
       {showAdd && <AddContactSheet onClose={() => setShowAdd(false)} onSave={handleSaveAdd} t={t} />}
       {editTarget && <EditContactSheet contact={editTarget} onClose={() => setEditTarget(null)} onSave={handleSaveEdit} t={t} />}
