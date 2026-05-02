@@ -16,6 +16,41 @@ import { Language } from '@/lib/translations'
 import { WalletHeader } from '@/components/wallet-header'
 import { BottomNav } from '@/components/bottom-nav'
 import { BackupFlow } from '@/components/backup-flow'
+import Image from 'next/image'
+import type { ThemeDefinition } from '@/lib/theme-context'
+
+// ─── ThemeCard sub-component ──────────────────────────────────────────────────
+
+function ThemeCard({ def, isActive, onSelect }: { def: ThemeDefinition; isActive: boolean; onSelect: () => void }) {
+  return (
+    <button
+      onClick={onSelect}
+      className={`relative flex flex-col items-center rounded-2xl overflow-hidden transition-all active:scale-[0.96] ${
+        isActive ? 'ring-2 ring-primary-container' : 'ring-1 ring-outline-variant/30'
+      }`}
+    >
+      {/* Preview image */}
+      <div className="w-full h-20 relative overflow-hidden">
+        <Image
+          src={def.previewImage}
+          alt={def.id}
+          fill
+          className="object-cover object-top"
+        />
+      </div>
+      {/* Label */}
+      <div className={`w-full px-2 py-2 ${isActive ? 'bg-primary-subtle' : 'bg-surface-container-high'}`}>
+        <p className="text-xs font-semibold text-foreground text-center leading-tight">{def.id.charAt(0).toUpperCase() + def.id.slice(1)}</p>
+      </div>
+      {/* Check badge */}
+      {isActive && (
+        <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-primary-container flex items-center justify-center">
+          <Check className="w-3 h-3 text-white" strokeWidth={3} />
+        </div>
+      )}
+    </button>
+  )
+}
 
 // ─── Contacts types & data ────────────────────────────────────────────────────
 
@@ -907,36 +942,9 @@ export default function SettingsPage() {
                 {t("theme.groupDark")}
               </p>
               <div className="grid grid-cols-3 gap-2.5 mb-5">
-                {THEMES.filter(d => d.mode === 'dark').map((def) => {
-                  const isActive = theme === def.id
-                  return (
-                    <button
-                      key={def.id}
-                      onClick={() => { setTheme(def.id); setShowThemeSheet(false) }}
-                      className={`relative flex flex-col items-center rounded-2xl overflow-hidden transition-all active:scale-[0.96] ${
-                        isActive
-                          ? 'ring-2 ring-primary-container'
-                          : 'ring-1 ring-outline-variant/30'
-                      }`}
-                    >
-                      {/* Swatch preview */}
-                      <div className="w-full h-14 flex" style={{ background: def.swatches[0] }}>
-                        <div className="flex-1 h-full" style={{ background: def.swatches[1], opacity: 0.8 }} />
-                        <div className="flex-1 h-full" style={{ background: def.swatches[2], opacity: 0.6 }} />
-                      </div>
-                      {/* Label */}
-                      <div className={`w-full px-2 py-2 ${isActive ? 'bg-primary-subtle' : 'bg-surface-container-high'}`}>
-                        <p className="text-xs font-semibold text-foreground text-center leading-tight">{t(def.nameKey)}</p>
-                      </div>
-                      {/* Check badge */}
-                      {isActive && (
-                        <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-primary-container flex items-center justify-center">
-                          <Check className="w-3 h-3 text-white" strokeWidth={3} />
-                        </div>
-                      )}
-                    </button>
-                  )
-                })}
+                {THEMES.filter(d => d.mode === 'dark').map((def) => (
+                  <ThemeCard key={def.id} def={def} isActive={theme === def.id} onSelect={() => { setTheme(def.id); setShowThemeSheet(false) }} />
+                ))}
               </div>
 
               {/* Light themes */}
@@ -944,36 +952,9 @@ export default function SettingsPage() {
                 {t("theme.groupLight")}
               </p>
               <div className="grid grid-cols-3 gap-2.5">
-                {THEMES.filter(d => d.mode === 'light').map((def) => {
-                  const isActive = theme === def.id
-                  return (
-                    <button
-                      key={def.id}
-                      onClick={() => { setTheme(def.id); setShowThemeSheet(false) }}
-                      className={`relative flex flex-col items-center rounded-2xl overflow-hidden transition-all active:scale-[0.96] ${
-                        isActive
-                          ? 'ring-2 ring-primary-container'
-                          : 'ring-1 ring-outline-variant/30'
-                      }`}
-                    >
-                      {/* Swatch preview */}
-                      <div className="w-full h-14 flex" style={{ background: def.swatches[0] }}>
-                        <div className="flex-1 h-full" style={{ background: def.swatches[1], opacity: 0.8 }} />
-                        <div className="flex-1 h-full" style={{ background: def.swatches[2], opacity: 0.6 }} />
-                      </div>
-                      {/* Label */}
-                      <div className={`w-full px-2 py-2 ${isActive ? 'bg-primary-subtle' : 'bg-surface-container-high'}`}>
-                        <p className="text-xs font-semibold text-foreground text-center leading-tight">{t(def.nameKey)}</p>
-                      </div>
-                      {/* Check badge */}
-                      {isActive && (
-                        <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-primary-container flex items-center justify-center">
-                          <Check className="w-3 h-3 text-white" strokeWidth={3} />
-                        </div>
-                      )}
-                    </button>
-                  )
-                })}
+                {THEMES.filter(d => d.mode === 'light').map((def) => (
+                  <ThemeCard key={def.id} def={def} isActive={theme === def.id} onSelect={() => { setTheme(def.id); setShowThemeSheet(false) }} />
+                ))}
               </div>
             </div>
           </div>

@@ -21,6 +21,8 @@ export interface ThemeDefinition {
   swatches: [string, string, string]
   className: string
   htmlBg: string
+  /** Preview image path shown in the theme selector card */
+  previewImage: string
 }
 
 export const THEMES: ThemeDefinition[] = [
@@ -33,6 +35,7 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#0B0F14', '#4F46E5', '#0CA678'],
     className: 'theme-violet',
     htmlBg: '#0B0F14',
+    previewImage: '/themes/violet.jpg',
   },
   {
     id: 'lavender',
@@ -42,6 +45,7 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#0B0F14', '#A78BFA', '#0CA678'],
     className: '',
     htmlBg: '#0B0F14',
+    previewImage: '/themes/lavender.jpg',
   },
   {
     id: 'azure',
@@ -51,6 +55,7 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#0B0F14', '#60A5FA', '#0CA678'],
     className: 'theme-azure',
     htmlBg: '#0B0F14',
+    previewImage: '/themes/azure.jpg',
   },
   {
     id: 'cyan',
@@ -60,6 +65,7 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#0B0F14', '#38BDF8', '#0CA678'],
     className: 'theme-cyan',
     htmlBg: '#0B0F14',
+    previewImage: '/themes/cyan.jpg',
   },
   // ── Light themes ─────────────────────────────────────────────
   {
@@ -70,6 +76,7 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#ffffff', '#1C60D4', '#0CA678'],
     className: 'theme-frost',
     htmlBg: '#ffffff',
+    previewImage: '/themes/frost.jpg',
   },
   {
     id: 'sage',
@@ -79,6 +86,7 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#ffffff', '#0D9488', '#0CA678'],
     className: 'theme-sage',
     htmlBg: '#ffffff',
+    previewImage: '/themes/sage.jpg',
   },
   {
     id: 'pearl',
@@ -88,6 +96,7 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#ffffff', '#494FDF', '#0CA678'],
     className: 'theme-pearl',
     htmlBg: '#ffffff',
+    previewImage: '/themes/pearl.jpg',
   },
   {
     id: 'dusk',
@@ -97,6 +106,7 @@ export const THEMES: ThemeDefinition[] = [
     swatches: ['#ffffff', '#6D28D9', '#0CA678'],
     className: 'theme-dusk',
     htmlBg: '#ffffff',
+    previewImage: '/themes/dusk.jpg',
   },
 ]
 
