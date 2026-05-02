@@ -14,7 +14,7 @@ export const WHITELIST_TOKENS = [
     marketCap: "$250,400,000,000",
     totalSupply: "120,123,456 ETH",
     circulation: "120,123,456 ETH",
-    description: "以太坊（Ethereum）是一个开源的有智能合约功能的公共区块链平台。它通过其专用加密货币以太币（Ether，简称 ETH）提供去中心化的以太虚拟机来处理点对点合约。ETH是Base链的原生资产，用于支付gas费和交易手续费。",
+    description: { en: "Ethereum is an open-source blockchain platform with smart contract functionality. It provides a decentralized Ethereum Virtual Machine to process peer-to-peer contracts through its native cryptocurrency Ether (ETH). ETH is the native asset of the Base chain, used for paying gas fees and transaction costs.", "zh-CN": "以太坊（Ethereum）是一个开源的有智能合约功能的公共区块链平台。它通过其专用加密货币以太币（Ether，简称 ETH）提供去中心化的以太虚拟机来处理点对点合约。ETH是Base链的原生资产，用于支付gas费和交易手续费。" },
   },
   {
     symbol: "USDC",
@@ -31,7 +31,7 @@ export const WHITELIST_TOKENS = [
     marketCap: "$43,200,000,000",
     totalSupply: "43,200,000,000 USDC",
     circulation: "43,200,000,000 USDC",
-    description: "USD Coin（USDC）是一种与美元1:1挂钩的稳定币，由Circle和Coinbase联合发行。USDC建立在以太坊区块链上，每一枚USDC均有对应的美元储备支撑，提供透明、可信赖的数字美元。",
+    description: { en: "USD Coin (USDC) is a stablecoin pegged 1:1 to the US Dollar, issued jointly by Circle and Coinbase. Built on the Ethereum blockchain, every USDC is backed by corresponding dollar reserves, providing transparent and trustworthy digital dollars.", "zh-CN": "USD Coin（USDC）是一种与美元1:1挂钩的稳定币，由Circle和Coinbase联合发行。USDC建立在以太坊区块链上，每一枚USDC均有对应的美元储备支撑，提供透明、可信赖的数字美元。" },
   },
   {
     symbol: "USDT",
@@ -48,7 +48,7 @@ export const WHITELIST_TOKENS = [
     marketCap: "$140,000,000,000",
     totalSupply: "140,000,000,000 USDT",
     circulation: "140,000,000,000 USDT",
-    description: "Tether USD（USDT）是全球交易量最大的稳定币，由Tether Limited发行，与美元1:1挂钩。USDT广泛用于加密货币交易所的结算和转账，是加密市场流动性的重要基石。",
+    description: { en: "Tether USD (USDT) is the world's most traded stablecoin, issued by Tether Limited and pegged 1:1 to the US Dollar. USDT is widely used for settlement and transfers on cryptocurrency exchanges, serving as an important cornerstone of liquidity in crypto markets.", "zh-CN": "Tether USD（USDT）是全球交易量最大的稳定币，由Tether Limited发行，与美元1:1挂钩。USDT广泛用于加密货币交易所的结算和转账，是加密市场流动性的重要基石。" },
   },
   {
     symbol: "WETH",
@@ -64,7 +64,7 @@ export const WHITELIST_TOKENS = [
     marketCap: "$8,240,000,000",
     totalSupply: "3,950,000 WETH",
     circulation: "3,950,000 WETH",
-    description: "Wrapped Ether（WETH）是以太坊（ETH）的ERC-20封装版本。由于ETH本身不符合ERC-20标准，WETH通过1:1锚定ETH，使其可以在DeFi协议和去中心化交易所中使用。",
+    description: { en: "Wrapped Ether (WETH) is the ERC-20 wrapped version of Ethereum (ETH). Since ETH itself does not comply with the ERC-20 standard, WETH anchors ETH at a 1:1 ratio, allowing it to be used in DeFi protocols and decentralized exchanges.", "zh-CN": "Wrapped Ether（WETH）是以太坊（ETH）的ERC-20封装版本。由于ETH本身不符合ERC-20标准，WETH通过1:1锚定ETH，使其可以在DeFi协议和去中心化交易所中使用。" },
   },
   {
     symbol: "cbBTC",
@@ -80,7 +80,7 @@ export const WHITELIST_TOKENS = [
     marketCap: "$1,420,000,000",
     totalSupply: "19,960 cbBTC",
     circulation: "19,960 cbBTC",
-    description: "Coinbase Wrapped Bitcoin（cbBTC）是由Coinbase发行的比特币封装代币，在Base链和以太坊上运行，与BTC 1:1锚定，让用户可以在Base生态系统的DeFi协议中使用比特币。",
+    description: { en: "Coinbase Wrapped Bitcoin (cbBTC) is a wrapped Bitcoin token issued by Coinbase, running on Base and Ethereum, pegged 1:1 to BTC, allowing users to utilize Bitcoin in DeFi protocols within the Base ecosystem.", "zh-CN": "Coinbase Wrapped Bitcoin（cbBTC）是由Coinbase发行的比特币封装代币，在Base链和以太坊上运行，与BTC 1:1锚定，让用户可以在Base生态系统的DeFi协议中使用比特币。" },
   },
   {
     symbol: "AERO",
@@ -96,7 +96,7 @@ export const WHITELIST_TOKENS = [
     marketCap: "$392,000,000",
     totalSupply: "1,580,000,000 AERO",
     circulation: "449,000,000 AERO",
-    description: "Aerodrome Finance是Base链上领先的去中心化交易所和流动性基础设施，基于Velodrome V2构建。AERO是其原生治理和奖励代币，持有者可参与协议治理并获得流动性激励。",
+    description: { en: "Aerodrome Finance is the leading decentralized exchange and liquidity infrastructure on the Base chain, built on Velodrome V2. AERO is its native governance and rewards token, allowing holders to participate in protocol governance and earn liquidity incentives.", "zh-CN": "Aerodrome Finance是Base链上领先的去中心化交易所和流动性基础设施，基于Velodrome V2构建。AERO是其原生治理和奖励代币，持有者可参与协议治理并获得流动性激励。" },
   },
   {
     symbol: "BRETT",
@@ -112,7 +112,7 @@ export const WHITELIST_TOKENS = [
     marketCap: "$920,000,000",
     totalSupply: "9,999,992,493 BRETT",
     circulation: "9,999,992,493 BRETT",
-    description: "Brett是Base链上最具代表性的Meme币，以Boy's Club漫画中的蓝色青蛙角色命名。Brett已成为Base生态文化的标志性符号，拥有庞大的社区支持。",
+    description: { en: "Brett is the most representative meme coin on the Base chain, named after the blue frog character from Boy's Club comics. Brett has become an iconic symbol of Base ecosystem culture with massive community support.", "zh-CN": "Brett是Base链上最具代表性的Meme币，以Boy's Club漫画中的蓝色青蛙角色命名。Brett已成为Base生态文化的标志性符号，拥有庞大的社区支持。" },
   },
   {
     symbol: "VIRTUAL",
@@ -128,7 +128,7 @@ export const WHITELIST_TOKENS = [
     marketCap: "$1,830,000,000",
     totalSupply: "1,000,000,000 VIRTUAL",
     circulation: "1,000,000,000 VIRTUAL",
-    description: "Virtuals Protocol是Base链上的AI代理经济基础设施，允许用户创建、部署和共同拥有AI代理。VIRTUAL是协议的原生代币，用于启动AI代理并获得协议收益分成。",
+    description: { en: "Virtuals Protocol is an AI agent economy infrastructure on the Base chain that allows users to create, deploy and collectively own AI agents. VIRTUAL is the protocol's native token, used to launch AI agents and receive protocol revenue sharing.", "zh-CN": "Virtuals Protocol是Base链上的AI代理经济基础设施，允许用户创建、部署和共同拥有AI代理。VIRTUAL是协议的原生代币，用于启动AI代理并获得协议收益分成。" },
   },
   {
     symbol: "LINK",
@@ -144,7 +144,7 @@ export const WHITELIST_TOKENS = [
     marketCap: "$5,400,000,000",
     totalSupply: "1,000,000,000 LINK",
     circulation: "587,099,970 LINK",
-    description: "Chainlink是去中心化预言机网络，为智能合约提供安全可靠的外部数据。LINK代币用于支付节点运营商的数据服务费用，是DeFi生态中最重要的基础设施之一。",
+    description: { en: "Chainlink is a decentralized oracle network providing secure and reliable external data for smart contracts. The LINK token is used to pay node operators for data services, making it one of the most critical infrastructure assets in the DeFi ecosystem.", "zh-CN": "Chainlink是去中心化预言机网络，为智能合约提供安全可靠的外部数据。LINK代币用于支付节点运营商的数据服务费用，是DeFi生态中最重要的基础设施之一。" },
   },
   {
     symbol: "AAVE",
@@ -160,7 +160,7 @@ export const WHITELIST_TOKENS = [
     marketCap: "$2,580,000,000",
     totalSupply: "16,000,000 AAVE",
     circulation: "14,978,941 AAVE",
-    description: "Aave是领先的去中心化借贷协议，用户可以存入加密资产赚取利息，或以抵押品借出资产。AAVE是其治理代币，持有者可参与协议升级决策并享有费用折扣。",
+    description: { en: "Aave is a leading decentralized lending protocol where users can deposit crypto assets to earn interest or borrow assets using collateral. AAVE is its governance token, allowing holders to participate in protocol upgrade decisions and enjoy fee discounts.", "zh-CN": "Aave是领先的去中心化借贷协议，用户可以存入加密资产赚取利息，或以抵押品借出资产。AAVE是其治理代币，持有者可参与协议升级决策并享有费用折扣。" },
   },
   {
     symbol: "UNI",
@@ -176,7 +176,7 @@ export const WHITELIST_TOKENS = [
     marketCap: "$4,060,000,000",
     totalSupply: "1,000,000,000 UNI",
     circulation: "600,000,000 UNI",
-    description: "Uniswap是建立在以太坊上的去中心化交易协议，允许用户无需中介即可交换ERC-20代币。其自动做市商（AMM）机制通过流动性池实现代币互换，UNI是其治理代币。",
+    description: { en: "Uniswap is a decentralized exchange protocol built on Ethereum that allows users to swap ERC-20 tokens without intermediaries. Its Automated Market Maker (AMM) mechanism enables token swaps through liquidity pools, with UNI serving as its governance token.", "zh-CN": "Uniswap是建立在以太坊上的去中心化交易协议，允许用户无需中介即可交换ERC-20代币。其自动做市商（AMM）机制通过流动性池实现代币互换，UNI是其治理代币。" },
   },
   {
     symbol: "DAI",
@@ -193,7 +193,7 @@ export const WHITELIST_TOKENS = [
     marketCap: "$5,300,000,000",
     totalSupply: "5,300,000,000 DAI",
     circulation: "5,300,000,000 DAI",
-    description: "Dai是MakerDAO协议发行的去中心化稳定币，与美元软锚定。与中心化稳定币不同，Dai通过超额抵押加密资产（如ETH）在链上生成，无需信任任何中心化机构。",
+    description: { en: "Dai is a decentralized stablecoin issued by the MakerDAO protocol, soft-pegged to the US Dollar. Unlike centralized stablecoins, Dai is generated on-chain through over-collateralized crypto assets (such as ETH), requiring no trust in any centralized institution.", "zh-CN": "Dai是MakerDAO协议发行的去中心化稳定币，与美元软锚定。与中心化稳定币不同，Dai通过超额抵押加密资产（如ETH）在链上生成，无需信任任何中心化机构。" },
   },
 ]
 

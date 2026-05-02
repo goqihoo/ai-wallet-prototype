@@ -477,7 +477,7 @@ export default function TokenDetailPage() {
           <div className="flex items-center gap-1.5 mb-3">
             <h2 className="text-base font-semibold text-foreground">{t("token.about")}</h2>
           </div>
-          <p className="text-xs text-on-surface-variant leading-relaxed">{token.description}</p>
+          <p className="text-xs text-on-surface-variant leading-relaxed">{typeof token.description === 'object' ? token.description[language as keyof typeof token.description] || token.description['en'] : token.description}</p>
         </div>
       </div>
 
