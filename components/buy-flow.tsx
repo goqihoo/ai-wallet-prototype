@@ -213,7 +213,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             </div>
 
             {/* Presets + Keypad */}
-            <div className="flex-1 flex flex-col gap-1.5 min-h-0">
+            <div className="flex flex-col gap-1.5 min-h-0">
               <div className="flex gap-2">
                 {presetAmounts.map((preset) => {
                   const convertedAmount = convertFromUSD(preset)
