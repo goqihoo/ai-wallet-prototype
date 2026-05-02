@@ -79,97 +79,94 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent side="bottom" className="bg-background rounded-t-[28px] p-0 border-0 outline-none">
         {/* Header */}
-        <header className="flex items-center justify-between px-4 py-4">
-          <div className="w-8" />
-          <h1 className="text-base font-semibold text-foreground flex-1 text-center">{t("receive.receiveToken")}</h1>
+        <header className="flex items-center justify-between px-5 py-4">
+          <h1 className="text-xl font-semibold text-foreground">{t("receive.receiveToken")}</h1>
           <button onClick={onClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
             <X className="w-6 h-6 text-foreground" />
           </button>
         </header>
 
         {/* Content */}
-        <div className="px-5 pb-8 flex flex-col items-center">
-          {/* Network badge */}
-          <div className="flex items-center gap-1.5 mb-6">
-            <div className="w-2 h-2 rounded-full bg-safe" />
-            <span className="text-xs text-on-surface-variant">{t("receive.baseAddress")}</span>
+        <div className="px-5 pb-8 flex flex-col items-center gap-6">
+          {/* Token selector dropdown */}
+          <button className="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high text-foreground font-medium text-sm">
+            <div className="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center text-xs font-bold text-white">₹</div>
+            Solana
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+
+          {/* QR Code - Large and prominent */}
+          <div className="rounded-3xl bg-white p-6 shadow-lg">
+            <svg
+              width="240"
+              height="240"
+              viewBox="0 0 180 180"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="180" height="180" fill="white" />
+              {/* Top-left finder */}
+              <rect x="10" y="10" width="50" height="50" rx="4" fill="#1a1721" />
+              <rect x="18" y="18" width="34" height="34" rx="2" fill="white" />
+              <rect x="24" y="24" width="22" height="22" rx="1" fill="#1a1721" />
+              {/* Top-right finder */}
+              <rect x="120" y="10" width="50" height="50" rx="4" fill="#1a1721" />
+              <rect x="128" y="18" width="34" height="34" rx="2" fill="white" />
+              <rect x="134" y="24" width="22" height="22" rx="1" fill="#1a1721" />
+              {/* Bottom-left finder */}
+              <rect x="10" y="120" width="50" height="50" rx="4" fill="#1a1721" />
+              <rect x="18" y="128" width="34" height="34" rx="2" fill="white" />
+              <rect x="24" y="134" width="22" height="22" rx="1" fill="#1a1721" />
+              {/* Data modules */}
+              {[70,78,86,94,102,110].map((x) =>
+                [10,18,26,34,42,50,58].map((y) => {
+                  const hash = (x * 7 + y * 13) % 10
+                  return hash > 4 ? <rect key={`${x}-${y}`} x={x} y={y} width="6" height="6" fill="#1a1721" /> : null
+                })
+              )}
+              {[10,18,26,34,42,50,58,66,74,82,90,98,106,114,122,130,138,146,154,162].map((x) =>
+                [70,78,86,94,102,110,118,126,134,142,150,158,166].map((y) => {
+                  const hash = (x * 13 + y * 7) % 10
+                  return hash > 4 ? <rect key={`d-${x}-${y}`} x={x} y={y} width="6" height="6" fill="#1a1721" /> : null
+                })
+              )}
+              {/* Timing patterns */}
+              {[68,76,84,92,100,108,116].map((x, i) =>
+                i % 2 === 0 ? <rect key={`t-${x}`} x={x} y="62" width="6" height="6" fill="#1a1721" /> : null
+              )}
+              {[68,76,84,92,100,108,116].map((y, i) =>
+                i % 2 === 0 ? <rect key={`tv-${y}`} x="62" y={y} width="6" height="6" fill="#1a1721" /> : null
+              )}
+            </svg>
           </div>
 
-          {/* QR Code */}
-          <div className="relative mb-6">
-            <div className="rounded-2xl bg-white p-4">
-              <svg
-                width="180"
-                height="180"
-                viewBox="0 0 180 180"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <rect width="180" height="180" fill="white" />
-                {/* Top-left finder */}
-                <rect x="10" y="10" width="50" height="50" rx="4" fill="#1a1721" />
-                <rect x="18" y="18" width="34" height="34" rx="2" fill="white" />
-                <rect x="24" y="24" width="22" height="22" rx="1" fill="#1a1721" />
-                {/* Top-right finder */}
-                <rect x="120" y="10" width="50" height="50" rx="4" fill="#1a1721" />
-                <rect x="128" y="18" width="34" height="34" rx="2" fill="white" />
-                <rect x="134" y="24" width="22" height="22" rx="1" fill="#1a1721" />
-                {/* Bottom-left finder */}
-                <rect x="10" y="120" width="50" height="50" rx="4" fill="#1a1721" />
-                <rect x="18" y="128" width="34" height="34" rx="2" fill="white" />
-                <rect x="24" y="134" width="22" height="22" rx="1" fill="#1a1721" />
-                {/* Data modules */}
-                {[70,78,86,94,102,110].map((x) =>
-                  [10,18,26,34,42,50,58].map((y) => {
-                    const hash = (x * 7 + y * 13) % 10
-                    return hash > 4 ? <rect key={`${x}-${y}`} x={x} y={y} width="6" height="6" fill="#1a1721" /> : null
-                  })
-                )}
-                {[10,18,26,34,42,50,58,66,74,82,90,98,106,114,122,130,138,146,154,162].map((x) =>
-                  [70,78,86,94,102,110,118,126,134,142,150,158,166].map((y) => {
-                    const hash = (x * 13 + y * 7) % 10
-                    return hash > 4 ? <rect key={`d-${x}-${y}`} x={x} y={y} width="6" height="6" fill="#1a1721" /> : null
-                  })
-                )}
-                {/* Timing patterns */}
-                {[68,76,84,92,100,108,116].map((x, i) =>
-                  i % 2 === 0 ? <rect key={`t-${x}`} x={x} y="62" width="6" height="6" fill="#1a1721" /> : null
-                )}
-                {[68,76,84,92,100,108,116].map((y, i) =>
-                  i % 2 === 0 ? <rect key={`tv-${y}`} x="62" y={y} width="6" height="6" fill="#1a1721" /> : null
-                )}
-              </svg>
-            </div>
+          {/* Address display with copy button */}
+          <div className="flex items-center gap-2 w-full px-4 py-3 rounded-xl bg-surface-container-high text-center">
+            <span className="font-mono text-sm text-foreground flex-1 truncate">{address}</span>
+            <button onClick={handleCopy} className="flex-shrink-0 p-2 hover:bg-surface-container-highest rounded-lg transition-colors">
+              <Copy className="w-4 h-4 text-on-surface-variant" strokeWidth={1.5} />
+            </button>
           </div>
 
-          {/* Address display */}
-          <p className="font-mono text-sm text-foreground text-center mb-2 px-4 break-all">{fullAddress}</p>
-          
-          {/* Copy feedback */}
-          {copied && (
-            <p className="text-xs text-safe mb-2">{t("receive.copied")}</p>
-          )}
-
-          {/* Warning text */}
-          <p className="text-xs text-on-surface-variant/60 text-center mb-8 flex items-center gap-1.5">
-            <Info className="w-3.5 h-3.5 text-[#f5a836]" strokeWidth={1.5} />
+          {/* Network warning */}
+          <p className="text-xs text-on-surface-variant text-center leading-relaxed">
             {t("receive.networkWarning")}
           </p>
 
-          {/* Action buttons */}
-          <div className="w-full grid grid-cols-2 gap-3">
+          {/* Action buttons - Full width stacked */}
+          <div className="w-full flex flex-col gap-2">
             <button
               onClick={handleCopy}
-              className={`flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-sm transition-all active:scale-95 ${isLightMode ? 'bg-surface-container border border-outline-variant/50 text-foreground' : 'bg-surface-container-high text-foreground'}`}
+              className="w-full py-4 rounded-2xl font-semibold text-sm bg-surface-container-high text-foreground hover:bg-surface-container-highest transition-colors active:scale-95"
             >
-              <Copy className="w-4 h-4" strokeWidth={1.5} />
               {t("receive.copyAddress")}
             </button>
             <button
               onClick={() => {}}
-              className="flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-sm bg-primary-container text-on-primary-container active:scale-95 transition-all"
+              className="w-full py-4 rounded-2xl font-semibold text-sm bg-primary-container text-on-primary-container active:scale-95 transition-all"
             >
-              <Share2 className="w-4 h-4" strokeWidth={1.5} />
               {t("receive.shareQR")}
             </button>
           </div>
