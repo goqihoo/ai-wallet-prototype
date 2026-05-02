@@ -734,6 +734,7 @@ body {
   --on-error-container: #7f1d1d;
 
   --safe: #059669;
+  --divider-variant: #c6c6c8;
   --card-highlight: rgba(0, 0, 0, 0.06);
   --card-gradient-start: rgba(0, 0, 0, 0.02);
   --card-gradient-end: rgba(0, 0, 0, 0.005);
@@ -824,6 +825,7 @@ body {
   --on-error-container: #5c0010;
 
   --safe: #00a87e;
+  --divider-variant: #c6c6c8;
   --card-highlight: rgba(0, 0, 0, 0.06);
   --card-gradient-start: rgba(0, 0, 0, 0.02);
   --card-gradient-end: rgba(0, 0, 0, 0.005);
@@ -1002,6 +1004,7 @@ body {
   --on-error-container: #7f1d1d;
 
   --safe: #047857;
+  --divider-variant: #c6c6c8;
   --card-highlight: rgba(0, 0, 0, 0.06);
   --card-gradient-start: rgba(0, 0, 0, 0.02);
   --card-gradient-end: rgba(0, 0, 0, 0.005);
@@ -1091,6 +1094,7 @@ body {
   --on-error-container: #7f1d1d;
 
   --safe: #047857;
+  --divider-variant: #c6c6c8;
   --card-highlight: rgba(0, 0, 0, 0.06);
   --card-gradient-start: rgba(0, 0, 0, 0.02);
   --card-gradient-end: rgba(0, 0, 0, 0.005);
