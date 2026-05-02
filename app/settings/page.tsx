@@ -19,7 +19,7 @@ import { BackupFlow } from '@/components/backup-flow'
 import type { ThemeDefinition } from '@/lib/theme-context'
 import { SearchInput } from '@/components/search-input'
 import { Sheet, SheetContent } from '@/components/ui/sheet'
-import { GroupList } from '@/components/group-list'
+import { SettingsList } from '@/components/settings-list'
 
 import { Empty, EmptyMedia, EmptyHeader, EmptyDescription } from '@/components/ui/empty'
 
@@ -540,16 +540,16 @@ export default function SettingsPage() {
         <div className="flex flex-col gap-4">
 
           {/* Group 1: Wallet management */}
-          <GroupList items={[
-            { icon: Wallet, label: t("settings.backupWallet"), sub: t("settings.backupDesc"),   value: chevron, onClick: () => setShowBackupFlow(true) },
-            { icon: Users,  label: t("settings.contacts"),     sub: t("settings.contactsDesc"), value: chevron, onClick: () => setShowContactsSheet(true) },
+          <SettingsList items={[
+            { icon: Wallet, label: t("settings.backupWallet"), sub: t("settings.backupDesc"),   right: chevron, onClick: () => setShowBackupFlow(true) },
+            { icon: Users,  label: t("settings.contacts"),     sub: t("settings.contactsDesc"), right: chevron, onClick: () => setShowContactsSheet(true) },
           ]} />
 
           {/* Group 2: Display preferences */}
-          <GroupList items={[
-            { icon: Globe,     label: t("settings.language"), value: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{languageNames[language]} {chevron}</span>, onClick: () => setShowLanguageSheet(true) },
-            { icon: DollarSign, label: t("settings.currency"), value: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{t(`currency.${currency}`)} {chevron}</span>, onClick: () => setShowCurrencySheet(true) },
-            { icon: Palette,   label: t("settings.appTheme"), value: (
+          <SettingsList items={[
+            { icon: Globe,      label: t("settings.language"), right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{languageNames[language]} {chevron}</span>, onClick: () => setShowLanguageSheet(true) },
+            { icon: DollarSign, label: t("settings.currency"), right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{t(`currency.${currency}`)} {chevron}</span>, onClick: () => setShowCurrencySheet(true) },
+            { icon: Palette,    label: t("settings.appTheme"), right: (
               <span className="flex items-center gap-2 shrink-0">
                 <span className="flex items-center gap-1.5">
                   <span className="w-3 h-3 rounded-full border border-black/10" style={{ background: currentDef.swatches[1] }} />
@@ -561,21 +561,21 @@ export default function SettingsPage() {
           ]} />
 
           {/* Group 3: Advanced */}
-          <GroupList items={[
-            { icon: BadgeCheck, label: t("settings.userLevel"),    value: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{userTypeLabelMap[userType]} {chevron}</span>, onClick: () => setShowUserLevelSheet(true) },
-            { icon: LayoutGrid, label: t("settings.walletState"),  value: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{currentOnboardingLabel} {chevron}</span>,    onClick: () => setShowHomeSwitchSheet(true) },
-            { icon: Trash2,     label: t("settings.clearCache"),                                                                                                                                    onClick: () => setShowClearCacheConfirm(true) },
-            { icon: LayoutGrid, label: t("settings.activityConfig"), value: (
+          <SettingsList items={[
+            { icon: BadgeCheck, label: t("settings.userLevel"),     right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{userTypeLabelMap[userType]} {chevron}</span>, onClick: () => setShowUserLevelSheet(true) },
+            { icon: LayoutGrid, label: t("settings.walletState"),   right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{currentOnboardingLabel} {chevron}</span>,    onClick: () => setShowHomeSwitchSheet(true) },
+            { icon: Trash2,     label: t("settings.clearCache"),                                                                                                                                     onClick: () => setShowClearCacheConfirm(true) },
+            { icon: LayoutGrid, label: t("settings.activityConfig"), right: (
               <div className="flex items-center gap-2">
                 <span className="text-xs text-on-surface-variant">{t("settings.production")}</span>
                 <Toggle value={activityConfig} onChange={() => setActivityConfig(v => !v)} />
               </div>
             )},
-            { icon: Code2, label: t("settings.closeDevMode"), value: chevron },
+            { icon: Code2, label: t("settings.closeDevMode"), right: chevron },
           ]} />
 
           {/* Group 4: Legal */}
-          <GroupList items={[
+          <SettingsList items={[
             { icon: FileText, label: t("settings.termsOfService") },
             { icon: Lock,     label: t("settings.privacyPolicy") },
             { icon: Info,     label: t("settings.aboutApp"), sub: `${t("settings.version")} v2.0.0` },
