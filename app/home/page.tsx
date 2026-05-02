@@ -167,20 +167,25 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
 
   return (
     <>
-      <div className={`mx-5 mb-4 p-6 rounded-2xl ${isLightMode ? "bg-surface-container border border-outline-variant/50 shadow-elevation-1" : "card-premium"}`}>
-        <div className="flex items-center justify-center gap-2 mb-2">
-          <p className="text-sm text-on-surface-variant">{t("home.totalAssets")}</p>
+      {/* Balance section - no card */}
+      <div className="mx-5 mb-8 pt-2">
+        <div className="flex items-baseline justify-between mb-3">
+          <p className="text-5xl font-bold text-foreground tracking-tight">
+            {showBalance ? formatCurrency(balance) : "••••••"}
+          </p>
           <button onClick={() => setShowBalance(!showBalance)} className="hover:opacity-80 transition-opacity">
-            {showBalance ? <Eye className="w-4 h-4 text-on-surface-variant" /> : <EyeOff className="w-4 h-4 text-on-surface-variant" />}
+            {showBalance ? <Eye className="w-5 h-5 text-on-surface-variant" /> : <EyeOff className="w-5 h-5 text-on-surface-variant" />}
           </button>
         </div>
-        <p className="text-4xl font-bold text-foreground text-center tracking-tight mb-1">
-          {showBalance ? formatCurrency(balance) : "••••••"}
-        </p>
         {hasAssets && (
-          <p className="text-sm text-center" style={{ color: 'var(--color-positive)' }}>
-            {formatCurrency(245)} (+5.05%)
-          </p>
+          <div className="flex items-center gap-2">
+            <span className="text-sm font-semibold" style={{ color: 'var(--color-positive)' }}>
+              +{formatCurrency(245)}
+            </span>
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ backgroundColor: 'var(--color-positive-bg)', color: 'var(--color-positive)' }}>
+              +5.05%
+            </span>
+          </div>
         )}
       </div>
 
