@@ -21,6 +21,7 @@ const ALL_TOKENS = WHITELIST_TOKENS.map((t) => ({
   rate: 1 / t.priceNum,
   verified: true,
   priceNum: t.priceNum,
+  price: t.price,
   change: t.change,
 }))
 
