@@ -306,8 +306,9 @@ export default function TokenDetailPage() {
         >
           <Star
             className="w-5 h-5 transition-colors"
-            fill={isStarred ? "#a078ff" : "none"}
-            stroke={isStarred ? "#a078ff" : "#958ea0"}
+            fill={isStarred ? "var(--primary-container)" : "none"}
+            stroke={isStarred ? "var(--primary-container)" : "currentColor"}
+            style={{ color: isStarred ? undefined : "var(--on-surface-variant)" }}
           />
         </button>
       </header>
@@ -322,7 +323,6 @@ export default function TokenDetailPage() {
                 <span className="text-[32px] font-bold text-foreground tracking-tight">
                   {token.price}
                 </span>
-                <span className="text-sm font-medium text-on-surface-variant">{token.symbol}</span>
               </div>
               <div className="flex items-center gap-1 mt-1">
                 <span className={`text-sm font-medium ${token.changePositive ? "text-positive" : "text-negative"}`}>
@@ -407,7 +407,7 @@ export default function TokenDetailPage() {
               style={isLightMode ? { backgroundColor: 'var(--primary-weak)' } : undefined}
             >
               <action.icon className="w-6 h-6 text-primary-container" strokeWidth={1.5} />
-              <span className={`text-xs font-semibold leading-tight text-center ${isLightMode ? "text-primary-container" : "text-on-surface-variant"}`}>
+              <span className={`text-xs font-semibold leading-tight text-center ${isLightMode ? "text-primary-container" : "text-on-surface-variant/60"}`}>
                 {t(action.labelKey)}
               </span>
             </button>
@@ -473,13 +473,15 @@ export default function TokenDetailPage() {
       <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-5 pb-10 pt-4 border-t border-outline-variant/30 flex gap-4" style={{ backgroundColor: 'var(--background)' }}>
         <button
           onClick={handleBuyClick}
-          className="flex-1 h-14 rounded-2xl bg-positive text-white text-base font-semibold transition-all active:scale-[0.98]"
+          className="flex-1 h-12 rounded-2xl text-sm font-semibold transition-all active:scale-[0.98]"
+          style={{ backgroundColor: 'rgba(12,166,120,0.15)', color: 'var(--positive, #0CA678)' }}
         >
           {t("token.buy")}
         </button>
         <button
           onClick={handleSellClick}
-          className="flex-1 h-14 rounded-2xl bg-negative text-white text-base font-semibold transition-all active:scale-[0.98]"
+          className="flex-1 h-12 rounded-2xl text-sm font-semibold transition-all active:scale-[0.98]"
+          style={{ backgroundColor: 'rgba(226,75,74,0.12)', color: 'var(--negative, #E24B4A)' }}
         >
           {t("token.sell")}
         </button>

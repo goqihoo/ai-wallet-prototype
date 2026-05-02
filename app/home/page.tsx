@@ -262,7 +262,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               style={isLightMode ? { backgroundColor: 'var(--primary-weak)' } : undefined}
             >
               <action.icon className="w-6 h-6 text-primary-container" />
-              <span className="text-xs font-semibold text-primary-container">{t(action.labelKey)}</span>
+              <span className={`text-xs font-semibold ${isLightMode ? "text-primary-container" : "text-on-surface-variant/60"}`}>{t(action.labelKey)}</span>
             </button>
           )
         ))}
