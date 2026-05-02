@@ -8,7 +8,7 @@ interface PercentageButtonsProps {
 }
 
 export function PercentageButtons({
-  options = [25, 50, 100],
+  options = [25, 50, 75, 100],
   onSelect,
   selectedPercent,
   maxLabel = "Max"

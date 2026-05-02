@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, ArrowDownLeft, ArrowUpRight, RefreshCw, CheckCircle2, X } from "lucide-react"
+import { ArrowDownLeft, ArrowUpRight, RefreshCw, Check, X } from "lucide-react"
 import { SearchInput } from "@/components/search-input"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
@@ -28,8 +28,6 @@ const mockTransactions: Transaction[] = [
   { id: "6", type: "sell", status: "failed", amount: "-1.20", symbol: "ETH", usdValue: 2860.00, from: "Uniswap", date: "09:15", group: "2daysAgo" },
 ]
 
-const filterOptions = ["ALL", "ETH", "USDT", "OP"]
-
 export function TransactionHistorySheet({
   isOpen,
   onClose,
@@ -42,14 +40,15 @@ export function TransactionHistorySheet({
   const { t } = useTranslation()
   const { formatCurrency } = useCurrency()
   const isLightMode = false
-  const [filter, setFilter] = useState(tokenSymbol || "ALL")
-  const [showFilterDropdown, setShowFilterDropdown] = useState(false)
+  const [filter, setFilter] = useState<"all" | "transfer" | "swap" | "cashBuy">("all")
   const [searchQuery, setSearchQuery] = useState("")
 
   if (!isOpen) return null
 
   const filteredTx = mockTransactions.filter((tx) => {
-    if (filter !== "ALL" && tx.symbol !== filter) return false
+    if (filter === "transfer" && !["send", "receive"].includes(tx.type)) return false
+    if (filter === "swap" && !["buy", "sell"].includes(tx.type)) return false
+    if (filter === "cashBuy" && !["buy"].includes(tx.type)) return false
     if (searchQuery && !tx.from.toLowerCase().includes(searchQuery.toLowerCase())) return false
     return true
   })
@@ -99,42 +98,36 @@ export function TransactionHistorySheet({
           </button>
         </header>
 
-        {/* Filter + Search */}
-        <div className="flex items-center gap-3 px-5 py-4 shrink-0">
-          {/* Filter dropdown */}
-          <div className="relative">
-            <button
-              onClick={() => setShowFilterDropdown(!showFilterDropdown)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-surface-container-high text-sm text-foreground"
-            >
-              {filter}
-              <ChevronDown className="w-4 h-4 text-on-surface-variant" />
-            </button>
-            {showFilterDropdown && (
-              <div className="absolute top-full left-0 mt-2 w-28 bg-surface-container-high rounded-2xl overflow-hidden z-10 shadow-xl">
-                {filterOptions.map((opt) => (
-                  <button
-                    key={opt}
-                    onClick={() => { setFilter(opt); setShowFilterDropdown(false) }}
-                    className={`w-full px-4 py-2.5 text-left text-sm transition-colors ${
-                      filter === opt ? "bg-primary-weak text-primary-container" : "text-foreground hover:bg-surface-container-highest"
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                ))}
-              </div>
-            )}
+        {/* Tabs + Search */}
+        <div className="px-5 py-4 shrink-0 border-b border-outline-variant/30">
+          {/* Type Tabs */}
+          <div className="flex gap-2 mb-4 overflow-x-auto pb-1">
+            {[
+              { value: "all" as const, label: t("tx.all") },
+              { value: "transfer" as const, label: t("tx.transfer") },
+              { value: "swap" as const, label: t("tx.swap") },
+              { value: "cashBuy" as const, label: t("tx.cashBuy") },
+            ].map((tab) => (
+              <button
+                key={tab.value}
+                onClick={() => setFilter(tab.value)}
+                className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors shrink-0 ${
+                  filter === tab.value
+                    ? "bg-primary-container text-on-primary-container"
+                    : "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
 
           {/* Search */}
-          <div className="flex-1">
-            <SearchInput
-              value={searchQuery}
-              onChange={setSearchQuery}
-              placeholder={t("tx.searchPlaceholder")}
-            />
-          </div>
+          <SearchInput
+            value={searchQuery}
+            onChange={setSearchQuery}
+            placeholder={t("tx.searchPlaceholder")}
+          />
         </div>
 
         {/* Scrollable transaction list */}
@@ -154,16 +147,16 @@ export function TransactionHistorySheet({
                   >
                     <div className="flex items-center gap-3">
                       {/* Icon */}
-                      <div className="w-12 h-12 rounded-full bg-primary-weak flex items-center justify-center relative shrink-0">
-                        <div className="scale-110">{getIcon(tx.type)}</div>
+                      <div className="w-10 h-10 rounded-full bg-primary-weak flex items-center justify-center relative shrink-0">
+                        {getIcon(tx.type)}
                         {tx.status === "success" && (
-                          <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#22c55e] flex items-center justify-center border-2 border-background">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+                          <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-color-positive flex items-center justify-center border-[1.5px] border-background">
+                            <Check className="w-2.5 h-2.5 text-white" strokeWidth={3} />
                           </div>
                         )}
                         {tx.status === "failed" && (
-                          <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#ef4444] flex items-center justify-center border-2 border-background">
-                            <X className="w-3 h-3 text-white" />
+                          <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-color-negative flex items-center justify-center border-[1.5px] border-background">
+                            <X className="w-2.5 h-2.5 text-white" strokeWidth={3} />
                           </div>
                         )}
                       </div>
@@ -172,7 +165,7 @@ export function TransactionHistorySheet({
                         <div className="flex items-center gap-2 mb-0.5">
                           <span className="text-sm font-semibold text-foreground">{getTypeLabel(tx.type)}</span>
                           {tx.status === "pending" && (
-                            <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#f59e0b]/20 text-[#f59e0b]">{t("tx.pending")}</span>
+                            <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-color-warning-bg text-color-warning font-medium">{t("tx.pending")}</span>
                           )}
                         </div>
                         <p className="text-xs text-on-surface-variant">{tx.type === "send" ? t("tx.sentTo") : t("tx.from")} {tx.from}</p>
@@ -181,7 +174,7 @@ export function TransactionHistorySheet({
                     </div>
                     {/* Amount */}
                     <div className="text-right shrink-0">
-                      <p className={`text-sm font-bold ${tx.amount.startsWith("+") ? "text-safe" : "text-foreground"}`}>
+                      <p className={`text-sm font-bold ${tx.amount.startsWith("+") ? "text-color-positive" : "text-foreground"}`}>
                         {tx.amount} {tx.symbol}
                       </p>
                       <p className="text-xs text-on-surface-variant mt-0.5">≈ {formatCurrency(tx.usdValue)}</p>

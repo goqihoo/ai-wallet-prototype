@@ -1,6 +1,8 @@
 "use client"
 
-import { Delete, ArrowUpDown } from "lucide-react"
+import { ArrowUpDown } from "lucide-react"
+import { NumericKeypad } from "@/components/numeric-keypad"
+import { PercentageButtons } from "@/components/percentage-buttons"
 
 interface AmountInputProps {
   amount: string
@@ -17,6 +19,8 @@ interface AmountInputProps {
   showKeypad?: boolean
   size?: 'small' | 'large'
   t: (key: string) => string
+  percentageOptions?: number[]
+  onPercentageSelect?: (percentage: number) => void
 }
 
 export function AmountInput({
@@ -34,6 +38,8 @@ export function AmountInput({
   showKeypad = true,
   size = 'large',
   t,
+  percentageOptions,
+  onPercentageSelect,
 }: AmountInputProps) {
   return (
     <div className="space-y-3">
@@ -71,23 +77,18 @@ export function AmountInput({
         </div>
       )}
 
+      {/* Percentage Buttons */}
+      {percentageOptions && onPercentageSelect && (
+        <PercentageButtons
+          options={percentageOptions}
+          onSelect={onPercentageSelect}
+          maxLabel="Max"
+        />
+      )}
+
       {/* Keypad */}
       {showKeypad && (
-        <div className="grid grid-cols-3 gap-1.5">
-          {["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "delete"].map((key) => (
-            <button
-              key={key}
-              onClick={() => onKeyPress(key)}
-              className="h-11 rounded-xl bg-surface-container-high flex items-center justify-center active:bg-surface-container-highest active:scale-95 transition-all"
-            >
-              {key === "delete" ? (
-                <Delete className="w-4 h-4 text-on-surface-variant" />
-              ) : (
-                <span className="text-lg font-semibold text-foreground">{key}</span>
-              )}
-            </button>
-          ))}
-        </div>
+        <NumericKeypad onKeyPress={onKeyPress} showDecimal={true} />
       )}
     </div>
   )
