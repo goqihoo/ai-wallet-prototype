@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, HelpCircle, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, ArrowDownLeft, ArrowRightLeft, Info, X } from "lucide-react"
+import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, HelpCircle, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, ArrowDownLeft, Info, X } from "lucide-react"
 import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
@@ -103,6 +103,17 @@ export default function TokenDetailPage() {
   const [showReceiveSheet, setShowReceiveSheet] = useState(false)
   const [showTxHistory, setShowTxHistory] = useState(false)
   
+  // Buy/Sell sheet states
+  const [showBuyConfirm, setShowBuyConfirm] = useState(false)
+  const [buyStep, setBuyStep] = useState<"input" | "confirm">("input")
+  const [buyAmount, setBuyAmount] = useState("")
+  const [buyInputMode, setBuyInputMode] = useState<"usdt" | "token">("usdt")
+  const [showSellConfirm, setShowSellConfirm] = useState(false)
+  const [sellStep, setSellStep] = useState<"input" | "confirm">("input")
+  const [sellAmount, setSellAmount] = useState("")
+  const [sellInputMode, setSellInputMode] = useState<"usdt" | "token">("token")
+  const [showTradeSuccess, setShowTradeSuccess] = useState(false)
+  const [tradeType, setTradeType] = useState<"buy" | "sell">("buy")
   const [showBuyFlow, setShowBuyFlow] = useState(false)
   const [copied, setCopied] = useState(false)
   
