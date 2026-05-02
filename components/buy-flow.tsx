@@ -181,7 +181,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             <div className="mb-5">
               <AmountInput
                 amount={amount}
-                displayAmount={showInFiat ? `${getCurrencySymbol()}${amount || "0"}` : `${amount || "0"} ${selectedToken?.symbol || "ETH"}`}
+                displayAmount={showInFiat ? `${getCurrencySymbol()}${parseFloat(amount).toLocaleString('en-US', { maximumFractionDigits: 2 })}` : `${parseFloat(amount).toLocaleString('en-US', { maximumFractionDigits: 2 })} ${selectedToken?.symbol || "ETH"}`}
                 secondaryAmount={showInFiat ? `≈ ${tokenAmount} ${selectedToken?.symbol || "ETH"}` : `≈ ${getCurrencySymbol()}${(parseFloat(amount) * (EXCHANGE_RATES[currency] || 1) / (showInFiat ? 1 : selectedToken?.price || 1)).toFixed(2)}`}
                 unitLabel={showInFiat ? getCurrencySymbol() : selectedToken?.symbol || "ETH"}
                 onKeyPress={handleKeyPress}
@@ -279,7 +279,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             {/* Exchange rate */}
             <div className="text-center mb-6">
               <span className="text-xs text-on-surface-variant bg-surface-container-high px-3 py-1.5 rounded-full inline-block">
-                1 {selectedToken?.symbol || "ETH"} = {formatCurrency(selectedToken?.price || 0)}
+                1 {selectedToken?.symbol || "ETH"} = {formatCurrency(selectedToken?.price || 1)}
               </span>
             </div>
 
