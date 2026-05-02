@@ -8,7 +8,7 @@ import {
   Building2,
   Send,
   QrCode,
-
+  Clock as ClockIcon,
   ArrowUpRight,
   Eye,
   EyeOff,
@@ -19,7 +19,6 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
-
 } from "lucide-react"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
