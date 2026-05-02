@@ -11,7 +11,6 @@ import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"
 import { SearchInput } from "@/components/search-input"
 import { useCurrency } from "@/lib/currency-context"
-import { formatVolume } from "@/lib/format-volume"
 import { truncateMiddle } from "@/lib/truncate-middle"
 import { WHITELIST_TOKENS, isStablecoin } from "@/lib/whitelist-tokens"
 
@@ -36,17 +35,12 @@ function SortIcon({ field, sortField, sortDir }: { field: SortField; sortField: 
   return sortDir === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />
 }
 
-const DEFAULT_STARRED: string[] = []
-
 export default function MarketsPage() {
-  const { t, language } = useTranslation()
+  const { t } = useTranslation()
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === "light"
   const { formatCurrency, currencyInfo } = useCurrency()
   const [search, setSearch] = useState("")
-  const [starred, setStarred] = useState<string[]>(DEFAULT_STARRED)
-  const [activeTab, setActiveTab] = useState<"hot" | "favorites">("hot")
-  const [showStarCol, setShowStarCol] = useState(false)
   const [sortField, setSortField] = useState<SortField>("volume")
   const [sortDir, setSortDir] = useState<SortDir>("desc")
 
@@ -59,24 +53,12 @@ export default function MarketsPage() {
     }
   }
 
-  function toggleStar(symbol: string) {
-    setStarred(prev =>
-      prev.includes(symbol) ? prev.filter(s => s !== symbol) : [...prev, symbol]
-    )
-  }
-
   const filtered = useMemo(() => {
-    const source = activeTab === "favorites"
-      ? tokens.filter(t => starred.includes(t.symbol))
-      : tokens
-
-    const searched = source.filter(t =>
+    const searched = tokens.filter(t =>
       t.symbol.toLowerCase().includes(search.toLowerCase()) ||
       t.name.toLowerCase().includes(search.toLowerCase())
     )
-
     if (sortDir === "none") return searched
-
     return [...searched].sort((a, b) => {
       let diff = 0
       if (sortField === "name") diff = a.symbol.localeCompare(b.symbol)
@@ -85,14 +67,14 @@ export default function MarketsPage() {
       else if (sortField === "change") diff = a.change - b.change
       return sortDir === "asc" ? diff : -diff
     })
-  }, [search, starred, activeTab, sortField, sortDir])
+  }, [search, sortField, sortDir])
 
   const divider = isLightMode
     ? "border-b border-outline-variant/30"
     : "border-b border-outline-variant/15"
 
   return (
-    <div className={`h-screen overflow-hidden flex flex-col ${isLightMode ? "bg-background" : "bg-background"}`}>
+    <div className="h-screen overflow-hidden flex flex-col bg-background">
       <WalletHeader />
 
       {/* Search */}
@@ -104,57 +86,16 @@ export default function MarketsPage() {
         />
       </div>
 
-      {/* Tabs */}
-      <div className="px-5 pb-3 shrink-0 flex items-center justify-between gap-3">
-        {/* Tab buttons */}
-        <div className="flex items-center gap-3">
-          {(["hot", "favorites"] as const).map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-all ${
-                activeTab === tab
-                  ? "bg-primary-container/15 text-primary-container"
-                  : "text-on-surface-variant"
-              }`}
-            >
-              {tab === "hot" ? t("markets.hot") : t("markets.favorites")}
-              {tab === "favorites" && starred.length > 0 && (
-                <span className={`ml-1.5 text-xs ${activeTab === "favorites" ? "text-primary-container" : "text-on-surface-variant/50"}`}>
-                  {starred.length}
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
-
-        {/* Star column toggle */}
-        <button
-          onClick={() => setShowStarCol(v => !v)}
-          className={`w-9 h-9 flex items-center justify-center shrink-0 transition-transform active:scale-90 rounded-full ${showStarCol ? "bg-primary-container/15" : "hover:bg-surface-container-high"}`}
-        >
-          <Star
-            className="w-5 h-5 transition-colors"
-            strokeWidth={1.8}
-            style={{
-              fill: showStarCol ? "var(--color-warning)" : "transparent",
-              color: showStarCol ? "var(--color-warning)" : "var(--on-surface-variant)",
-            }}
-          />
-        </button>
-      </div>
-
       {/* Column headers */}
       <div className={`px-5 py-2 shrink-0 ${divider}`}>
         <div className="flex items-center gap-4">
-          {/* Star col placeholder - same as row button */}
-          {showStarCol && <div className="w-8 shrink-0" />}
-
-          {/* Icon placeholder - same as row icon */}
+          {/* Icon placeholder */}
           <div className="w-9 shrink-0" />
 
           {/* Name col */}
-          <div className="flex-1 min-w-0 text-left text-xs text-on-surface-variant font-medium">{t("markets.name")}</div>
+          <div className="flex-1 min-w-0 text-left text-xs text-on-surface-variant font-medium">
+            {t("markets.name")}
+          </div>
 
           {/* Price col */}
           <button
@@ -181,39 +122,19 @@ export default function MarketsPage() {
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center pt-16 gap-3">
             <Star className="w-10 h-10 text-on-surface-variant" />
-            <p className="text-sm text-on-surface-variant">
-              {activeTab === "favorites" ? t("markets.noFavorites") : t("markets.noResults")}
-            </p>
+            <p className="text-sm text-on-surface-variant">{t("markets.noResults")}</p>
           </div>
         ) : (
           <div>
             {filtered.map((token) => {
               const isUp = token.change >= 0
-              const isStarred = starred.includes(token.symbol)
               return (
-                <div key={token.symbol} className={`${divider} last:border-b-0 flex items-center`}>
+                <div key={token.symbol} className={`${divider} last:border-b-0`}>
                   <Link
                     href={`/token/${token.symbol}`}
                     prefetch={true}
-                    className={`flex-1 flex items-center gap-4 px-5 py-4 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
+                    className={`flex items-center gap-4 px-5 py-4 transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
                   >
-                    {/* Per-row star button */}
-                    {showStarCol && (
-                      <button
-                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleStar(token.symbol) }}
-                        className="w-8 h-8 flex items-center justify-center shrink-0 transition-transform active:scale-90"
-                      >
-                        <Star
-                          className="w-4 h-4 transition-colors"
-                          strokeWidth={1.8}
-                          style={{
-                            fill: isStarred ? "var(--color-warning)" : "transparent",
-                            color: isStarred ? "var(--color-warning)" : "var(--on-surface-variant)",
-                          }}
-                        />
-                      </button>
-                    )}
-
                     {/* Token icon */}
                     {token.logo ? (
                       <Image
@@ -261,7 +182,6 @@ export default function MarketsPage() {
                         {isUp ? "+" : ""}{token.change.toFixed(2)}%
                       </span>
                     </div>
-
                   </Link>
                 </div>
               )
