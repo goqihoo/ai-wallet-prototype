@@ -926,24 +926,17 @@ export default function SettingsPage() {
       )}
 
       {/* Currency Sheet */}
-      {showCurrencySheet && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
-          <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={() => setShowCurrencySheet(false)}
-          />
-          <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden">
-            <div className="flex justify-center pt-3 pb-1">
-              <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
-            </div>
-            <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
-              <div className="w-8" />
-              <h2 className="text-base font-semibold text-foreground">{t("settings.currency")}</h2>
-              <button onClick={() => setShowCurrencySheet(false)} className="p-1">
-                <X className="w-6 h-6 text-foreground" />
-              </button>
-            </div>
-            <div className="px-4 py-4 space-y-2">
+      <Sheet open={showCurrencySheet} onOpenChange={(open) => !open && setShowCurrencySheet(false)}>
+        <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 flex flex-col">
+          <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
+            <div className="w-8" />
+            <h2 className="text-base font-semibold text-foreground">{t("settings.currency")}</h2>
+            <button onClick={() => setShowCurrencySheet(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+              <X className="w-5 h-5 text-foreground" />
+            </button>
+          </header>
+          <div className="px-4 py-4">
+            <div className="bg-surface-container-high rounded-2xl overflow-hidden divide-y divide-outline-variant/20">
               {(Object.keys(CURRENCIES) as Currency[]).map((curr) => (
                 <button
                   key={curr}
@@ -951,27 +944,31 @@ export default function SettingsPage() {
                     setCurrency(curr)
                     setShowCurrencySheet(false)
                   }}
-                  className={`w-full flex items-center justify-between p-4 rounded-2xl transition-all ${
-                    currency === curr
-                      ? "bg-primary-subtle border-2 border-primary-container"
-                      : "bg-surface-container-high hover:bg-surface-container-highest"
+                  className={`w-full flex items-center gap-3 px-4 py-3 transition-colors ${
+                    currency === curr ? "bg-primary-subtle" : "hover:bg-surface-container-highest"
                   }`}
                 >
-                  <p className="text-sm font-medium text-foreground">{t(`currency.${curr}`)}</p>
+                  <div className="w-8 h-8 rounded-xl bg-surface-container-highest flex items-center justify-center shrink-0">
+                    <span className="text-xs font-bold text-on-surface-variant">{CURRENCIES[curr].symbol}</span>
+                  </div>
+                  <div className="flex-1 text-left min-w-0">
+                    <p className="text-sm font-medium text-foreground">{t(`currency.${curr}`)}</p>
+                    <p className="text-xs text-on-surface-variant">{curr}</p>
+                  </div>
                   {currency === curr ? (
-                    <div className="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center">
+                    <div className="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center shrink-0">
                       <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
                     </div>
                   ) : (
-                    <div className="w-6 h-6 rounded-full border-2 border-outline-variant" />
+                    <div className="w-6 h-6 rounded-full border-2 border-outline-variant/40 shrink-0" />
                   )}
                 </button>
               ))}
             </div>
-            <div className="h-8" />
           </div>
-        </div>
-      )}
+          <div className="h-6" />
+        </SheetContent>
+      </Sheet>
 
       {/* Contacts Sheet */}
       {showContactsSheet && <ContactsSheet onClose={() => setShowContactsSheet(false)} t={t} />}
