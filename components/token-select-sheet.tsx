@@ -14,6 +14,7 @@ export interface SelectableToken {
   name: string
   logo: string
   verified?: boolean
+  quantity?: string | number
 }
 
 interface TokenSelectContentProps {
@@ -116,6 +117,7 @@ export function TokenSelectContent({
                 key={token.symbol}
                 token={token}
                 selected={selectedSymbol === token.symbol}
+                quantity={token.quantity}
                 onClick={() => { onSelect(token); onClose() }}
                 right={
                   renderRight

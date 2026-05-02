@@ -21,6 +21,7 @@ const ALL_TOKENS = WHITELIST_TOKENS.map((t) => ({
   rate: 1 / t.priceNum,
   verified: true,
   priceNum: t.priceNum,
+  change: t.change,
 }))
 
 function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: string; size?: string }) {
@@ -171,17 +172,22 @@ export default function SwapPage() {
         open={showPaySheet}
         onClose={() => setShowPaySheet(false)}
         onSelect={(token) => setPayToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || payToken)}
-        tokens={fromTokens}
+        tokens={fromTokens.map(t => {
+          const tb = tokenBalances[t.symbol]
+          return { ...t, quantity: tb ? tb.balance.toFixed(tb.balance < 1 ? 6 : 4) : "0" }
+        })}
         selectedSymbol={payToken.symbol}
         title={t("swap.from")}
         renderRight={(token) => {
           const tb = tokenBalances[token.symbol]
-          if (!tb || tb.balance === 0) return null
+          const change = (token as typeof ALL_TOKENS[0]).change ?? 0
           return (
-            <>
-              <p className="text-sm font-medium text-foreground">{tb.balance.toFixed(tb.balance < 1 ? 6 : 4)}</p>
-              <p className="text-xs text-on-surface-variant">{formatCurrency(tb.usdValue)}</p>
-            </>
+            <div className="text-right">
+              <p className="text-sm font-medium text-foreground">{tb ? formatCurrency(tb.usdValue) : "-"}</p>
+              <p className={`text-xs font-medium ${change >= 0 ? "text-green-400" : "text-red-400"}`}>
+                {change >= 0 ? "+" : ""}{change.toFixed(2)}%
+              </p>
+            </div>
           )
         }}
         emptyNode={
@@ -197,17 +203,22 @@ export default function SwapPage() {
         open={showReceiveSheet}
         onClose={() => setShowReceiveSheet(false)}
         onSelect={(token) => setReceiveToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || receiveToken)}
-        tokens={toTokens}
+        tokens={toTokens.map(t => {
+          const tb = tokenBalances[t.symbol]
+          return { ...t, quantity: tb && tb.balance > 0 ? tb.balance.toFixed(tb.balance < 1 ? 6 : 4) : "0" }
+        })}
         selectedSymbol={receiveToken.symbol}
         title={t("swap.to")}
         renderRight={(token) => {
           const tb = tokenBalances[token.symbol]
-          if (!tb || tb.balance === 0) return null
+          const change = (token as typeof ALL_TOKENS[0]).change ?? 0
           return (
-            <>
-              <p className="text-sm font-medium text-foreground">{tb.balance.toFixed(tb.balance < 1 ? 6 : 4)}</p>
-              <p className="text-xs text-on-surface-variant">{formatCurrency(tb.usdValue)}</p>
-            </>
+            <div className="text-right">
+              <p className="text-sm font-medium text-foreground">{tb && tb.usdValue > 0 ? formatCurrency(tb.usdValue) : "-"}</p>
+              <p className={`text-xs font-medium ${change >= 0 ? "text-green-400" : "text-red-400"}`}>
+                {change >= 0 ? "+" : ""}{change.toFixed(2)}%
+              </p>
+            </div>
           )
         }}
       />
