@@ -25,7 +25,7 @@ type TokenCardProps =
   | (TokenCardBaseProps & { onClick: () => void; href?: never })
 
 const cardClassName = (selected?: boolean, extra?: string) =>
-  `w-full flex items-center gap-3 px-4 py-4 rounded-2xl transition-colors text-left ${
+  `w-full flex items-center gap-4 px-4 py-3.5 rounded-3xl transition-colors text-left ${
     selected
       ? "bg-primary-container/15 ring-1 ring-primary-container/40"
       : "bg-surface-container-high hover:bg-surface-container-highest"
@@ -44,18 +44,13 @@ function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "to
         />
       </div>
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-1.5 mb-0.5">
-          <span className="text-sm font-medium text-foreground">{token.name}</span>
+        <div className="flex items-center gap-1.5 mb-1">
+          <span className="text-sm font-semibold text-foreground">{token.name}</span>
           {token.verified && (
-            <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
+            <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/50 shrink-0" strokeWidth={1.5} />
           )}
         </div>
-        <div className="flex items-center gap-1">
-          {quantity !== undefined && quantity !== "" && (
-            <span className="text-xs text-on-surface-variant">{quantity}</span>
-          )}
-          <span className="text-xs text-on-surface-variant">{token.symbol}</span>
-        </div>
+        <span className="text-xs text-on-surface-variant/70">{quantity !== undefined && quantity !== "" ? `${quantity} ` : ""}{token.symbol}</span>
       </div>
       {right !== undefined && (
         <div className="shrink-0 text-right">{right}</div>
