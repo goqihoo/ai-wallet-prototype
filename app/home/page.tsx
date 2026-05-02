@@ -18,6 +18,7 @@ import {
   Gift,
   Settings,
   ChevronLeft,
+  ChevronRight,
   ShieldCheck,
   ClockIcon,
 } from "lucide-react"
