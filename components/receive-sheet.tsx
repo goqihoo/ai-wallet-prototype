@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { X, Copy, Share2, Eye, Info } from "lucide-react"
+import { X, Copy, Share2, Info } from "lucide-react"
+import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
@@ -30,21 +31,12 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
     setTimeout(() => setCopied(false), 2000)
   }
 
-  if (!open) return null
-
   // If needs backup, show backup flow first
   if (needsBackup) {
     return (
       <>
-        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
-          {/* Backdrop */}
-          <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={onClose}
-          />
-
-          {/* Backup prompt sheet */}
-          <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden">
+        <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
+          <SheetContent side="bottom" className="bg-background rounded-t-[28px] p-0 border-0 outline-none">
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
               <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
@@ -72,8 +64,8 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
                 {t("receive.later")}
               </button>
             </div>
-          </div>
-        </div>
+          </SheetContent>
+        </Sheet>
         <BackupFlow 
           open={showBackupFlow} 
           onClose={() => setShowBackupFlow(false)}
@@ -84,35 +76,20 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
-      {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-        onClick={onClose}
-      />
-
-      {/* Sheet */}
-      <div className="relative bg-background rounded-t-3xl w-full max-w-[430px] h-[92vh] overflow-hidden flex flex-col">
-        {/* Drag handle + Header */}
-        <div className="shrink-0 pt-3 pb-4 px-5">
-          <div className="flex justify-center mb-4">
-            <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
-          </div>
-          <div className="flex items-center justify-between">
-            <div className="w-9" />
-            <h1 className="text-lg font-semibold text-foreground">{t("receive.receiveToken")}</h1>
-            <button
-              onClick={onClose}
-              className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors"
-            >
-              <X className="w-5 h-5 text-on-surface-variant" />
-            </button>
-          </div>
-        </div>
+    <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
+      <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none">
+        {/* Header */}
+        <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30">
+          <div className="w-8" />
+          <h1 className="text-base font-semibold text-foreground flex-1 text-center">{t("receive.receiveToken")}</h1>
+          <button onClick={onClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+            <X className="w-6 h-6 text-foreground" />
+          </button>
+        </header>
 
         {/* Scrollable content */}
-        <div className="flex-1 overflow-y-auto">
-          <div className="px-5 pb-6">
+        <div className="flex-1 overflow-y-auto h-[calc(100%-60px)]">
+          <div className="px-5 py-4 pb-6">
             {/* Network info - compact */}
             <div className="flex items-center gap-2 mb-6 px-3 py-2 rounded-xl bg-surface-container-high/50">
               <div className="w-2 h-2 rounded-full bg-safe" />
@@ -199,28 +176,28 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
               <p className="text-xs text-[#f5a836] leading-relaxed">{t("receive.networkWarning")}</p>
             </div>
           </div>
-        </div>
 
-        {/* Action buttons - sticky bottom */}
-        <div className="shrink-0 px-5 py-4 bg-background/80 backdrop-blur-sm border-t border-outline-variant/20">
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              onClick={handleCopy}
-              className={`flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-sm transition-all active:scale-95 ${isLightMode ? 'bg-surface-container border border-outline-variant/50 text-foreground hover:bg-surface-container-high' : 'phantom-row text-foreground'}`}
-            >
-              <Copy className="w-4 h-4" strokeWidth={1.5} />
-              {t("receive.copyAddress")}
-            </button>
-            <button
-              onClick={() => {}}
-              className="flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-sm bg-primary-container text-on-primary-container hover:brightness-110 active:scale-95 transition-all glow-primary"
-            >
-              <Share2 className="w-4 h-4" strokeWidth={1.5} />
-              {t("receive.shareQR")}
-            </button>
+          {/* Action buttons */}
+          <div className="px-5 pb-8 pt-4">
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                onClick={handleCopy}
+                className={`flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-sm transition-all active:scale-95 ${isLightMode ? 'bg-surface-container border border-outline-variant/50 text-foreground hover:bg-surface-container-high' : 'phantom-row text-foreground'}`}
+              >
+                <Copy className="w-4 h-4" strokeWidth={1.5} />
+                {t("receive.copyAddress")}
+              </button>
+              <button
+                onClick={() => {}}
+                className="flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-sm bg-primary-container text-on-primary-container hover:brightness-110 active:scale-95 transition-all glow-primary"
+              >
+                <Share2 className="w-4 h-4" strokeWidth={1.5} />
+                {t("receive.shareQR")}
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
+      </SheetContent>
+    </Sheet>
   )
 }
