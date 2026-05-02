@@ -39,10 +39,10 @@ body {
   --background: #0B0F14;
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
-  --surface-container: #121821;
-  --surface-container-high: #151D28;
-  --surface-container-highest: #1a2230;
-  --surface-bright: #1f2837;
+  --surface-container: #181a21;
+  --surface-container-high: #252830;
+  --surface-container-highest: #2a2d38;
+  --surface-bright: #2f3240;
   
   /* ═══════════════════════════════════════════════════════════════
      TEXT — High contrast for readability and trust
@@ -244,10 +244,10 @@ body {
   --background: #0B0F14;
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
-  --surface-container: #121821;
-  --surface-container-high: #151D28;
-  --surface-container-highest: #1a2230;
-  --surface-bright: #1f2837;
+  --surface-container: #181a21;
+  --surface-container-high: #252830;
+  --surface-container-highest: #2a2d38;
+  --surface-bright: #2f3240;
 
   --on-surface: #f9fafb;
   --on-surface-variant: #9ca3af;
@@ -331,10 +331,10 @@ body {
 .theme-azure {
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
-  --surface-container: #121821;
-  --surface-container-high: #151D28;
-  --surface-container-highest: #1a2230;
-  --surface-bright: #1f2837;
+  --surface-container: #181a21;
+  --surface-container-high: #252830;
+  --surface-container-highest: #2a2d38;
+  --surface-bright: #2f3240;
 
   --on-surface: #f9fafb;
   --on-surface-variant: #9ca3af;
@@ -417,10 +417,10 @@ body {
   --background: #0B0F14;
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
-  --surface-container: #121821;
-  --surface-container-high: #151D28;
-  --surface-container-highest: #1a2230;
-  --surface-bright: #1f2837;
+  --surface-container: #181a21;
+  --surface-container-high: #252830;
+  --surface-container-highest: #2a2d38;
+  --surface-bright: #2f3240;
 
   --on-surface: #f9fafb;
   --on-surface-variant: #9ca3af;
@@ -504,10 +504,10 @@ body {
   --background: #0B0F14;
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
-  --surface-container: #121821;
-  --surface-container-high: #151D28;
-  --surface-container-highest: #1a2230;
-  --surface-bright: #1f2837;
+  --surface-container: #181a21;
+  --surface-container-high: #252830;
+  --surface-container-highest: #2a2d38;
+  --surface-bright: #2f3240;
 
   --on-surface: #f9fafb;
   --on-surface-variant: #9ca3af;
@@ -592,10 +592,10 @@ body {
   --background: #0B0F14;
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
-  --surface-container: #121821;
-  --surface-container-high: #151D28;
-  --surface-container-highest: #1a2230;
-  --surface-bright: #1f2837;
+  --surface-container: #181a21;
+  --surface-container-high: #252830;
+  --surface-container-highest: #2a2d38;
+  --surface-bright: #2f3240;
 
   --on-surface: #f9fafb;
   --on-surface-variant: #9ca3af;
