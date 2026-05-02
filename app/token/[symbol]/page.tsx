@@ -317,7 +317,7 @@ export default function TokenDetailPage() {
               </div>
               <div className="flex items-center gap-1 mt-1">
                 <span className={`text-sm font-medium ${token.changePositive ? "text-positive" : "text-negative"}`}>
-                  {token.changePositive ? "+" : ""}{token.change} ({t("token.today")})
+                  {token.change} ({t("token.today")})
                 </span>
               </div>
             </div>
