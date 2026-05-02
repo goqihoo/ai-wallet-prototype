@@ -302,7 +302,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                 onClick={handleContinue}
                 className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container"
               >
-                {t("buy.confirmPayment")} {formatCurrency(totalPayAmount)}
+                {t("buy.confirmPayment")} {formatCurrency(parseFloat(amount))}
               </button>
               <button
                 onClick={() => setStep(2)}
