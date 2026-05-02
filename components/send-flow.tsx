@@ -416,21 +416,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             {/* Bottom section */}
             {!(addressChecked && addressRisk === "dangerous") && (
               <div className="flex flex-col">
-                {/* Max button row */}
-                {selectedToken && (
-                  <div className="px-5 mb-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs text-on-surface-variant">{getSecondaryAmount()}</span>
-                      <button
-                        onClick={() => { if (selectedToken) setAmount(selectedToken.balance) }}
-                        className="text-xs font-semibold text-primary-container px-3 py-1.5 rounded-lg bg-primary-weak"
-                      >
-                        {t("send.max")}
-                      </button>
-                    </div>
-                  </div>
-                )}
-
                 <NumericKeypad onKeyPress={handleKeyPress} />
 
                 <div className="px-5 pb-6 pt-3">
