@@ -64,7 +64,7 @@ function EmptyWalletHome({
   return (
     <>
       {/* Balance card */}
-      <div className={`mx-5 mb-4 p-6 rounded-2xl ${isLightMode ? "bg-background border border-outline-variant/50 shadow-elevation-1" : "card-premium"}`}>
+      <div className={`mx-5 mb-4 p-6 rounded-2xl ${isLightMode ? "bg-background shadow-elevation-1" : "card-premium"}`}>
         <p className="text-xs text-on-surface-variant uppercase tracking-wider font-medium mb-3 text-center">{t("home.totalAssets")}</p>
         <div className="mb-3">
           <p className="text-5xl font-bold text-foreground text-center tracking-tighter">{formatCurrency(0)}</p>
@@ -100,7 +100,7 @@ function EmptyWalletHome({
       </div>
 
       {/* Main CTA card */}
-      <div className={`mx-5 mb-4 p-5 rounded-2xl ${isLightMode ? "bg-background border border-outline-variant/50 shadow-elevation-1" : "phantom-card"}`}>
+      <div className={`mx-5 mb-4 p-5 rounded-2xl ${isLightMode ? "bg-background shadow-elevation-1" : "phantom-card"}`}>
         <h3 className="text-base font-semibold text-foreground mb-2">
           {isFromExchange ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
         </h3>
@@ -192,7 +192,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
       {!hasAssets && (
         <>
           {/* Main guidance card */}
-          <div className={`mx-5 mb-4 p-5 rounded-2xl ${isLightMode ? "bg-background border border-outline-variant/50 shadow-elevation-1" : "phantom-card"}`}>
+          <div className={`mx-5 mb-4 p-5 rounded-2xl ${isLightMode ? "bg-background shadow-elevation-1" : "phantom-card"}`}>
             <h3 className="text-base font-semibold text-foreground mb-2">
               {entryType === "exchange" ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
             </h3>
