@@ -8,7 +8,7 @@ import {
   Building2,
   Send,
   QrCode,
-  ArrowLeftRight,
+
   ArrowUpRight,
   Eye,
   EyeOff,
@@ -234,10 +234,10 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
 
       {hasAssets && (
         <div className="mx-5 mb-6 flex gap-3">
-          <ActionButton icon={Send}      label={t("home.send")}    onClick={onSendClick}    isLightMode={isLightMode} />
-          <ActionButton icon={ArrowLeftRight} label={t("home.swap")}    href="/swap"             isLightMode={isLightMode} />
-          <ActionButton icon={QrCode}    label={t("home.receive")} onClick={onReceiveClick} isLightMode={isLightMode} />
+          <ActionButton icon={Send}       label={t("home.send")}    onClick={onSendClick}    isLightMode={isLightMode} />
+          <ActionButton icon={QrCode}     label={t("home.receive")} onClick={onReceiveClick} isLightMode={isLightMode} />
           <ActionButton icon={DollarSign} label={t("home.cashBuy")} onClick={onBuyClick}     isLightMode={isLightMode} />
+          <ActionButton icon={ClockIcon}  label={t("home.history")} onClick={onHistoryClick} isLightMode={isLightMode} />
         </div>
       )}
 
