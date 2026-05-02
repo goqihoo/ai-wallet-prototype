@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation"
 import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, HelpCircle, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, Info, X } from "lucide-react"
 import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
 import { SendFlow } from "@/components/send-flow"
+import { ActionButton } from "@/components/action-button"
 import { ReceiveSheet } from "@/components/receive-sheet"
 import { BuyFlow } from "@/components/buy-flow"
 
@@ -428,20 +429,13 @@ export default function TokenDetailPage() {
         {/* Action Buttons */}
         <div className="mx-5 mb-6 flex gap-3">
           {actionButtons.map((action) => (
-            <button
+            <ActionButton
               key={action.labelKey}
+              icon={action.icon}
+              label={t(action.labelKey)}
               onClick={action.onClick}
-              className={`flex-1 ${isLightMode
-                ? "flex flex-col items-center gap-2.5 py-4 px-2 rounded-2xl active:scale-95 transition-all"
-                : "phantom-action-btn"
-              }`}
-              style={isLightMode ? { backgroundColor: 'var(--primary-weak)' } : undefined}
-            >
-              <action.icon className="w-6 h-6 text-primary-container" strokeWidth={1.5} />
-              <span className={`text-xs font-semibold leading-tight text-center ${isLightMode ? "text-primary-container" : "text-on-surface-variant/60"}`}>
-                {t(action.labelKey)}
-              </span>
-            </button>
+              isLightMode={isLightMode}
+            />
           ))}
         </div>
 
