@@ -96,8 +96,12 @@ export default function MarketsPage() {
 
       {/* Search */}
       <div className="px-5 pb-3 shrink-0">
-        <div className={`flex items-center gap-3 px-4 h-10 rounded-xl ${isLightMode ? "bg-surface-container-high border border-outline-variant" : "bg-surface-container-high"}`}>
-          <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
+        <div className={`flex items-center gap-3 px-4 h-10 rounded-xl transition-colors focus-within:border-primary-container ${
+          isLightMode
+            ? "bg-surface-container border border-outline-variant focus-within:border-primary-container"
+            : "bg-surface-container-high"
+        }`}>
+          <Search className={`w-4 h-4 shrink-0 ${isLightMode ? "text-on-surface-variant" : "text-on-surface-variant"}`} />
           <input
             type="text"
             placeholder={t("markets.searchPlaceholder")}
