@@ -125,7 +125,12 @@ export function WalletProvider({ children }: { children: ReactNode }) {
         
         const savedTokens = localStorage.getItem('wallet_tokenBalances')
         if (savedTokens !== null) {
-          setTokenBalancesState(JSON.parse(savedTokens))
+          const tokens = JSON.parse(savedTokens)
+          setTokenBalancesState(tokens)
+          // Recalculate total balance after loading tokens
+          const total = Object.values(tokens).reduce((sum: number, token: any) => sum + token.usdValue, 0)
+          setTotalBalance(total)
+          setHasBalance(total > 0)
         }
         
         const savedFiat = localStorage.getItem('wallet_fiatBalance')
@@ -173,7 +178,6 @@ export function WalletProvider({ children }: { children: ReactNode }) {
         }
       }
       
-      console.log("[v0] setTokenBalances updated:", updated)
       recalculateTotalBalance(updated)
       return updated
     })
