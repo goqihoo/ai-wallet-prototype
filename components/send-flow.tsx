@@ -362,7 +362,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             <div className="px-4 py-2 flex flex-col flex-1 overflow-y-auto">
 
               {/* Recipient address card */}
-              <div className={`px-4 py-4 bg-surface-container-high rounded-[18px] mb-3 relative overflow-hidden transition-all min-h-[80px] flex flex-col justify-center ${scanBorderClass()}`}>
+              <div className={`px-4 py-4 bg-surface-container-high rounded-[18px] mb-8 relative overflow-visible transition-all min-h-[80px] flex flex-col justify-center ${scanBorderClass()}`}>
                 {addressChecking && (
                   <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[18px]">
                     <div className="scan-line absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#a078ff] to-transparent" />
@@ -392,14 +392,15 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                       ) : null}
                     </div>
                     <p className="text-sm font-medium text-foreground break-all">{address}</p>
-                    {addressChecked && addressRisk === "risky" && (
-                      <p className="text-xs text-[#f59e0b] flex items-center gap-1.5 mt-2">
-                        <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                        {t("send.riskyAddressWarning")}
-                      </p>
-                    )}
                   </div>
                 </div>
+                {/* Risk warning - positioned below address */}
+                {addressChecked && addressRisk === "risky" && (
+                  <p className="absolute -bottom-6 left-4 right-4 text-xs text-[#f59e0b] flex items-center gap-1.5 bg-surface-container-high px-2 py-1 rounded z-10">
+                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                    {t("send.riskyAddressWarning")}
+                  </p>
+                )}
               </div>
 
               {/* Dangerous: AI block banner */}
