@@ -176,13 +176,13 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
         {/* Step 2: Input Amount */}
         {step === 2 && (
-          <div className="flex flex-col flex-1 px-4 pt-6 pb-6">
-            {/* Amount Input Card — unified component */}
-            <div className="mb-8">
+          <div className="flex flex-col flex-1 px-4 pt-5 pb-6 min-h-0">
+            {/* Amount Input Card */}
+            <div className="mb-5">
               <AmountInput
                 amount={amount}
                 displayAmount={showInFiat ? `${getCurrencySymbol()}${amount || "0"}` : `${amount || "0"} ${selectedToken?.symbol || "ETH"}`}
-                secondaryAmount={showInFiat ? `≈ ${tokenAmount} ${selectedToken?.symbol || "ETH"}` : `≈ ${getCurrencySymbol()}${tokenAmount}`}
+                secondaryAmount={showInFiat ? `≈ ${tokenAmount} ${selectedToken?.symbol || "ETH"}` : `≈ ${getCurrencySymbol()}${(parseFloat(amount) * (EXCHANGE_RATES[currency] || 1) / (showInFiat ? 1 : selectedToken?.price || 1)).toFixed(2)}`}
                 unitLabel={showInFiat ? getCurrencySymbol() : selectedToken?.symbol || "ETH"}
                 onKeyPress={handleKeyPress}
                 onToggleUnit={() => { setShowInFiat(v => !v); setAmount("100") }}
@@ -194,29 +194,25 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               />
             </div>
 
-            {/* Spacer */}
-            <div className="flex-1" />
-
-            {/* Bottom group: payment channel + presets + keypad + CTA */}
-            <div className="flex flex-col gap-3">
-              {/* Payment Channel */}
-              <div>
-                <p className="text-xs text-on-surface-variant mb-2">{t("buy.paymentChannel")}</p>
-                <button className="w-full flex items-center justify-between p-3 bg-surface-container-high hover:bg-surface-container-highest rounded-2xl transition-colors">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full flex items-center justify-center">
-                      <Wallet className="w-5 h-5 text-primary-container" />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-foreground">MoonPay</span>
-                      <span className="text-[11px] text-primary-container bg-primary-container/10 px-2 py-0.5 rounded-lg">{t("buy.recommended")}</span>
-                    </div>
+            {/* Payment Channel */}
+            <div className="mb-5">
+              <p className="text-xs text-on-surface-variant mb-2">{t("buy.paymentChannel")}</p>
+              <button className="w-full flex items-center justify-between p-3 bg-surface-container-high hover:bg-surface-container-highest rounded-2xl transition-colors">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full flex items-center justify-center">
+                    <Wallet className="w-5 h-5 text-primary-container" />
                   </div>
-                  <ChevronRight className="w-5 h-5 text-on-surface-variant" />
-                </button>
-              </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-medium text-foreground">MoonPay</span>
+                    <span className="text-[11px] text-primary-container bg-primary-container/10 px-2 py-0.5 rounded-lg">{t("buy.recommended")}</span>
+                  </div>
+                </div>
+                <ChevronRight className="w-5 h-5 text-on-surface-variant" />
+              </button>
+            </div>
 
-              {/* Preset Amounts */}
+            {/* Presets + Keypad */}
+            <div className="flex-1 flex flex-col gap-3 min-h-0">
               <div className="flex gap-2">
                 {presetAmounts.map((preset) => {
                   const convertedAmount = convertFromUSD(preset)
@@ -237,7 +233,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               </div>
 
               {/* Keypad */}
-              <div className="grid grid-cols-3 gap-1.5">
+              <div className="grid grid-cols-3 gap-1.5 flex-1">
                 {["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "delete"].map((key) => (
                   <button
                     key={key}
@@ -251,103 +247,74 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
                   </button>
                 ))}
               </div>
-
-              {/* CTA */}
-              <button
-                onClick={handleContinue}
-                disabled={!amount || parseFloat(amount) <= 0}
-                className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
-                  amount && parseFloat(amount) > 0
-                    ? "bg-primary-container glow-primary text-on-primary-container"
-                    : "bg-surface-container-highest text-on-surface-variant"
-                }`}
-              >
-                {t("common.continue")}
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Step 3: Third-party Payment (MoonPay simulation) */}
-        {step === 3 && (
-          <div className="flex flex-col flex-1 min-h-0">
-            <div className="flex-1 flex flex-col px-4 py-5 overflow-auto">
-
-              {/* MoonPay branding */}
-              <div className="flex items-center gap-2 mb-5">
-                <div className="w-8 h-8 rounded-full flex items-center justify-center">
-                  <Wallet className="w-5 h-5 text-primary-container" />
-                </div>
-                <span className="text-sm font-semibold text-foreground">MoonPay</span>
-                <span className="text-xs text-primary-container bg-primary-container/15 px-2 py-0.5 rounded-lg font-medium">{t("buy.recommended")}</span>
-                <span className="ml-auto text-xs text-[#22c55e] bg-[#22c55e]/10 px-2 py-0.5 rounded-lg">{t("buy.sslEncrypted")}</span>
-              </div>
-
-              {/* Order summary */}
-              <div className="bg-surface-container-high rounded-2xl p-4 mb-4">
-                <p className="text-xs text-on-surface-variant mb-3">{t("buy.orderSummary")}</p>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm text-on-surface-variant">{t("buy.purchaseAmount")}</span>
-                  <span className="text-sm font-semibold text-foreground">{tokenAmount} {selectedToken?.symbol || "ETH"}</span>
-                </div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm text-on-surface-variant">{t("buy.payAmount")}</span>
-                  <span className="text-sm font-semibold text-foreground">{formatCurrency(parseFloat(amount))}</span>
-                </div>
-                <div className="border-t border-outline-variant/30 my-3" />
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-on-surface-variant">{t("buy.fee")}</span>
-                  <span className="text-sm text-on-surface-variant">~{formatCurrency(2)}</span>
-                </div>
-              </div>
-
-              {/* Card input simulation */}
-              <div className="mb-4">
-                <p className="text-xs text-on-surface-variant mb-2">{t("buy.cardNumber")}</p>
-                <div className="flex items-center gap-3 px-4 py-3 bg-surface-container-high rounded-2xl">
-                  <div className="flex gap-1">
-                    {[0,1,2,3].map(i => (
-                      <div key={i} className="flex gap-0.5">
-                        {[0,1,2,3].map(j => (
-                          <div key={j} className="w-1.5 h-1.5 rounded-lg bg-outline" />
-                        ))}
-                        {i < 3 && <div className="w-2" />}
-                      </div>
-                    ))}
-                  </div>
-                  <span className="ml-auto text-xs text-on-surface-variant">•••• 4242</span>
-                </div>
-              </div>
-
-              <div className="flex gap-3 mb-5">
-                <div className="flex-1">
-                  <p className="text-xs text-on-surface-variant mb-2">{t("buy.expiry")}</p>
-                  <div className="px-4 py-3 bg-surface-container-high rounded-2xl">
-                    <span className="text-sm text-on-surface-variant">MM / YY</span>
-                  </div>
-                </div>
-                <div className="flex-1">
-                  <p className="text-xs text-on-surface-variant mb-2">{t("buy.cvv")}</p>
-                  <div className="px-4 py-3 bg-surface-container-high rounded-2xl">
-                    <span className="text-sm text-on-surface-variant">•••</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Security note */}
-              <div className="flex items-center gap-2 px-3 py-2.5 bg-primary-weak rounded-2xl">
-                <ShieldCheck className="w-4 h-4 text-primary-container shrink-0" />
-                <p className="text-xs text-on-surface-variant leading-relaxed">{t("buy.securityNote")}</p>
-              </div>
             </div>
 
             {/* CTA */}
-            <div className="px-4 pb-8 pt-3 shrink-0">
+            <button
+              onClick={handleContinue}
+              disabled={!amount || parseFloat(amount) <= 0}
+              className={`w-full py-4 rounded-2xl text-base font-semibold transition-all mt-4 ${
+                amount && parseFloat(amount) > 0
+                  ? "bg-primary-container glow-primary text-on-primary-container"
+                  : "bg-surface-container-highest text-on-surface-variant"
+              }`}
+            >
+              {t("common.continue")}
+            </button>
+          </div>
+        )}
+
+        {/* Step 3: Confirmation */}
+        {step === 3 && (
+          <div className="flex flex-col flex-1 min-h-0 px-4 py-5">
+            {/* Estimated receive card */}
+            <div className="flex flex-col items-center text-center mb-6 py-4">
+              <p className="text-sm text-on-surface-variant mb-2">{t("buy.estimatedReceive")}</p>
+              <p className="text-[48px] font-bold text-primary-container mb-1">
+                {tokenAmount}
+              </p>
+              <p className="text-base font-medium text-foreground">{selectedToken?.symbol || "ETH"}</p>
+            </div>
+
+            {/* Exchange rate */}
+            <div className="text-center mb-6">
+              <span className="text-xs text-on-surface-variant bg-surface-container-high px-3 py-1.5 rounded-full inline-block">
+                1 {selectedToken?.symbol || "ETH"} = {formatCurrency(selectedToken?.price || 0)}
+              </span>
+            </div>
+
+            {/* Order Summary Card */}
+            <div className="bg-surface-container-high rounded-2xl p-4 mb-6 space-y-3">
+              <div className="flex items-center justify-between pb-3 border-b border-outline-variant/30">
+                <span className="text-sm text-on-surface-variant">{t("buy.payAmount")}</span>
+                <span className="text-sm font-semibold text-foreground">{formatCurrency(parseFloat(amount))}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-on-surface-variant">{t("buy.networkFee")}</span>
+                <span className="text-sm font-semibold text-foreground">$0.00</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-on-surface-variant">{t("buy.maxSlippage")}</span>
+                <span className="text-sm font-semibold text-foreground">0.5%</span>
+              </div>
+            </div>
+
+            {/* Spacer */}
+            <div className="flex-1" />
+
+            {/* CTA */}
+            <div className="flex flex-col gap-3">
               <button
                 onClick={handleContinue}
                 className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container"
               >
-                {t("buy.confirmPayment")} ${amount}.00
+                {t("buy.confirmPayment")} {formatCurrency(parseFloat(amount))}
+              </button>
+              <button
+                onClick={() => setStep(2)}
+                className="w-full py-3 rounded-2xl text-base font-semibold text-foreground hover:bg-surface-container-high transition-colors"
+              >
+                {t("common.cancel")}
               </button>
             </div>
           </div>
