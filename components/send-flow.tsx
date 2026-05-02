@@ -140,7 +140,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
     if (selectedToken) {
       const tokenAmt = parseFloat(getTokenAmount())
       const usdValue = tokenAmt * selectedToken.price
-      console.log("[v0] SendFlow confirm:", { symbol: selectedToken.symbol, userInput: amount, showInFiat, tokenAmount: getTokenAmount(), tokenAmt, price: selectedToken.price, usdValue })
       sellToken(selectedToken.symbol, tokenAmt, usdValue)
     }
     setStep(5)

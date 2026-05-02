@@ -98,7 +98,7 @@ export default function TokenDetailPage() {
   const router = useRouter()
   const { t } = useTranslation()
   const { currency, currencyInfo, formatCurrency, formatNative } = useCurrency()
-  const { buyToken, sellToken, fiatBalance } = useWallet()
+  const { buyToken, sellToken, swapTokens, fiatBalance, tokenBalances } = useWallet()
   const symbol = (params.symbol as string).toUpperCase()
   const token = tokenData[symbol] || tokenData["USDC"]
   
@@ -130,9 +130,11 @@ export default function TokenDetailPage() {
   const [showReceiveTokenSelector, setShowReceiveTokenSelector] = useState(false)
   const [receiveToken, setReceiveToken] = useState<{ symbol: string; name: string; logo: string }>({ symbol: "USDC", name: "USD Coin", logo: "/tokens/usdc.png" })
   
-  // Mock available balance for trading
-  const availableUsdt = fiatBalance
-  const availableToken = 1.5000
+  // Available balances for trading - use real wallet balances
+  const paymentTokenBalance = tokenBalances[receiveToken.symbol]?.balance || 0
+  const availableUsdt = paymentTokenBalance
+  const currentTokenBalance = tokenBalances[token.symbol]?.balance || 0
+  const availableToken = currentTokenBalance
 
   const chartData = generateCandlestickData(token.priceNum, activePeriod)
 
@@ -203,23 +205,38 @@ export default function TokenDetailPage() {
   }
 
   function handleConfirmTrade() {
+    // receiveToken is the payment/receive token (default USDC)
+    const paymentToken = receiveToken
+    
     if (tradeType === "buy" && buyUsdtSpent > 0) {
-      // Call buyToken to update wallet state
-      buyToken(
+      // Buy: swap payment token (e.g. USDC) for current token
+      // Decrease payment token, increase current token
+      swapTokens(
+        paymentToken.symbol,
+        buyUsdtSpent,
+        paymentToken.name,
+        paymentToken.logo,
+        1, // Stablecoin price = 1 USD
         token.symbol,
+        parseFloat(buyTokenReceive),
         token.name,
         token.logo,
-        parseFloat(buyTokenReceive),
-        token.usdtRate,
-        parseFloat(token.change) || 0,
-        buyUsdtSpent
+        token.usdtRate
       )
     } else if (tradeType === "sell" && sellTokenAmount > 0) {
-      // Call sellToken to update wallet state
-      sellToken(
+      // Sell: swap current token for payment token (e.g. USDC)
+      // Decrease current token, increase payment token
+      swapTokens(
         token.symbol,
         sellTokenAmount,
-        parseFloat(sellUsdtAmount)
+        token.name,
+        token.logo,
+        token.usdtRate,
+        paymentToken.symbol,
+        parseFloat(sellUsdtAmount),
+        paymentToken.name,
+        paymentToken.logo,
+        1 // Stablecoin price = 1 USD
       )
     }
     
@@ -695,7 +712,7 @@ export default function TokenDetailPage() {
       </Sheet>
 
       {/* Trade Success Sheet */}
-      {showTradeSuccess && console.log("[v0] Trade Success Sheet shown, fiatBalance:", fiatBalance)}
+
       <Sheet open={showTradeSuccess} onOpenChange={setShowTradeSuccess}>
         <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
           <div className="px-6 pt-8 pb-6">

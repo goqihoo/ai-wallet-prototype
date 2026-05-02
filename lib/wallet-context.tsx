@@ -58,11 +58,25 @@ interface WalletState {
   fiatBalance: number
   setFiatBalance: (amount: number) => void
 
-  // Buy token action
+  // Buy token with fiat (for BuyFlow - cash buy)
   buyToken: (symbol: string, name: string, icon: string, amount: number, price: number, change24h: number, usdSpent: number) => void
   
-  // Sell token action
+  // Sell/send token (for SendFlow - transfer out)
   sellToken: (symbol: string, amount: number, usdReceived: number) => void
+
+  // Swap tokens (for token detail page buy/sell - exchange between tokens)
+  swapTokens: (
+    fromSymbol: string,
+    fromAmount: number,
+    fromName: string,
+    fromIcon: string,
+    fromPrice: number,
+    toSymbol: string,
+    toAmount: number,
+    toName: string,
+    toIcon: string,
+    toPrice: number
+  ) => void
 }
 
 const WalletContext = createContext<WalletState | undefined>(undefined)
@@ -185,7 +199,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     setFiatBalance(prev => Math.max(0, prev - usdSpent))
   }, [recalculateTotalBalance, setTokenBalances, setFiatBalance])
 
-  // Sell token action
+  // Sell token action (for SendFlow - transfer out, receive fiat)
   const sellToken = useCallback((symbol: string, amount: number, usdReceived: number) => {
     setTokenBalances(prev => {
       const existing = prev[symbol]
@@ -215,6 +229,55 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     setFiatBalance(prev => prev + usdReceived)
   }, [recalculateTotalBalance])
 
+  // Swap tokens (for token detail page - exchange between tokens)
+  const swapTokens = useCallback((
+    fromSymbol: string,
+    fromAmount: number,
+    fromName: string,
+    fromIcon: string,
+    fromPrice: number,
+    toSymbol: string,
+    toAmount: number,
+    toName: string,
+    toIcon: string,
+    toPrice: number
+  ) => {
+    setTokenBalances(prev => {
+      let updated = { ...prev }
+      
+      // Decrease from token
+      const fromExisting = updated[fromSymbol]
+      if (fromExisting) {
+        const newFromBalance = Math.max(0, fromExisting.balance - fromAmount)
+        if (newFromBalance === 0) {
+          delete updated[fromSymbol]
+        } else {
+          updated[fromSymbol] = {
+            ...fromExisting,
+            balance: newFromBalance,
+            usdValue: newFromBalance * fromExisting.price
+          }
+        }
+      }
+      
+      // Increase to token
+      const toExisting = updated[toSymbol]
+      const newToBalance = toExisting ? toExisting.balance + toAmount : toAmount
+      updated[toSymbol] = {
+        symbol: toSymbol,
+        name: toName,
+        icon: toIcon,
+        balance: newToBalance,
+        usdValue: newToBalance * toPrice,
+        price: toPrice,
+        change24h: 0
+      }
+      
+      recalculateTotalBalance(updated)
+      return updated
+    })
+  }, [recalculateTotalBalance, setTokenBalances])
+
   return (
     <WalletContext.Provider value={{
       onboardingMethod,
@@ -235,6 +298,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       setFiatBalance,
       buyToken,
       sellToken,
+      swapTokens,
     }}>
       {children}
     </WalletContext.Provider>
