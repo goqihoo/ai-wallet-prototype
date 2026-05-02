@@ -242,19 +242,27 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             <Link
               key={action.labelKey}
               href={action.href}
-              className={`flex-1 ${isLightMode ? "flex flex-col items-center gap-2.5 py-4 px-2 rounded-2xl bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high active:scale-95 transition-all" : "phantom-action-btn"}`}
+              className={`flex-1 ${isLightMode
+                ? "flex flex-col items-center gap-2.5 py-4 px-2 rounded-2xl active:scale-95 transition-all"
+                : "phantom-action-btn"
+              }`}
+              style={isLightMode ? { backgroundColor: 'var(--primary-weak)' } : undefined}
             >
               <action.icon className="w-6 h-6 text-primary-container" />
-              <span className="text-xs font-medium text-on-surface-variant">{t(action.labelKey)}</span>
+              <span className="text-xs font-semibold text-primary-container">{t(action.labelKey)}</span>
             </Link>
           ) : (
             <button
               key={action.labelKey}
               onClick={action.onClick}
-              className={`flex-1 ${isLightMode ? "flex flex-col items-center gap-2.5 py-4 px-2 rounded-2xl bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high active:scale-95 transition-all" : "phantom-action-btn"}`}
+              className={`flex-1 ${isLightMode
+                ? "flex flex-col items-center gap-2.5 py-4 px-2 rounded-2xl active:scale-95 transition-all"
+                : "phantom-action-btn"
+              }`}
+              style={isLightMode ? { backgroundColor: 'var(--primary-weak)' } : undefined}
             >
               <action.icon className="w-6 h-6 text-primary-container" />
-              <span className="text-xs font-medium text-on-surface-variant">{t(action.labelKey)}</span>
+              <span className="text-xs font-semibold text-primary-container">{t(action.labelKey)}</span>
             </button>
           )
         ))}
