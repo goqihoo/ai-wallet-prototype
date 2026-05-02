@@ -36,7 +36,7 @@ body {
      SURFACES — Three-layer dark palette for depth and trust
      App Bg → Card 1 → Card 2 (emphasis)
   ═══════════════════════════════════════════════════════════════ */
-  --background: #0B0F14;
+  --background: #000000;
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
   --surface-container: #181a21;
@@ -242,7 +242,7 @@ body {
 
 /* THEME: Violet (Indigo × Charcoal) */
 .theme-violet {
-  --background: #0B0F14;
+  --background: #000000;
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
   --surface-container: #181a21;
@@ -417,7 +417,7 @@ body {
    "Secure Greens" — the emerging trend in 2026 fintech.
    "Green bridges emotional reassurance that blue can't reach." */
 .theme-cyan {
-  --background: #0B0F14;
+  --background: #000000;
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
   --surface-container: #181a21;
@@ -505,7 +505,7 @@ body {
 /* THEME: Midnight (Deep Blue × Charcoal)
    Quiet, sophisticated deep blue aesthetic */
 .theme-midnight {
-  --background: #0B0F14;
+  --background: #000000;
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
   --surface-container: #181a21;
@@ -594,7 +594,7 @@ body {
 /* THEME: Coral (Coral Pink × Charcoal)
    Warm, playful coral pink aesthetic */
 .theme-coral {
-  --background: #0B0F14;
+  --background: #000000;
   --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
   --surface-container: #181a21;
