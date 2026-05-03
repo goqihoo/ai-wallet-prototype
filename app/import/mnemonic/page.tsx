@@ -46,7 +46,6 @@ export default function ImportMnemonicPage() {
         <StepIndicator currentStep={1} totalSteps={3} />
         <div className="w-10" />
       </header>
-      <div className="h-px bg-surface-container-highest mx-4 shrink-0" />
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col px-5 pt-6 min-h-0">

@@ -119,10 +119,7 @@ function BiometricSetupContent() {
 
         {/* 标题和描述 - 动画下方，有较大间距 */}
         <div className="flex flex-col items-center text-center mt-16">
-          <h1
-            className="text-[28px] font-semibold text-foreground mb-4 leading-9 tracking-[-0.01em]"
-            style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}
-          >
+          <h1 className="text-2xl font-semibold text-foreground mb-4 leading-9 tracking-tight">
             {t("biometric.title")}
           </h1>
           <p className="text-base text-on-surface-variant leading-7 px-6">
@@ -137,8 +134,7 @@ function BiometricSetupContent() {
         <button
           onClick={handleEnableFaceId}
           disabled={isScanning}
-          className="flex items-center justify-center w-full h-14 rounded-lg text-base font-semibold transition-all active:scale-[0.98] bg-primary-container hover:opacity-90 text-white disabled:opacity-80"
-          style={{ boxShadow: '0 0 20px var(--primary-accent)' }}
+          className="flex items-center justify-center w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] bg-primary-container text-on-primary-container glow-primary disabled:opacity-80"
         >
           {t("biometric.enable")}
         </button>
