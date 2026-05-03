@@ -1,4 +1,5 @@
 import React from "react"
+import { useAppTheme } from "@/lib/theme-context"
 
 export interface GroupListItem {
   label: string
@@ -11,8 +12,17 @@ interface GroupListProps {
 }
 
 export function GroupList({ items, className }: GroupListProps) {
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
+
   return (
-    <div className={`rounded-3xl overflow-hidden bg-surface-container-high ${className ?? ""}`}>
+    <div
+      className={`rounded-3xl overflow-hidden ${className ?? ""}`}
+      style={isLightMode
+        ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+        : { backgroundColor: "var(--surface-container-high)" }
+      }
+    >
       {items.map((item, i) => (
         <div
           key={i}
