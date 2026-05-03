@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useSearchParams } from "next/navigation"
-import { ChevronDown, ArrowUpDown, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck, Wallet, AlertCircle, Info, X, Loader2 } from "lucide-react"
+import { ChevronDown, ArrowUpDown, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck, Wallet, AlertCircle, Info, X, Loader2, ChevronLeft } from "lucide-react"
 import { SwapSettingsSheet } from "@/components/swap-settings-sheet"
 import { SwapSettingsButton } from "@/components/swap-settings-button"
 import { WalletHeader } from "@/components/wallet-header"
@@ -19,6 +19,7 @@ import Image from "next/image"
 import { SwapCard } from "@/components/swap-card"
 import { AiCheckStatus } from "@/components/ai-check-status"
 import { SuccessIcon } from "@/components/success-icon"
+import { RiskConfirmDialog } from "@/components/risk-confirm-dialog"
 
 // All tokens (for To selector)
 const ALL_TOKENS = WHITELIST_TOKENS.map((t) => ({
@@ -86,10 +87,12 @@ export default function SwapPage() {
   const [showPaySheet, setShowPaySheet] = useState(false)
   const [showReceiveSheet, setShowReceiveSheet] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
-  // "confirm" | "scanning" | "success"
-  const [swapStep, setSwapStep] = useState<"confirm" | "scanning" | "success">("confirm")
+  // "aiCheck" | "confirm" | "success"
+  const [swapStep, setSwapStep] = useState<"aiCheck" | "confirm" | "success">("aiCheck")
+  const [aiResult, setAiResult] = useState<"checking" | "safe" | "risky" | "dangerous">("checking")
   const [scanProgress, setScanProgress] = useState(0)
   const [scanMessages, setScanMessages] = useState<string[]>([])
+  const [showRiskDialog, setShowRiskDialog] = useState(false)
   const [swapError, setSwapError] = useState<string | null>(null)
   const [showSettings, setShowSettings] = useState(false)
   const [slippage, setSlippage] = useState("0.5")
@@ -114,17 +117,15 @@ export default function SwapPage() {
     setTimeout(() => setCopied(false), 1500)
   }
 
-  function openConfirm() {
-    setSwapStep("confirm")
+  function openSwapFlow() {
+    // Start with AI check
+    setSwapStep("aiCheck")
+    setAiResult("checking")
     setScanProgress(0)
     setScanMessages([])
     setShowSuccess(true)
-  }
-
-  function startAIScan() {
-    setSwapStep("scanning")
-    setScanProgress(0)
-    setScanMessages([])
+    
+    // Simulate progressive AI scan
     const messages = [
       t("swap.scan.checkContract"),
       t("swap.scan.checkLiquidity"),
@@ -134,29 +135,51 @@ export default function SwapPage() {
     let i = 0
     const interval = setInterval(() => {
       i++
-      setScanProgress(i * 25)
-      setScanMessages(prev => [...prev, messages[i - 1]])
+      setScanProgress(Math.min((i / messages.length) * 100, 100))
+      if (i <= messages.length) {
+        setScanMessages(messages.slice(0, i))
+      }
       if (i >= messages.length) {
         clearInterval(interval)
-        
-        // Record swap transaction
-        const payAmountNum = parseFloat(payAmount) || 0
-        const receiveAmountNum = parseFloat(receiveAmount) || 0
-        addTransaction({
-          type: "swap",
-          status: "success",
-          symbol: receiveToken.symbol,
-          amount: `+${receiveAmountNum}`,
-          usdValue: receiveAmountNum * receiveToken.priceNum,
-          fromSymbol: payToken.symbol,
-          fromAmount: `-${payAmountNum}`,
-          toSymbol: receiveToken.symbol,
-          toAmount: `+${receiveAmountNum}`,
-        })
-        
-        setTimeout(() => setSwapStep("success"), 600)
+        setTimeout(() => {
+          const rand = Math.random()
+          const result = rand < 0.8 ? "safe" : rand < 0.95 ? "risky" : "dangerous"
+          setAiResult(result)
+        }, 400)
       }
-    }, 700)
+    }, 600)
+  }
+  
+  function handleAiContinue() {
+    if (aiResult === "safe") {
+      setSwapStep("confirm")
+    } else {
+      setShowRiskDialog(true)
+    }
+  }
+  
+  function handleRiskConfirm() {
+    setShowRiskDialog(false)
+    setSwapStep("confirm")
+  }
+  
+  function handleConfirmSwap() {
+    // Record swap transaction
+    const payAmountNum = parseFloat(payAmount) || 0
+    const receiveAmountNum = parseFloat(receiveAmount) || 0
+    addTransaction({
+      type: "swap",
+      status: "success",
+      symbol: receiveToken.symbol,
+      amount: `+${receiveAmountNum}`,
+      usdValue: receiveAmountNum * receiveToken.priceNum,
+      fromSymbol: payToken.symbol,
+      fromAmount: `-${payAmountNum}`,
+      toSymbol: receiveToken.symbol,
+      toAmount: `+${receiveAmountNum}`,
+    })
+    
+    setSwapStep("success")
   }
 
   function handleSwapDirection() {
@@ -263,7 +286,7 @@ export default function SwapPage() {
 
         {/* Swap Button */}
         <button
-          onClick={openConfirm}
+          onClick={openSwapFlow}
           className="mt-8 w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold transition-all active:scale-[0.98] glow-primary"
         >
           {t("swap.swap")}
@@ -351,14 +374,116 @@ export default function SwapPage() {
         }}
       />
 
-      {/* Swap Flow Sheet: confirm → scanning → success */}
-      <Sheet open={showSuccess} onOpenChange={(o) => { if (!o) { setShowSuccess(false); setSwapStep("confirm") } }}>
+      {/* Swap Flow Sheet: aiCheck → confirm → success */}
+      <Sheet open={showSuccess} onOpenChange={(o) => { if (!o) { setShowSuccess(false); setSwapStep("aiCheck") } }}>
         <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
 
-          {/* ── STEP 1: CONFIRM ── */}
+          {/* ── STEP 1: AI CHECK ── */}
+          {swapStep === "aiCheck" && (() => {
+            const ALL_MESSAGES = [
+              t("swap.scan.checkContract"),
+              t("swap.scan.checkLiquidity"),
+              t("swap.scan.checkSlippage"),
+              t("swap.scan.checkRisk"),
+            ]
+            return (
+              <>
+                <header className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
+                  <div className="w-8" />
+                  <h2 className="text-base font-semibold text-foreground flex-1 text-center">{t("swap.scan.title")}</h2>
+                  <button onClick={() => setShowSuccess(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+                    <X className="w-5 h-5 text-foreground" />
+                  </button>
+                </header>
+
+                <div className="flex flex-col items-center px-5 pt-6 pb-8 gap-5">
+                  <AiCheckStatus
+                    status={aiResult}
+                    title={
+                      aiResult === "checking" ? t("swap.scan.title") :
+                      aiResult === "safe" ? t("send.aiSafe") :
+                      aiResult === "risky" ? t("send.aiRisky") :
+                      t("send.aiDangerous")
+                    }
+                    description={
+                      aiResult === "checking" ? t("swap.scan.desc") :
+                      aiResult === "safe" ? t("send.aiSafeDesc") :
+                      aiResult === "risky" ? t("send.aiRiskyDesc") :
+                      t("send.aiDangerousDesc")
+                    }
+                  />
+
+                  {aiResult === "checking" && (
+                    <>
+                      {/* Progress Bar */}
+                      <div className="w-full h-0.5 rounded-full bg-outline-variant/30 overflow-hidden -mt-2">
+                        <div
+                          className="h-full rounded-full bg-primary-container transition-all duration-500"
+                          style={{ width: `${scanProgress}%` }}
+                        />
+                      </div>
+
+                      {/* Scan Messages */}
+                      <div className="w-full flex flex-col">
+                        {ALL_MESSAGES.map((msg, i) => {
+                          const done = i < scanMessages.length
+                          const active = i === scanMessages.length && scanProgress < 100
+                          const visible = done || active
+                          return (
+                            <div
+                              key={i}
+                              className={`flex items-center gap-3 px-1 py-2.5 transition-opacity duration-300 ${i < ALL_MESSAGES.length - 1 ? "border-b border-outline-variant/20" : ""}`}
+                              style={{ opacity: visible ? 1 : 0 }}
+                            >
+                              {done
+                                ? <CheckCircle2 className="w-4 h-4 shrink-0 text-primary-container" />
+                                : <Loader2 className="w-4 h-4 shrink-0 animate-spin text-on-surface-variant" />
+                              }
+                              <span className={`text-sm ${done ? "text-foreground" : "text-on-surface-variant"}`}>
+                                {done ? msg : t("swap.scan.checking")}
+                              </span>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </>
+                  )}
+
+                  {aiResult !== "checking" && (
+                    <button
+                      onClick={handleAiContinue}
+                      className={`w-full h-14 rounded-2xl text-base font-semibold active:scale-[0.98] transition-transform ${
+                        aiResult === "safe"
+                          ? "bg-primary-container text-on-primary-container glow-primary"
+                          : "bg-surface-container-high text-foreground"
+                      }`}
+                    >
+                      {aiResult === "safe" ? t("send.continue") : t("send.continueAnyway")}
+                    </button>
+                  )}
+                </div>
+
+                {/* Risk Dialog */}
+                <RiskConfirmDialog
+                  open={showRiskDialog}
+                  level={aiResult === "dangerous" ? "dangerous" : "risky"}
+                  title={t("send.riskDialogTitle")}
+                  description={t("send.riskDialogDesc")}
+                  cancelLabel={t("send.cancel")}
+                  confirmLabel={t("send.continueAnyway")}
+                  onCancel={() => setShowRiskDialog(false)}
+                  onConfirm={handleRiskConfirm}
+                />
+              </>
+            )
+          })()}
+
+          {/* ── STEP 2: CONFIRM ── */}
           {swapStep === "confirm" && (<>
             <header className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
-              <div className="w-8" />
+              <button onClick={() => setSwapStep("aiCheck")} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+                <ChevronLeft className="w-6 h-6 text-foreground" />
+              </button>
               <h2 className="text-base font-semibold text-foreground flex-1 text-center">{t("swap.confirmTitle")}</h2>
               <button onClick={() => setShowSuccess(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
                 <X className="w-5 h-5 text-foreground" />
@@ -421,65 +546,19 @@ export default function SwapPage() {
               </div>
 
               <button
-                onClick={startAIScan}
+                onClick={handleConfirmSwap}
                 className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold active:scale-[0.98] transition-transform glow-primary"
               >
                 {t("swap.confirmSwap")}
               </button>
+              <button
+                onClick={() => setShowSuccess(false)}
+                className="w-full h-12 rounded-2xl text-on-surface-variant text-sm font-medium active:scale-[0.98] transition-transform"
+              >
+                {t("token.cancel")}
+              </button>
             </div>
           </>)}
-
-          {/* ── STEP 2: AI SCANNING ── */}
-          {swapStep === "scanning" && (() => {
-            const ALL_MESSAGES = [
-              t("swap.scan.checkContract"),
-              t("swap.scan.checkLiquidity"),
-              t("swap.scan.checkSlippage"),
-              t("swap.scan.checkRisk"),
-            ]
-            return (
-              <div className="flex flex-col items-center px-5 pt-6 pb-10 gap-5">
-                {/* AI Check Status — reusable component */}
-                <AiCheckStatus
-                  status="checking"
-                  title={t("swap.scan.title")}
-                  description={t("swap.scan.desc")}
-                />
-
-                {/* Progress Bar */}
-                <div className="w-full h-0.5 rounded-full bg-outline-variant/30 overflow-hidden -mt-2">
-                  <div
-                    className="h-full rounded-full bg-primary-container transition-all duration-500"
-                    style={{ width: `${scanProgress}%` }}
-                  />
-                </div>
-
-                {/* Scan Messages */}
-                <div className="w-full flex flex-col">
-                  {ALL_MESSAGES.map((msg, i) => {
-                    const done = i < scanMessages.length
-                    const active = i === scanMessages.length && scanProgress < 100
-                    const visible = done || active
-                    return (
-                      <div
-                        key={i}
-                        className={`flex items-center gap-3 px-1 py-2.5 transition-opacity duration-300 ${i < ALL_MESSAGES.length - 1 ? "border-b border-outline-variant/20" : ""}`}
-                        style={{ opacity: visible ? 1 : 0 }}
-                      >
-                        {done
-                          ? <CheckCircle2 className="w-4 h-4 shrink-0 text-primary-container" />
-                          : <Loader2 className="w-4 h-4 shrink-0 animate-spin text-on-surface-variant" />
-                        }
-                        <span className={`text-sm ${done ? "text-foreground" : "text-on-surface-variant"}`}>
-                          {done ? msg : t("swap.scan.checking")}
-                        </span>
-                      </div>
-                    )
-                  })}
-                </div>
-              </div>
-            )
-          })()}
 
           {/* ── STEP 3: SUCCESS ── */}
           {swapStep === "success" && (
