@@ -15,14 +15,12 @@ type ActionButtonProps =
 const innerContent = (icon: LucideIcon, label: string) => {
   const Icon = icon
   return (
-    <div
-      className="w-full aspect-square flex flex-col items-center justify-center rounded-3xl gap-1.5 bg-primary-weak text-primary-container dark:bg-surface-container-high dark:text-primary-container hover:brightness-110 dark:hover:bg-surface-container-highest transition-colors cursor-pointer"
-    >
+    <div className="w-full aspect-square flex flex-col items-center justify-center rounded-3xl gap-1.5 bg-primary-weak dark:bg-surface-container-high hover:brightness-105 dark:hover:bg-surface-container-highest transition-colors cursor-pointer">
       <Icon
-        className="w-6 h-6"
+        className="w-6 h-6 text-primary-container"
         strokeWidth={1.75}
       />
-      <span className="text-xs font-medium">
+      <span className="text-xs font-medium text-primary-container dark:text-on-surface-variant">
         {label}
       </span>
     </div>
