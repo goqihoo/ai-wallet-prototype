@@ -61,7 +61,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const [addressChecked, setAddressChecked] = useState(false)
   // true = input in fiat (user's selected currency), false = input in token
   const [showInFiat, setShowInFiat] = useState(false)
-  const [riskAcknowledged, setRiskAcknowledged] = useState(false)
   const [showConfirmDialog, setShowConfirmDialog] = useState(false)
   const [showTxDetails, setShowTxDetails] = useState(false)
 
@@ -71,7 +70,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         setStep(1); setSelectedToken(null); setAddress(""); setAddressRisk("safe"); setTransactionRisk("safe")
         setAmount(""); setSearchToken(""); setAiResult(null)
         setAddressChecking(false); setAddressChecked(false)
-        setShowInFiat(false); setRiskAcknowledged(false); setShowTxDetails(false)
+        setShowInFiat(false); setShowTxDetails(false)
       }, 300)
     } else if (open && preselectedToken && initialToken) {
       // When opening with preselectedToken, initialize to step 2
@@ -166,7 +165,11 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
   const handleConfirmDialog = () => {
     setShowConfirmDialog(false)
-    proceedToAiCheck()
+    if (step === 4) {
+      handleConfirmSend()
+    } else {
+      proceedToAiCheck()
+    }
   }
 
   const handleConfirmSend = () => {
@@ -573,29 +576,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             </div>
 
             {/* Bottom CTA */}
-            <div className="px-5 pb-8 pt-3 shrink-0 flex flex-col gap-3">
-              {/* Risk acknowledge checkbox — normal text color */}
-              {aiResult === "risky" && (
-                <button
-                  onClick={() => setRiskAcknowledged(v => !v)}
-                  className="flex items-center gap-3 px-1"
-                >
-                  <div
-                    className="w-5 h-5 rounded border-2 flex items-center justify-center transition-all shrink-0 border-outline-variant"
-                    style={riskAcknowledged ? { background: "var(--primary-container)", borderColor: "var(--primary-container)" } : {}}
-                  >
-                    {riskAcknowledged && (
-                      <svg className="w-3 h-3 text-white" viewBox="0 0 20 20" fill="currentColor">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                    )}
-                  </div>
-                  <span className="text-sm text-left text-on-surface-variant">
-                    {t("send.riskAcknowledge")}
-                  </span>
-                </button>
-              )}
-
+            <div className="px-5 pb-8 pt-3 shrink-0">
               {aiResult === "dangerous" ? (
                 <button
                   onClick={handleBack}
@@ -604,10 +585,10 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 </button>
               ) : (
                 <button
-                  onClick={handleConfirmSend}
-                  disabled={aiResult === "checking" || (aiResult === "risky" && !riskAcknowledged)}
+                  onClick={aiResult === "risky" ? () => setShowConfirmDialog(true) : handleConfirmSend}
+                  disabled={aiResult === "checking"}
                   className={`w-full py-4 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
-                    aiResult === "safe" || (aiResult === "risky" && riskAcknowledged)
+                    aiResult === "safe" || aiResult === "risky"
                       ? "bg-primary-container glow-primary text-on-primary-container"
                       : "bg-surface-container-highest text-on-surface-variant cursor-not-allowed"
                   }`}>
