@@ -12,6 +12,7 @@ import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
 import { TokenCard } from "@/components/token-card"
 import { ContactItem } from "@/components/contact-item"
+import { SearchInput } from "@/components/search-input"
 
 interface SendFlowProps {
   open: boolean
@@ -249,14 +250,11 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         {step === 1 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
             <div className="px-4 py-3">
-              <div className="flex items-center gap-2 px-4 py-3 bg-surface-container-high rounded-2xl">
-                <Search className="w-5 h-5 text-on-surface-variant shrink-0" />
-                <input
-                  type="text" placeholder={t("markets.searchPlaceholder")}
-                  value={searchToken} onChange={(e) => setSearchToken(e.target.value)}
-                  className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant outline-none"
-                />
-              </div>
+              <SearchInput
+                value={searchToken}
+                onChange={setSearchToken}
+                placeholder={t("markets.searchPlaceholder")}
+              />
             </div>
             <div className="flex-1 overflow-auto px-4 space-y-2 py-2">
               {filteredTokens.length === 0 && (

@@ -1,10 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import { X, Search } from "lucide-react"
+import { X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { TokenCard } from "@/components/token-card"
+import { SearchInput } from "@/components/search-input"
 
 // Mock balances for each token
 const TOKEN_BALANCES: Record<string, { amount: number; usdValue: number }> = {
@@ -66,15 +67,11 @@ export function TokenSelectorSheet({
 
         {/* Search */}
         <div className="px-5 pb-4 shrink-0">
-          <div className="flex items-center gap-3 bg-surface-container-high rounded-2xl px-4 h-12">
-            <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search"
-              className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant outline-none"
-            />
-          </div>
+          <SearchInput
+            value={search}
+            onChange={setSearch}
+            placeholder="Search"
+          />
         </div>
 
         {/* Token List */}
