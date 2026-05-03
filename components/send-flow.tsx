@@ -105,43 +105,35 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
   const handleSelectContact = (contact: typeof contacts[0]) => {
     setAddress(contact.address)
-    setAddressRisk(contact.status)
-    // For demo: "风险地址" has risky address but safe tx, "危险地址" has dangerous for both
-    setTransactionRisk(contact.status === "dangerous" ? "dangerous" : "safe")
-    setAddressChecking(false)
-    setAddressChecked(true)
+    setStep(3)
+    // Start address check when entering step 3
+    startAddressCheck(contact.address)
   }
 
-  // Check address risk based on contacts database or address pattern
-  const checkAddressRisk = (addr: string) => {
-    setAddress(addr)
-    if (addr.length >= 10) {
-      setAddressChecking(true)
-      setAddressChecked(false)
-      setTimeout(() => {
-        setAddressChecking(false)
-        setAddressChecked(true)
-        // First check if address exists in contacts
-        const knownContact = contacts.find(c => c.address.toLowerCase() === addr.toLowerCase())
-        if (knownContact) {
-          setAddressRisk(knownContact.status)
-          setTransactionRisk(knownContact.status === "dangerous" ? "dangerous" : "safe")
-        } else {
-          // Unknown address - mark as safe by default
-          setAddressRisk("safe")
-          setTransactionRisk("safe")
-        }
-      }, 800)
-    } else {
+  // Start address risk check (called when entering step 3)
+  const startAddressCheck = (addr: string) => {
+    setAddressChecking(true)
+    setAddressChecked(false)
+    setTimeout(() => {
       setAddressChecking(false)
-      setAddressChecked(false)
-      setAddressRisk("safe")
-    }
+      setAddressChecked(true)
+      // Check if address exists in contacts
+      const knownContact = contacts.find(c => c.address.toLowerCase() === addr.toLowerCase())
+      if (knownContact) {
+        setAddressRisk(knownContact.status)
+        setTransactionRisk(knownContact.txStatus || "safe")
+      } else {
+        // Unknown address - mark as safe by default
+        setAddressRisk("safe")
+        setTransactionRisk("safe")
+      }
+    }, 1200)
   }
 
   const handleAddressSubmit = () => {
-    if (address.length > 0 && addressChecked && addressRisk !== "dangerous") {
+    if (address.length > 0) {
       setStep(3)
+      startAddressCheck(address)
     }
   }
 
@@ -301,56 +293,17 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         {step === 2 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
             <div className="flex-1 overflow-auto px-4 py-4">
-              <div className={`flex items-center gap-2 px-4 py-3 rounded-2xl mb-2 transition-all ${
-                addressChecking ? "bg-surface-container-high border-2 border-primary-container" :
-                addressChecked && addressRisk === "dangerous" ? "bg-surface-container-high border-2 border-[#ef4444]" :
-                addressChecked && addressRisk === "risky" ? "bg-surface-container-high border-2 border-[#f59e0b]" :
-                addressChecked && addressRisk === "safe" ? "bg-surface-container-high border-2 border-[#22c55e]" :
-                "bg-surface-container-high border border-outline-variant"
-              }`}>
+              <div className="flex items-center gap-2 px-4 py-3 rounded-2xl mb-3 bg-surface-container-high border border-outline-variant">
                 <Search className="w-5 h-5 text-on-surface-variant shrink-0" />
                 <input
                   type="text" placeholder={t("send.addressPlaceholder")}
-                  value={address} onChange={(e) => checkAddressRisk(e.target.value)}
+                  value={address} onChange={(e) => setAddress(e.target.value)}
                   className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant outline-none"
                 />
-                {addressChecking && <Loader2 className="w-4 h-4 text-primary-container animate-spin shrink-0" />}
-                {addressChecked && addressRisk === "safe" && <ShieldCheck className="w-4 h-4 text-[#22c55e] shrink-0" />}
-                {addressChecked && addressRisk === "risky" && <AlertTriangle className="w-4 h-4 text-[#f59e0b] shrink-0" />}
-                {addressChecked && addressRisk === "dangerous" && <XCircle className="w-4 h-4 text-[#ef4444] shrink-0" />}
               </div>
 
-              {/* Address check result under input */}
-              {addressChecked && addressRisk === "safe" && (
-                <div className="flex items-start gap-2.5 px-3 py-2.5 mb-3 rounded-xl" style={{ background: "color-mix(in srgb, var(--color-positive) 10%, transparent)" }}>
-                  <ShieldCheck className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "var(--color-positive)" }} />
-                  <div>
-                    <p className="text-xs font-medium mb-0.5" style={{ color: "var(--color-positive)" }}>{t("send.safeAddressTitle")}</p>
-                    <p className="text-xs leading-relaxed" style={{ color: "color-mix(in srgb, var(--color-positive) 80%, var(--foreground))" }}>{t("send.safeAddressDesc")}</p>
-                  </div>
-                </div>
-              )}
-              {addressChecked && addressRisk === "risky" && (
-                <div className="flex items-start gap-2.5 px-3 py-2.5 mb-3 rounded-xl bg-[#f59e0b]/10">
-                  <AlertTriangle className="w-4 h-4 mt-0.5 text-[#f59e0b] shrink-0" />
-                  <div>
-                    <p className="text-xs font-medium text-[#f59e0b] mb-0.5">{t("send.riskyAddressTitle")}</p>
-                    <p className="text-xs text-[#f59e0b]/90 leading-relaxed">{t("send.riskyAddressDesc")}</p>
-                  </div>
-                </div>
-              )}
-              {addressChecked && addressRisk === "dangerous" && (
-                <div className="flex items-start gap-2.5 px-3 py-2.5 mb-3 rounded-xl bg-[#ef4444]/10">
-                  <XCircle className="w-4 h-4 mt-0.5 text-[#ef4444] shrink-0" />
-                  <div>
-                    <p className="text-xs font-medium text-[#ef4444] mb-0.5">{t("send.dangerousAddressTitle")}</p>
-                    <p className="text-xs text-[#ef4444]/90 leading-relaxed">{t("send.dangerousAddressDesc")}</p>
-                  </div>
-                </div>
-              )}
-
               <div className="flex gap-3 mb-6">
-                <button onClick={() => checkAddressRisk("0x742d35Cc6634C0532925a3b844Bc454e4438f44e")}
+                <button onClick={() => setAddress("0x742d35Cc6634C0532925a3b844Bc454e4438f44e")}
                   className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest active:scale-95 transition-all">
                   <Clipboard className="w-4 h-4 text-primary-container" />
                   <span className="text-sm text-foreground">{t("send.paste")}</span>
@@ -394,14 +347,14 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             <div className="px-4 pb-8 pt-4">
               <button 
                 onClick={handleAddressSubmit} 
-                disabled={!address || !addressChecked || addressRisk === "dangerous" || addressChecking}
+                disabled={!address}
                 className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
-                  address && addressChecked && addressRisk !== "dangerous" && !addressChecking
+                  address
                     ? "bg-primary-container glow-primary text-on-primary-container" 
                     : "bg-surface-container-highest text-on-surface-variant cursor-not-allowed"
                 }`}
               >
-                {addressChecking ? t("send.checking") : addressRisk === "dangerous" ? t("send.blocked") : t("send.continue")}
+                {t("send.continue")}
               </button>
             </div>
           </div>
@@ -445,30 +398,73 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   .scan-pulse { animation: scanPulse 1.4s ease-in-out infinite; }
                 `}</style>
                 <div className="flex items-center gap-3">
-                  <div className={`w-12 h-12 rounded-[12px] shrink-0 flex items-center justify-center ${addressChecked && addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressChecked && addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-primary-container/20"}`}>
-                    <Wallet className={`w-6 h-6 ${addressChecked && addressRisk === "dangerous" ? "text-[#ef4444]" : addressChecked && addressRisk === "risky" ? "text-[#f59e0b]" : "text-primary-container"}`} />
+                  <div className={`w-12 h-12 rounded-[12px] shrink-0 flex items-center justify-center ${
+                    addressChecking ? "bg-primary-container/20" :
+                    addressChecked && addressRisk === "dangerous" ? "bg-[#ef4444]/20" : 
+                    addressChecked && addressRisk === "risky" ? "bg-[#f59e0b]/20" : 
+                    addressChecked && addressRisk === "safe" ? "bg-[#22c55e]/20" :
+                    "bg-primary-container/20"
+                  }`}>
+                    <Wallet className={`w-6 h-6 ${
+                      addressChecking ? "text-primary-container" :
+                      addressChecked && addressRisk === "dangerous" ? "text-[#ef4444]" : 
+                      addressChecked && addressRisk === "risky" ? "text-[#f59e0b]" : 
+                      addressChecked && addressRisk === "safe" ? "text-[#22c55e]" :
+                      "text-primary-container"
+                    }`} />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <p className="text-xs text-on-surface-variant">{t("send.recipientAddress")}</p>
-                      {addressChecked && addressRisk === "safe" ? (
+                      {addressChecking && (
+                        <div className="flex items-center gap-1 text-primary-container">
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          <span className="text-xs">{t("send.checking")}</span>
+                        </div>
+                      )}
+                      {addressChecked && addressRisk === "safe" && (
                         <div className="flex items-center gap-1 text-[#22c55e]">
-                          <Shield className="w-4 h-4" />
+                          <ShieldCheck className="w-3.5 h-3.5" />
                           <span className="text-xs">{t("send.noRisk")}</span>
                         </div>
-                      ) : null}
+                      )}
+                      {addressChecked && addressRisk === "risky" && (
+                        <div className="flex items-center gap-1 text-[#f59e0b]">
+                          <AlertTriangle className="w-3.5 h-3.5" />
+                          <span className="text-xs">{t("send.risky")}</span>
+                        </div>
+                      )}
+                      {addressChecked && addressRisk === "dangerous" && (
+                        <div className="flex items-center gap-1 text-[#ef4444]">
+                          <XCircle className="w-3.5 h-3.5" />
+                          <span className="text-xs">{t("send.dangerous")}</span>
+                        </div>
+                      )}
                     </div>
                     <p className="text-sm font-medium text-foreground font-mono">{formatAddress(address)}</p>
                   </div>
                 </div>
-                {/* Risk warning - floats below the box */}
-                {addressChecked && addressRisk === "risky" && (
-                  <p className="absolute top-full left-0 right-0 text-xs text-[#f59e0b] flex items-center gap-1.5 pt-2 px-1 z-10">
-                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                    {t("send.riskyAddressWarning")}
-                  </p>
-                )}
               </div>
+
+              {/* Address check result banners */}
+              {addressChecked && addressRisk === "safe" && (
+                <div className="flex items-start gap-2.5 px-3 py-3 mb-4 rounded-xl" style={{ background: "color-mix(in srgb, var(--color-positive) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--color-positive) 20%, transparent)" }}>
+                  <ShieldCheck className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "var(--color-positive)" }} />
+                  <div>
+                    <p className="text-xs font-medium mb-0.5" style={{ color: "var(--color-positive)" }}>{t("send.safeAddressTitle")}</p>
+                    <p className="text-xs leading-relaxed" style={{ color: "color-mix(in srgb, var(--color-positive) 80%, var(--foreground))" }}>{t("send.safeAddressDesc")}</p>
+                  </div>
+                </div>
+              )}
+              {addressChecked && addressRisk === "risky" && (
+                <div className="flex items-start gap-2.5 px-3 py-3 mb-4 rounded-xl bg-[#f59e0b]/10" style={{ border: "1px solid rgba(245, 158, 11, 0.2)" }}>
+                  <AlertTriangle className="w-4 h-4 mt-0.5 text-[#f59e0b] shrink-0" />
+                  <div>
+                    <p className="text-xs font-medium text-[#f59e0b] mb-0.5">{t("send.riskyAddressTitle")}</p>
+                    <p className="text-xs text-[#f59e0b]/90 leading-relaxed">{t("send.riskyAddressDesc")}</p>
+                  </div>
+                </div>
+              )}
 
               {/* Dangerous: AI block banner */}
               {addressChecked && addressRisk === "dangerous" ? (
