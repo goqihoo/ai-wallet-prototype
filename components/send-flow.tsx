@@ -105,30 +105,29 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
   const handleSelectContact = (contact: typeof contacts[0]) => {
     setAddress(contact.address)
-    setAddressRisk(contact.risk)
-    setTransactionRisk(contact.txRisk)
+    setAddressRisk(contact.status)
+    // For demo: "风险地址" has risky address but safe tx, "危险地址" has dangerous for both
+    setTransactionRisk(contact.status === "dangerous" ? "dangerous" : "safe")
+    setAddressChecking(false)
     setAddressChecked(true)
-    setStep(3)
   }
 
-  // Simulate address risk check when address changes
+  // Check address risk based on contacts database or address pattern
   const checkAddressRisk = (addr: string) => {
     setAddress(addr)
     if (addr.length >= 10) {
-      // Simulate checking
       setAddressChecking(true)
       setAddressChecked(false)
       setTimeout(() => {
         setAddressChecking(false)
         setAddressChecked(true)
-        // Demo: detect risky/dangerous addresses by pattern
-        if (addr.toLowerCase().includes("dead") || addr.toLowerCase().includes("0x000")) {
-          setAddressRisk("dangerous")
-          setTransactionRisk("dangerous")
-        } else if (addr.toLowerCase().includes("risk") || addr.toLowerCase().includes("warn")) {
-          setAddressRisk("risky")
-          setTransactionRisk("risky")
+        // First check if address exists in contacts
+        const knownContact = contacts.find(c => c.address.toLowerCase() === addr.toLowerCase())
+        if (knownContact) {
+          setAddressRisk(knownContact.status)
+          setTransactionRisk(knownContact.status === "dangerous" ? "dangerous" : "safe")
         } else {
+          // Unknown address - mark as safe by default
           setAddressRisk("safe")
           setTransactionRisk("safe")
         }
@@ -321,17 +320,32 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 {addressChecked && addressRisk === "dangerous" && <XCircle className="w-4 h-4 text-[#ef4444] shrink-0" />}
               </div>
 
-              {/* Risk warning under address input */}
+              {/* Address check result under input */}
+              {addressChecked && addressRisk === "safe" && (
+                <div className="flex items-start gap-2.5 px-3 py-2.5 mb-3 rounded-xl" style={{ background: "color-mix(in srgb, var(--color-positive) 10%, transparent)" }}>
+                  <ShieldCheck className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "var(--color-positive)" }} />
+                  <div>
+                    <p className="text-xs font-medium mb-0.5" style={{ color: "var(--color-positive)" }}>{t("send.safeAddressTitle")}</p>
+                    <p className="text-xs leading-relaxed" style={{ color: "color-mix(in srgb, var(--color-positive) 80%, var(--foreground))" }}>{t("send.safeAddressDesc")}</p>
+                  </div>
+                </div>
+              )}
               {addressChecked && addressRisk === "risky" && (
-                <div className="flex items-center gap-2 px-3 py-2 mb-3 rounded-xl bg-[#f59e0b]/10">
-                  <AlertTriangle className="w-4 h-4 text-[#f59e0b] shrink-0" />
-                  <p className="text-xs text-[#f59e0b]">{t("send.riskyAddressWarning")}</p>
+                <div className="flex items-start gap-2.5 px-3 py-2.5 mb-3 rounded-xl bg-[#f59e0b]/10">
+                  <AlertTriangle className="w-4 h-4 mt-0.5 text-[#f59e0b] shrink-0" />
+                  <div>
+                    <p className="text-xs font-medium text-[#f59e0b] mb-0.5">{t("send.riskyAddressTitle")}</p>
+                    <p className="text-xs text-[#f59e0b]/90 leading-relaxed">{t("send.riskyAddressDesc")}</p>
+                  </div>
                 </div>
               )}
               {addressChecked && addressRisk === "dangerous" && (
-                <div className="flex items-center gap-2 px-3 py-2 mb-3 rounded-xl bg-[#ef4444]/10">
-                  <XCircle className="w-4 h-4 text-[#ef4444] shrink-0" />
-                  <p className="text-xs text-[#ef4444]">{t("send.dangerousAddressWarning")}</p>
+                <div className="flex items-start gap-2.5 px-3 py-2.5 mb-3 rounded-xl bg-[#ef4444]/10">
+                  <XCircle className="w-4 h-4 mt-0.5 text-[#ef4444] shrink-0" />
+                  <div>
+                    <p className="text-xs font-medium text-[#ef4444] mb-0.5">{t("send.dangerousAddressTitle")}</p>
+                    <p className="text-xs text-[#ef4444]/90 leading-relaxed">{t("send.dangerousAddressDesc")}</p>
+                  </div>
                 </div>
               )}
 
