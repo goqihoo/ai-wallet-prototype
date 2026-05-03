@@ -105,7 +105,6 @@ function EmptyWalletHome({
         description={isFromExchange ? t("home.exchangeTransferDesc") : t("home.walletTransferDesc")}
         buttonLabel={isFromExchange ? t("home.startTransfer") : t("home.receiveTransfer")}
         onButtonClick={isFromExchange ? onExchangeWithdrawClick : onReceiveClick}
-        isLightMode={isLightMode}
       />
 
       {/* Secondary action rows */}
@@ -187,7 +186,6 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
             description={entryType === "exchange" ? t("home.exchangeTransferDesc") : t("home.walletTransferDesc")}
             buttonLabel={entryType === "exchange" ? t("home.startTransfer") : t("home.receiveTransfer")}
             onButtonClick={entryType === "exchange" ? (onExchangeWithdrawClick ?? (() => {})) : onReceiveClick}
-            isLightMode={isLightMode}
           />
           {/* Secondary entries */}
           <div className="mx-5 space-y-2 mb-4">
