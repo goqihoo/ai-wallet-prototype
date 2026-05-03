@@ -58,9 +58,12 @@ export default function SwapPage() {
   const [summaryExpanded, setSummaryExpanded] = useState(false)
   const [copied, setCopied] = useState(false)
 
-  const receiveAmount = payAmount
-    ? (parseFloat(payAmount) * receiveToken.rate).toFixed(6).replace(/\.?0+$/, "")
-    : "0"
+  // Convert: payAmount of payToken → receiveToken
+  // Using USD price: payAmount * (payToken.priceNum / receiveToken.priceNum)
+  const exchangeRate = payToken.priceNum / receiveToken.priceNum
+  const receiveAmount = payAmount && parseFloat(payAmount) > 0
+    ? (parseFloat(payAmount) * exchangeRate).toFixed(6).replace(/\.?0+$/, "")
+    : ""
 
   const txHash = "0x8f3c9a2b4e5d6f7a8b9c0d1e2f3a4b5c6d7e8f9a"
   const txTime = new Date().toLocaleString("zh-CN", { hour12: false }).replace(/\//g, "-")
@@ -134,7 +137,7 @@ export default function SwapPage() {
               </button>
             </div>
             <p className="text-sm text-on-surface-variant">
-              1 {receiveToken.symbol} ≈ {(1 / receiveToken.rate).toFixed(2)} {payToken.symbol}
+              1 {payToken.symbol} ≈ {exchangeRate.toFixed(6).replace(/\.?0+$/, "")} {receiveToken.symbol}
             </p>
           </SwapCard>
         </div>
