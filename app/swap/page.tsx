@@ -3,8 +3,7 @@
 import { useState, useEffect } from "react"
 import { useSearchParams } from "next/navigation"
 import { ChevronDown, ArrowUpDown, ChevronUp, ShieldCheck, Wallet, Info } from "lucide-react"
-import { SwapSettingsSheet } from "@/components/swap-settings-sheet"
-import { SwapSettingsButton } from "@/components/swap-settings-button"
+import { SwapSettingsControl, type SwapSettingsValues } from "@/components/swap-settings-control"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
@@ -85,10 +84,7 @@ export default function SwapPage() {
   const [showPaySheet, setShowPaySheet] = useState(false)
   const [showReceiveSheet, setShowReceiveSheet] = useState(false)
   const [showTradeFlow, setShowTradeFlow] = useState(false)
-  const [showSettings, setShowSettings] = useState(false)
-  const [slippage, setSlippage] = useState("0.5")
-  const [gasPriority, setGasPriority] = useState<"auto" | "low" | "medium" | "high">("auto")
-  const [smartRiskControl, setSmartRiskControl] = useState(true)
+  const [settings, setSettings] = useState<SwapSettingsValues>({ slippage: "0.5", gasPriority: "auto", aiRiskControl: true })
   const [summaryExpanded, setSummaryExpanded] = useState(false)
 
   // Convert: payAmount of payToken → receiveToken
@@ -117,11 +113,7 @@ export default function SwapPage() {
 
   function handleSwapDirection() {
     const toTokenBalance = tokenBalances[receiveToken.symbol]?.balance ?? 0
-    if (toTokenBalance <= 0) {
-      setSwapError(t("swap.errorNoBalance", { symbol: receiveToken.symbol }))
-      return
-    }
-    setSwapError(null)
+    if (toTokenBalance <= 0) return
     const prevPayToken = payToken
     const prevReceiveAmount = receiveAmount
     setPayToken(receiveToken)
@@ -201,12 +193,7 @@ export default function SwapPage() {
               <Info className="w-4 h-4 text-on-surface-variant/60" />
             </button>
           </div>
-          <SwapSettingsButton
-            slippage={slippage}
-            gasPriority={gasPriority}
-            smartRiskControl={smartRiskControl}
-            onClick={() => setShowSettings(true)}
-          />
+          <SwapSettingsControl values={settings} onChange={setSettings} />
         </div>
 
         {/* Swap Button */}
@@ -226,24 +213,12 @@ export default function SwapPage() {
 
       <BottomNav active="swap" />
 
-      <SwapSettingsSheet
-        open={showSettings}
-        onClose={() => setShowSettings(false)}
-        slippage={slippage}
-        onSlippageChange={setSlippage}
-        gasPriority={gasPriority}
-        onGasPriorityChange={setGasPriority}
-        smartRiskControl={smartRiskControl}
-        onSmartRiskControlChange={setSmartRiskControl}
-      />
-
       {/* From token select sheet — only tokens with balance */}
       <TokenSelectSheet
         open={showPaySheet}
         onClose={() => setShowPaySheet(false)}
         onSelect={(token) => {
           setPayToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || payToken)
-          setSwapError(null)
         }}
         tokens={fromTokens.map(t => {
           const tb = tokenBalances[t.symbol]
@@ -277,7 +252,6 @@ export default function SwapPage() {
         onClose={() => setShowReceiveSheet(false)}
         onSelect={(token) => {
           setReceiveToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || receiveToken)
-          setSwapError(null)
         }}
         tokens={toTokens.map(t => {
           const tb = tokenBalances[t.symbol]
@@ -313,7 +287,8 @@ export default function SwapPage() {
           receiveLogo: receiveToken.logo,
           exchangeRate: exchangeRate,
           networkFee: "0.0005 USDT",
-          slippage: slippage,
+          slippage: settings.slippage,
+          aiRiskControl: settings.aiRiskControl,
           onConfirm: handleSwapConfirm,
         }}
       />

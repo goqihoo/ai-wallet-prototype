@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, ShieldCheck, ChevronRight, Info, X } from "lucide-react"
+import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, ChevronRight, Info, X } from "lucide-react"
 import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ActionButton } from "@/components/action-button"
@@ -15,7 +15,7 @@ import { PaymentMethodSelector } from "@/components/payment-method-selector"
 import { PercentageButtons } from "@/components/percentage-buttons"
 import { NumericKeypad } from "@/components/numeric-keypad"
 import { TokenSelectorSheet } from "@/components/token-selector-sheet"
-import { SwapSettingsSheet } from "@/components/swap-settings-sheet"
+import { SwapSettingsControl, type SwapSettingsValues } from "@/components/swap-settings-control"
 import { TradeFlowSheet } from "@/components/trade-flow-sheet"
 import { useTransactions } from "@/lib/transaction-context"
 import { useTranslation } from "@/lib/language-context"
@@ -171,10 +171,7 @@ export default function TokenDetailPage() {
   const [receiveToken, setReceiveToken] = useState<{ symbol: string; name: string; logo: string }>({ symbol: "USDC", name: "USD Coin", logo: "/tokens/usdc.png" })
   
   // Swap settings
-  const [showSwapSettings, setShowSwapSettings] = useState(false)
-  const [slippage, setSlippage] = useState("0.5")
-  const [gasPriority, setGasPriority] = useState<"auto" | "low" | "medium" | "high">("auto")
-  const [smartRiskControl, setSmartRiskControl] = useState(true)
+  const [settings, setSettings] = useState<SwapSettingsValues>({ slippage: "0.5", gasPriority: "auto", aiRiskControl: true })
   
   // Available balances for trading
   const paymentTokenBalance = tokenBalances[payToken.symbol]?.balance || 0
@@ -550,10 +547,8 @@ export default function TokenDetailPage() {
                   tokenLogo={payToken.logo}
                   label={t("token.pay")}
                   onOpenSelector={() => setShowPayTokenSelector(true)}
-                  onOpenSettings={() => setShowSwapSettings(true)}
-                  slippage={slippage}
-                  gasPriority={gasPriority}
-                  smartRiskControl={smartRiskControl}
+                  settingsValues={settings}
+                  onSettingsChange={setSettings}
                 />
               </div>
 
@@ -621,10 +616,8 @@ export default function TokenDetailPage() {
                 tokenLogo={receiveToken.logo}
                 label={t("token.receive")}
                 onOpenSelector={() => setShowReceiveTokenSelector(true)}
-                onOpenSettings={() => setShowSwapSettings(true)}
-                slippage={slippage}
-                gasPriority={gasPriority}
-                smartRiskControl={smartRiskControl}
+                settingsValues={settings}
+                onSettingsChange={setSettings}
               />
             </div>
 
@@ -685,7 +678,8 @@ export default function TokenDetailPage() {
           receiveLogo: tradeType === "buy" ? token.logo : receiveToken.logo,
           exchangeRate: token.usdtRate,
           networkFee: "0.0005 USDT",
-          slippage: slippage,
+          slippage: settings.slippage,
+          aiRiskControl: settings.aiRiskControl,
           onConfirm: handleTradeConfirm,
         }}
       />
@@ -707,18 +701,6 @@ export default function TokenDetailPage() {
         onSelect={(sym, name, logo) => { setReceiveToken({ symbol: sym, name, logo }); setSellAmount("") }}
         title={t("token.youReceive")}
         excludeSymbol={token.symbol}
-      />
-
-      {/* Swap Settings Sheet */}
-      <SwapSettingsSheet
-        open={showSwapSettings}
-        onClose={() => setShowSwapSettings(false)}
-        slippage={slippage}
-        onSlippageChange={setSlippage}
-        gasPriority={gasPriority}
-        onGasPriorityChange={setGasPriority}
-        smartRiskControl={smartRiskControl}
-        onSmartRiskControlChange={setSmartRiskControl}
       />
 
     </div>

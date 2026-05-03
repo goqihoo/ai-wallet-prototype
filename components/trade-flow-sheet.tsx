@@ -23,6 +23,8 @@ export interface TradeFlowConfig {
   // Fee info
   networkFee: string
   slippage: string
+  // AI Risk Control — when false, skip AI check and go straight to confirm
+  aiRiskControl?: boolean
   // Callbacks
   onConfirm: () => void
 }
@@ -50,6 +52,12 @@ export function TradeFlowSheet({ open, onClose, config }: TradeFlowSheetProps) {
   // Reset and start AI scan when opened
   useEffect(() => {
     if (open) {
+      // Skip AI check entirely when aiRiskControl is disabled
+      if (config.aiRiskControl === false) {
+        setStep("confirm")
+        return
+      }
+
       setStep("aiCheck")
       setAiResult("checking")
       setScanProgress(0)
