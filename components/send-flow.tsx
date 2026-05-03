@@ -62,7 +62,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   // true = input in fiat (user's selected currency), false = input in token
   const [showInFiat, setShowInFiat] = useState(false)
   const [riskAcknowledged, setRiskAcknowledged] = useState(false)
-  const [addressRiskAcknowledged, setAddressRiskAcknowledged] = useState(false)
   const [showConfirmDialog, setShowConfirmDialog] = useState(false)
   const [showTxDetails, setShowTxDetails] = useState(false)
 
@@ -72,7 +71,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         setStep(1); setSelectedToken(null); setAddress(""); setAddressRisk("safe"); setTransactionRisk("safe")
         setAmount(""); setSearchToken(""); setAiResult(null)
         setAddressChecking(false); setAddressChecked(false)
-        setShowInFiat(false); setRiskAcknowledged(false); setAddressRiskAcknowledged(false); setShowTxDetails(false)
+        setShowInFiat(false); setRiskAcknowledged(false); setShowTxDetails(false)
       }, 300)
     } else if (open && preselectedToken && initialToken) {
       // When opening with preselectedToken, initialize to step 2
@@ -118,7 +117,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const startAddressCheck = (addr: string) => {
     setAddressChecking(true)
     setAddressChecked(false)
-    setAddressRiskAcknowledged(false)
     setTimeout(() => {
       setAddressChecking(false)
       setAddressChecked(true)
@@ -404,35 +402,10 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   <NumericKeypad onKeyPress={handleKeyPress} />
                 </div>
 
-                <div className="px-5 pb-6 pt-3 flex flex-col gap-3">
-                  {/* Risk acknowledge checkbox — shown above button */}
-                  {addressChecked && addressRisk === "risky" && (
-                    <button
-                      onClick={() => setAddressRiskAcknowledged(v => !v)}
-                      className="flex items-center gap-3 px-1"
-                    >
-                      <div
-                        className="w-5 h-5 rounded border-2 flex items-center justify-center transition-all shrink-0"
-                        style={addressRiskAcknowledged
-                          ? { background: "var(--color-warning)", borderColor: "var(--color-warning)" }
-                          : { borderColor: "var(--color-warning)" }
-                        }
-                      >
-                        {addressRiskAcknowledged && (
-                          <svg className="w-3 h-3" viewBox="0 0 20 20" fill="white">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                          </svg>
-                        )}
-                      </div>
-                      <span className="text-sm text-left" style={{ color: "var(--color-warning)" }}>
-                        {t("send.riskAcknowledge")}
-                      </span>
-                    </button>
-                  )}
-
+                <div className="px-5 pb-6 pt-3">
                   <button onClick={handleAmountSubmit}
-                    disabled={!amount || parseFloat(amount) <= 0 || (addressChecked && addressRisk === "risky" && !addressRiskAcknowledged)}
-                    className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${amount && parseFloat(amount) > 0 && !(addressChecked && addressRisk === "risky" && !addressRiskAcknowledged) ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
+                    disabled={!amount || parseFloat(amount) <= 0}
+                    className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${amount && parseFloat(amount) > 0 ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
                     {t("send.continue")}
                   </button>
                 </div>
