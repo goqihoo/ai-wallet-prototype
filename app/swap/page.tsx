@@ -40,6 +40,10 @@ export default function SwapPage() {
   const { formatCurrency } = useCurrency()
   const { tokenBalances } = useWallet()
 
+  const [payAmount, setPayAmount] = useState("1208.43")
+  const [payToken, setPayToken] = useState(ALL_TOKENS.find(t => t.symbol === "USDT") || ALL_TOKENS[0])
+  const [receiveToken, setReceiveToken] = useState(ALL_TOKENS.find(t => t.symbol === "ETH") || ALL_TOKENS[1])
+
   // From selector: only tokens with balance > 0, excluding receiveToken
   const fromTokens = ALL_TOKENS.filter(t => {
     const tb = tokenBalances[t.symbol]
@@ -48,10 +52,6 @@ export default function SwapPage() {
 
   // To selector: all tokens excluding payToken
   const toTokens = ALL_TOKENS.filter(t => t.symbol !== payToken.symbol)
-
-  const [payAmount, setPayAmount] = useState("1208.43")
-  const [payToken, setPayToken] = useState(ALL_TOKENS.find(t => t.symbol === "USDT") || ALL_TOKENS[0])
-  const [receiveToken, setReceiveToken] = useState(ALL_TOKENS.find(t => t.symbol === "ETH") || ALL_TOKENS[1])
   const [showPaySheet, setShowPaySheet] = useState(false)
   const [showReceiveSheet, setShowReceiveSheet] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
