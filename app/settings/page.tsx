@@ -601,77 +601,51 @@ export default function SettingsPage() {
       <BottomNav active="settings" />
 
       {/* User Level Sheet */}
-      {showUserLevelSheet && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
-          {/* Backdrop */}
-          <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={() => setShowUserLevelSheet(false)}
-          />
-
-          {/* Sheet */}
-          <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden">
-            {/* Drag handle */}
-            <div className="flex justify-center pt-3 pb-1">
-              <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
-            </div>
-
-            {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
-              <div className="w-8" />
-              <h2 className="text-base font-semibold text-foreground">{t("settings.userLevel")}</h2>
-              <button onClick={() => setShowUserLevelSheet(false)} className="p-1">
-                <X className="w-6 h-6 text-foreground" />
+      <Sheet open={showUserLevelSheet} onOpenChange={(open) => !open && setShowUserLevelSheet(false)}>
+        <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 flex flex-col">
+          <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
+            <div className="w-8" />
+            <h2 className="text-base font-semibold text-foreground">{t("settings.userLevel")}</h2>
+            <button onClick={() => setShowUserLevelSheet(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+              <X className="w-5 h-5 text-foreground" />
+            </button>
+          </header>
+          <div className="overflow-y-auto">
+            {([
+              { id: "beginner" as UserType, name: t("settings.beginner"), desc: t("settings.beginnerDesc") },
+              { id: "normal" as UserType, name: t("settings.normal"), desc: t("settings.normalDesc") },
+              { id: "professional" as UserType, name: t("settings.professional"), desc: t("settings.professionalDesc") },
+            ]).map((level, i, arr) => (
+              <button
+                key={level.id}
+                onClick={() => {
+                  setUserType(level.id)
+                  setShowUserLevelSheet(false)
+                }}
+                className={`w-full flex items-center gap-3 px-5 py-4 transition-colors ${i < arr.length - 1 ? "border-b border-outline-variant/20" : ""} ${
+                  userType === level.id ? "bg-primary-subtle" : "hover:bg-surface-container-high"
+                }`}
+              >
+                <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+                  <BadgeCheck className="w-5 h-5 text-primary-container" />
+                </div>
+                <div className="flex-1 text-left">
+                  <p className="text-sm font-medium text-foreground">{level.name}</p>
+                  <p className="text-xs text-on-surface-variant mt-0.5">{level.desc}</p>
+                </div>
+                {userType === level.id ? (
+                  <div className="w-6 h-6 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
+                    <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
+                  </div>
+                ) : (
+                  <div className="w-6 h-6 rounded-full border-2 border-outline-variant/40 shrink-0" />
+                )}
               </button>
-            </div>
-
-            {/* Options */}
-            <div className="px-4 py-4 space-y-2">
-              {([
-                { id: "beginner" as UserType, name: t("settings.beginner"), desc: t("settings.beginnerDesc") },
-                { id: "normal" as UserType, name: t("settings.normal"), desc: t("settings.normalDesc") },
-                { id: "professional" as UserType, name: t("settings.professional"), desc: t("settings.professionalDesc") },
-              ]).map((level) => (
-                <button
-                  key={level.id}
-                  onClick={() => {
-                    setUserType(level.id)
-                    setShowUserLevelSheet(false)
-                  }}
-                  className={`w-full flex items-center gap-3 p-4 rounded-2xl transition-all ${
-                    userType === level.id
-                      ? "bg-primary-subtle border-2 border-primary-container"
-                      : "bg-surface-container-high hover:bg-surface-container-highest"
-                  }`}
-                >
-                  {/* Icon */}
-                  <div className="w-10 h-10 rounded-full flex items-center justify-center">
-                    <BadgeCheck className="w-5 h-5 text-primary-container" />
-                  </div>
-
-                  {/* Info */}
-                  <div className="flex-1 text-left">
-                    <p className="text-sm font-medium text-foreground">{level.name}</p>
-                    <p className="text-xs text-on-surface-variant mt-0.5">{level.desc}</p>
-                  </div>
-
-                  {/* Selection indicator */}
-                  {userType === level.id ? (
-                    <div className="w-6 h-6 rounded-full bg-primary-container glow-primary flex items-center justify-center">
-                      <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
-                    </div>
-                  ) : (
-                    <div className="w-6 h-6 rounded-full border-2 border-outline-variant" />
-                  )}
-                </button>
-              ))}
-            </div>
-
-            {/* Bottom padding */}
-            <div className="h-8" />
+            ))}
           </div>
-        </div>
-      )}
+          <div className="h-6 shrink-0" />
+        </SheetContent>
+      </Sheet>
 
       {/* Home Switch Sheet */}
       {showHomeSwitchSheet && (
@@ -738,74 +712,44 @@ export default function SettingsPage() {
       )}
 
       {/* Language Sheet */}
-      {showLanguageSheet && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
-          {/* Backdrop */}
-          <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={() => setShowLanguageSheet(false)}
-          />
-
-          {/* Sheet */}
-          <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden">
-            {/* Drag handle */}
-            <div className="flex justify-center pt-3 pb-1">
-              <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
-            </div>
-
-            {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
-              <div className="w-8" />
-              <h2 className="text-base font-semibold text-foreground">{t("settings.language")}</h2>
-              <button onClick={() => setShowLanguageSheet(false)} className="p-1">
-                <X className="w-6 h-6 text-foreground" />
+      <Sheet open={showLanguageSheet} onOpenChange={(open) => !open && setShowLanguageSheet(false)}>
+        <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 flex flex-col">
+          <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
+            <div className="w-8" />
+            <h2 className="text-base font-semibold text-foreground">{t("settings.language")}</h2>
+            <button onClick={() => setShowLanguageSheet(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+              <X className="w-5 h-5 text-foreground" />
+            </button>
+          </header>
+          <div className="overflow-y-auto max-h-[60vh]">
+            {(Object.keys(languageNames) as Language[]).map((lang, i, arr) => (
+              <button
+                key={lang}
+                onClick={() => {
+                  setLanguage(lang)
+                  setShowLanguageSheet(false)
+                }}
+                className={`w-full flex items-center gap-3 px-5 py-4 transition-colors ${i < arr.length - 1 ? "border-b border-outline-variant/20" : ""} ${
+                  language === lang ? "bg-primary-subtle" : "hover:bg-surface-container-high"
+                }`}
+              >
+                <div className="text-2xl shrink-0">{languageFlags[lang]}</div>
+                <div className="flex-1 text-left min-w-0">
+                  <p className="text-sm font-medium text-foreground">{languageNames[lang]}</p>
+                </div>
+                {language === lang ? (
+                  <div className="w-6 h-6 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
+                    <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
+                  </div>
+                ) : (
+                  <div className="w-6 h-6 rounded-full border-2 border-outline-variant/40 shrink-0" />
+                )}
               </button>
-            </div>
-
-            {/* Options */}
-            <div className="px-4 py-4 max-h-[60vh] overflow-y-auto">
-              <div className="bg-surface-container-high rounded-2xl overflow-hidden divide-y divide-outline-variant/20">
-                {(Object.keys(languageNames) as Language[]).map((lang) => (
-                  <button
-                    key={lang}
-                    onClick={() => {
-                      setLanguage(lang)
-                      setShowLanguageSheet(false)
-                    }}
-                    className={`w-full flex items-center gap-3 px-4 py-3 transition-colors ${
-                      language === lang
-                        ? "bg-primary-subtle"
-                        : "hover:bg-surface-container-highest"
-                    }`}
-                  >
-                    {/* Icon - Country flag */}
-                    <div className="text-2xl shrink-0">
-                      {languageFlags[lang]}
-                    </div>
-
-                    {/* Info */}
-                    <div className="flex-1 text-left min-w-0">
-                      <p className="text-sm font-medium text-foreground">{languageNames[lang]}</p>
-                    </div>
-
-                    {/* Selection indicator */}
-                    {language === lang ? (
-                      <div className="w-6 h-6 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
-                        <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
-                      </div>
-                    ) : (
-                      <div className="w-6 h-6 rounded-full border-2 border-outline-variant/40 shrink-0" />
-                    )}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Bottom padding */}
-            <div className="h-8" />
+            ))}
           </div>
-        </div>
-      )}
+          <div className="h-6 shrink-0" />
+        </SheetContent>
+      </Sheet>
 
       {/* Theme Sheet */}
       {showThemeSheet && (
@@ -860,38 +804,36 @@ export default function SettingsPage() {
               <X className="w-5 h-5 text-foreground" />
             </button>
           </header>
-          <div className="px-4 py-4">
-            <div className="bg-surface-container-high rounded-2xl overflow-hidden divide-y divide-outline-variant/20">
-              {(Object.keys(CURRENCIES) as Currency[]).map((curr) => (
-                <button
-                  key={curr}
-                  onClick={() => {
-                    setCurrency(curr)
-                    setShowCurrencySheet(false)
-                  }}
-                  className={`w-full flex items-center gap-3 px-4 py-3 transition-colors ${
-                    currency === curr ? "bg-primary-subtle" : "hover:bg-surface-container-highest"
-                  }`}
-                >
-                  <div className="w-8 h-8 rounded-xl bg-surface-container-highest flex items-center justify-center shrink-0">
-                    <span className="text-xs font-bold text-on-surface-variant">{CURRENCIES[curr].symbol}</span>
+          <div className="overflow-y-auto max-h-[60vh]">
+            {(Object.keys(CURRENCIES) as Currency[]).map((curr, i, arr) => (
+              <button
+                key={curr}
+                onClick={() => {
+                  setCurrency(curr)
+                  setShowCurrencySheet(false)
+                }}
+                className={`w-full flex items-center gap-3 px-5 py-4 transition-colors ${i < arr.length - 1 ? "border-b border-outline-variant/20" : ""} ${
+                  currency === curr ? "bg-primary-subtle" : "hover:bg-surface-container-high"
+                }`}
+              >
+                <div className="w-8 h-8 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+                  <span className="text-xs font-bold text-on-surface-variant">{CURRENCIES[curr].symbol}</span>
+                </div>
+                <div className="flex-1 text-left min-w-0">
+                  <p className="text-sm font-medium text-foreground">{t(`currency.${curr}`)}</p>
+                  <p className="text-xs text-on-surface-variant">{curr}</p>
+                </div>
+                {currency === curr ? (
+                  <div className="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+                    <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
                   </div>
-                  <div className="flex-1 text-left min-w-0">
-                    <p className="text-sm font-medium text-foreground">{t(`currency.${curr}`)}</p>
-                    <p className="text-xs text-on-surface-variant">{curr}</p>
-                  </div>
-                  {currency === curr ? (
-                    <div className="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center shrink-0">
-                      <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
-                    </div>
-                  ) : (
-                    <div className="w-6 h-6 rounded-full border-2 border-outline-variant/40 shrink-0" />
-                  )}
-                </button>
-              ))}
-            </div>
+                ) : (
+                  <div className="w-6 h-6 rounded-full border-2 border-outline-variant/40 shrink-0" />
+                )}
+              </button>
+            ))}
           </div>
-          <div className="h-6" />
+          <div className="h-6 shrink-0" />
         </SheetContent>
       </Sheet>
 
