@@ -1,5 +1,6 @@
 import React from "react"
 import type { LucideIcon } from "lucide-react"
+import { useAppTheme } from "@/lib/theme-context"
 
 export interface SettingsListItem {
   icon: LucideIcon
@@ -17,8 +18,11 @@ interface SettingsListProps {
 }
 
 export function SettingsList({ items, className }: SettingsListProps) {
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
+
   return (
-    <div className={`rounded-3xl overflow-hidden bg-surface-container-high ${className ?? ""}`}>
+    <div className={`rounded-3xl overflow-hidden ${isLightMode ? "bg-surface-container" : "bg-surface-container-high"} ${className ?? ""}`}>
       {items.map((item, i) => {
         const isLast = i === items.length - 1
         const Icon = item.icon

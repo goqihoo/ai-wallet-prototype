@@ -530,8 +530,8 @@ export default function SettingsPage() {
   const [cacheCleared, setCacheCleared] = useState(false)
   const [showContactsSheet, setShowContactsSheet] = useState(false)
 
-  const chevron = <ChevronRight className="w-5 h-5 shrink-0" style={{ color: "var(--divider-variant)" }} strokeWidth={1.5} />
-  const extLink = <ExternalLink className="w-4 h-4 shrink-0" style={{ color: "var(--divider-variant)" }} strokeWidth={1.5} />
+  const chevron = <ChevronRight className="w-5 h-5 shrink-0" style={{ color: isLightMode ? "var(--on-surface-variant)" : "var(--divider-variant)" }} strokeWidth={1.5} />
+  const extLink = <ExternalLink className="w-4 h-4 shrink-0" style={{ color: isLightMode ? "var(--on-surface-variant)" : "var(--divider-variant)" }} strokeWidth={1.5} />
 
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-background">
@@ -558,7 +558,7 @@ export default function SettingsPage() {
                   <span className="w-3 h-3 rounded-full border border-black/10" style={{ background: currentDef.swatches[1] }} />
                   <span className="text-xs text-on-surface-variant">{currentDef.id.charAt(0).toUpperCase() + currentDef.id.slice(1)}</span>
                 </span>
-                <ChevronRight className="w-5 h-5" style={{ color: "var(--divider-variant)" }} strokeWidth={1.5} />
+                <ChevronRight className="w-5 h-5" style={{ color: isLightMode ? "var(--on-surface-variant)" : "var(--divider-variant)" }} strokeWidth={1.5} />
               </span>
             ), onClick: () => setShowThemeSheet(true) },
           ]} />
