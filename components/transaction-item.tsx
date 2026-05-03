@@ -6,7 +6,7 @@ import { useAppTheme } from "@/lib/theme-context"
 
 export interface TransactionData {
   id: string
-  type: "receive" | "send" | "buy" | "sell"
+  type: "receive" | "send" | "buy" | "sell" | "swap"
   status: "success" | "failed" | "pending"
   amount: string
   symbol: string
@@ -29,7 +29,8 @@ function TransactionIcon({ type }: { type: TransactionData["type"] }) {
     case "receive": return <ArrowDownLeft className="w-4 h-4 text-primary-container" />
     case "send": return <ArrowUpRight className="w-4 h-4 text-primary-container" />
     case "buy":
-    case "sell": return <RefreshCw className="w-4 h-4 text-primary-container" />
+    case "sell":
+    case "swap": return <RefreshCw className="w-4 h-4 text-primary-container" />
   }
 }
 

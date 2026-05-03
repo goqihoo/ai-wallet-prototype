@@ -2,26 +2,28 @@
 
 import { useState, useEffect } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, Info, X } from "lucide-react"
+import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, ShieldCheck, ChevronRight, Info, X } from "lucide-react"
 import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ActionButton } from "@/components/action-button"
 import { GroupList } from "@/components/group-list"
 import { ReceiveSheet } from "@/components/receive-sheet"
-import { BuyFlow } from "@/components/buy-flow"
-
 import { TransactionHistorySheet } from "@/components/transaction-history-sheet"
-import { useTranslation } from "@/lib/language-context"
-import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
-import { useAppTheme } from "@/lib/theme-context"
-import { WHITELIST_TOKENS, isWhitelisted } from "@/lib/whitelist-tokens"
-import { useWallet } from "@/lib/wallet-context"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TradeAmountDisplay } from "@/components/trade-amount-display"
 import { PaymentMethodSelector } from "@/components/payment-method-selector"
 import { PercentageButtons } from "@/components/percentage-buttons"
 import { NumericKeypad } from "@/components/numeric-keypad"
 import { TokenSelectorSheet } from "@/components/token-selector-sheet"
+import { SwapSettingsControl, type SwapSettingsValues } from "@/components/swap-settings-control"
+import { TradeFlowSheet } from "@/components/trade-flow-sheet"
+import { useTransactions } from "@/lib/transaction-context"
+import { useTranslation } from "@/lib/language-context"
+import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
+import { useAppTheme } from "@/lib/theme-context"
+import { WHITELIST_TOKENS, isWhitelisted } from "@/lib/whitelist-tokens"
+import { useWallet } from "@/lib/wallet-context"
+
 import Image from "next/image"
 
 // Build a lookup map from the whitelist
@@ -107,7 +109,8 @@ export default function TokenDetailPage() {
   const router = useRouter()
   const { t, language } = useTranslation()
   const { currency, currencyInfo, formatCurrency, formatNative } = useCurrency()
-  const { buyToken, sellToken, swapTokens, fiatBalance, tokenBalances } = useWallet()
+  const { swapTokens, tokenBalances } = useWallet()
+  const { addTransaction } = useTransactions()
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === 'light'
   const symbol = (params.symbol as string).toUpperCase()
@@ -153,27 +156,25 @@ export default function TokenDetailPage() {
   const [showTxHistory, setShowTxHistory] = useState(false)
   
   // Buy/Sell sheet states
-  const [showBuyConfirm, setShowBuyConfirm] = useState(false)
-  const [buyStep, setBuyStep] = useState<"input" | "confirm">("input")
+  const [showBuyInput, setShowBuyInput] = useState(false)
   const [buyAmount, setBuyAmount] = useState("")
-  const [buyInputMode, setBuyInputMode] = useState<"usdt" | "token">("usdt")
-  const [showSellConfirm, setShowSellConfirm] = useState(false)
-  const [sellStep, setSellStep] = useState<"input" | "confirm">("input")
+  const [showSellInput, setShowSellInput] = useState(false)
   const [sellAmount, setSellAmount] = useState("")
-  const [sellInputMode, setSellInputMode] = useState<"usdt" | "token">("token")
-  const [showTradeSuccess, setShowTradeSuccess] = useState(false)
+  const [showTradeFlow, setShowTradeFlow] = useState(false)
   const [tradeType, setTradeType] = useState<"buy" | "sell">("buy")
-  const [showBuyFlow, setShowBuyFlow] = useState(false)
-  const [copied, setCopied] = useState(false)
-
-  // Pay token selector
+  
+  // Pay token selector (for buy - user pays with their tokens)
   const [showPayTokenSelector, setShowPayTokenSelector] = useState(false)
-  const [payToken, setPayToken] = useState<{ symbol: string; name: string; logo: string }>({ symbol: "USDT", name: "Tether USD", logo: "/tokens/usdt.png" })
+  const [payToken, setPayToken] = useState<{ symbol: string; name: string; logo: string }>({ symbol: "USDC", name: "USD Coin", logo: "/tokens/usdc.png" })
+  // Receive token selector (for sell - user receives any token)
   const [showReceiveTokenSelector, setShowReceiveTokenSelector] = useState(false)
   const [receiveToken, setReceiveToken] = useState<{ symbol: string; name: string; logo: string }>({ symbol: "USDC", name: "USD Coin", logo: "/tokens/usdc.png" })
   
-  // Available balances for trading - use real wallet balances
-  const paymentTokenBalance = tokenBalances[receiveToken.symbol]?.balance || 0
+  // Swap settings
+  const [settings, setSettings] = useState<SwapSettingsValues>({ slippage: "0.5", gasPriority: "auto", aiRiskControl: true })
+  
+  // Available balances for trading
+  const paymentTokenBalance = tokenBalances[payToken.symbol]?.balance || 0
   const availableUsdt = paymentTokenBalance
   const currentTokenBalance = tokenBalances[token.symbol]?.balance || 0
   const availableToken = currentTokenBalance
@@ -182,113 +183,27 @@ export default function TokenDetailPage() {
 
   // Buy computed values
   const buyAmountNum = parseFloat(buyAmount) || 0
-  const buyUsdtSpent = buyInputMode === "usdt"
-    ? buyAmountNum
-    : buyAmountNum * token.usdtRate
-  const buyTokenReceive = buyInputMode === "usdt"
-    ? (buyAmountNum / token.usdtRate).toFixed(6)
-    : buyAmountNum.toFixed(6)
-  const buyUsdtAmount = buyUsdtSpent
+  const buyUsdtSpent = buyAmountNum // Amount in pay token (e.g. USDC)
+  const buyTokenReceive = (buyAmountNum / token.usdtRate).toFixed(6)
 
   // Sell computed values
   const sellAmountNum = parseFloat(sellAmount) || 0
-  const sellTokenAmount = sellInputMode === "token"
-    ? sellAmountNum
-    : (sellAmountNum / (EXCHANGE_RATES[currency] || 1)) / token.usdtRate
-  const sellUsdtAmount = sellInputMode === "token"
-    ? (sellAmountNum * token.usdtRate).toFixed(2)
-    : (sellAmountNum / (EXCHANGE_RATES[currency] || 1)).toFixed(2)
-
-  const txHash = "0x8f3c9a2b4e5d6f7a8b9c0d1e2f3a4b5c6d7e8f9a"
-  const txTime = new Date().toLocaleString("zh-CN", { hour12: false }).replace(/\//g, "-")
-
-  function handleCopy() {
-    navigator.clipboard.writeText(txHash).catch(() => {})
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1500)
-  }
+  const sellTokenAmount = sellAmountNum // Amount in current token
+  const sellUsdtAmount = (sellAmountNum * token.usdtRate).toFixed(2)
 
   function handleBuyClick() {
     setTradeType("buy")
-    setBuyStep("input")
     setBuyAmount("")
-    setShowBuyConfirm(true)
+    setShowBuyInput(true)
   }
   
   function handleBuyAmountPercent(percent: number) {
-    const availableFiat = availableUsdt * (EXCHANGE_RATES[currency] || 1)
-    const base = buyInputMode === "usdt" ? availableFiat : availableUsdt / token.usdtRate
-    const decimals = buyInputMode === "usdt" ? 2 : 6
-    setBuyAmount((base * percent / 100).toFixed(decimals))
+    const base = availableUsdt
+    setBuyAmount((base * percent / 100).toFixed(2))
   }
   
-  function handleBuyProceed() {
-    if (!buyAmount || parseFloat(buyAmount) <= 0) return
-    setBuyStep("confirm")
-  }
-
-  function handleSellClick() {
-    setTradeType("sell")
-    setSellStep("input")
-    setSellAmount("")
-    setShowSellConfirm(true)
-  }
-  
-  function handleSellAmountPercent(percent: number) {
-    const availableTokenFiat = availableToken * token.usdtRate * (EXCHANGE_RATES[currency] || 1)
-    const base = sellInputMode === "token" ? availableToken : availableTokenFiat
-    const decimals = sellInputMode === "token" ? 4 : 2
-    setSellAmount((base * percent / 100).toFixed(decimals))
-  }
-  
-  function handleSellProceed() {
-    if (!sellAmount || parseFloat(sellAmount) <= 0) return
-    setSellStep("confirm")
-  }
-
-  function handleConfirmTrade() {
-    // receiveToken is the payment/receive token (default USDC)
-    const paymentToken = receiveToken
-    
-    if (tradeType === "buy" && buyUsdtSpent > 0) {
-      // Buy: swap payment token (e.g. USDC) for current token
-      // Decrease payment token, increase current token
-      swapTokens(
-        paymentToken.symbol,
-        buyUsdtSpent,
-        paymentToken.name,
-        paymentToken.logo,
-        1, // Stablecoin price = 1 USD
-        token.symbol,
-        parseFloat(buyTokenReceive),
-        token.name,
-        token.logo,
-        token.usdtRate
-      )
-    } else if (tradeType === "sell" && sellTokenAmount > 0) {
-      // Sell: swap current token for payment token (e.g. USDC)
-      // Decrease current token, increase payment token
-      swapTokens(
-        token.symbol,
-        sellTokenAmount,
-        token.name,
-        token.logo,
-        token.usdtRate,
-        paymentToken.symbol,
-        parseFloat(sellUsdtAmount),
-        paymentToken.name,
-        paymentToken.logo,
-        1 // Stablecoin price = 1 USD
-      )
-    }
-    
-    setShowBuyConfirm(false)
-    setShowSellConfirm(false)
-    setShowTradeSuccess(true)
-  }
-
   function handleBuyKeyPress(key: string) {
-    if (key === "backspace") {
+    if (key === "delete") {
       setBuyAmount(prev => prev.slice(0, -1))
     } else if (key === "." && !buyAmount.includes(".")) {
       setBuyAmount(prev => prev + ".")
@@ -296,9 +211,26 @@ export default function TokenDetailPage() {
       setBuyAmount(prev => prev + key)
     }
   }
+  
+  function handleBuyProceed() {
+    if (!buyAmount || parseFloat(buyAmount) <= 0) return
+    setShowBuyInput(false)
+    setShowTradeFlow(true)
+  }
 
+  function handleSellClick() {
+    setTradeType("sell")
+    setSellAmount("")
+    setShowSellInput(true)
+  }
+  
+  function handleSellAmountPercent(percent: number) {
+    const base = availableToken
+    setSellAmount((base * percent / 100).toFixed(4))
+  }
+  
   function handleSellKeyPress(key: string) {
-    if (key === "backspace") {
+    if (key === "delete") {
       setSellAmount(prev => prev.slice(0, -1))
     } else if (key === "." && !sellAmount.includes(".")) {
       setSellAmount(prev => prev + ".")
@@ -306,11 +238,75 @@ export default function TokenDetailPage() {
       setSellAmount(prev => prev + key)
     }
   }
+  
+  function handleSellProceed() {
+    if (!sellAmount || parseFloat(sellAmount) <= 0) return
+    setShowSellInput(false)
+    setShowTradeFlow(true)
+  }
+
+  function handleTradeConfirm() {
+    const paymentToken = tradeType === "buy" ? payToken : receiveToken
+    
+    if (tradeType === "buy" && buyUsdtSpent > 0) {
+      const receiveAmt = parseFloat(buyTokenReceive)
+      swapTokens(
+        paymentToken.symbol,
+        buyUsdtSpent,
+        paymentToken.name,
+        paymentToken.logo,
+        1,
+        token.symbol,
+        receiveAmt,
+        token.name,
+        token.logo,
+        token.usdtRate
+      )
+      
+      addTransaction({
+        type: "swap",
+        status: "success",
+        symbol: token.symbol,
+        amount: `+${receiveAmt}`,
+        usdValue: buyUsdtSpent,
+        fromSymbol: paymentToken.symbol,
+        fromAmount: `-${buyUsdtSpent}`,
+        toSymbol: token.symbol,
+        toAmount: `+${receiveAmt}`,
+      })
+    } else if (tradeType === "sell" && sellTokenAmount > 0) {
+      const receiveAmt = parseFloat(sellUsdtAmount)
+      swapTokens(
+        token.symbol,
+        sellTokenAmount,
+        token.name,
+        token.logo,
+        token.usdtRate,
+        paymentToken.symbol,
+        receiveAmt,
+        paymentToken.name,
+        paymentToken.logo,
+        1
+      )
+      
+      addTransaction({
+        type: "swap",
+        status: "success",
+        symbol: paymentToken.symbol,
+        amount: `+${receiveAmt}`,
+        usdValue: receiveAmt,
+        fromSymbol: token.symbol,
+        fromAmount: `-${sellTokenAmount}`,
+        toSymbol: paymentToken.symbol,
+        toAmount: `+${receiveAmt}`,
+      })
+    }
+  }
 
   const actionButtons = [
     { icon: Send, labelKey: "home.send", onClick: () => setShowSendFlow(true) },
     { icon: QrCode, labelKey: "home.receive", onClick: () => setShowReceiveSheet(true) },
-    { icon: DollarSign, labelKey: "home.cashBuy", onClick: () => setShowBuyFlow(true) },
+    { icon: DollarSign, labelKey: "home.cashBuy", onClick: handleBuyClick },
     { icon: ClockIcon, labelKey: "home.history", onClick: () => setShowTxHistory(true) },
   ]
 
@@ -511,14 +507,6 @@ export default function TokenDetailPage() {
         </button>
       </div>
 
-      {/* Send Flow */}
-      {/* Buy Flow */}
-      <BuyFlow
-        open={showBuyFlow}
-        onClose={() => setShowBuyFlow(false)}
-        preselectedToken={token.symbol}
-      />
-
       {/* Transaction History */}
       <TransactionHistorySheet
         isOpen={showTxHistory}
@@ -526,27 +514,32 @@ export default function TokenDetailPage() {
         tokenSymbol={token.symbol}
       />
 
-      {/* Buy Flow Sheet */}
-      <Sheet open={showBuyConfirm} onOpenChange={(o) => { if (!o) { setShowBuyConfirm(false); setBuyStep("input") } }}>
+      {/* Flow Components */}
+      <SendFlow
+        open={showSendFlow}
+        onClose={() => setShowSendFlow(false)}
+        preselectedToken={token.symbol}
+      />
+
+      <ReceiveSheet
+        open={showReceiveSheet}
+        onClose={() => setShowReceiveSheet(false)}
+      />
+
+      {/* Buy Input Sheet */}
+      <Sheet open={showBuyInput} onOpenChange={(o) => { if (!o) setShowBuyInput(false) }}>
         <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
           <header className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
-            {buyStep === "confirm" ? (
-              <button onClick={() => setBuyStep("input")} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
-                <ChevronLeft className="w-6 h-6 text-foreground" />
-              </button>
-            ) : (
-              <div className="w-8" />
-            )}
+            <div className="w-8" />
             <h1 className="text-base font-semibold text-foreground flex-1 text-center">
-              {buyStep === "input" ? `${t("token.buyTitle")} ${token.symbol}` : t("token.confirmBuy")}
+              {t("token.buyTitle")} {token.symbol}
             </h1>
-            <button onClick={() => setShowBuyConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+            <button onClick={() => setShowBuyInput(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
               <X className="w-6 h-6 text-foreground" />
             </button>
           </header>
 
-          {buyStep === "input" ? (
-            <div className="flex flex-col flex-1 min-h-0">
+          <div className="flex flex-col flex-1 min-h-0">
               {/* Payment Method Selector */}
               <div className="px-5 pt-3 shrink-0">
                 <PaymentMethodSelector
@@ -554,15 +547,16 @@ export default function TokenDetailPage() {
                   tokenLogo={payToken.logo}
                   label={t("token.pay")}
                   onOpenSelector={() => setShowPayTokenSelector(true)}
-                  onSwap={() => { setBuyAmount("") }}
+                  settingsValues={settings}
+                  onSettingsChange={setSettings}
                 />
               </div>
 
               {/* Amount Display - centered */}
               <div className="flex-1 flex items-center justify-center">
                 <TradeAmountDisplay
-                  amount={buyInputMode === "usdt" ? buyAmount : (buyAmountNum > 0 ? buyTokenReceive : "0")}
-                  currencySymbol={buyInputMode === "usdt" ? currencyInfo.symbol : ""}
+                  amount={buyAmount || "0"}
+                  currencySymbol={currencyInfo.symbol}
                   availableBalance={`${formatCurrency(availableUsdt)} ${t("token.available")}`}
                 />
               </div>
@@ -598,259 +592,109 @@ export default function TokenDetailPage() {
                 </div>
               </div>
             </div>
-          ) : (
-            <div className="flex flex-col flex-1 min-h-0">
-              <div className="flex-1 overflow-y-auto px-6 pb-6">
-                <div className="flex flex-col items-center py-8">
-                  <p className="text-sm text-on-surface-variant mb-2">{t("token.estimatedReceive")}</p>
-                  <p className="text-[36px] font-bold text-primary-container leading-tight">{buyTokenReceive}</p>
-                  <p className="text-lg text-on-surface-variant mt-1">{token.symbol}</p>
-                  <div className="mt-4 px-4 py-1.5 rounded-full bg-primary-weak">
-                    <span className="text-xs text-primary-container">1 {token.symbol} = {token.usdtRate.toLocaleString()} USDT</span>
-                  </div>
-                </div>
-
-                <div className="bg-surface-container-high rounded-2xl overflow-hidden">
-                  <div className="flex items-center justify-between px-4 py-3.5 border-b border-outline-variant/30">
-                    <span className="text-sm text-on-surface-variant">{t("token.payAmount")}</span>
-                    <span className="text-sm font-medium text-foreground">{formatCurrency(buyUsdtSpent)}</span>
-                  </div>
-                  <div className="flex items-center justify-between px-4 py-3.5 border-b border-outline-variant/30">
-                    <span className="text-sm text-on-surface-variant">{t("token.networkFee")}</span>
-                    <span className="text-sm text-foreground">{formatCurrency(0.0005)}</span>
-                  </div>
-                  <div className="flex items-center justify-between px-4 py-3.5">
-                    <span className="text-sm text-on-surface-variant">{t("token.maxSlippage")}</span>
-                    <span className="text-sm text-primary-container">0.5%</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="px-6 pb-8 pt-4 flex flex-col gap-3 shrink-0">
-                <button
-                  onClick={handleConfirmTrade}
-                  className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold active:scale-[0.98] transition-transform glow-primary"
-                >
-                  {t("token.confirmTrade")}
-                </button>
-                <button
-                  onClick={() => setShowBuyConfirm(false)}
-                  className="w-full h-12 rounded-2xl text-on-surface-variant text-sm font-medium active:scale-[0.98] transition-transform"
-                >
-                  {t("token.cancel")}
-                </button>
-              </div>
-            </div>
-          )}
         </SheetContent>
       </Sheet>
 
-      {/* Sell Flow Sheet */}
-      <Sheet open={showSellConfirm} onOpenChange={(o) => { if (!o) { setShowSellConfirm(false); setSellStep("input") } }}>
+      {/* Sell Input Sheet */}
+      <Sheet open={showSellInput} onOpenChange={(o) => { if (!o) setShowSellInput(false) }}>
         <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
           <header className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
-            {sellStep === "confirm" ? (
-              <button onClick={() => setSellStep("input")} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
-                <ChevronLeft className="w-6 h-6 text-foreground" />
-              </button>
-            ) : (
-              <div className="w-8" />
-            )}
+            <div className="w-8" />
             <h1 className="text-base font-semibold text-foreground flex-1 text-center">
-              {sellStep === "input" ? `${t("token.sellTitle")} ${token.symbol}` : t("token.confirmSell")}
+              {t("token.sellTitle")} {token.symbol}
             </h1>
-            <button onClick={() => setShowSellConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+            <button onClick={() => setShowSellInput(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
               <X className="w-6 h-6 text-foreground" />
             </button>
           </header>
 
-          {sellStep === "input" ? (
-            <div className="flex flex-col flex-1 min-h-0">
-              {/* Receive Token Selector */}
-              <div className="px-5 pt-3 shrink-0">
-                <PaymentMethodSelector
-                  tokenSymbol={receiveToken.symbol}
-                  tokenLogo={receiveToken.logo}
-                  label={t("token.receive")}
-                  onOpenSelector={() => setShowReceiveTokenSelector(true)}
-                  onSwap={() => { setSellAmount("") }}
+          <div className="flex flex-col flex-1 min-h-0">
+            {/* Receive Token Selector */}
+            <div className="px-5 pt-3 shrink-0">
+              <PaymentMethodSelector
+                tokenSymbol={receiveToken.symbol}
+                tokenLogo={receiveToken.logo}
+                label={t("token.receive")}
+                onOpenSelector={() => setShowReceiveTokenSelector(true)}
+                settingsValues={settings}
+                onSettingsChange={setSettings}
+              />
+            </div>
+
+            {/* Amount Display - centered */}
+            <div className="flex-1 flex items-center justify-center">
+              <TradeAmountDisplay
+                amount={sellAmount || "0"}
+                currencySymbol=""
+                availableBalance={`${availableToken.toFixed(4)} ${token.symbol} ${t("token.available")}`}
+              />
+            </div>
+
+            {/* Bottom: percentage + keypad + button */}
+            <div className="shrink-0">
+              <div className="px-5 mb-3">
+                <PercentageButtons
+                  options={[25, 50, 75, 100]}
+                  onSelect={handleSellAmountPercent}
+                  maxLabel="Max"
                 />
               </div>
-
-              {/* Amount Display - centered */}
-              <div className="flex-1 flex items-center justify-center">
-                <TradeAmountDisplay
-                  amount={sellInputMode === "token" ? sellAmount : (sellAmountNum > 0 ? sellTokenAmount.toFixed(6) : "0")}
-                  currencySymbol={sellInputMode === "usdt" ? currencyInfo.symbol : ""}
-                  availableBalance={`${availableToken.toFixed(4)} ${token.symbol} ${t("token.available")}`}
-                />
+              <div className="px-5">
+                <NumericKeypad onKeyPress={handleSellKeyPress} />
               </div>
-
-              {/* Bottom: percentage + keypad + button */}
-              <div className="shrink-0">
-                <div className="px-5 mb-3">
-                  <PercentageButtons
-                    options={[25, 50, 75, 100]}
-                    onSelect={handleSellAmountPercent}
-                    maxLabel="Max"
-                  />
-                </div>
-                <div className="px-5">
-                  <NumericKeypad onKeyPress={handleSellKeyPress} />
-                </div>
-                <div className="px-5 pb-6 pt-3">
-                  <button
-                    onClick={handleSellProceed}
-                    disabled={!sellAmount || sellTokenAmount <= 0}
-                    className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
-                      sellAmount && sellTokenAmount > 0
-                        ? sellTokenAmount > availableToken
-                          ? "bg-destructive/80 text-on-error"
-                          : "bg-primary-container text-on-primary-container glow-primary"
-                        : "bg-surface-container-highest text-on-surface-variant"
-                    }`}
-                  >
-                    {sellAmount && sellTokenAmount > availableToken
-                      ? t("token.insufficientBalance")
-                      : t("token.sellTitle")}
-                  </button>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="flex flex-col flex-1 min-h-0">
-              <div className="flex-1 overflow-y-auto px-6 pb-6">
-                <div className="flex flex-col items-center py-8">
-                  <p className="text-sm text-on-surface-variant mb-2">{t("token.estimatedReceive")}</p>
-                  <p className="text-[36px] font-bold text-primary-container leading-tight">{formatCurrency(parseFloat(sellUsdtAmount))}</p>
-                  <p className="text-sm text-on-surface-variant mt-1">{currencyInfo.code}</p>
-                  <div className="mt-4 px-4 py-1.5 rounded-full bg-primary-weak">
-                    <span className="text-xs text-primary-container">1 {token.symbol} = {token.usdtRate.toLocaleString()} USDT</span>
-                  </div>
-                </div>
-
-                <div className="bg-surface-container-high rounded-2xl overflow-hidden">
-                  <div className="flex items-center justify-between px-4 py-3.5 border-b border-outline-variant/30">
-                    <span className="text-sm text-on-surface-variant">{t("token.sellAmount")}</span>
-                    <span className="text-sm font-medium text-foreground">{sellTokenAmount.toFixed(6)} {token.symbol}</span>
-                  </div>
-                  <div className="flex items-center justify-between px-4 py-3.5 border-b border-outline-variant/30">
-                    <span className="text-sm text-on-surface-variant">{t("token.networkFee")}</span>
-                    <span className="text-sm text-foreground">{formatCurrency(0.0005)}</span>
-                  </div>
-                  <div className="flex items-center justify-between px-4 py-3.5">
-                    <span className="text-sm text-on-surface-variant">{t("token.maxSlippage")}</span>
-                    <span className="text-sm text-primary-container">0.5%</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="px-6 pb-8 pt-4 flex flex-col gap-3 shrink-0">
+              <div className="px-5 pb-6 pt-3">
                 <button
-                  onClick={handleConfirmTrade}
-                  className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold active:scale-[0.98] transition-transform glow-primary"
+                  onClick={handleSellProceed}
+                  disabled={!sellAmount || sellTokenAmount <= 0}
+                  className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
+                    sellAmount && sellTokenAmount > 0
+                      ? sellTokenAmount > availableToken
+                        ? "bg-destructive/80 text-on-error"
+                        : "bg-primary-container text-on-primary-container glow-primary"
+                      : "bg-surface-container-highest text-on-surface-variant"
+                  }`}
                 >
-                  {t("token.confirmTrade")}
-                </button>
-                <button
-                  onClick={() => setShowSellConfirm(false)}
-                  className="w-full h-12 rounded-2xl text-on-surface-variant text-sm font-medium active:scale-[0.98] transition-transform"
-                >
-                  {t("token.cancel")}
+                  {sellAmount && sellTokenAmount > availableToken
+                    ? t("token.insufficientBalance")
+                    : t("token.sellTitle")}
                 </button>
               </div>
             </div>
-          )}
-        </SheetContent>
-      </Sheet>
-
-      {/* Trade Success Sheet */}
-
-      <Sheet open={showTradeSuccess} onOpenChange={setShowTradeSuccess}>
-        <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
-          <div className="px-6 pt-8 pb-6">
-            <div className="flex flex-col items-center mb-8">
-              <div className="relative mb-5">
-                <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center">
-                    <Check className="w-7 h-7 text-primary-container" strokeWidth={2.5} />
-                  </div>
-                </div>
-              </div>
-              <h2 className="text-xl font-bold text-foreground mb-1">{t("token.tradeSuccess")}</h2>
-              <p className="text-[32px] font-bold text-primary-container leading-tight">
-                {tradeType === "buy" 
-                  ? `+${(buyUsdtAmount / token.usdtRate).toFixed(6)} ${token.symbol}`
-                  : `+${sellUsdtAmount} USDT`
-                }
-              </p>
-              <p className="text-sm text-on-surface-variant mt-1">{txTime}</p>
-            </div>
-
-            <div className="bg-surface-container-high rounded-2xl p-4 mb-5 space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-on-surface-variant">
-                  {tradeType === "buy" ? t("token.payAmount") : t("token.sellAmount")}
-                </span>
-                <span className="text-sm font-medium text-foreground">
-                  {tradeType === "buy" ? formatCurrency(buyUsdtAmount) : `${sellTokenAmount.toFixed(6)} ${token.symbol}`}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-on-surface-variant">{t("token.rate")}</span>
-                <span className="text-sm text-foreground">1 {token.symbol} = {formatCurrency(token.usdtRate)}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-on-surface-variant">{t("token.fee")}</span>
-                <span className="text-sm text-foreground">{formatCurrency(0.0005)}</span>
-              </div>
-            </div>
-
-            <div className="bg-surface-container-high rounded-2xl p-4">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs text-on-surface-variant">{t("token.txHash")}</span>
-                <button onClick={handleCopy} className="flex items-center gap-1 text-xs text-primary-container">
-                  {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copied ? t("token.copied") : t("token.copy")}
-                </button>
-              </div>
-              <p className="text-xs text-foreground break-all leading-relaxed">{txHash}</p>
-            </div>
-          </div>
-
-          <div className="px-6 pb-8 shrink-0">
-            <button
-              onClick={() => setShowTradeSuccess(false)}
-              className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold active:scale-[0.98] transition-transform glow-primary"
-            >
-              {t("token.done")}
-            </button>
           </div>
         </SheetContent>
       </Sheet>
-
-      {/* Flow Components */}
-      <SendFlow
-        open={showSendFlow}
-        onClose={() => setShowSendFlow(false)}
-        preselectedToken={token.symbol}
+      
+      {/* Trade Flow Sheet (AI check -> Confirm -> Success) */}
+      <TradeFlowSheet
+        open={showTradeFlow}
+        onClose={() => setShowTradeFlow(false)}
+        config={{
+          type: tradeType,
+          paySymbol: tradeType === "buy" ? payToken.symbol : token.symbol,
+          payAmount: tradeType === "buy" ? buyAmount : sellAmount,
+          payLogo: tradeType === "buy" ? payToken.logo : token.logo,
+          receiveSymbol: tradeType === "buy" ? token.symbol : receiveToken.symbol,
+          receiveAmount: tradeType === "buy" ? buyTokenReceive : sellUsdtAmount,
+          receiveLogo: tradeType === "buy" ? token.logo : receiveToken.logo,
+          exchangeRate: token.usdtRate,
+          networkFee: "0.0005 USDT",
+          slippage: settings.slippage,
+          aiRiskControl: settings.aiRiskControl,
+          onConfirm: handleTradeConfirm,
+        }}
       />
 
-      <ReceiveSheet
-        open={showReceiveSheet}
-        onClose={() => setShowReceiveSheet(false)}
-      />
-
-      {/* Pay Token Selector */}
+      {/* Pay Token Selector — buying: user pays with tokens they own */}
       <TokenSelectorSheet
         open={showPayTokenSelector}
         onClose={() => setShowPayTokenSelector(false)}
         onSelect={(sym, name, logo) => { setPayToken({ symbol: sym, name, logo }); setBuyAmount("") }}
         title={t("token.youPay")}
         excludeSymbol={token.symbol}
+        onlyOwned
       />
 
-      {/* Receive Token Selector */}
+      {/* Receive Token Selector — selling: user receives any token */}
       <TokenSelectorSheet
         open={showReceiveTokenSelector}
         onClose={() => setShowReceiveTokenSelector(false)}
@@ -858,6 +702,7 @@ export default function TokenDetailPage() {
         title={t("token.youReceive")}
         excludeSymbol={token.symbol}
       />
+
     </div>
   )
 }

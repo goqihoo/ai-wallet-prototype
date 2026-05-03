@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useMemo } from "react"
-import { ChevronLeft, ChevronRight, Search, Clipboard, QrCode, Clock, Shield, ArrowUpDown, Check, Loader2, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Search, Clipboard, QrCode, Clock, ArrowUpDown, Wallet, AlertTriangle, Copy, ChevronDown, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TradeAmountDisplay } from "@/components/trade-amount-display"
 import { NumericKeypad } from "@/components/numeric-keypad"
@@ -10,6 +10,12 @@ import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
+import { useTransactions } from "@/lib/transaction-context"
+import { RecipientAddressCard, type RiskLevel } from "@/components/recipient-address-card"
+import { AiCheckBanner } from "@/components/ai-check-banner"
+import { AiCheckStatus } from "@/components/ai-check-status"
+import { RiskConfirmDialog } from "@/components/risk-confirm-dialog"
+import { SuccessIcon } from "@/components/success-icon"
 import { TokenCard } from "@/components/token-card"
 import { ContactItem } from "@/components/contact-item"
 import { SearchInput } from "@/components/search-input"
@@ -27,6 +33,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const { t } = useTranslation()
   const { currency, convertFromUSD, formatCurrency, formatNative } = useCurrency()
   const { tokenBalances, sellToken } = useWallet()
+  const { addTransaction } = useTransactions()
   const contacts = useMemo(() => loadContacts(), [])
 
   // Build token list from wallet context — only tokens with balance > 0
@@ -59,7 +66,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const [addressChecked, setAddressChecked] = useState(false)
   // true = input in fiat (user's selected currency), false = input in token
   const [showInFiat, setShowInFiat] = useState(false)
-  const [riskAcknowledged, setRiskAcknowledged] = useState(false)
+  const [showConfirmDialog, setShowConfirmDialog] = useState(false)
   const [showTxDetails, setShowTxDetails] = useState(false)
 
   useEffect(() => {
@@ -68,7 +75,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         setStep(1); setSelectedToken(null); setAddress(""); setAddressRisk("safe"); setTransactionRisk("safe")
         setAmount(""); setSearchToken(""); setAiResult(null)
         setAddressChecking(false); setAddressChecked(false)
-        setShowInFiat(false); setRiskAcknowledged(false); setShowTxDetails(false)
+        setShowInFiat(false); setShowTxDetails(false)
       }, 300)
     } else if (open && preselectedToken && initialToken) {
       // When opening with preselectedToken, initialize to step 2
@@ -83,7 +90,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
       setAddressChecking(false)
       setAddressChecked(false)
       setShowInFiat(false)
-      setRiskAcknowledged(false)
       setShowTxDetails(false)
     }
   }, [open, preselectedToken, initialToken])
@@ -105,32 +111,68 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
   const handleSelectContact = (contact: typeof contacts[0]) => {
     setAddress(contact.address)
-    setAddressRisk(contact.risk)
-    setTransactionRisk(contact.txRisk)
     setStep(3)
+    // Start address check when entering step 3
+    startAddressCheck(contact.address)
+  }
+
+  // Start address risk check (called when entering step 3)
+  const startAddressCheck = (addr: string) => {
+    setAddressChecking(true)
+    setAddressChecked(false)
+    setTimeout(() => {
+      setAddressChecking(false)
+      setAddressChecked(true)
+      // Check if address exists in contacts
+      const knownContact = contacts.find(c => c.address.toLowerCase() === addr.toLowerCase())
+      if (knownContact) {
+        setAddressRisk(knownContact.status)
+        setTransactionRisk(knownContact.txStatus || "safe")
+      } else {
+        // Unknown address - mark as safe by default
+        setAddressRisk("safe")
+        setTransactionRisk("safe")
+      }
+    }, 1200)
   }
 
   const handleAddressSubmit = () => {
     if (address.length > 0) {
-      setAddressRisk("safe")
-      setTransactionRisk("safe")
       setStep(3)
+      startAddressCheck(address)
     }
+  }
+
+  const proceedToAiCheck = () => {
+    setStep(4)
+    setAiResult("checking")
+    setTimeout(() => {
+      if (transactionRisk === "dangerous") {
+        setAiResult("dangerous")
+      } else if (addressRisk === "risky" || transactionRisk === "risky") {
+        setAiResult("risky")
+      } else {
+        setAiResult("safe")
+      }
+    }, 2200)
   }
 
   const handleAmountSubmit = () => {
     if (amount.length > 0 && parseFloat(amount) > 0 && addressRisk !== "dangerous") {
-      setStep(4)
-      setAiResult("checking")
-      setTimeout(() => {
-        if (transactionRisk === "dangerous") {
-          setAiResult("dangerous")
-        } else if (addressRisk === "risky" || transactionRisk === "risky") {
-          setAiResult("risky")
-        } else {
-          setAiResult("safe")
-        }
-      }, 2200)
+      if (addressRisk === "risky") {
+        setShowConfirmDialog(true)
+      } else {
+        proceedToAiCheck()
+      }
+    }
+  }
+
+  const handleConfirmDialog = () => {
+    setShowConfirmDialog(false)
+    if (step === 4) {
+      handleConfirmSend()
+    } else {
+      proceedToAiCheck()
     }
   }
 
@@ -139,6 +181,16 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
       const tokenAmt = parseFloat(getTokenAmount())
       const usdValue = tokenAmt * selectedToken.price
       sellToken(selectedToken.symbol, tokenAmt, usdValue)
+      
+      // Record transaction
+      addTransaction({
+        type: "send",
+        status: "success",
+        symbol: selectedToken.symbol,
+        amount: `-${tokenAmt}`,
+        usdValue,
+        toAddress: address,
+      })
     }
     setStep(5)
   }
@@ -210,18 +262,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
   const getTitle = () => step === 1 ? t("send.selectToken") : `${selectedToken?.symbol || ""} ${t("send.title")}`
 
-  // Risk styling helpers
-  const riskBorderClass = () => {
-    if (!addressChecked) return "border border-outline-variant"
-    if (addressRisk === "dangerous") return "border-2 border-[#ef4444]"
-    if (addressRisk === "risky") return "border-2 border-[#f59e0b]"
-    return "border border-outline-variant"
-  }
-
-  const scanBorderClass = () => {
-    if (addressChecking) return "border-2 border-primary-container"
-    return riskBorderClass()
-  }
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
@@ -274,7 +314,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         {step === 2 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
             <div className="flex-1 overflow-auto px-4 py-4">
-              <div className="flex items-center gap-2 px-4 py-3 bg-surface-container-high rounded-2xl mb-3">
+              <div className="flex items-center gap-2 px-4 py-3 rounded-2xl mb-3 bg-surface-container-high border border-outline-variant">
                 <Search className="w-5 h-5 text-on-surface-variant shrink-0" />
                 <input
                   type="text" placeholder={t("send.addressPlaceholder")}
@@ -282,8 +322,9 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant outline-none"
                 />
               </div>
+
               <div className="flex gap-3 mb-6">
-                <button onClick={() => { setAddress("0x742d35Cc6634C0532925a3b844Bc454e4438f44e"); setAddressRisk("safe") }}
+                <button onClick={() => setAddress("0x742d35Cc6634C0532925a3b844Bc454e4438f44e")}
                   className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest active:scale-95 transition-all">
                   <Clipboard className="w-4 h-4 text-primary-container" />
                   <span className="text-sm text-foreground">{t("send.paste")}</span>
@@ -314,19 +355,17 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   ))}
                 </div>
               </div>
-
-              {/* Security Tip */}
-              <div className="flex gap-3 p-4 bg-primary-weak rounded-2xl">
-                <Shield className="w-5 h-5 text-primary-container shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-sm font-medium text-foreground mb-1">{t("send.securityTipTitle")}</p>
-                  <p className="text-xs text-on-surface-variant leading-relaxed">{t("send.securityTipDesc")}</p>
-                </div>
-              </div>
             </div>
             <div className="px-4 pb-8 pt-4">
-              <button onClick={handleAddressSubmit} disabled={!address}
-                className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${address ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
+              <button 
+                onClick={handleAddressSubmit} 
+                disabled={!address}
+                className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
+                  address
+                    ? "bg-primary-container glow-primary text-on-primary-container" 
+                    : "bg-surface-container-highest text-on-surface-variant cursor-not-allowed"
+                }`}
+              >
                 {t("send.continue")}
               </button>
             </div>
@@ -339,76 +378,30 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             <div className="px-4 py-2 flex flex-col flex-1 overflow-y-auto">
 
               {/* Recipient address card */}
-              <div className={`px-4 py-4 bg-surface-container-high rounded-[18px] mb-8 relative overflow-visible transition-all min-h-[80px] flex flex-col justify-center ${scanBorderClass()}`}>
-                {addressChecking && (
-                  <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[18px]">
-                    {/* scan line */}
-                    <div className="scan-line absolute left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[var(--color-primary-container)] to-transparent opacity-90" />
-                    {/* glow trail */}
-                    <div className="scan-trail absolute left-0 right-0 h-16 bg-gradient-to-b from-[var(--color-primary-container)]/20 to-transparent" />
-                    {/* top & bottom edge pulse */}
-                    <div className="absolute inset-x-0 top-0 h-[1px] bg-[var(--color-primary-container)]/40 scan-pulse" />
-                    <div className="absolute inset-x-0 bottom-0 h-[1px] bg-[var(--color-primary-container)]/40 scan-pulse" />
-                  </div>
-                )}
-                <style>{`
-                  @keyframes scanLine {
-                    0%   { top: -4px; opacity: 0; }
-                    5%   { opacity: 1; }
-                    95%  { opacity: 1; }
-                    100% { top: calc(100% + 4px); opacity: 0; }
-                  }
-                  @keyframes scanTrail {
-                    0%   { top: -64px; }
-                    100% { top: 100%; }
-                  }
-                  @keyframes scanPulse {
-                    0%, 100% { opacity: 0.2; }
-                    50%      { opacity: 0.7; }
-                  }
-                  .scan-line  { animation: scanLine  1.4s cubic-bezier(0.4,0,0.6,1) infinite; }
-                  .scan-trail { animation: scanTrail 1.4s cubic-bezier(0.4,0,0.6,1) infinite; }
-                  .scan-pulse { animation: scanPulse 1.4s ease-in-out infinite; }
-                `}</style>
-                <div className="flex items-center gap-3">
-                  <div className={`w-12 h-12 rounded-[12px] shrink-0 flex items-center justify-center ${addressChecked && addressRisk === "dangerous" ? "bg-[#ef4444]/20" : addressChecked && addressRisk === "risky" ? "bg-[#f59e0b]/20" : "bg-primary-container/20"}`}>
-                    <Wallet className={`w-6 h-6 ${addressChecked && addressRisk === "dangerous" ? "text-[#ef4444]" : addressChecked && addressRisk === "risky" ? "text-[#f59e0b]" : "text-primary-container"}`} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <p className="text-xs text-on-surface-variant">{t("send.recipientAddress")}</p>
-                      {addressChecked && addressRisk === "safe" ? (
-                        <div className="flex items-center gap-1 text-[#22c55e]">
-                          <Shield className="w-4 h-4" />
-                          <span className="text-xs">{t("send.noRisk")}</span>
-                        </div>
-                      ) : null}
-                    </div>
-                    <p className="text-sm font-medium text-foreground font-mono">{formatAddress(address)}</p>
-                  </div>
-                </div>
-                {/* Risk warning - floats below the box */}
-                {addressChecked && addressRisk === "risky" && (
-                  <p className="absolute top-full left-0 right-0 text-xs text-[#f59e0b] flex items-center gap-1.5 pt-2 px-1 z-10">
-                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                    {t("send.riskyAddressWarning")}
-                  </p>
-                )}
-              </div>
+              <RecipientAddressCard
+                address={address}
+                checking={addressChecking}
+                checked={addressChecked}
+                risk={addressRisk as RiskLevel}
+                formatAddress={formatAddress}
+              />
+
+              {/* Risky address: warning banner */}
+              {addressChecked && addressRisk === "risky" && (
+                <AiCheckBanner
+                  variant="risky"
+                  title={t("send.riskyAddressTitle")}
+                  description={t("send.riskyAddressDesc")}
+                />
+              )}
 
               {/* Dangerous: AI block banner */}
               {addressChecked && addressRisk === "dangerous" ? (
-                <div className="p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-xl">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-[#ef4444]/20 flex items-center justify-center shrink-0">
-                      <Shield className="w-5 h-5 text-[#ef4444]" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-[#ef4444] mb-1">{t("send.dangerousBlockTitle")}</p>
-                      <p className="text-xs text-[#ef4444]/80 leading-relaxed">{t("send.dangerousBlockDesc")}</p>
-                    </div>
-                  </div>
-                </div>
+                <AiCheckBanner
+                  variant="dangerous"
+                  title={t("send.dangerousBlockTitle")}
+                  description={t("send.dangerousBlockDesc")}
+                />
               ) : (
                 <TradeAmountDisplay
                   amount={getDisplayAmount()}
@@ -426,12 +419,18 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 </div>
 
                 <div className="px-5 pb-6 pt-3">
-                  <button onClick={handleAmountSubmit}
-                    disabled={!amount || parseFloat(amount) <= 0}
-                    className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${amount && parseFloat(amount) > 0 ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
-                    {t("send.continue")}
-                  </button>
+                  {(() => {
+                    const canContinue = !!amount && parseFloat(amount) > 0 && addressChecked && !addressChecking
+                    return (
+                      <button onClick={handleAmountSubmit}
+                        disabled={!canContinue}
+                        className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${canContinue ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
+                        {t("send.continue")}
+                      </button>
+                    )
+                  })()}
                 </div>
+
               </div>
             )}
 
@@ -450,77 +449,86 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         {step === 4 && (
           <div className="flex flex-col h-[calc(100%-60px)] overflow-hidden">
             <div className="flex-1 overflow-auto px-5 py-5">
-              {/* Status Header */}
-              <div className="flex items-center gap-2 mb-5">
-                {aiResult === "checking" && <Loader2 className="w-5 h-5 text-primary-container animate-spin shrink-0" />}
-                {aiResult === "safe" && <ShieldCheck className="w-5 h-5 shrink-0" style={{ color: "var(--color-positive)" }} />}
-                {aiResult === "risky" && <AlertTriangle className="w-5 h-5 shrink-0" style={{ color: "var(--color-warning)" }} />}
-                {aiResult === "dangerous" && <XCircle className="w-5 h-5 shrink-0" style={{ color: "var(--color-negative)" }} />}
-                <div>
-                  <p className="text-base font-semibold text-foreground leading-tight">
-                    {aiResult === "checking" && t("send.aiChecking")}
-                    {aiResult === "safe" && t("send.aiSafe")}
-                    {aiResult === "risky" && t("send.aiRisky")}
-                    {aiResult === "dangerous" && t("send.aiDangerous")}
-                  </p>
-                  <p className="text-xs text-on-surface-variant">
-                    {aiResult === "checking" && t("send.aiCheckingDesc")}
-                    {aiResult === "safe" && t("send.aiSafeDesc")}
-                    {aiResult === "risky" && t("send.aiRiskyDesc")}
-                    {aiResult === "dangerous" && t("send.aiDangerousDesc")}
-                  </p>
-                </div>
-              </div>
 
-              {/* Transaction Summary Card */}
-              <div className="bg-surface-container-high rounded-2xl p-4 mb-4">
-                <div className="flex items-center gap-3 mb-4">
+              {/* AI Status Hero */}
+              <AiCheckStatus
+                status={aiResult}
+                title={
+                  aiResult === "checking" ? t("send.aiChecking") :
+                  aiResult === "safe"      ? t("send.aiSafe") :
+                  aiResult === "risky"     ? t("send.aiRisky") :
+                  t("send.aiDangerous")
+                }
+                description={
+                  aiResult === "checking" ? t("send.aiCheckingDesc") :
+                  aiResult === "safe"      ? t("send.aiSafeDesc") :
+                  aiResult === "risky"     ? t("send.aiRiskyDesc") :
+                  t("send.aiDangerousDesc")
+                }
+                className="mb-5"
+              />
+
+              {/* Transaction Summary Card - Collapsible */}
+              <div className="bg-surface-container-high rounded-2xl mb-4 [animation:fade-in-up_0.3s_0.05s_ease_both] overflow-hidden">
+                <button
+                  onClick={() => setShowTxDetails(!showTxDetails)}
+                  className="w-full flex items-center gap-3 px-4 py-4 text-left"
+                >
+                  {/* Token logo with neutral bg */}
                   {selectedToken && (
-                    <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
-                      <Image src={selectedToken.logo} alt={selectedToken.symbol} width={40} height={40} className="w-full h-full object-cover" />
+                    <div className="w-11 h-11 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 overflow-hidden">
+                      <Image src={selectedToken.logo} alt={selectedToken.symbol} width={44} height={44} className="w-full h-full object-cover" />
                     </div>
                   )}
+
+                  {/* Label + amount */}
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs text-on-surface-variant">{t("send.sendingAmount")}</p>
-                    <p className="text-xl font-bold text-foreground">{getTokenAmount()} {selectedToken?.symbol}</p>
-                    <p className="text-xs text-on-surface-variant mt-0.5">
-                      {selectedToken && getSendFiatValue()}
-                    </p>
+                    <p className="text-xs text-on-surface-variant mb-0.5">{t("send.sendingAmount")}</p>
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-2xl font-bold text-foreground leading-none tracking-tight">{getTokenAmount()}</span>
+                      <span className="text-sm font-semibold text-on-surface-variant">{selectedToken?.symbol}</span>
+                    </div>
                   </div>
-                </div>
-                <div className="h-px bg-outline-variant/30 mb-3" />
-                <div className="space-y-2">
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="text-xs text-on-surface-variant shrink-0">{t("send.recipientShort")}</span>
-                    <span className="text-xs text-foreground text-right break-all">{address}</span>
+
+                  {/* Expand chevron */}
+                  <ChevronDown className={`w-4 h-4 text-on-surface-variant shrink-0 transition-transform duration-200 ${showTxDetails ? "rotate-180" : ""}`} />
+                </button>
+
+                {/* Expanded details */}
+                {showTxDetails && (
+                  <div className="mx-4 mb-3 rounded-xl bg-surface-container-highest overflow-hidden animate-fade-in-up">
+                    <div className="flex items-center justify-between px-3 py-2.5">
+                      <span className="text-xs text-on-surface-variant">{t("send.estimatedValue")}</span>
+                      <span className="text-xs font-medium text-foreground">{selectedToken && getSendFiatValue()}</span>
+                    </div>
+                    <div className="h-px bg-outline-variant/20 mx-3" />
+                    <div className="flex items-start justify-between px-3 py-2.5 gap-3">
+                      <span className="text-xs text-on-surface-variant shrink-0">{t("send.recipientShort")}</span>
+                      <span className="text-xs font-medium text-foreground text-right break-all font-mono">{address}</span>
+                    </div>
+                    <div className="h-px bg-outline-variant/20 mx-3" />
+                    <div className="flex items-center justify-between px-3 py-2.5">
+                      <span className="text-xs text-on-surface-variant">{t("send.estimatedFee")}</span>
+                      <span className="text-xs font-medium text-foreground">~0.00042 ETH</span>
+                    </div>
                   </div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs text-on-surface-variant">{t("send.estimatedFee")}</span>
-                    <span className="text-xs text-foreground">~0.00042 ETH</span>
-                  </div>
-                </div>
+                )}
               </div>
 
-              {/* Risk Warning Banner — risky */}
-              {aiResult === "risky" && (
-                <div className="rounded-2xl p-4 mb-4" style={{ background: "color-mix(in srgb, var(--color-warning) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--color-warning) 25%, transparent)" }}>
-                  <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--color-warning)" }}>{t("send.riskWarningDesc")}</p>
-                  <button
-                    onClick={() => setRiskAcknowledged(v => !v)}
-                    className="flex items-center gap-2"
-                  >
-                    <div className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-all shrink-0`} style={riskAcknowledged ? { background: "var(--color-warning)", borderColor: "var(--color-warning)" } : { borderColor: "var(--color-warning)" }}>
-                      {riskAcknowledged && <Check className="w-2.5 h-2.5 text-white" strokeWidth={3} />}
-                    </div>
-                    <span className="text-sm text-foreground">{t("send.riskAcknowledge")}</span>
-                  </button>
+              {/* AI result banners — animate in */}
+              {aiResult === "safe" && (
+                <div className="[animation:fade-in-up_0.35s_0.15s_ease_both]">
+                  <AiCheckBanner variant="safe" title={t("send.safeConfirmTitle")} description={t("send.safeConfirmDesc")} />
                 </div>
               )}
-
-              {/* Dangerous Reason Banner */}
+              {aiResult === "risky" && (
+                <div className="[animation:fade-in-up_0.35s_0.15s_ease_both]">
+                  <AiCheckBanner variant="risky" title={t("send.riskWarningTitle")} description={t("send.riskWarningDesc")} />
+                </div>
+              )}
               {aiResult === "dangerous" && (
-                <div className="rounded-2xl p-4 mb-4" style={{ background: "color-mix(in srgb, var(--color-negative) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--color-negative) 25%, transparent)" }}>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--color-negative)" }}>{t("send.dangerousDesc")}</p>
+                <div className="[animation:fade-in-up_0.35s_0.15s_ease_both]">
+                  <AiCheckBanner variant="dangerous" title={t("send.dangerousTitle")} description={t("send.dangerousDesc")} />
                 </div>
               )}
             </div>
@@ -535,10 +543,10 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 </button>
               ) : (
                 <button
-                  onClick={handleConfirmSend}
-                  disabled={aiResult === "checking" || (aiResult === "risky" && !riskAcknowledged)}
+                  onClick={aiResult === "risky" ? () => setShowConfirmDialog(true) : handleConfirmSend}
+                  disabled={aiResult === "checking"}
                   className={`w-full py-4 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
-                    aiResult === "safe" || (aiResult === "risky" && riskAcknowledged)
+                    aiResult === "safe" || aiResult === "risky"
                       ? "bg-primary-container glow-primary text-on-primary-container"
                       : "bg-surface-container-highest text-on-surface-variant cursor-not-allowed"
                   }`}>
@@ -553,9 +561,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         {step === 5 && (
           <div className="flex flex-col flex-1 min-h-0">
             <div className="flex-1 flex flex-col items-center px-4 py-10 overflow-y-auto">
-              <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center mb-4">
-                <Check className="w-10 h-10 text-primary-container" />
-              </div>
+              <SuccessIcon size="md" className="mb-4" />
               <p className="text-[20px] font-semibold text-primary-container mb-6">{t("send.transferSuccess")}</p>
               <p className="text-[40px] font-bold text-foreground mb-1">
                 {getTokenAmount()} <span className="text-[24px] font-medium text-on-surface-variant">{selectedToken?.symbol}</span>
@@ -614,6 +620,18 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             </div>
           </div>
         )}
+
+        {/* Risk Warning Dialog — top-level overlay, works for both step 3 and step 4 */}
+        <RiskConfirmDialog
+          open={showConfirmDialog}
+          level="risky"
+          title={t("send.riskDialogTitle")}
+          description={t("send.riskDialogDesc")}
+          cancelLabel={t("send.cancel")}
+          confirmLabel={t("send.continueAnyway")}
+          onCancel={() => setShowConfirmDialog(false)}
+          onConfirm={handleConfirmDialog}
+        />
       </SheetContent>
     </Sheet>
   )

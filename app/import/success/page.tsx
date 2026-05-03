@@ -6,6 +6,7 @@ import Link from "next/link"
 import { Suspense } from "react"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
+import { StepIndicator } from "@/components/step-indicator"
 
 // Confetti particle component
 function Confetti() {
@@ -79,7 +80,11 @@ function ImportSuccessContent() {
   }, [])
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container relative">
+    <div className="h-screen overflow-hidden flex flex-col bg-background">
+      {/* Header */}
+      <header className="flex items-center justify-center px-4 pt-3 pb-3 shrink-0 border-b border-outline-variant/20">
+        <StepIndicator currentStep={3} totalSteps={3} />
+      </header>
       {/* Confetti celebration */}
       {showConfetti && <Confetti />}
 
@@ -95,7 +100,7 @@ function ImportSuccessContent() {
           {/* Main icon container */}
           <div className="relative flex items-center justify-center w-28 h-28 rounded-full border-2 animate-scale-in" style={{ backgroundColor: 'var(--primary-weak)', borderColor: 'var(--primary-accent)', boxShadow: '0 0 60px var(--primary-accent)' }}>
             <div className="flex items-center justify-center w-16 h-16 rounded-full shadow-lg" style={{ backgroundColor: 'var(--primary-container)' }}>
-              <Check className="w-8 h-8 text-white animate-check-draw" strokeWidth={3} />
+              <Check className="w-8 h-8 text-on-primary-container animate-check-draw" strokeWidth={3} />
             </div>
           </div>
 
@@ -108,14 +113,11 @@ function ImportSuccessContent() {
 
         {/* Title and description */}
         <div className="text-center mt-12 mb-10 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
-          <h1
-            className="text-[32px] font-semibold text-foreground mb-3 leading-10 tracking-[-0.01em]"
-            style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}
-          >
-            你的钱包回来了
+          <h1 className="text-3xl font-semibold text-foreground mb-3 leading-10 tracking-tight">
+            {t("import.success.title")}
           </h1>
           <p className="text-base text-on-surface-variant leading-6 px-2">
-            你的资产现在由你完全掌控，AI 将帮你安全管理
+            {t("import.success.desc")}
           </p>
         </div>
       </main>
@@ -124,10 +126,9 @@ function ImportSuccessContent() {
       <footer className="px-5 pb-10 pt-4 shrink-0 flex flex-col gap-3">
         <Link
           href="/home?from=import"
-          className="flex items-center justify-center w-full h-14 rounded-lg bg-primary-container hover:opacity-90 text-white text-base font-semibold transition-all active:scale-[0.98]"
-          style={{ boxShadow: '0 0 20px var(--primary-accent)' }}
+          className="flex items-center justify-center w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold transition-all active:scale-[0.98] glow-primary"
         >
-          进入钱包
+          {t("import.success.enterWallet")}
         </Link>
       </footer>
     </div>

@@ -1,0 +1,95 @@
+"use client"
+
+import { Shield, Check } from "lucide-react"
+import { useTranslation } from "@/lib/language-context"
+
+type AiBannerVariant = "safe" | "risky" | "dangerous"
+
+const config = {
+  safe: {
+    bg:        "var(--color-positive-bg)",
+    border:    "var(--color-positive)",
+    color:     "var(--color-positive)",
+  },
+  risky: {
+    bg:        "var(--color-warning-bg)",
+    border:    "var(--color-warning)",
+    color:     "var(--color-warning)",
+  },
+  dangerous: {
+    bg:        "var(--error-container)",
+    border:    "var(--color-error)",
+    color:     "var(--color-error)",
+  },
+} as const
+
+interface AiCheckBannerProps {
+  variant: AiBannerVariant
+  title: string
+  description: string
+  /** risky only: whether the user has acknowledged the risk */
+  acknowledged?: boolean
+  onAcknowledge?: () => void
+  className?: string
+}
+
+export function AiCheckBanner({
+  variant,
+  title,
+  description,
+  acknowledged,
+  onAcknowledge,
+  className = "",
+}: AiCheckBannerProps) {
+  const { t } = useTranslation()
+  const { bg, border, color } = config[variant]
+
+  return (
+    <div
+      className={`rounded-2xl p-4 mb-4 border ${className}`}
+      style={{ background: bg, borderColor: border }}
+    >
+      <div className="flex items-start gap-3">
+        {/* Shield Icon in Circle */}
+        <div
+          className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 border-2"
+          style={{ background: color, borderColor: color }}
+        >
+          <Shield className="w-6 h-6 text-white" strokeWidth={1.5} />
+        </div>
+
+        {/* Text */}
+        <div className="flex-1 min-w-0">
+          <p className="text-sm font-semibold mb-1" style={{ color }}>
+            {title}
+          </p>
+          <p className="text-sm leading-relaxed" style={{ color }}>
+            {description}
+          </p>
+
+          {/* Risky: acknowledge checkbox */}
+          {variant === "risky" && onAcknowledge !== undefined && (
+            <button
+              onClick={onAcknowledge}
+              className="flex items-center gap-2 mt-3"
+            >
+              <div
+                className="w-4 h-4 rounded border-2 flex items-center justify-center transition-all shrink-0"
+                style={
+                  acknowledged
+                    ? { background: color, borderColor: color }
+                    : { borderColor: color }
+                }
+              >
+                {acknowledged && (
+                  <Check className="w-2.5 h-2.5 text-white" strokeWidth={3} />
+                )}
+              </div>
+              <span className="text-sm text-foreground">{t("send.riskAcknowledge")}</span>
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

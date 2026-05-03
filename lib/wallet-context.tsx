@@ -320,6 +320,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       localStorage.removeItem('wallet_isBackedUp')
       localStorage.removeItem('wallet_tokenBalances')
       localStorage.removeItem('wallet_fiatBalance')
+      localStorage.removeItem('wallet_transactions')
     }
     // Reset all state to initial values
     setOnboardingMethodState(null)

@@ -1,18 +1,22 @@
 "use client"
 
-import { useState } from "react"
-import { ChevronDown, ArrowUpDown, HelpCircle, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck, Wallet } from "lucide-react"
+import { useState, useEffect } from "react"
+import { useSearchParams } from "next/navigation"
+import { ChevronDown, RefreshCw, ChevronUp, ShieldCheck, Wallet, Info } from "lucide-react"
+import { SwapSettingsControl, type SwapSettingsValues } from "@/components/swap-settings-control"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
-import { Sheet, SheetContent } from "@/components/ui/sheet"
+
 import { TokenSelectSheet, type SelectableToken } from "@/components/token-select-sheet"
 import { useCurrency } from "@/lib/currency-context"
 import { useWallet } from "@/lib/wallet-context"
+import { useTransactions } from "@/lib/transaction-context"
 import Image from "next/image"
 import { SwapCard } from "@/components/swap-card"
+import { TradeFlowSheet } from "@/components/trade-flow-sheet"
 
 // All tokens (for To selector)
 const ALL_TOKENS = WHITELIST_TOKENS.map((t) => ({
@@ -36,45 +40,85 @@ function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: s
 
 export default function SwapPage() {
   const { t } = useTranslation()
+  const searchParams = useSearchParams()
 
   const { formatCurrency } = useCurrency()
   const { tokenBalances } = useWallet()
+  const { addTransaction } = useTransactions()
 
-  // From selector: only tokens with balance > 0
+  // Get pre-filled tokens from URL params (e.g., /swap?pay=USDC&receive=ETH)
+  const paySymbolParam = searchParams.get("pay")
+  const receiveSymbolParam = searchParams.get("receive")
+  
+  const defaultPayToken = (paySymbolParam && ALL_TOKENS.find(t => t.symbol === paySymbolParam)) 
+    || ALL_TOKENS.find(t => t.symbol === "USDT") 
+    || ALL_TOKENS[0]
+  const defaultReceiveToken = (receiveSymbolParam && ALL_TOKENS.find(t => t.symbol === receiveSymbolParam)) 
+    || ALL_TOKENS.find(t => t.symbol === "ETH") 
+    || ALL_TOKENS[1]
+
+  const [payAmount, setPayAmount] = useState("")
+  const [payToken, setPayToken] = useState(defaultPayToken)
+  const [receiveToken, setReceiveToken] = useState(defaultReceiveToken)
+  
+  // Update tokens when URL params change
+  useEffect(() => {
+    if (paySymbolParam) {
+      const found = ALL_TOKENS.find(t => t.symbol === paySymbolParam)
+      if (found) setPayToken(found)
+    }
+    if (receiveSymbolParam) {
+      const found = ALL_TOKENS.find(t => t.symbol === receiveSymbolParam)
+      if (found) setReceiveToken(found)
+    }
+  }, [paySymbolParam, receiveSymbolParam])
+
+  // From selector: only tokens with balance > 0, excluding receiveToken
   const fromTokens = ALL_TOKENS.filter(t => {
     const tb = tokenBalances[t.symbol]
-    return tb && tb.balance > 0
+    return tb && tb.balance > 0 && t.symbol !== receiveToken.symbol
   })
 
-  // To selector: all tokens
-  const toTokens = ALL_TOKENS
-
-  const [payAmount, setPayAmount] = useState("1208.43")
-  const [payToken, setPayToken] = useState(ALL_TOKENS.find(t => t.symbol === "USDT") || ALL_TOKENS[0])
-  const [receiveToken, setReceiveToken] = useState(ALL_TOKENS.find(t => t.symbol === "ETH") || ALL_TOKENS[1])
+  // To selector: all tokens excluding payToken
+  const toTokens = ALL_TOKENS.filter(t => t.symbol !== payToken.symbol)
   const [showPaySheet, setShowPaySheet] = useState(false)
   const [showReceiveSheet, setShowReceiveSheet] = useState(false)
-  const [showSuccess, setShowSuccess] = useState(false)
+  const [showTradeFlow, setShowTradeFlow] = useState(false)
+  const [settings, setSettings] = useState<SwapSettingsValues>({ slippage: "0.5", gasPriority: "auto", aiRiskControl: true })
   const [summaryExpanded, setSummaryExpanded] = useState(false)
-  const [copied, setCopied] = useState(false)
 
-  const receiveAmount = payAmount
-    ? (parseFloat(payAmount) * receiveToken.rate).toFixed(6).replace(/\.?0+$/, "")
-    : "0"
+  // Convert: payAmount of payToken → receiveToken
+  // Using USD price: payAmount * (payToken.priceNum / receiveToken.priceNum)
+  const exchangeRate = payToken.priceNum / receiveToken.priceNum
+  const receiveAmount = payAmount && parseFloat(payAmount) > 0
+    ? (parseFloat(payAmount) * exchangeRate).toFixed(6).replace(/\.?0+$/, "")
+    : ""
 
-  const txHash = "0x8f3c9a2b4e5d6f7a8b9c0d1e2f3a4b5c6d7e8f9a"
-  const txTime = new Date().toLocaleString("zh-CN", { hour12: false }).replace(/\//g, "-")
-
-  function handleCopy() {
-    navigator.clipboard.writeText(txHash).catch(() => {})
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1500)
+  function handleSwapConfirm() {
+    // Record swap transaction
+    const payAmountNum = parseFloat(payAmount) || 0
+    const receiveAmountNum = parseFloat(receiveAmount) || 0
+    addTransaction({
+      type: "swap",
+      status: "success",
+      symbol: receiveToken.symbol,
+      amount: `+${receiveAmountNum}`,
+      usdValue: receiveAmountNum * receiveToken.priceNum,
+      fromSymbol: payToken.symbol,
+      fromAmount: `-${payAmountNum}`,
+      toSymbol: receiveToken.symbol,
+      toAmount: `+${receiveAmountNum}`,
+    })
   }
 
   function handleSwapDirection() {
-    const prev = payToken
+    const toTokenBalance = tokenBalances[receiveToken.symbol]?.balance ?? 0
+    if (toTokenBalance <= 0) return
+    const prevPayToken = payToken
+    const prevReceiveAmount = receiveAmount
     setPayToken(receiveToken)
-    setReceiveToken(prev)
+    setReceiveToken(prevPayToken)
+    setPayAmount(prevReceiveAmount)
   }
 
   return (
@@ -104,7 +148,7 @@ export default function SwapPage() {
               </button>
             </div>
             <p className="text-sm text-on-surface-variant">
-              {t("swap.balance")}: {payAmount ? `${payAmount} ${payToken.symbol}` : `0 ${payToken.symbol}`}
+              {t("swap.balance")}: {tokenBalances[payToken.symbol]?.balance.toFixed(payToken.symbol === 'ETH' ? 6 : 2) || '0'} {payToken.symbol}
             </p>
           </SwapCard>
 
@@ -114,7 +158,7 @@ export default function SwapPage() {
               onClick={handleSwapDirection}
               className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-container glow-primary hover:opacity-90 active:scale-95 transition-all"
             >
-              <ArrowUpDown className="w-6 h-6 text-on-primary-container" strokeWidth={2.5} />
+              <RefreshCw className="w-6 h-6 text-on-primary-container" strokeWidth={2.5} />
             </button>
           </div>
 
@@ -132,23 +176,29 @@ export default function SwapPage() {
               </button>
             </div>
             <p className="text-sm text-on-surface-variant">
-              1 {receiveToken.symbol} ≈ {(1 / receiveToken.rate).toFixed(2)} {payToken.symbol}
+              1 {payToken.symbol} ≈ {exchangeRate.toFixed(6).replace(/\.?0+$/, "")} {receiveToken.symbol}
             </p>
           </SwapCard>
         </div>
 
-        {/* Fee Estimate */}
+        {/* Advanced Settings Row */}
         <div className="flex items-center justify-between mt-6 px-1">
           <div className="flex items-center gap-1.5">
-            <span className="text-sm text-on-surface-variant">{t("swap.estimatedFee")}</span>
-            <HelpCircle className="w-4 h-4 text-on-surface-variant" />
+            <span className="text-sm text-on-surface-variant">{t("swap.advancedSettings")}</span>
+            <button
+              onClick={() => setShowSettings(true)}
+              className="p-0.5 rounded-full hover:bg-surface-container-high transition-colors"
+              title={t("swap.advancedSettingsDesc")}
+            >
+              <Info className="w-4 h-4 text-on-surface-variant/60" />
+            </button>
           </div>
-          <span className="text-sm text-foreground">0.0005 USDT</span>
+          <SwapSettingsControl values={settings} onChange={setSettings} />
         </div>
 
         {/* Swap Button */}
         <button
-          onClick={() => setShowSuccess(true)}
+          onClick={() => setShowTradeFlow(true)}
           className="mt-8 w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold transition-all active:scale-[0.98] glow-primary"
         >
           {t("swap.swap")}
@@ -167,7 +217,9 @@ export default function SwapPage() {
       <TokenSelectSheet
         open={showPaySheet}
         onClose={() => setShowPaySheet(false)}
-        onSelect={(token) => setPayToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || payToken)}
+        onSelect={(token) => {
+          setPayToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || payToken)
+        }}
         tokens={fromTokens.map(t => {
           const tb = tokenBalances[t.symbol]
           return { ...t, quantity: tb ? tb.balance.toFixed(tb.balance < 1 ? 6 : 4) : "0" }
@@ -198,7 +250,9 @@ export default function SwapPage() {
       <TokenSelectSheet
         open={showReceiveSheet}
         onClose={() => setShowReceiveSheet(false)}
-        onSelect={(token) => setReceiveToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || receiveToken)}
+        onSelect={(token) => {
+          setReceiveToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || receiveToken)
+        }}
         tokens={toTokens.map(t => {
           const tb = tokenBalances[t.symbol]
           return { ...t, quantity: tb && tb.balance > 0 ? tb.balance.toFixed(tb.balance < 1 ? 6 : 4) : "0" }
@@ -219,74 +273,25 @@ export default function SwapPage() {
         }}
       />
 
-      {/* Success Bottom Sheet */}
-      <Sheet open={showSuccess} onOpenChange={setShowSuccess}>
-        <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
-          <div className="flex-1 flex flex-col px-5 py-6 gap-5 overflow-y-auto">
-            <div className="flex flex-col items-center gap-3">
-              <div className="w-16 h-16 rounded-full bg-primary-weak flex items-center justify-center">
-                <CheckCircle2 className="w-9 h-9 text-primary-container" />
-              </div>
-              <div className="text-center">
-                <p className="text-[22px] font-bold text-foreground">{t("swap.successTitle")}</p>
-                <p className="text-xs text-on-surface-variant mt-1">{txTime}</p>
-              </div>
-            </div>
-
-            <div className="bg-surface-container-high rounded-2xl overflow-hidden">
-              <div className="px-4 pt-4 pb-3 flex flex-col gap-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-on-surface-variant">{t("swap.sent")}</span>
-                  <p className="text-sm font-semibold text-foreground">{payAmount} {payToken.symbol}</p>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-on-surface-variant">{t("swap.received")}</span>
-                  <div className="text-right">
-                    <p className="text-sm font-semibold text-primary-container">{receiveAmount} {receiveToken.symbol}</p>
-                    <p className="text-xs text-on-surface-variant">{t("swap.rate")}: 1 {receiveToken.symbol} ≈ {(1 / receiveToken.rate).toFixed(2)} {payToken.symbol}</p>
-                  </div>
-                </div>
-              </div>
-
-              <button
-                onClick={() => setSummaryExpanded(v => !v)}
-                className="w-full flex items-center justify-between px-4 py-3 border-t border-outline-variant/30 text-xs text-on-surface-variant active:bg-surface-container-highest/40 transition-colors"
-              >
-                <span>{summaryExpanded ? t("tokenInfo.hideDetails") : t("tokenInfo.showDetails")}</span>
-                <ChevronUp className={`w-4 h-4 transition-transform duration-200 ${summaryExpanded ? "" : "rotate-180"}`} />
-              </button>
-
-              {summaryExpanded && (
-                <div className="px-4 pb-4 flex flex-col gap-3 border-t border-outline-variant/30">
-                  <div className="flex items-center justify-between pt-3">
-                    <span className="text-sm text-on-surface-variant">{t("swap.networkFee")}</span>
-                    <span className="text-sm text-foreground">0.0005 USDT</span>
-                  </div>
-                  <div>
-                    <p className="text-xs text-on-surface-variant mb-1.5">{t("swap.txHash")}</p>
-                    <div className="flex items-start gap-2 p-3 bg-surface-container-highest rounded-2xl">
-                      <p className="text-xs text-foreground break-all leading-relaxed flex-1 min-w-0">{txHash}</p>
-                      <button onClick={handleCopy} className="shrink-0 p-1 mt-0.5">
-                        {copied
-                          ? <Check className="w-4 h-4 text-primary-container" />
-                          : <Copy className="w-4 h-4 text-on-surface-variant" />
-                        }
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <button
-              onClick={() => setShowSuccess(false)}
-              className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold active:scale-[0.98] transition-transform glow-primary"
-            >
-              {t("swap.confirm")}
-            </button>
-          </div>
-        </SheetContent>
-      </Sheet>
+      {/* Trade Flow Sheet */}
+      <TradeFlowSheet
+        open={showTradeFlow}
+        onClose={() => setShowTradeFlow(false)}
+        config={{
+          type: "swap",
+          paySymbol: payToken.symbol,
+          payAmount: payAmount,
+          payLogo: payToken.logo,
+          receiveSymbol: receiveToken.symbol,
+          receiveAmount: receiveAmount,
+          receiveLogo: receiveToken.logo,
+          exchangeRate: exchangeRate,
+          networkFee: "0.0005 USDT",
+          slippage: settings.slippage,
+          aiRiskControl: settings.aiRiskControl,
+          onConfirm: handleSwapConfirm,
+        }}
+      />
     </div>
   )
 }

@@ -6,15 +6,7 @@ import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { TokenCard } from "@/components/token-card"
 import { SearchInput } from "@/components/search-input"
-
-// Mock balances for each token
-const TOKEN_BALANCES: Record<string, { amount: number; usdValue: number }> = {
-  ETH:  { amount: 0.01988, usdValue: 45.77 },
-  USDC: { amount: 120.50, usdValue: 120.50 },
-  USDT: { amount: 200.00, usdValue: 200.00 },
-  WBTC: { amount: 0.0008, usdValue: 72.40 },
-  DAI:  { amount: 88.00, usdValue: 88.00 },
-}
+import { useWallet } from "@/lib/wallet-context"
 
 interface TokenSelectorSheetProps {
   open: boolean
@@ -22,6 +14,8 @@ interface TokenSelectorSheetProps {
   onSelect: (symbol: string, name: string, logo: string) => void
   title: string
   excludeSymbol?: string
+  /** When true, only show tokens the user currently holds (balance > 0) */
+  onlyOwned?: boolean
 }
 
 export function TokenSelectorSheet({
@@ -30,11 +24,17 @@ export function TokenSelectorSheet({
   onSelect,
   title,
   excludeSymbol,
+  onlyOwned = false,
 }: TokenSelectorSheetProps) {
   const [search, setSearch] = useState("")
+  const { tokenBalances } = useWallet()
 
   const tokens = WHITELIST_TOKENS.filter((t) => {
     if (excludeSymbol && t.symbol === excludeSymbol) return false
+    if (onlyOwned) {
+      const bal = tokenBalances[t.symbol]
+      if (!bal || bal.balance <= 0) return false
+    }
     if (!search) return true
     return (
       t.symbol.toLowerCase().includes(search.toLowerCase()) ||
@@ -76,33 +76,38 @@ export function TokenSelectorSheet({
 
         {/* Token List */}
         <div className="flex-1 overflow-y-auto px-4 pb-8">
-          <div className="flex flex-col gap-2">
-            {tokens.map((token) => {
-              const bal = TOKEN_BALANCES[token.symbol]
-              const usdVal = bal ? bal.usdValue : 0
-              const amount = bal ? bal.amount : 0
-              const change = token.change ?? 0
+          {tokens.length === 0 ? (
+            <p className="text-sm text-on-surface-variant text-center py-10">No tokens found</p>
+          ) : (
+            <div className="flex flex-col gap-2">
+              {tokens.map((token) => {
+                const bal = tokenBalances[token.symbol]
+                const amount = bal ? bal.balance : 0
+                const change = token.change ?? 0
+                const isPositive = change >= 0
 
-              return (
-                <TokenCard
-                  key={token.symbol}
-                  token={{ ...token, verified: true }}
-                  quantity={amount > 0 ? amount : 0}
-                  onClick={() => handleSelect(token.symbol, token.name, token.logo)}
-                  right={
-                    <div className="text-right">
-                      <p className="text-sm font-semibold text-foreground">
-                        {usdVal > 0 ? `$${usdVal.toFixed(2)}` : "-"}
-                      </p>
-                      <p className={`text-xs font-medium ${change >= 0 ? "text-green-400" : "text-red-400"}`}>
-                        {change >= 0 ? "+" : ""}{change.toFixed(2)}%
-                      </p>
-                    </div>
-                  }
-                />
-              )
-            })}
-          </div>
+                return (
+                  <TokenCard
+                    key={token.symbol}
+                    token={{ ...token, verified: true }}
+                    quantity={amount > 0 ? amount : undefined}
+                    onClick={() => handleSelect(token.symbol, token.name, token.logo)}
+                    right={
+                      <div className="text-right shrink-0">
+                        <p className="text-sm font-semibold text-foreground">{token.price}</p>
+                        <p
+                          className="text-xs font-medium"
+                          style={{ color: isPositive ? "var(--color-positive)" : "var(--color-negative)" }}
+                        >
+                          {isPositive ? "+" : ""}{change.toFixed(2)}%
+                        </p>
+                      </div>
+                    }
+                  />
+                )
+              })}
+            </div>
+          )}
         </div>
       </SheetContent>
     </Sheet>
