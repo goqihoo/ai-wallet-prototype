@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useSearchParams } from "next/navigation"
-import { ChevronDown, ArrowUpDown, ChevronUp, ShieldCheck, Wallet, Info } from "lucide-react"
+import { ChevronDown, RefreshCw, ChevronUp, ShieldCheck, Wallet, Info } from "lucide-react"
 import { SwapSettingsControl, type SwapSettingsValues } from "@/components/swap-settings-control"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
@@ -158,7 +158,7 @@ export default function SwapPage() {
               onClick={handleSwapDirection}
               className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-container glow-primary hover:opacity-90 active:scale-95 transition-all"
             >
-              <ArrowUpDown className="w-6 h-6 text-on-primary-container" strokeWidth={2.5} />
+              <RefreshCw className="w-6 h-6 text-on-primary-container" strokeWidth={2.5} />
             </button>
           </div>
 
