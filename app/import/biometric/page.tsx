@@ -99,20 +99,18 @@ function BiometricSetupContent() {
   }, [scanComplete, successUrl, router])
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container relative">
-      <ImportStepIndicator currentStep={2} />
-      {/* Header with back button */}
-      <header className="flex items-center px-4 pt-12 pb-2 shrink-0">
-        <Link
-          href="/"
-          className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors"
-        >
+    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
+      {/* Header */}
+      <header className="flex items-center justify-between px-4 pt-3 pb-3 shrink-0 border-b border-outline-variant/20">
+        <Link href="/" className="p-2 rounded-full hover:bg-surface-container-high transition-colors">
           <ChevronLeft className="w-6 h-6 text-foreground" />
         </Link>
+        <ImportStepIndicator currentStep={2} />
+        <div className="w-10" />
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center px-5 min-h-0">
+      <main className="flex-1 flex flex-col items-center px-5 min-h-0 pt-6">
 
         {/* Face ID 图标 - 顶部 */}
         <div className="flex flex-col items-center pt-10 shrink-0">

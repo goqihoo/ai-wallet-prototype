@@ -29,20 +29,15 @@ export default function ImportPrivateKeyPage() {
   const isValid = privateKey.trim().length >= 64
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container relative">
-      <ImportStepIndicator currentStep={1} />
-      {/* Header with back button */}
-      <header className="flex items-center px-4 pt-12 pb-2 shrink-0">
-        <Link
-          href="/"
-          className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors"
-        >
+    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
+      {/* Header */}
+      <header className="flex items-center justify-between px-4 pt-3 pb-3 shrink-0 border-b border-outline-variant/20">
+        <Link href="/" className="p-2 rounded-full hover:bg-surface-container-high transition-colors">
           <ChevronLeft className="w-6 h-6 text-foreground" />
         </Link>
+        <ImportStepIndicator currentStep={1} />
+        <div className="w-10" />
       </header>
-
-      {/* Divider */}
-      <div className="h-px bg-outline mx-4 shrink-0" />
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col px-5 pt-6 min-h-0">

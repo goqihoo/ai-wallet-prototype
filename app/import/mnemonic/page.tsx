@@ -34,12 +34,15 @@ export default function ImportMnemonicPage() {
   }
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container relative">
-      <ImportStepIndicator currentStep={1} />
+    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
       {/* Header */}
-      <header className="flex items-center px-4 pt-12 pb-2 shrink-0">
-
-
+      <header className="flex items-center justify-between px-4 pt-3 pb-3 shrink-0 border-b border-outline-variant/20">
+        <Link href="/" className="p-2 rounded-full hover:bg-surface-container-high transition-colors">
+          <ChevronLeft className="w-6 h-6 text-foreground" />
+        </Link>
+        <ImportStepIndicator currentStep={1} />
+        <div className="w-10" />
+      </header>
       <div className="h-px bg-surface-container-highest mx-4 shrink-0" />
 
       {/* Main Content */}
