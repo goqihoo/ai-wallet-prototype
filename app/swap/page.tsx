@@ -403,15 +403,15 @@ export default function SwapPage() {
                 />
 
                 {/* Progress Bar */}
-                <div className="w-full h-1 rounded-full bg-surface-container-high overflow-hidden -mt-2">
+                <div className="w-full h-0.5 rounded-full bg-outline-variant/30 overflow-hidden -mt-2">
                   <div
-                    className="h-full rounded-full transition-all duration-500"
-                    style={{ width: `${scanProgress}%`, background: "linear-gradient(90deg, var(--primary-container), var(--primary-strong))" }}
+                    className="h-full rounded-full bg-primary-container transition-all duration-500"
+                    style={{ width: `${scanProgress}%` }}
                   />
                 </div>
 
-                {/* Scan Messages — all 4 always rendered, opacity only */}
-                <div className="w-full flex flex-col gap-2">
+                {/* Scan Messages */}
+                <div className="w-full flex flex-col">
                   {ALL_MESSAGES.map((msg, i) => {
                     const done = i < scanMessages.length
                     const active = i === scanMessages.length && scanProgress < 100
@@ -419,12 +419,8 @@ export default function SwapPage() {
                     return (
                       <div
                         key={i}
-                        className="flex items-center gap-3 px-4 py-3 rounded-2xl transition-opacity duration-300"
-                        style={{
-                          backgroundColor: done ? "color-mix(in srgb, var(--primary-container) 10%, transparent)" : "var(--surface-container-high)",
-                          border: done ? "1px solid var(--primary-accent)" : "1px solid transparent",
-                          opacity: visible ? 1 : 0,
-                        }}
+                        className={`flex items-center gap-3 px-1 py-2.5 transition-opacity duration-300 ${i < ALL_MESSAGES.length - 1 ? "border-b border-outline-variant/20" : ""}`}
+                        style={{ opacity: visible ? 1 : 0 }}
                       >
                         {done
                           ? <CheckCircle2 className="w-4 h-4 shrink-0 text-primary-container" />
