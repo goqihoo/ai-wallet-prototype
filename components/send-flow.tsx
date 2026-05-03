@@ -62,6 +62,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   // true = input in fiat (user's selected currency), false = input in token
   const [showInFiat, setShowInFiat] = useState(false)
   const [riskAcknowledged, setRiskAcknowledged] = useState(false)
+  const [addressRiskAcknowledged, setAddressRiskAcknowledged] = useState(false)
   const [showTxDetails, setShowTxDetails] = useState(false)
 
   useEffect(() => {
@@ -70,7 +71,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         setStep(1); setSelectedToken(null); setAddress(""); setAddressRisk("safe"); setTransactionRisk("safe")
         setAmount(""); setSearchToken(""); setAiResult(null)
         setAddressChecking(false); setAddressChecked(false)
-        setShowInFiat(false); setRiskAcknowledged(false); setShowTxDetails(false)
+        setShowInFiat(false); setRiskAcknowledged(false); setAddressRiskAcknowledged(false); setShowTxDetails(false)
       }, 300)
     } else if (open && preselectedToken && initialToken) {
       // When opening with preselectedToken, initialize to step 2
@@ -116,6 +117,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const startAddressCheck = (addr: string) => {
     setAddressChecking(true)
     setAddressChecked(false)
+    setAddressRiskAcknowledged(false)
     setTimeout(() => {
       setAddressChecking(false)
       setAddressChecked(true)
@@ -370,6 +372,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   variant="risky"
                   title={t("send.riskyAddressTitle")}
                   description={t("send.riskyAddressDesc")}
+                  acknowledged={addressRiskAcknowledged}
+                  onAcknowledge={() => setAddressRiskAcknowledged(v => !v)}
                 />
               )}
 
@@ -398,8 +402,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
                 <div className="px-5 pb-6 pt-3">
                   <button onClick={handleAmountSubmit}
-                    disabled={!amount || parseFloat(amount) <= 0}
-                    className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${amount && parseFloat(amount) > 0 ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
+                    disabled={!amount || parseFloat(amount) <= 0 || (addressChecked && addressRisk === "risky" && !addressRiskAcknowledged)}
+                    className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${amount && parseFloat(amount) > 0 && !(addressChecked && addressRisk === "risky" && !addressRiskAcknowledged) ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
                     {t("send.continue")}
                   </button>
                 </div>
