@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useMemo } from "react"
-import { ChevronLeft, ChevronRight, Search, Clipboard, QrCode, Clock, Shield, ShieldCheck, ArrowUpDown, Check, Loader2, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Search, Clipboard, QrCode, Clock, ShieldCheck, ArrowUpDown, Check, Loader2, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TradeAmountDisplay } from "@/components/trade-amount-display"
 import { NumericKeypad } from "@/components/numeric-keypad"
@@ -339,15 +339,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                       right={<ChevronRight className="w-5 h-5 text-on-surface-variant shrink-0" strokeWidth={1.5} />}
                     />
                   ))}
-                </div>
-              </div>
-
-              {/* Security Tip */}
-              <div className="flex gap-3 p-4 bg-primary-weak rounded-2xl">
-                <Shield className="w-5 h-5 text-primary-container shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-sm font-medium text-foreground mb-1">{t("send.securityTipTitle")}</p>
-                  <p className="text-xs text-on-surface-variant leading-relaxed">{t("send.securityTipDesc")}</p>
                 </div>
               </div>
             </div>
