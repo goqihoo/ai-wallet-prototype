@@ -2,6 +2,7 @@
 
 import { ChevronRight } from "lucide-react"
 import { ReactNode } from "react"
+import { useAppTheme } from "@/lib/theme-context"
 
 interface ActionCardProps {
   icon: ReactNode
@@ -16,10 +17,17 @@ export function ActionCard({
   description,
   onClick,
 }: ActionCardProps) {
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
+
   return (
     <button
       onClick={onClick}
-      className="w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98] bg-surface-container border border-outline-variant/50 hover:bg-surface-container-high dark:phantom-row dark:hover:phantom-row-hover"
+      className="w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98]"
+      style={isLightMode
+        ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+        : { backgroundColor: "var(--surface-container-high)" }
+      }
     >
       <div className="flex items-center justify-center w-10 h-10 flex-shrink-0">
         {icon}

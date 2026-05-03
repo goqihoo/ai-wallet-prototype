@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { type LucideIcon } from "lucide-react"
+import { useAppTheme } from "@/lib/theme-context"
 
 interface ActionButtonBaseProps {
   icon: LucideIcon
@@ -12,17 +13,22 @@ type ActionButtonProps =
   | (ActionButtonBaseProps & { href: string; onClick?: never })
   | (ActionButtonBaseProps & { onClick: () => void; href?: never })
 
-const innerContent = (icon: LucideIcon, label: string) => {
-  const Icon = icon
+function InnerContent({ icon: Icon, label }: ActionButtonBaseProps) {
+  const { currentDef } = useAppTheme()
+  const isLight = currentDef?.mode === "light"
+
   return (
     <div
-      className="w-full aspect-square flex flex-col items-center justify-center rounded-3xl gap-1.5 bg-primary-weak text-primary-container dark:bg-surface-container-high dark:text-on-surface-variant hover:brightness-110 dark:hover:bg-surface-container-highest transition-colors cursor-pointer"
+      className="w-full aspect-square flex flex-col items-center justify-center rounded-3xl gap-1.5 hover:brightness-105 transition-colors cursor-pointer"
+      style={{
+        backgroundColor: isLight ? "var(--primary-weak)" : "var(--surface-container-high)",
+      }}
     >
-      <Icon
-        className="w-6 h-6"
-        strokeWidth={1.75}
-      />
-      <span className="text-xs font-medium">
+      <Icon className="w-6 h-6" style={{ color: "var(--primary-container)" }} strokeWidth={1.75} />
+      <span
+        className="text-xs font-medium"
+        style={{ color: isLight ? "var(--primary-container)" : "var(--on-surface-variant)" }}
+      >
         {label}
       </span>
     </div>
@@ -35,14 +41,14 @@ export function ActionButton({ icon, label, onClick, href }: ActionButtonProps) 
   if (href) {
     return (
       <Link href={href} className={base}>
-        {innerContent(icon, label)}
+        <InnerContent icon={icon} label={label} />
       </Link>
     )
   }
 
   return (
     <button onClick={onClick} className={base}>
-      {innerContent(icon, label)}
+      <InnerContent icon={icon} label={label} />
     </button>
   )
 }
