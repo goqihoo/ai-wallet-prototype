@@ -55,27 +55,31 @@ export function AiCheckBanner({
           className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 border-2"
           style={{ background: color, borderColor: color }}
         >
-          {/* Robot icon SVG */}
+          {/* AI/Chip icon SVG - compact microchip design */}
           <svg
-            className="w-6 h-6"
+            className="w-7 h-7"
             viewBox="0 0 24 24"
             fill="none"
             stroke="white"
-            strokeWidth="1.8"
+            strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
           >
-            {/* Robot head - rounded square */}
-            <rect x="5" y="9" width="14" height="9" rx="2" ry="2" />
-            {/* Robot eyes */}
-            <circle cx="9.5" cy="13" r="1.2" fill="white" />
-            <circle cx="14.5" cy="13" r="1.2" fill="white" />
-            {/* Antenna/receiver on left */}
-            <line x1="7" y1="7.5" x2="7" y2="9" strokeWidth="1.2" />
-            {/* Antenna/receiver on right */}
-            <line x1="17" y1="7.5" x2="17" y2="9" strokeWidth="1.2" />
-            {/* Top accent - mouth area */}
-            <line x1="9.5" y1="15.5" x2="14.5" y2="15.5" strokeWidth="1.2" />
+            {/* Central processor square */}
+            <rect x="9" y="9" width="6" height="6" rx="1" />
+            {/* Connection dots - top left */}
+            <circle cx="7" cy="7" r="1" fill="white" />
+            {/* Connection dots - top right */}
+            <circle cx="17" cy="7" r="1" fill="white" />
+            {/* Connection dots - bottom left */}
+            <circle cx="7" cy="17" r="1" fill="white" />
+            {/* Connection dots - bottom right */}
+            <circle cx="17" cy="17" r="1" fill="white" />
+            {/* Connection lines */}
+            <line x1="7" y1="7" x2="9" y2="9" />
+            <line x1="17" y1="7" x2="15" y2="9" />
+            <line x1="7" y1="17" x2="9" y2="15" />
+            <line x1="17" y1="17" x2="15" y2="15" />
           </svg>
         </div>
 
