@@ -95,9 +95,7 @@ export default function AirdropPage() {
             {tasksConfig.map((task, i) => (
               <div
                 key={task.id}
-                className={`flex items-center gap-3 px-4 py-3.5 ${
-                  i < tasksConfig.length - 1 ? (isLightMode ? "border-b border-outline-variant/50" : "border-b border-outline-variant/30") : ""
-                }`}
+                className={`flex items-center gap-3 px-4 py-3.5 ${i < tasksConfig.length - 1 ? "border-b border-outline-variant/30" : ""}`}
               >
                 {/* Status icon */}
                 <div
