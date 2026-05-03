@@ -380,7 +380,30 @@ function SwipeableContactCard({
 function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => string }) {
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === "light"
-  const [contacts, setContacts] = useState<Contact[]>(INITIAL_CONTACTS)
+  const [contacts, setContactsState] = useState<Contact[]>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('contacts')
+      if (saved) {
+        try {
+          return JSON.parse(saved)
+        } catch {
+          return INITIAL_CONTACTS
+        }
+      }
+    }
+    return INITIAL_CONTACTS
+  })
+
+  // Wrapper to persist contacts to localStorage
+  const setContacts = (updater: Contact[] | ((prev: Contact[]) => Contact[])) => {
+    setContactsState((prev) => {
+      const newContacts = typeof updater === 'function' ? updater(prev) : updater
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('contacts', JSON.stringify(newContacts))
+      }
+      return newContacts
+    })
+  }
   const [search, setSearch] = useState("")
   const [copied, setCopied] = useState<string | null>(null)
   const [showAdd, setShowAdd] = useState(false)
