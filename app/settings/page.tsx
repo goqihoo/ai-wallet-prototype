@@ -738,74 +738,44 @@ export default function SettingsPage() {
       )}
 
       {/* Language Sheet */}
-      {showLanguageSheet && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
-          {/* Backdrop */}
-          <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={() => setShowLanguageSheet(false)}
-          />
-
-          {/* Sheet */}
-          <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden">
-            {/* Drag handle */}
-            <div className="flex justify-center pt-3 pb-1">
-              <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
-            </div>
-
-            {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30">
-              <div className="w-8" />
-              <h2 className="text-base font-semibold text-foreground">{t("settings.language")}</h2>
-              <button onClick={() => setShowLanguageSheet(false)} className="p-1">
-                <X className="w-6 h-6 text-foreground" />
+      <Sheet open={showLanguageSheet} onOpenChange={(open) => !open && setShowLanguageSheet(false)}>
+        <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 flex flex-col">
+          <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
+            <div className="w-8" />
+            <h2 className="text-base font-semibold text-foreground">{t("settings.language")}</h2>
+            <button onClick={() => setShowLanguageSheet(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+              <X className="w-5 h-5 text-foreground" />
+            </button>
+          </header>
+          <div className="overflow-y-auto max-h-[60vh]">
+            {(Object.keys(languageNames) as Language[]).map((lang, i, arr) => (
+              <button
+                key={lang}
+                onClick={() => {
+                  setLanguage(lang)
+                  setShowLanguageSheet(false)
+                }}
+                className={`w-full flex items-center gap-3 px-5 py-4 transition-colors ${i < arr.length - 1 ? "border-b border-outline-variant/20" : ""} ${
+                  language === lang ? "bg-primary-subtle" : "hover:bg-surface-container-high"
+                }`}
+              >
+                <div className="text-2xl shrink-0">{languageFlags[lang]}</div>
+                <div className="flex-1 text-left min-w-0">
+                  <p className="text-sm font-medium text-foreground">{languageNames[lang]}</p>
+                </div>
+                {language === lang ? (
+                  <div className="w-6 h-6 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
+                    <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
+                  </div>
+                ) : (
+                  <div className="w-6 h-6 rounded-full border-2 border-outline-variant/40 shrink-0" />
+                )}
               </button>
-            </div>
-
-            {/* Options */}
-            <div className="px-4 py-4 max-h-[60vh] overflow-y-auto">
-              <div className="bg-surface-container-high rounded-2xl overflow-hidden divide-y divide-outline-variant/20">
-                {(Object.keys(languageNames) as Language[]).map((lang) => (
-                  <button
-                    key={lang}
-                    onClick={() => {
-                      setLanguage(lang)
-                      setShowLanguageSheet(false)
-                    }}
-                    className={`w-full flex items-center gap-3 px-4 py-3 transition-colors ${
-                      language === lang
-                        ? "bg-primary-subtle"
-                        : "hover:bg-surface-container-highest"
-                    }`}
-                  >
-                    {/* Icon - Country flag */}
-                    <div className="text-2xl shrink-0">
-                      {languageFlags[lang]}
-                    </div>
-
-                    {/* Info */}
-                    <div className="flex-1 text-left min-w-0">
-                      <p className="text-sm font-medium text-foreground">{languageNames[lang]}</p>
-                    </div>
-
-                    {/* Selection indicator */}
-                    {language === lang ? (
-                      <div className="w-6 h-6 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
-                        <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
-                      </div>
-                    ) : (
-                      <div className="w-6 h-6 rounded-full border-2 border-outline-variant/40 shrink-0" />
-                    )}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Bottom padding */}
-            <div className="h-8" />
+            ))}
           </div>
-        </div>
-      )}
+          <div className="h-6 shrink-0" />
+        </SheetContent>
+      </Sheet>
 
       {/* Theme Sheet */}
       {showThemeSheet && (
