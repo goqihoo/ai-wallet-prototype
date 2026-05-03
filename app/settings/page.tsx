@@ -519,6 +519,7 @@ export default function SettingsPage() {
   }
   const currentOnboardingLabel = onboardingMethod ? onboardingLabelMap[onboardingMethod] ?? t("settings.notSet") : t("settings.notSet")
   const { theme, setTheme, currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
   const [activityConfig, setActivityConfig] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const [showUserLevelSheet, setShowUserLevelSheet] = useState(false)
