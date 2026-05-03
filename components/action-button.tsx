@@ -16,7 +16,7 @@ const innerContent = (icon: LucideIcon, label: string) => {
   const Icon = icon
   return (
     <div
-      className="w-full aspect-square flex flex-col items-center justify-center rounded-3xl gap-1.5 bg-primary-weak text-primary-container dark:bg-surface-container-high dark:text-on-surface-variant hover:brightness-110 dark:hover:bg-surface-container-highest transition-colors cursor-pointer"
+      className="w-full aspect-square flex flex-col items-center justify-center rounded-3xl gap-1.5 bg-primary-weak text-primary-container dark:bg-surface-container-high dark:text-primary-container hover:brightness-110 dark:hover:bg-surface-container-highest transition-colors cursor-pointer"
     >
       <Icon
         className="w-6 h-6"
