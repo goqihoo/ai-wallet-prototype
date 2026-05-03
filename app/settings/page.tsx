@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import {
   ChevronRight, ExternalLink, Settings,
   Shield, Users, Globe, DollarSign, Moon, BadgeCheck, Trash2, LayoutGrid, Code2, FileText, Lock, Info, LogOut, X, Check, Wallet, Palette,
-  Plus, Pencil, Copy, Search, ShieldAlert, QrCode, ClipboardPaste, ChevronLeft,
+  Pencil, Copy, Search, ShieldAlert, QrCode, ClipboardPaste, ChevronLeft,
   ArrowLeftRight, Sparkles, KeyRound,
 } from 'lucide-react'
 import { useWallet, UserType } from '@/lib/wallet-context'
@@ -21,6 +21,7 @@ import { SearchInput } from '@/components/search-input'
 import { Sheet, SheetContent } from '@/components/ui/sheet'
 import { SettingsList } from '@/components/settings-list'
 import { ContactItem } from '@/components/contact-item'
+import { AddButton } from "@/components/add-button"
 
 import { Empty, EmptyMedia, EmptyHeader, EmptyDescription } from '@/components/ui/empty'
 
@@ -435,13 +436,7 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
           {/* Search + Add */}
           <div className="px-4 pt-3 pb-3 flex flex-col gap-2 shrink-0">
             <SearchInput value={search} onChange={setSearch} placeholder={t("contacts.searchPlaceholder")} />
-            <button
-              onClick={() => setShowAdd(true)}
-              className="w-full h-10 rounded-2xl border border-dashed border-primary-container/40 flex items-center justify-center gap-2 hover:bg-primary-weak active:scale-[0.98] transition-all"
-            >
-              <Plus className="w-4 h-4 text-primary-container" strokeWidth={2} />
-              <span className="text-sm font-medium text-primary-container">{t("contacts.addContact")}</span>
-            </button>
+            <AddButton label={t("contacts.addContact")} onClick={() => setShowAdd(true)} />
           </div>
 
           {/* List */}
