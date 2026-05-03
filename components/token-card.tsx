@@ -1,6 +1,7 @@
 import React from "react"
 import Link from "next/link"
 import { ShieldCheck } from "lucide-react"
+import { useAppTheme } from "@/lib/theme-context"
 
 export interface TokenCardToken {
   symbol: string
@@ -24,17 +25,6 @@ interface TokenCardBaseProps {
 type TokenCardProps =
   | (TokenCardBaseProps & { href: string; onClick?: never })
   | (TokenCardBaseProps & { onClick: () => void; href?: never })
-
-const cardClassName = (selected?: boolean, isLast?: boolean, extra?: string) => {
-  // Light mode (default): list style with border divider (no bottom border for last item)
-  // Dark mode: card style with rounded corners and different background
-  const borderClass = !isLast ? "border-b dark:border-0" : ""
-  const selectedClass = selected 
-    ? "bg-surface-container-low dark:bg-primary-container/15 dark:ring-1 dark:ring-primary-container/40"
-    : "hover:bg-surface-container-low dark:bg-surface-container-high dark:hover:bg-surface-container-highest"
-  
-  return `w-full flex items-center gap-4 px-4 py-4 dark:px-5 dark:py-5 dark:rounded-3xl transition-colors text-left ${borderClass} ${selectedClass} ${extra ?? ""}`
-}
 
 function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "token" | "quantity" | "right">) {
   return (
@@ -66,17 +56,33 @@ function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "to
 }
 
 export function TokenCard({ token, selected, onClick, href, quantity, right, className, isLast }: TokenCardProps) {
-  const dividerStyle = !isLast ? { borderColor: "var(--divider-variant)" } : undefined
-  
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
+
+  const cardStyle: React.CSSProperties = isLightMode
+    ? {
+        borderBottom: !isLast ? `1px solid var(--divider-variant)` : undefined,
+        backgroundColor: selected ? "var(--surface-container-low)" : undefined,
+      }
+    : {
+        backgroundColor: selected ? "var(--primary-container-dim, color-mix(in srgb, var(--primary-container) 15%, transparent))" : "var(--surface-container-high)",
+        borderRadius: "1.5rem",
+        ...(selected ? { boxShadow: `0 0 0 1px color-mix(in srgb, var(--primary-container) 40%, transparent)` } : {}),
+      }
+
+  const cardClass = isLightMode
+    ? `w-full flex items-center gap-4 px-4 py-4 transition-colors text-left ${!selected ? "hover:bg-surface-container-low" : ""} ${className ?? ""}`
+    : `w-full flex items-center gap-4 px-5 py-5 transition-colors text-left ${!selected ? "hover:bg-surface-container-highest" : ""} ${className ?? ""}`
+
   if (href) {
     return (
-      <Link href={href} prefetch={true} className={cardClassName(selected, isLast, className)} style={dividerStyle}>
+      <Link href={href} prefetch={true} className={cardClass} style={cardStyle}>
         <TokenCardInner token={token} quantity={quantity} right={right} />
       </Link>
     )
   }
   return (
-    <button onClick={onClick} className={cardClassName(selected, isLast, className)} style={dividerStyle}>
+    <button onClick={onClick} className={cardClass} style={cardStyle}>
       <TokenCardInner token={token} quantity={quantity} right={right} />
     </button>
   )

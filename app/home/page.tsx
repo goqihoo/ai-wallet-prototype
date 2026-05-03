@@ -34,6 +34,7 @@ import { ActionCard } from "@/components/action-card"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { isWhitelisted, isStablecoin } from "@/lib/whitelist-tokens"
 import Image from "next/image"
 import { TokenCard } from "@/components/token-card"
@@ -57,12 +58,20 @@ function EmptyWalletHome({
   onHistoryClick: () => void
 }) {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
   const isFromExchange = entryType === "exchange"
 
   return (
     <>
       {/* Balance card */}
-      <div className="mx-5 mb-4 p-6 rounded-2xl bg-background shadow-elevation-1 dark:card-premium">
+      <div
+        className="mx-5 mb-4 p-6 rounded-2xl"
+        style={isLightMode
+          ? { backgroundColor: "var(--background)", boxShadow: "var(--shadow-elevation-1)" }
+          : { background: "linear-gradient(180deg, var(--surface-container-high) 0%, var(--surface-container) 100%)", borderRadius: "1rem" }
+        }
+      >
         <p className="text-xs text-on-surface-variant uppercase tracking-wider font-medium mb-3 text-center">{t("home.totalAssets")}</p>
         <div className="mb-3">
           <p className="text-5xl font-bold text-foreground text-center tracking-tighter">{formatCurrency(0)}</p>
@@ -136,6 +145,8 @@ interface TokenDisplay {
 function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, onHistoryClick, balance = 4852.35, hasAssets = true, entryType = "import", displayTokens = [] }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; onHistoryClick: () => void; balance?: number; hasAssets?: boolean; entryType?: WalletEntryType; displayTokens?: TokenDisplay[] }) {
   const { formatCurrency } = useCurrency()
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(false)
 
@@ -277,11 +288,15 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               <HelpCircle className="w-4 h-4 text-on-surface-variant" />
               <span className="text-xs text-on-surface-variant">{t("home.learnWhy")}</span>
             </div>
-            <div className="mt-3 space-y-0 dark:space-y-2">
-              {hiddenTokens.map((token) => (
+            <div className={`mt-3 ${isLightMode ? "space-y-0" : "space-y-2"}`}>
+              {hiddenTokens.map((token, i) => (
                 <div
                   key={token.symbol}
-                  className="flex items-center justify-between gap-4 px-4 py-4 opacity-50 hover:opacity-80 transition-opacity border-b border-outline-variant/30 last:border-b-0 dark:phantom-row dark:border-0"
+                  className="flex items-center justify-between gap-4 px-4 py-4 opacity-50 hover:opacity-80 transition-opacity"
+                  style={isLightMode
+                    ? { borderBottom: i < hiddenTokens.length - 1 ? "1px solid var(--divider-variant)" : undefined }
+                    : { backgroundColor: "var(--surface-container-high)", borderRadius: "1rem" }
+                  }
                 >
                   {/* Left: Icon + Name + Amount */}
                   <div className="flex items-center gap-3 flex-1 min-w-0">
