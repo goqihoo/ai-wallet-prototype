@@ -376,7 +376,14 @@ export default function SwapPage() {
           )}
 
           {/* ── STEP 2: AI SCANNING ── */}
-          {swapStep === "scanning" && (
+          {swapStep === "scanning" && (() => {
+            const ALL_MESSAGES = [
+              t("swap.scan.checkContract"),
+              t("swap.scan.checkLiquidity"),
+              t("swap.scan.checkSlippage"),
+              t("swap.scan.checkRisk"),
+            ]
+            return (
             <div className="flex flex-col items-center px-5 pt-8 pb-10 gap-6">
               {/* Animated AI Icon */}
               <div className="relative w-24 h-24 flex items-center justify-center">
@@ -400,23 +407,35 @@ export default function SwapPage() {
                 />
               </div>
 
-              {/* Scan Messages */}
+              {/* Scan Messages — all 4 always rendered to prevent height jitter */}
               <div className="w-full flex flex-col gap-2">
-                {scanMessages.map((msg, i) => (
-                  <div key={i} className="flex items-center gap-2.5 px-3 py-2 rounded-xl" style={{ backgroundColor: "var(--surface-container-high)" }}>
-                    <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "var(--primary-container)" }} />
-                    <span className="text-sm text-foreground">{msg}</span>
-                  </div>
-                ))}
-                {scanProgress < 100 && (
-                  <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl" style={{ backgroundColor: "var(--surface-container-high)" }}>
-                    <Loader2 className="w-4 h-4 shrink-0 animate-spin text-on-surface-variant" />
-                    <span className="text-sm text-on-surface-variant">{t("swap.scan.checking")}</span>
-                  </div>
-                )}
+                {ALL_MESSAGES.map((msg, i) => {
+                  const done = i < scanMessages.length
+                  const active = i === scanMessages.length && scanProgress < 100
+                  const visible = done || active
+                  return (
+                    <div
+                      key={i}
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-opacity duration-300"
+                      style={{
+                        backgroundColor: "var(--surface-container-high)",
+                        opacity: visible ? 1 : 0,
+                      }}
+                    >
+                      {done
+                        ? <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "var(--primary-container)" }} />
+                        : <Loader2 className="w-4 h-4 shrink-0 animate-spin text-on-surface-variant" />
+                      }
+                      <span className={`text-sm ${done ? "text-foreground" : "text-on-surface-variant"}`}>
+                        {done ? msg : t("swap.scan.checking")}
+                      </span>
+                    </div>
+                  )
+                })}
               </div>
             </div>
-          )}
+            )
+          })()}
 
           {/* ── STEP 3: SUCCESS ── */}
           {swapStep === "success" && (
