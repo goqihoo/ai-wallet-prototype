@@ -5,7 +5,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Suspense, useState, useEffect } from "react"
 import { useTranslation } from "@/lib/language-context"
-import { ImportStepIndicator } from "@/components/import-step-indicator"
+import { StepIndicator } from "@/components/step-indicator"
 
 function FaceIdIcon({ className }: { className?: string }) {
   return (
@@ -105,7 +105,7 @@ function BiometricSetupContent() {
         <Link href="/" className="p-2 rounded-full hover:bg-surface-container-high transition-colors">
           <ChevronLeft className="w-6 h-6 text-foreground" />
         </Link>
-        <ImportStepIndicator currentStep={2} />
+        <StepIndicator currentStep={2} totalSteps={3} />
         <div className="w-10" />
       </header>
 

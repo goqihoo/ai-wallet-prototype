@@ -6,7 +6,7 @@ import Link from "next/link"
 import { Suspense } from "react"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
-import { ImportStepIndicator } from "@/components/import-step-indicator"
+import { StepIndicator } from "@/components/step-indicator"
 
 // Confetti particle component
 function Confetti() {
@@ -83,7 +83,7 @@ function ImportSuccessContent() {
     <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
       {/* Header */}
       <header className="flex items-center justify-center px-4 pt-3 pb-3 shrink-0 border-b border-outline-variant/20">
-        <ImportStepIndicator currentStep={3} />
+        <StepIndicator currentStep={3} totalSteps={3} />
       </header>
       {/* Confetti celebration */}
       {showConfetti && <Confetti />}
