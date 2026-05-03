@@ -444,11 +444,23 @@ export default function TokenDetailPage() {
         <div className="mx-5 mb-5">
           <h2 className="text-base font-semibold text-foreground mb-3">{t("token.holdings")}</h2>
           <div className="grid grid-cols-2 gap-3">
-            <div className="phantom-card">
+            <div
+              className="p-4 rounded-2xl"
+              style={isLightMode
+                ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+                : { backgroundColor: "var(--surface-container-high)" }
+              }
+            >
               <p className="text-xs text-on-surface-variant mb-1.5">{t("token.holdingsAmount")}</p>
               <p className="text-base font-semibold text-foreground">{token.holding}</p>
             </div>
-            <div className="phantom-card">
+            <div
+              className="p-4 rounded-2xl"
+              style={isLightMode
+                ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+                : { backgroundColor: "var(--surface-container-high)" }
+              }
+            >
               <p className="text-xs text-on-surface-variant mb-1.5">{t("token.holdingsValue")}</p>
               <p className="text-base font-semibold text-foreground">{formatCurrency(typeof token.holdingValue === 'number' ? token.holdingValue : 0)}</p>
             </div>
