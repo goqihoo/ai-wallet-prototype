@@ -6,15 +6,7 @@ import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { TokenCard } from "@/components/token-card"
 import { SearchInput } from "@/components/search-input"
-
-// Mock balances for each token
-const TOKEN_BALANCES: Record<string, { amount: number; usdValue: number }> = {
-  ETH:  { amount: 0.01988, usdValue: 45.77 },
-  USDC: { amount: 120.50, usdValue: 120.50 },
-  USDT: { amount: 200.00, usdValue: 200.00 },
-  WBTC: { amount: 0.0008, usdValue: 72.40 },
-  DAI:  { amount: 88.00, usdValue: 88.00 },
-}
+import { useWallet } from "@/lib/wallet-context"
 
 interface TokenSelectorSheetProps {
   open: boolean
@@ -35,12 +27,13 @@ export function TokenSelectorSheet({
   onlyOwned = false,
 }: TokenSelectorSheetProps) {
   const [search, setSearch] = useState("")
+  const { tokenBalances } = useWallet()
 
   const tokens = WHITELIST_TOKENS.filter((t) => {
     if (excludeSymbol && t.symbol === excludeSymbol) return false
     if (onlyOwned) {
-      const bal = TOKEN_BALANCES[t.symbol]
-      if (!bal || bal.amount <= 0) return false
+      const bal = tokenBalances[t.symbol]
+      if (!bal || bal.balance <= 0) return false
     }
     if (!search) return true
     return (
@@ -88,8 +81,8 @@ export function TokenSelectorSheet({
           ) : (
             <div className="flex flex-col gap-2">
               {tokens.map((token) => {
-                const bal = TOKEN_BALANCES[token.symbol]
-                const amount = bal ? bal.amount : 0
+                const bal = tokenBalances[token.symbol]
+                const amount = bal ? bal.balance : 0
                 const change = token.change ?? 0
                 const isPositive = change >= 0
 
