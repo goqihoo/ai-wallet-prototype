@@ -80,7 +80,7 @@ function ImportSuccessContent() {
   }, [])
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
+    <div className="h-screen overflow-hidden flex flex-col bg-background">
       {/* Header */}
       <header className="flex items-center justify-center px-4 pt-3 pb-3 shrink-0 border-b border-outline-variant/20">
         <StepIndicator currentStep={3} totalSteps={3} />
@@ -100,7 +100,7 @@ function ImportSuccessContent() {
           {/* Main icon container */}
           <div className="relative flex items-center justify-center w-28 h-28 rounded-full border-2 animate-scale-in" style={{ backgroundColor: 'var(--primary-weak)', borderColor: 'var(--primary-accent)', boxShadow: '0 0 60px var(--primary-accent)' }}>
             <div className="flex items-center justify-center w-16 h-16 rounded-full shadow-lg" style={{ backgroundColor: 'var(--primary-container)' }}>
-              <Check className="w-8 h-8 text-white animate-check-draw" strokeWidth={3} />
+              <Check className="w-8 h-8 text-on-primary-container animate-check-draw" strokeWidth={3} />
             </div>
           </div>
 

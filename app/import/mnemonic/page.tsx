@@ -37,7 +37,7 @@ export default function ImportMnemonicPage() {
   }
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
+    <div className="h-screen overflow-hidden flex flex-col bg-background">
       {/* Header */}
       <header className="flex items-center justify-between px-4 pt-3 pb-3 shrink-0 border-b border-outline-variant/20">
         <Link href="/" className="p-2 rounded-full hover:bg-surface-container-high transition-colors">
@@ -69,12 +69,12 @@ export default function ImportMnemonicPage() {
         {/* Word grid (shown when valid words entered) */}
         {isValid ? (
           <div className="shrink-0">
-            <div className="bg-surface-container-high border border-outline rounded-xl p-4">
+            <div className="bg-surface-container border border-outline-variant/40 rounded-xl p-4">
               <div className="grid grid-cols-3 gap-3">
                 {words.slice(0, 24).map((word, index) => (
                   <div
                     key={index}
-                    className="bg-surface-container-highest border border-outline-variant rounded-xl px-3 py-2.5"
+                    className="bg-surface-container-high border border-outline-variant/60 rounded-xl px-3 py-2.5"
                   >
                     <p className="text-[11px] text-on-surface-variant mb-0.5">
                       {String(index + 1).padStart(2, "0")}
@@ -100,7 +100,7 @@ export default function ImportMnemonicPage() {
           </div>
         ) : (
           /* Textarea (shown when editing) */
-          <div className="relative bg-surface-container-high border border-outline rounded-xl overflow-hidden shrink-0">
+          <div className="relative bg-surface-container border border-outline-variant/60 rounded-xl overflow-hidden shrink-0">
             <textarea
               value={mnemonic}
               onChange={(e) => setMnemonic(e.target.value)}

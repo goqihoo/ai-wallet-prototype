@@ -32,7 +32,7 @@ export default function ImportPrivateKeyPage() {
   const isValid = privateKey.trim().length >= 64
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
+    <div className="h-screen overflow-hidden flex flex-col bg-background">
       {/* Header */}
       <header className="flex items-center justify-between px-4 pt-3 pb-3 shrink-0 border-b border-outline-variant/20">
         <Link href="/" className="p-2 rounded-full hover:bg-surface-container-high transition-colors">
@@ -62,7 +62,7 @@ export default function ImportPrivateKeyPage() {
         </div>
 
         {/* Textarea container */}
-        <div className="relative bg-surface-container-high border border-outline rounded-xl overflow-hidden shrink-0">
+        <div className="relative bg-surface-container border border-outline-variant/60 rounded-xl overflow-hidden shrink-0">
           <textarea
             value={privateKey}
             onChange={(e) => setPrivateKey(e.target.value)}
