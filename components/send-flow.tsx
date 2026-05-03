@@ -532,6 +532,11 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
               {/* Transaction Summary Card - Collapsible */}
               <div className="bg-surface-container-high rounded-2xl mb-4 [animation:fade-in-up_0.3s_0.05s_ease_both] overflow-hidden">
+                {/* Label */}
+                <div className="px-4 pt-3 pb-1">
+                  <p className="text-xs text-on-surface-variant">{t("send.sendingAmount")}</p>
+                </div>
+
                 {/* Amount row — always visible */}
                 <button
                   onClick={() => setShowTxDetails(!showTxDetails)}
@@ -550,7 +555,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                       <span className="text-3xl font-bold text-foreground leading-none">{getTokenAmount()}</span>
                       <span className="text-base font-semibold text-on-surface-variant">{selectedToken?.symbol}</span>
                     </div>
-                    <p className="text-xs text-on-surface-variant mt-0.5">{selectedToken && getSendFiatValue()}</p>
                   </div>
 
                   {/* Expand chevron */}
@@ -559,8 +563,11 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
                 {/* Expanded details */}
                 {showTxDetails && (
-                  <div className="px-4 pb-3 pt-0 border-t border-outline-variant/30 space-y-2 animate-fade-in-up">
-                    <div className="h-2" />
+                  <div className="px-4 pb-3 pt-2 border-t border-outline-variant/30 space-y-2 animate-fade-in-up">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-xs text-on-surface-variant">{t("send.estimatedValue")}</span>
+                      <span className="text-xs text-foreground">{selectedToken && getSendFiatValue()}</span>
+                    </div>
                     <div className="flex items-start justify-between gap-3">
                       <span className="text-xs text-on-surface-variant shrink-0">{t("send.recipientShort")}</span>
                       <span className="text-xs text-foreground text-right break-all font-mono">{address}</span>
