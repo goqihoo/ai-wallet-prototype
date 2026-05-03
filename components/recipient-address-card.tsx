@@ -2,6 +2,7 @@
 
 import { Wallet, Loader2, ShieldCheck, AlertTriangle, XCircle } from "lucide-react"
 import { useTranslation } from "@/lib/language-context"
+// AlertTriangle and XCircle are kept for the status badge in the card header
 
 export type RiskLevel = "safe" | "risky" | "dangerous"
 
@@ -132,25 +133,7 @@ export function RecipientAddressCard({
         </div>
       </div>
 
-      {/* Risk / dangerous warning banners — shown directly below the card */}
-      {checked && risk === "risky" && (
-        <div className="flex items-start gap-2.5 px-3 py-2.5 mt-1.5 rounded-xl bg-[var(--color-warning-bg)] border border-[var(--color-warning)]/30">
-          <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-warning)]" />
-          <div>
-            <p className="text-xs font-semibold mb-0.5 text-[var(--color-warning)]">{t("send.riskyAddressTitle")}</p>
-            <p className="text-xs leading-relaxed text-[var(--color-warning)]">{t("send.riskyAddressDesc")}</p>
-          </div>
-        </div>
-      )}
-      {checked && risk === "dangerous" && (
-        <div className="flex items-start gap-2.5 px-3 py-2.5 mt-1.5 rounded-xl bg-[var(--error-container)] border border-[var(--color-error)]/30">
-          <XCircle className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-error)]" />
-          <div>
-            <p className="text-xs font-semibold mb-0.5 text-[var(--color-error)]">{t("send.dangerousAddressTitle")}</p>
-            <p className="text-xs leading-relaxed text-[var(--color-error)]">{t("send.dangerousAddressDesc")}</p>
-          </div>
-        </div>
-      )}
+
     </div>
   )
 }

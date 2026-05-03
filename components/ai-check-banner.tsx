@@ -59,18 +59,23 @@ export function AiCheckBanner({
       style={{ background: bg, border: `1px solid ${border}` }}
     >
       <div className="flex items-start gap-3">
-        {/* Shield icon */}
-        <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
-          style={{ background: iconBg }}
-        >
-          <Icon className="w-5 h-5" style={{ color }} />
+        {/* Shield icon + AI label */}
+        <div className="flex flex-col items-center gap-0.5 shrink-0 mt-0.5">
+          <div
+            className="w-10 h-10 rounded-xl flex items-center justify-center"
+            style={{ background: iconBg }}
+          >
+            <Icon className="w-5 h-5" style={{ color }} />
+          </div>
+          <span className="text-[9px] font-bold tracking-widest uppercase" style={{ color }}>
+            AI
+          </span>
         </div>
 
         {/* Text */}
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold mb-1" style={{ color }}>
-            {t("ai.prefix")}{title}
+            {title}
           </p>
           <p className="text-sm leading-relaxed" style={{ color: descColor }}>
             {description}
