@@ -75,8 +75,6 @@ export default function SwapPage() {
     const prev = payToken
     setPayToken(receiveToken)
     setReceiveToken(prev)
-    // Switch payAmount to current receiveAmount so the rate calculation works correctly
-    setPayAmount(receiveAmount)
   }
 
   return (
