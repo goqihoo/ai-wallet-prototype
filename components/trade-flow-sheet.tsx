@@ -118,7 +118,12 @@ export function TradeFlowSheet({ open, onClose, config }: TradeFlowSheetProps) {
   
   // Title based on step and type
   const getTitle = () => {
-    if (step === "aiCheck") return t("swap.scan.title")
+    if (step === "aiCheck") {
+      if (aiResult === "checking") return t("swap.scan.title")
+      if (aiResult === "safe") return t("send.aiSafe")
+      if (aiResult === "risky") return t("send.aiRisky")
+      return t("send.aiDangerous")
+    }
     if (step === "confirm") {
       if (config.type === "buy") return t("token.confirmBuy")
       if (config.type === "sell") return t("token.confirmSell")
@@ -146,7 +151,12 @@ export function TradeFlowSheet({ open, onClose, config }: TradeFlowSheetProps) {
           ) : (
             <div className="w-8" />
           )}
-          <h2 className="text-base font-semibold text-foreground flex-1 text-center">{getTitle()}</h2>
+          <h2 className={`text-base font-semibold flex-1 text-center transition-colors duration-300 ${
+            step === "aiCheck" && aiResult === "safe" ? "text-[var(--color-positive)]" :
+            step === "aiCheck" && aiResult === "risky" ? "text-[var(--color-warning)]" :
+            step === "aiCheck" && aiResult === "dangerous" ? "text-[var(--color-error)]" :
+            "text-foreground"
+          }`}>{getTitle()}</h2>
           {step !== "success" ? (
             <button onClick={handleClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
               <X className="w-5 h-5 text-foreground" />
@@ -156,9 +166,10 @@ export function TradeFlowSheet({ open, onClose, config }: TradeFlowSheetProps) {
           )}
         </header>
 
-        {/* AI Check Step */}
+        {/* AI Check Step — scanning + result in one continuous view */}
         {step === "aiCheck" && (
           <div className="flex flex-col items-center px-5 pt-6 pb-8 gap-5">
+            {/* Icon — transitions in place from spinner to result icon */}
             <AiCheckStatus
               status={aiResult}
               title={
@@ -175,54 +186,66 @@ export function TradeFlowSheet({ open, onClose, config }: TradeFlowSheetProps) {
               }
             />
 
-            {aiResult === "checking" && (
-              <>
-                {/* Progress Bar */}
-                <div className="w-full h-0.5 rounded-full bg-outline-variant/30 overflow-hidden -mt-2">
+            {/* Progress Bar — shrinks to full when done, color shifts on result */}
+            <div className="w-full h-0.5 rounded-full bg-outline-variant/30 overflow-hidden -mt-2">
+              <div
+                className={`h-full rounded-full transition-all duration-500 ${
+                  aiResult === "safe" ? "bg-[var(--color-positive)]" :
+                  aiResult === "risky" ? "bg-[var(--color-warning)]" :
+                  aiResult === "dangerous" ? "bg-[var(--color-error)]" :
+                  "bg-primary-container"
+                }`}
+                style={{ width: aiResult === "checking" ? `${scanProgress}%` : "100%" }}
+              />
+            </div>
+
+            {/* Scan Messages — always visible, all items shown, completed ones check off */}
+            <div className="w-full flex flex-col">
+              {ALL_MESSAGES.map((msg, i) => {
+                const isDone = aiResult !== "checking" || i < scanMessages.length
+                const isActive = aiResult === "checking" && i === scanMessages.length
+                const isVisible = aiResult !== "checking" || isDone || isActive
+                return (
                   <div
-                    className="h-full rounded-full bg-primary-container transition-all duration-500"
-                    style={{ width: `${scanProgress}%` }}
-                  />
-                </div>
+                    key={i}
+                    className={`flex items-center gap-3 px-1 py-2.5 transition-all duration-300 ${i < ALL_MESSAGES.length - 1 ? "border-b border-outline-variant/20" : ""}`}
+                    style={{ opacity: isVisible ? 1 : 0 }}
+                  >
+                    {isDone
+                      ? <CheckCircle2 className={`w-4 h-4 shrink-0 transition-colors duration-300 ${
+                          aiResult === "safe" ? "text-[var(--color-positive)]" :
+                          aiResult === "risky" ? "text-[var(--color-warning)]" :
+                          aiResult === "dangerous" ? "text-[var(--color-error)]" :
+                          "text-primary-container"
+                        }`} />
+                      : <Loader2 className="w-4 h-4 shrink-0 animate-spin text-on-surface-variant" />
+                    }
+                    <span className={`text-sm transition-colors duration-300 ${isDone ? "text-foreground" : "text-on-surface-variant"}`}>
+                      {msg}
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
 
-                {/* Scan Messages */}
-                <div className="w-full flex flex-col">
-                  {ALL_MESSAGES.map((msg, i) => {
-                    const done = i < scanMessages.length
-                    const active = i === scanMessages.length && scanProgress < 100
-                    const visible = done || active
-                    return (
-                      <div
-                        key={i}
-                        className={`flex items-center gap-3 px-1 py-2.5 transition-opacity duration-300 ${i < ALL_MESSAGES.length - 1 ? "border-b border-outline-variant/20" : ""}`}
-                        style={{ opacity: visible ? 1 : 0 }}
-                      >
-                        {done
-                          ? <CheckCircle2 className="w-4 h-4 shrink-0 text-primary-container" />
-                          : <Loader2 className="w-4 h-4 shrink-0 animate-spin text-on-surface-variant" />
-                        }
-                        <span className={`text-sm ${done ? "text-foreground" : "text-on-surface-variant"}`}>
-                          {done ? msg : t("swap.scan.checking")}
-                        </span>
-                      </div>
-                    )
-                  })}
-                </div>
-              </>
-            )}
-
-            {aiResult !== "checking" && (
+            {/* Action button — fades in after result */}
+            <div
+              className="w-full transition-all duration-300"
+              style={{ opacity: aiResult !== "checking" ? 1 : 0, pointerEvents: aiResult !== "checking" ? "auto" : "none" }}
+            >
               <button
                 onClick={handleAiContinue}
-                className={`w-full h-14 rounded-2xl text-base font-semibold active:scale-[0.98] transition-transform ${
+                className={`w-full h-14 rounded-2xl text-base font-semibold active:scale-[0.98] transition-all duration-200 ${
                   aiResult === "safe"
                     ? "bg-primary-container text-on-primary-container glow-primary"
-                    : "bg-surface-container-high text-foreground"
+                    : aiResult === "risky"
+                    ? "bg-[var(--color-warning-bg)] text-[var(--color-warning)] border border-[var(--color-warning)]/30"
+                    : "bg-destructive/10 text-[var(--color-error)] border border-[var(--color-error)]/30"
                 }`}
               >
                 {aiResult === "safe" ? t("send.continue") : t("send.continueAnyway")}
               </button>
-            )}
+            </div>
 
             {/* Risk Dialog */}
             <RiskConfirmDialog
