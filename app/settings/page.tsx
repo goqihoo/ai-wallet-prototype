@@ -22,6 +22,7 @@ import { Sheet, SheetContent } from '@/components/ui/sheet'
 import { SettingsList } from '@/components/settings-list'
 import { ContactItem } from '@/components/contact-item'
 import { AddButton } from "@/components/add-button"
+import { Contact, INITIAL_CONTACTS, loadContacts, saveContacts } from "@/lib/contacts"
 
 import { Empty, EmptyMedia, EmptyHeader, EmptyDescription } from '@/components/ui/empty'
 
@@ -63,22 +64,7 @@ function ThemeCard({ def, isActive, onSelect }: { def: ThemeDefinition; isActive
   )
 }
 
-// ─── Contacts types & data ────────────────────────────────────────────────────
-
-type ContactStatus = "safe" | "risky"
-
-interface Contact {
-  id: string
-  name: string
-  address: string
-  status: ContactStatus
-}
-
-const INITIAL_CONTACTS: Contact[] = [
-  { id: "1", name: "我的冷钱包",   address: "0x71C7656EC7ab88b098defB72", status: "safe" },
-  { id: "2", name: "币安充值地址", address: "0x71C7656EC7ab88b098defB72", status: "safe" },
-  { id: "3", name: "小明 (朋友)",  address: "0x32Be343B94f860124dC4fEe2", status: "risky" },
-]
+// ─── Contacts helpers ─────────────────────────────────────────────────────────
 
 function truncateAddress(addr: string, head = 10, tail = 6) {
   if (addr.length <= head + tail) return addr
@@ -380,28 +366,14 @@ function SwipeableContactCard({
 function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => string }) {
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === "light"
-  const [contacts, setContactsState] = useState<Contact[]>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('contacts')
-      if (saved) {
-        try {
-          return JSON.parse(saved)
-        } catch {
-          return INITIAL_CONTACTS
-        }
-      }
-    }
-    return INITIAL_CONTACTS
-  })
+  const [contacts, setContactsState] = useState<Contact[]>(loadContacts)
 
-  // Wrapper to persist contacts to localStorage
+  // Wrapper to persist contacts to localStorage on every change
   const setContacts = (updater: Contact[] | ((prev: Contact[]) => Contact[])) => {
     setContactsState((prev) => {
-      const newContacts = typeof updater === 'function' ? updater(prev) : updater
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('contacts', JSON.stringify(newContacts))
-      }
-      return newContacts
+      const next = typeof updater === 'function' ? updater(prev) : updater
+      saveContacts(next)
+      return next
     })
   }
   const [search, setSearch] = useState("")

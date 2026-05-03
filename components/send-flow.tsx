@@ -13,6 +13,7 @@ import { useWallet } from "@/lib/wallet-context"
 import { TokenCard } from "@/components/token-card"
 import { ContactItem } from "@/components/contact-item"
 import { SearchInput } from "@/components/search-input"
+import { loadContacts } from "@/lib/contacts"
 
 interface SendFlowProps {
   open: boolean
@@ -22,17 +23,11 @@ interface SendFlowProps {
 
 type RiskLevel = "safe" | "risky" | "dangerous"
 
-const contacts = [
-  { name: "王小明 (Binance)",   address: "0x742d...f44e1A", shortAddr: "0x742d...f44e1A", risk: "safe"      as RiskLevel, txRisk: "safe"      as RiskLevel },
-  { name: "风险地址（测试）",   address: "0x7a59...82AF92", shortAddr: "0x7a59...82AF92", risk: "risky"     as RiskLevel, txRisk: "risky"     as RiskLevel },
-  { name: "危险地址（测试）",   address: "0x7a59...83AF92", shortAddr: "0x7a59...83AF92", risk: "dangerous" as RiskLevel, txRisk: "dangerous" as RiskLevel },
-  { name: "危险交易（测试）",   address: "0x1234...abcD3C", shortAddr: "0x1234...abcD3C", risk: "safe"      as RiskLevel, txRisk: "dangerous" as RiskLevel },
-]
-
 export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const { t } = useTranslation()
   const { currency, convertFromUSD, formatCurrency, formatNative } = useCurrency()
   const { tokenBalances, sellToken } = useWallet()
+  const contacts = useMemo(() => loadContacts(), [])
 
   // Build token list from wallet context — only tokens with balance > 0
   const tokens = useMemo(() => {
@@ -308,17 +303,12 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 <div className="flex flex-col gap-2">
                   {contacts.map((contact, i) => (
                     <ContactItem
-                      key={i}
-                      contact={{
-                        id: String(i),
-                        name: contact.name,
-                        address: contact.address,
-                        status: contact.risk === "dangerous" ? "risky" : contact.risk,
-                      }}
+                      key={contact.id}
+                      contact={contact}
                       isLast={i === contacts.length - 1}
                       onCopy={() => {}}
                       onEdit={() => {}}
-                      onClick={() => handleSelectContact(contact)}
+                      onClick={() => handleSelectContact({ ...contact, shortAddr: contact.address })}
                       right={<ChevronRight className="w-5 h-5 text-on-surface-variant shrink-0" strokeWidth={1.5} />}
                     />
                   ))}
