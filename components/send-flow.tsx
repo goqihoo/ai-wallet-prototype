@@ -232,8 +232,9 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   // Risk styling helpers
   const riskBorderClass = () => {
     if (!addressChecked) return "border border-outline-variant"
-    if (addressRisk === "dangerous") return "border-2 border-[#ef4444]"
-    if (addressRisk === "risky") return "border-2 border-[#f59e0b]"
+    if (addressRisk === "dangerous") return "border-2 border-[var(--color-error)]"
+    if (addressRisk === "risky") return "border-2 border-[var(--color-warning)]"
+    if (addressRisk === "safe") return "border-2 border-[var(--color-positive)]"
     return "border border-outline-variant"
   }
 
@@ -366,7 +367,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             <div className="px-4 py-2 flex flex-col flex-1 overflow-y-auto">
 
               {/* Recipient address card */}
-              <div className={`px-4 py-4 bg-surface-container-high rounded-[18px] mb-8 relative overflow-visible transition-all min-h-[80px] flex flex-col justify-center ${scanBorderClass()}`}>
+              <div className={`px-4 py-4 bg-surface-container-high rounded-[18px] mb-2 relative overflow-visible transition-all min-h-[80px] flex flex-col justify-center ${scanBorderClass()}`}>
                 {addressChecking && (
                   <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[18px]">
                     {/* scan line */}
@@ -399,17 +400,17 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 `}</style>
                 <div className="flex items-center gap-3">
                   <div className={`w-12 h-12 rounded-[12px] shrink-0 flex items-center justify-center ${
-                    addressChecking ? "bg-primary-container/20" :
-                    addressChecked && addressRisk === "dangerous" ? "bg-[#ef4444]/20" : 
-                    addressChecked && addressRisk === "risky" ? "bg-[#f59e0b]/20" : 
-                    addressChecked && addressRisk === "safe" ? "bg-[#22c55e]/20" :
+                    addressChecking                              ? "bg-primary-container/20" :
+                    addressChecked && addressRisk === "dangerous" ? "bg-[var(--error-container)]" :
+                    addressChecked && addressRisk === "risky"     ? "bg-[var(--color-warning-bg)]" :
+                    addressChecked && addressRisk === "safe"      ? "bg-[var(--color-positive-bg)]" :
                     "bg-primary-container/20"
                   }`}>
                     <Wallet className={`w-6 h-6 ${
-                      addressChecking ? "text-primary-container" :
-                      addressChecked && addressRisk === "dangerous" ? "text-[#ef4444]" : 
-                      addressChecked && addressRisk === "risky" ? "text-[#f59e0b]" : 
-                      addressChecked && addressRisk === "safe" ? "text-[#22c55e]" :
+                      addressChecking                              ? "text-primary-container" :
+                      addressChecked && addressRisk === "dangerous" ? "text-[var(--color-error)]" :
+                      addressChecked && addressRisk === "risky"     ? "text-[var(--color-warning)]" :
+                      addressChecked && addressRisk === "safe"      ? "text-[var(--color-positive)]" :
                       "text-primary-container"
                     }`} />
                   </div>
@@ -423,59 +424,55 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         </div>
                       )}
                       {addressChecked && addressRisk === "safe" && (
-                        <div className="flex items-center gap-1 text-[#22c55e]">
+                        <div className="flex items-center gap-1 text-[var(--color-positive)]">
                           <ShieldCheck className="w-3.5 h-3.5" />
-                          <span className="text-xs">{t("send.noRisk")}</span>
+                          <span className="text-xs font-semibold">{t("send.noRisk")}</span>
                         </div>
                       )}
                       {addressChecked && addressRisk === "risky" && (
-                        <div className="flex items-center gap-1 text-[#f59e0b]">
+                        <div className="flex items-center gap-1 text-[var(--color-warning)]">
                           <AlertTriangle className="w-3.5 h-3.5" />
-                          <span className="text-xs">{t("send.risky")}</span>
+                          <span className="text-xs font-semibold">{t("send.risky")}</span>
                         </div>
                       )}
                       {addressChecked && addressRisk === "dangerous" && (
-                        <div className="flex items-center gap-1 text-[#ef4444]">
+                        <div className="flex items-center gap-1 text-[var(--color-error)]">
                           <XCircle className="w-3.5 h-3.5" />
-                          <span className="text-xs">{t("send.dangerous")}</span>
+                          <span className="text-xs font-semibold">{t("send.dangerous")}</span>
                         </div>
                       )}
                     </div>
-                    <p className="text-sm font-medium text-foreground font-mono">{formatAddress(address)}</p>
+                    <p className={`text-sm font-mono ${
+                      addressChecked && addressRisk === "safe"      ? "font-bold text-[var(--color-positive)]" :
+                      addressChecked && addressRisk === "risky"     ? "font-semibold text-[var(--color-warning)]" :
+                      addressChecked && addressRisk === "dangerous" ? "font-semibold text-[var(--color-error)]" :
+                      "font-medium text-foreground"
+                    }`}>{formatAddress(address)}</p>
                   </div>
                 </div>
               </div>
 
-              {/* Address check result banners */}
-              {addressChecked && addressRisk === "safe" && (
-                <div className="flex items-start gap-2.5 px-3 py-3 mb-4 rounded-xl" style={{ background: "color-mix(in srgb, var(--color-positive) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--color-positive) 20%, transparent)" }}>
-                  <ShieldCheck className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "var(--color-positive)" }} />
-                  <div>
-                    <p className="text-xs font-medium mb-0.5" style={{ color: "var(--color-positive)" }}>{t("send.safeAddressTitle")}</p>
-                    <p className="text-xs leading-relaxed" style={{ color: "color-mix(in srgb, var(--color-positive) 80%, var(--foreground))" }}>{t("send.safeAddressDesc")}</p>
-                  </div>
-                </div>
-              )}
+              {/* Address check result banners — risky / dangerous only */}
               {addressChecked && addressRisk === "risky" && (
-                <div className="flex items-start gap-2.5 px-3 py-3 mb-4 rounded-xl bg-[#f59e0b]/10" style={{ border: "1px solid rgba(245, 158, 11, 0.2)" }}>
-                  <AlertTriangle className="w-4 h-4 mt-0.5 text-[#f59e0b] shrink-0" />
+                <div className="flex items-start gap-2.5 px-3 py-2.5 mb-4 rounded-xl bg-[var(--color-warning-bg)] border border-[var(--color-warning)]/30">
+                  <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-warning)]" />
                   <div>
-                    <p className="text-xs font-medium text-[#f59e0b] mb-0.5">{t("send.riskyAddressTitle")}</p>
-                    <p className="text-xs text-[#f59e0b]/90 leading-relaxed">{t("send.riskyAddressDesc")}</p>
+                    <p className="text-xs font-semibold mb-0.5 text-[var(--color-warning)]">{t("send.riskyAddressTitle")}</p>
+                    <p className="text-xs leading-relaxed text-[var(--color-warning)]">{t("send.riskyAddressDesc")}</p>
                   </div>
                 </div>
               )}
 
               {/* Dangerous: AI block banner */}
               {addressChecked && addressRisk === "dangerous" ? (
-                <div className="p-4 bg-[#ef4444]/10 border border-[#ef4444]/30 rounded-xl">
+                <div className="p-4 bg-[var(--error-container)] border border-[var(--color-error)]/30 rounded-xl mb-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-[#ef4444]/20 flex items-center justify-center shrink-0">
-                      <Shield className="w-5 h-5 text-[#ef4444]" />
+                    <div className="w-9 h-9 rounded-lg bg-[var(--color-error)]/20 flex items-center justify-center shrink-0">
+                      <Shield className="w-5 h-5 text-[var(--color-error)]" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-[#ef4444] mb-1">{t("send.dangerousBlockTitle")}</p>
-                      <p className="text-xs text-[#ef4444]/80 leading-relaxed">{t("send.dangerousBlockDesc")}</p>
+                      <p className="text-sm font-semibold text-[var(--color-error)] mb-1">{t("send.dangerousBlockTitle")}</p>
+                      <p className="text-xs text-[var(--color-error)] leading-relaxed">{t("send.dangerousBlockDesc")}</p>
                     </div>
                   </div>
                 </div>
