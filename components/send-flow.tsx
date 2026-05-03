@@ -414,11 +414,16 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 </div>
 
                 <div className="px-5 pb-6 pt-3">
-                  <button onClick={handleAmountSubmit}
-                    disabled={!amount || parseFloat(amount) <= 0}
-                    className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${amount && parseFloat(amount) > 0 ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
-                    {t("send.continue")}
-                  </button>
+                  {(() => {
+                    const canContinue = !!amount && parseFloat(amount) > 0 && addressChecked && !addressChecking
+                    return (
+                      <button onClick={handleAmountSubmit}
+                        disabled={!canContinue}
+                        className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${canContinue ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
+                        {t("send.continue")}
+                      </button>
+                    )
+                  })()}
                 </div>
 
                 {/* Risk Warning Dialog */}
