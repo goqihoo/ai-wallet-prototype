@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, ChevronRight, Check, Copy, Wallet, ShieldCheck, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Copy, Wallet, ShieldCheck, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TokenSelectContent } from "@/components/token-select-sheet"
 import { NumericKeypad } from "@/components/numeric-keypad"
@@ -12,6 +12,7 @@ import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
 import { GroupList } from "@/components/group-list"
+import { SuccessIcon } from "@/components/success-icon"
 
 interface BuyFlowProps {
   open: boolean
@@ -320,16 +321,13 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             <div className="flex-1 flex flex-col items-center justify-center px-5 py-6 overflow-y-auto">
 
               {/* Success icon with token badge */}
-              <div className="relative mb-5">
-                <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center">
-                  <Check className="w-10 h-10 text-primary-container" strokeWidth={2.5} />
-                </div>
-                {selectedToken && (
-                  <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full border-2 border-background overflow-hidden">
-                    <Image src={selectedToken.logo} alt={selectedToken.symbol} width={32} height={32} className="w-full h-full object-cover" />
-                  </div>
+              <SuccessIcon
+                size="md"
+                className="mb-5"
+                badge={selectedToken && (
+                  <Image src={selectedToken.logo} alt={selectedToken.symbol} width={32} height={32} className="w-full h-full object-cover" />
                 )}
-              </div>
+              />
 
               {/* Amount */}
               <p className="text-4xl font-bold text-foreground">

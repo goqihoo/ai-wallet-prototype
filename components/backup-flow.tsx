@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { ChevronLeft, Check, Shield, KeyRound, ShieldAlert, X } from "lucide-react"
+import { SuccessIcon } from "@/components/success-icon"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"
@@ -290,16 +291,11 @@ export function BackupFlow({ open, onClose, onComplete, showWarning = false }: B
           <div className="flex flex-col flex-1 min-h-0">
             <div className="flex-1 flex flex-col items-center justify-center px-6">
               {/* Icon */}
-              <div className="relative mb-6">
-                <div className="w-24 h-24 rounded-full bg-primary-weak flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-full bg-primary-container/20 flex items-center justify-center">
-                    <Check className="w-9 h-9 text-primary-container" strokeWidth={2.5} />
-                  </div>
-                </div>
-                <div className="absolute -bottom-1 -right-1 w-9 h-9 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--surface-container)', border: '2px solid var(--outline-variant)' }}>
-                  <KeyRound className="w-4 h-4 text-primary-container" strokeWidth={1.8} />
-                </div>
-              </div>
+              <SuccessIcon
+                size="lg"
+                className="mb-6"
+                badge={<KeyRound className="w-4 h-4 text-primary-container" strokeWidth={1.8} />}
+              />
 
               <h2 className="text-2xl font-bold text-foreground mb-3 text-center text-balance">
                 {t("backup.successTitle")}

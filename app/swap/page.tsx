@@ -16,6 +16,7 @@ import { useWallet } from "@/lib/wallet-context"
 import Image from "next/image"
 import { SwapCard } from "@/components/swap-card"
 import { AiCheckStatus } from "@/components/ai-check-status"
+import { SuccessIcon } from "@/components/success-icon"
 
 // All tokens (for To selector)
 const ALL_TOKENS = WHITELIST_TOKENS.map((t) => ({
@@ -442,12 +443,7 @@ export default function SwapPage() {
             <div className="flex flex-col px-5 pt-6 pb-8 gap-5">
               {/* Success Icon */}
               <div className="flex flex-col items-center gap-3 py-2">
-                <div className="relative w-16 h-16">
-                  <div className="absolute inset-0 rounded-full opacity-30 animate-pulse" style={{ backgroundColor: "var(--primary-container)" }} />
-                  <div className="w-16 h-16 rounded-full bg-primary-weak flex items-center justify-center" style={{ border: "2px solid var(--primary-accent)" }}>
-                    <CheckCircle2 className="w-8 h-8 text-primary-container" />
-                  </div>
-                </div>
+                <SuccessIcon size="sm" />
                 <div className="text-center">
                   <p className="text-xl font-bold text-foreground">{t("swap.successTitle")}</p>
                   <p className="text-xs text-on-surface-variant mt-1">{txTime}</p>

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useMemo } from "react"
-import { ChevronLeft, ChevronRight, Search, Clipboard, QrCode, Clock, ArrowUpDown, Check, Wallet, AlertTriangle, Copy, ChevronDown, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Search, Clipboard, QrCode, Clock, ArrowUpDown, Wallet, AlertTriangle, Copy, ChevronDown, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TradeAmountDisplay } from "@/components/trade-amount-display"
 import { NumericKeypad } from "@/components/numeric-keypad"
@@ -14,6 +14,7 @@ import { RecipientAddressCard, type RiskLevel } from "@/components/recipient-add
 import { AiCheckBanner } from "@/components/ai-check-banner"
 import { AiCheckStatus } from "@/components/ai-check-status"
 import { RiskConfirmDialog } from "@/components/risk-confirm-dialog"
+import { SuccessIcon } from "@/components/success-icon"
 import { TokenCard } from "@/components/token-card"
 import { ContactItem } from "@/components/contact-item"
 import { SearchInput } from "@/components/search-input"
@@ -548,9 +549,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         {step === 5 && (
           <div className="flex flex-col flex-1 min-h-0">
             <div className="flex-1 flex flex-col items-center px-4 py-10 overflow-y-auto">
-              <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center mb-4">
-                <Check className="w-10 h-10 text-primary-container" />
-              </div>
+              <SuccessIcon size="md" className="mb-4" />
               <p className="text-[20px] font-semibold text-primary-container mb-6">{t("send.transferSuccess")}</p>
               <p className="text-[40px] font-bold text-foreground mb-1">
                 {getTokenAmount()} <span className="text-[24px] font-medium text-on-surface-variant">{selectedToken?.symbol}</span>

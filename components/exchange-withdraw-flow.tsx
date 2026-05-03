@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { ChevronLeft, Copy, Check, Clock, Loader2, Info, Wallet, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { BackupFlow } from "@/components/backup-flow"
+import { SuccessIcon } from "@/components/success-icon"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 
@@ -265,9 +266,7 @@ export function ExchangeWithdrawFlow({ open, onClose }: ExchangeWithdrawFlowProp
         {step === "success" && (
           <div className="flex-1 flex flex-col min-h-0">
             <div className="flex-1 flex flex-col items-center justify-center px-6">
-              <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center mb-6">
-                <Check className="w-10 h-10 text-primary-container" strokeWidth={2.5} />
-              </div>
+              <SuccessIcon size="md" className="mb-6" />
               <h2 className="text-[20px] font-semibold text-foreground mb-2">{t("exchange.successTitle")}</h2>
               <p className="text-[32px] font-bold text-primary-container mb-6">+1.0 ETH</p>
 
