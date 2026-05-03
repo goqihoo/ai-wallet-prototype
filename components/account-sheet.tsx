@@ -131,7 +131,10 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
           ))}
 
           {/* Add account button */}
-          <button className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest transition-colors">
+          <button
+            className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl transition-colors hover:bg-primary-container/5 active:bg-primary-container/10"
+            style={{ border: "1.5px dashed color-mix(in srgb, var(--primary-container) 50%, transparent)" }}
+          >
             <Plus className="w-5 h-5 text-primary-container" />
             <span className="text-sm font-medium text-primary-container">{t("account.addAccount")}</span>
           </button>
