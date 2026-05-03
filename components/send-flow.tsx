@@ -140,14 +140,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
     }
   }
 
-  const handleAmountSubmit = () => {
-    if (amount.length > 0 && parseFloat(amount) > 0 && addressRisk !== "dangerous") {
-      setShowConfirmDialog(true)
-    }
-  }
-
-  const handleConfirmDialog = () => {
-    setShowConfirmDialog(false)
+  const proceedToAiCheck = () => {
     setStep(4)
     setAiResult("checking")
     setTimeout(() => {
@@ -159,6 +152,21 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         setAiResult("safe")
       }
     }, 2200)
+  }
+
+  const handleAmountSubmit = () => {
+    if (amount.length > 0 && parseFloat(amount) > 0 && addressRisk !== "dangerous") {
+      if (addressRisk === "risky") {
+        setShowConfirmDialog(true)
+      } else {
+        proceedToAiCheck()
+      }
+    }
+  }
+
+  const handleConfirmDialog = () => {
+    setShowConfirmDialog(false)
+    proceedToAiCheck()
   }
 
   const handleConfirmSend = () => {
@@ -410,33 +418,29 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   </button>
                 </div>
 
-                {/* Confirm Transaction Dialog */}
+                {/* Risk Warning Dialog */}
                 {showConfirmDialog && (
                   <div className="absolute inset-0 z-50 flex items-end" style={{ background: "rgba(0,0,0,0.45)" }}>
                     <div className="w-full bg-background rounded-t-3xl px-5 pt-6 pb-8">
                       {/* Handle bar */}
                       <div className="w-10 h-1 rounded-full bg-outline-variant mx-auto mb-5" />
 
-                      <p className="text-lg font-semibold text-foreground mb-1">{t("send.confirmDialogTitle")}</p>
-                      <p className="text-sm text-on-surface-variant mb-5">{t("send.confirmDialogDesc")}</p>
-
-                      {/* Summary */}
-                      <div className="bg-surface-container-high rounded-2xl px-4 py-3 mb-5 flex flex-col gap-2.5">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs text-on-surface-variant">{t("send.recipientAddress")}</span>
-                          <span className="text-xs font-mono text-foreground">{formatAddress(address)}</span>
-                        </div>
-                        <div className="h-px bg-outline-variant/50" />
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs text-on-surface-variant">{t("send.amount")}</span>
-                          <span className="text-sm font-bold text-foreground">{getTokenAmount()} {selectedToken?.symbol}</span>
-                        </div>
-                        <div className="h-px bg-outline-variant/50" />
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs text-on-surface-variant">{t("send.estimatedFee")}</span>
-                          <span className="text-xs text-foreground">~0.00042 ETH</span>
+                      {/* Warning icon */}
+                      <div className="flex justify-center mb-4">
+                        <div
+                          className="w-14 h-14 rounded-full flex items-center justify-center"
+                          style={{ background: "var(--color-warning-bg)" }}
+                        >
+                          <AlertTriangle className="w-7 h-7" style={{ color: "var(--color-warning)" }} />
                         </div>
                       </div>
+
+                      <p className="text-lg font-semibold text-center mb-2" style={{ color: "var(--color-warning)" }}>
+                        {t("send.riskDialogTitle")}
+                      </p>
+                      <p className="text-sm text-center text-on-surface-variant mb-5">
+                        {t("send.riskDialogDesc")}
+                      </p>
 
                       <div className="flex gap-3">
                         <button
@@ -447,9 +451,10 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         </button>
                         <button
                           onClick={handleConfirmDialog}
-                          className="flex-1 h-14 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container"
+                          className="flex-1 h-14 rounded-2xl text-base font-semibold"
+                          style={{ background: "var(--color-warning)", color: "white" }}
                         >
-                          {t("send.confirmSend")}
+                          {t("send.continueAnyway")}
                         </button>
                       </div>
                     </div>
