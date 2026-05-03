@@ -501,6 +501,21 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 </div>
               </div>
 
+              {/* Safe Confirmation Banner */}
+              {aiResult === "safe" && (
+                <div className="rounded-2xl p-4 mb-4" style={{ background: "color-mix(in srgb, var(--color-positive) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--color-positive) 25%, transparent)" }}>
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: "color-mix(in srgb, var(--color-positive) 20%, transparent)" }}>
+                      <ShieldCheck className="w-5 h-5" style={{ color: "var(--color-positive)" }} />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold mb-0.5" style={{ color: "var(--color-positive)" }}>{t("send.safeConfirmTitle")}</p>
+                      <p className="text-xs leading-relaxed" style={{ color: "color-mix(in srgb, var(--color-positive) 80%, var(--foreground))" }}>{t("send.safeConfirmDesc")}</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Risk Warning Banner — risky */}
               {aiResult === "risky" && (
                 <div className="rounded-2xl p-4 mb-4" style={{ background: "color-mix(in srgb, var(--color-warning) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--color-warning) 25%, transparent)" }}>
