@@ -23,6 +23,9 @@ import { PercentageButtons } from "@/components/percentage-buttons"
 import { NumericKeypad } from "@/components/numeric-keypad"
 import { TokenSelectorSheet } from "@/components/token-selector-sheet"
 import { SwapSettingsSheet } from "@/components/swap-settings-sheet"
+import { AiCheckStatus } from "@/components/ai-check-status"
+import { RiskConfirmDialog } from "@/components/risk-confirm-dialog"
+import { useTransactions } from "@/lib/transaction-context"
 import Image from "next/image"
 
 // Build a lookup map from the whitelist
@@ -109,6 +112,7 @@ export default function TokenDetailPage() {
   const { t, language } = useTranslation()
   const { currency, currencyInfo, formatCurrency, formatNative } = useCurrency()
   const { buyToken, sellToken, swapTokens, fiatBalance, tokenBalances } = useWallet()
+  const { addTransaction } = useTransactions()
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === 'light'
   const symbol = (params.symbol as string).toUpperCase()
@@ -155,11 +159,15 @@ export default function TokenDetailPage() {
   
   // Buy/Sell sheet states
   const [showBuyConfirm, setShowBuyConfirm] = useState(false)
-  const [buyStep, setBuyStep] = useState<"input" | "confirm">("input")
+  const [buyStep, setBuyStep] = useState<"input" | "aiCheck" | "confirm">("input")
+  const [buyAiResult, setBuyAiResult] = useState<"checking" | "safe" | "risky" | "dangerous">("checking")
+  const [showBuyRiskDialog, setShowBuyRiskDialog] = useState(false)
   const [buyAmount, setBuyAmount] = useState("")
   const [buyInputMode, setBuyInputMode] = useState<"usdt" | "token">("usdt")
   const [showSellConfirm, setShowSellConfirm] = useState(false)
-  const [sellStep, setSellStep] = useState<"input" | "confirm">("input")
+  const [sellStep, setSellStep] = useState<"input" | "aiCheck" | "confirm">("input")
+  const [sellAiResult, setSellAiResult] = useState<"checking" | "safe" | "risky" | "dangerous">("checking")
+  const [showSellRiskDialog, setShowSellRiskDialog] = useState(false)
   const [sellAmount, setSellAmount] = useState("")
   const [sellInputMode, setSellInputMode] = useState<"usdt" | "token">("token")
   const [showTradeSuccess, setShowTradeSuccess] = useState(false)
@@ -231,6 +239,29 @@ export default function TokenDetailPage() {
   
   function handleBuyProceed() {
     if (!buyAmount || parseFloat(buyAmount) <= 0) return
+    // Start AI check
+    setBuyAiResult("checking")
+    setBuyStep("aiCheck")
+    
+    // Simulate AI check (1.5s)
+    setTimeout(() => {
+      // Randomly assign result for demo: 80% safe, 15% risky, 5% dangerous
+      const rand = Math.random()
+      const result = rand < 0.8 ? "safe" : rand < 0.95 ? "risky" : "dangerous"
+      setBuyAiResult(result)
+    }, 1500)
+  }
+  
+  function handleBuyAiContinue() {
+    if (buyAiResult === "safe") {
+      setBuyStep("confirm")
+    } else {
+      setShowBuyRiskDialog(true)
+    }
+  }
+  
+  function handleBuyRiskConfirm() {
+    setShowBuyRiskDialog(false)
     setBuyStep("confirm")
   }
 
@@ -250,6 +281,28 @@ export default function TokenDetailPage() {
   
   function handleSellProceed() {
     if (!sellAmount || parseFloat(sellAmount) <= 0) return
+    // Start AI check
+    setSellAiResult("checking")
+    setSellStep("aiCheck")
+    
+    // Simulate AI check (1.5s)
+    setTimeout(() => {
+      const rand = Math.random()
+      const result = rand < 0.8 ? "safe" : rand < 0.95 ? "risky" : "dangerous"
+      setSellAiResult(result)
+    }, 1500)
+  }
+  
+  function handleSellAiContinue() {
+    if (sellAiResult === "safe") {
+      setSellStep("confirm")
+    } else {
+      setShowSellRiskDialog(true)
+    }
+  }
+  
+  function handleSellRiskConfirm() {
+    setShowSellRiskDialog(false)
     setSellStep("confirm")
   }
 
@@ -260,6 +313,7 @@ export default function TokenDetailPage() {
     if (tradeType === "buy" && buyUsdtSpent > 0) {
       // Buy: swap payment token (e.g. USDC) for current token
       // Decrease payment token, increase current token
+      const receiveAmt = parseFloat(buyTokenReceive)
       swapTokens(
         paymentToken.symbol,
         buyUsdtSpent,
@@ -267,14 +321,28 @@ export default function TokenDetailPage() {
         paymentToken.logo,
         1, // Stablecoin price = 1 USD
         token.symbol,
-        parseFloat(buyTokenReceive),
+        receiveAmt,
         token.name,
         token.logo,
         token.usdtRate
       )
+      
+      // Record swap transaction
+      addTransaction({
+        type: "swap",
+        status: "success",
+        symbol: token.symbol,
+        amount: `+${receiveAmt}`,
+        usdValue: buyUsdtSpent,
+        fromSymbol: paymentToken.symbol,
+        fromAmount: `-${buyUsdtSpent}`,
+        toSymbol: token.symbol,
+        toAmount: `+${receiveAmt}`,
+      })
     } else if (tradeType === "sell" && sellTokenAmount > 0) {
       // Sell: swap current token for payment token (e.g. USDC)
       // Decrease current token, increase payment token
+      const receiveAmt = parseFloat(sellUsdtAmount)
       swapTokens(
         token.symbol,
         sellTokenAmount,
@@ -282,11 +350,24 @@ export default function TokenDetailPage() {
         token.logo,
         token.usdtRate,
         paymentToken.symbol,
-        parseFloat(sellUsdtAmount),
+        receiveAmt,
         paymentToken.name,
         paymentToken.logo,
         1 // Stablecoin price = 1 USD
       )
+      
+      // Record swap transaction
+      addTransaction({
+        type: "swap",
+        status: "success",
+        symbol: paymentToken.symbol,
+        amount: `+${receiveAmt}`,
+        usdValue: receiveAmt,
+        fromSymbol: token.symbol,
+        fromAmount: `-${sellTokenAmount}`,
+        toSymbol: paymentToken.symbol,
+        toAmount: `+${receiveAmt}`,
+      })
     }
     
     setShowBuyConfirm(false)
@@ -537,15 +618,15 @@ export default function TokenDetailPage() {
       <Sheet open={showBuyConfirm} onOpenChange={(o) => { if (!o) { setShowBuyConfirm(false); setBuyStep("input") } }}>
         <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
           <header className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
-            {buyStep === "confirm" ? (
-              <button onClick={() => setBuyStep("input")} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+            {buyStep !== "input" ? (
+              <button onClick={() => setBuyStep(buyStep === "confirm" ? "aiCheck" : "input")} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
                 <ChevronLeft className="w-6 h-6 text-foreground" />
               </button>
             ) : (
               <div className="w-8" />
             )}
             <h1 className="text-base font-semibold text-foreground flex-1 text-center">
-              {buyStep === "input" ? `${t("token.buyTitle")} ${token.symbol}` : t("token.confirmBuy")}
+              {buyStep === "input" ? `${t("token.buyTitle")} ${token.symbol}` : buyStep === "aiCheck" ? t("send.aiCheckTitle") : t("token.confirmBuy")}
             </h1>
             <button onClick={() => setShowBuyConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
               <X className="w-6 h-6 text-foreground" />
@@ -608,6 +689,41 @@ export default function TokenDetailPage() {
                 </div>
               </div>
             </div>
+          ) : buyStep === "aiCheck" ? (
+            <div className="flex flex-col flex-1 min-h-0">
+              <div className="flex-1 flex flex-col items-center justify-center px-6">
+                <AiCheckStatus
+                  status={buyAiResult}
+                  title={
+                    buyAiResult === "checking" ? t("send.aiChecking") :
+                    buyAiResult === "safe" ? t("send.aiSafe") :
+                    buyAiResult === "risky" ? t("send.aiRisky") :
+                    t("send.aiDangerous")
+                  }
+                  description={
+                    buyAiResult === "checking" ? t("send.aiCheckingDesc") :
+                    buyAiResult === "safe" ? t("send.aiSafeDesc") :
+                    buyAiResult === "risky" ? t("send.aiRiskyDesc") :
+                    t("send.aiDangerousDesc")
+                  }
+                />
+              </div>
+              
+              {buyAiResult !== "checking" && (
+                <div className="px-6 pb-8 pt-4 shrink-0">
+                  <button
+                    onClick={handleBuyAiContinue}
+                    className={`w-full h-14 rounded-2xl text-base font-semibold active:scale-[0.98] transition-transform ${
+                      buyAiResult === "safe"
+                        ? "bg-primary-container text-on-primary-container glow-primary"
+                        : "bg-surface-container-high text-foreground"
+                    }`}
+                  >
+                    {buyAiResult === "safe" ? t("send.continue") : t("send.continueAnyway")}
+                  </button>
+                </div>
+              )}
+            </div>
           ) : (
             <div className="flex flex-col flex-1 min-h-0">
               <div className="flex-1 overflow-y-auto px-6 pb-6">
@@ -652,6 +768,18 @@ export default function TokenDetailPage() {
               </div>
             </div>
           )}
+          
+          {/* Buy Risk Dialog */}
+          <RiskConfirmDialog
+            open={showBuyRiskDialog}
+            level={buyAiResult === "dangerous" ? "dangerous" : "risky"}
+            title={t("send.riskDialogTitle")}
+            description={t("send.riskDialogDesc")}
+            cancelLabel={t("send.cancel")}
+            confirmLabel={t("send.continueAnyway")}
+            onCancel={() => setShowBuyRiskDialog(false)}
+            onConfirm={handleBuyRiskConfirm}
+          />
         </SheetContent>
       </Sheet>
 
@@ -659,15 +787,15 @@ export default function TokenDetailPage() {
       <Sheet open={showSellConfirm} onOpenChange={(o) => { if (!o) { setShowSellConfirm(false); setSellStep("input") } }}>
         <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
           <header className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
-            {sellStep === "confirm" ? (
-              <button onClick={() => setSellStep("input")} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+            {sellStep !== "input" ? (
+              <button onClick={() => setSellStep(sellStep === "confirm" ? "aiCheck" : "input")} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
                 <ChevronLeft className="w-6 h-6 text-foreground" />
               </button>
             ) : (
               <div className="w-8" />
             )}
             <h1 className="text-base font-semibold text-foreground flex-1 text-center">
-              {sellStep === "input" ? `${t("token.sellTitle")} ${token.symbol}` : t("token.confirmSell")}
+              {sellStep === "input" ? `${t("token.sellTitle")} ${token.symbol}` : sellStep === "aiCheck" ? t("send.aiCheckTitle") : t("token.confirmSell")}
             </h1>
             <button onClick={() => setShowSellConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
               <X className="w-6 h-6 text-foreground" />
@@ -730,6 +858,41 @@ export default function TokenDetailPage() {
                 </div>
               </div>
             </div>
+          ) : sellStep === "aiCheck" ? (
+            <div className="flex flex-col flex-1 min-h-0">
+              <div className="flex-1 flex flex-col items-center justify-center px-6">
+                <AiCheckStatus
+                  status={sellAiResult}
+                  title={
+                    sellAiResult === "checking" ? t("send.aiChecking") :
+                    sellAiResult === "safe" ? t("send.aiSafe") :
+                    sellAiResult === "risky" ? t("send.aiRisky") :
+                    t("send.aiDangerous")
+                  }
+                  description={
+                    sellAiResult === "checking" ? t("send.aiCheckingDesc") :
+                    sellAiResult === "safe" ? t("send.aiSafeDesc") :
+                    sellAiResult === "risky" ? t("send.aiRiskyDesc") :
+                    t("send.aiDangerousDesc")
+                  }
+                />
+              </div>
+              
+              {sellAiResult !== "checking" && (
+                <div className="px-6 pb-8 pt-4 shrink-0">
+                  <button
+                    onClick={handleSellAiContinue}
+                    className={`w-full h-14 rounded-2xl text-base font-semibold active:scale-[0.98] transition-transform ${
+                      sellAiResult === "safe"
+                        ? "bg-primary-container text-on-primary-container glow-primary"
+                        : "bg-surface-container-high text-foreground"
+                    }`}
+                  >
+                    {sellAiResult === "safe" ? t("send.continue") : t("send.continueAnyway")}
+                  </button>
+                </div>
+              )}
+            </div>
           ) : (
             <div className="flex flex-col flex-1 min-h-0">
               <div className="flex-1 overflow-y-auto px-6 pb-6">
@@ -774,6 +937,18 @@ export default function TokenDetailPage() {
               </div>
             </div>
           )}
+          
+          {/* Sell Risk Dialog */}
+          <RiskConfirmDialog
+            open={showSellRiskDialog}
+            level={sellAiResult === "dangerous" ? "dangerous" : "risky"}
+            title={t("send.riskDialogTitle")}
+            description={t("send.riskDialogDesc")}
+            cancelLabel={t("send.cancel")}
+            confirmLabel={t("send.continueAnyway")}
+            onCancel={() => setShowSellRiskDialog(false)}
+            onConfirm={handleSellRiskConfirm}
+          />
         </SheetContent>
       </Sheet>
 
@@ -854,23 +1029,23 @@ export default function TokenDetailPage() {
         onClose={() => setShowReceiveSheet(false)}
       />
 
-      {/* Pay Token Selector — buying, show all tokens */}
+      {/* Pay Token Selector — buying: user pays with tokens they own */}
       <TokenSelectorSheet
         open={showPayTokenSelector}
         onClose={() => setShowPayTokenSelector(false)}
         onSelect={(sym, name, logo) => { setPayToken({ symbol: sym, name, logo }); setBuyAmount("") }}
         title={t("token.youPay")}
         excludeSymbol={token.symbol}
+        onlyOwned
       />
 
-      {/* Receive Token Selector — selling, only show tokens the user owns */}
+      {/* Receive Token Selector — selling: user receives any token */}
       <TokenSelectorSheet
         open={showReceiveTokenSelector}
         onClose={() => setShowReceiveTokenSelector(false)}
         onSelect={(sym, name, logo) => { setReceiveToken({ symbol: sym, name, logo }); setSellAmount("") }}
         title={t("token.youReceive")}
         excludeSymbol={token.symbol}
-        onlyOwned
       />
 
       {/* Swap Settings Sheet */}
