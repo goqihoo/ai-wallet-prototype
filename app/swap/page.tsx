@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, ArrowUpDown, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck, Wallet, AlertCircle, Info, X, Loader2, Bot } from "lucide-react"
+import { ChevronDown, ArrowUpDown, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck, Wallet, AlertCircle, Info, X, Loader2 } from "lucide-react"
 import { SwapSettingsSheet } from "@/components/swap-settings-sheet"
 import { SwapSettingsButton } from "@/components/swap-settings-button"
 import { WalletHeader } from "@/components/wallet-header"
@@ -15,6 +15,7 @@ import { useCurrency } from "@/lib/currency-context"
 import { useWallet } from "@/lib/wallet-context"
 import Image from "next/image"
 import { SwapCard } from "@/components/swap-card"
+import { AiCheckStatus } from "@/components/ai-check-status"
 
 // All tokens (for To selector)
 const ALL_TOKENS = WHITELIST_TOKENS.map((t) => ({
@@ -393,23 +394,16 @@ export default function SwapPage() {
               t("swap.scan.checkRisk"),
             ]
             return (
-              <div className="flex flex-col items-center px-5 pt-8 pb-10 gap-5">
-                {/* Animated AI Icon */}
-                <div className="relative w-20 h-20 flex items-center justify-center shrink-0">
-                  <div className="absolute inset-0 rounded-full animate-ping opacity-20" style={{ backgroundColor: "var(--primary-container)" }} />
-                  <div className="absolute inset-2 rounded-full animate-pulse opacity-25" style={{ backgroundColor: "var(--primary-container)" }} />
-                  <div className="w-20 h-20 rounded-full flex items-center justify-center" style={{ backgroundColor: "var(--primary-weak)", border: "2px solid var(--primary-accent)" }}>
-                    <Bot className="w-9 h-9" style={{ color: "var(--primary-container)" }} />
-                  </div>
-                </div>
-
-                <div className="text-center">
-                  <p className="text-base font-semibold text-foreground">{t("swap.scan.title")}</p>
-                  <p className="text-xs text-on-surface-variant mt-1">{t("swap.scan.desc")}</p>
-                </div>
+              <div className="flex flex-col items-center px-5 pt-6 pb-10 gap-5">
+                {/* AI Check Status — reusable component */}
+                <AiCheckStatus
+                  status="checking"
+                  title={t("swap.scan.title")}
+                  description={t("swap.scan.desc")}
+                />
 
                 {/* Progress Bar */}
-                <div className="w-full h-1 rounded-full bg-surface-container-high overflow-hidden">
+                <div className="w-full h-1 rounded-full bg-surface-container-high overflow-hidden -mt-2">
                   <div
                     className="h-full rounded-full transition-all duration-500"
                     style={{ width: `${scanProgress}%`, background: "linear-gradient(90deg, var(--primary-container), var(--primary-strong))" }}
