@@ -530,9 +530,12 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 </p>
               </div>
 
-              {/* Transaction Summary Card */}
-              <div className="bg-surface-container-high rounded-2xl p-4 mb-4 [animation:fade-in-up_0.3s_0.05s_ease_both]">
-                <div className="flex items-center gap-3 mb-3">
+              {/* Transaction Summary Card - Collapsible */}
+              <button
+                onClick={() => setShowTxDetails(!showTxDetails)}
+                className="w-full bg-surface-container-high rounded-2xl p-4 mb-4 [animation:fade-in-up_0.3s_0.05s_ease_both] text-left transition-all"
+              >
+                <div className="flex items-center gap-3">
                   {selectedToken && (
                     <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
                       <Image src={selectedToken.logo} alt={selectedToken.symbol} width={40} height={40} className="w-full h-full object-cover" />
@@ -543,19 +546,25 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                     <p className="text-xl font-bold text-foreground">{getTokenAmount()} {selectedToken?.symbol}</p>
                     <p className="text-xs text-on-surface-variant mt-0.5">{selectedToken && getSendFiatValue()}</p>
                   </div>
+                  <svg className={`w-5 h-5 text-on-surface-variant shrink-0 transition-transform ${showTxDetails ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                  </svg>
                 </div>
-                <div className="h-px bg-outline-variant/30 mb-3" />
-                <div className="space-y-2">
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="text-xs text-on-surface-variant shrink-0">{t("send.recipientShort")}</span>
-                    <span className="text-xs text-foreground text-right break-all font-mono">{address}</span>
+
+                {/* Expanded details */}
+                {showTxDetails && (
+                  <div className="mt-3 pt-3 border-t border-outline-variant/30 space-y-2 animate-fade-in-up">
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="text-xs text-on-surface-variant shrink-0">{t("send.recipientShort")}</span>
+                      <span className="text-xs text-foreground text-right break-all font-mono">{address}</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-xs text-on-surface-variant">{t("send.estimatedFee")}</span>
+                      <span className="text-xs text-foreground">~0.00042 ETH</span>
+                    </div>
                   </div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs text-on-surface-variant">{t("send.estimatedFee")}</span>
-                    <span className="text-xs text-foreground">~0.00042 ETH</span>
-                  </div>
-                </div>
-              </div>
+                )}
+              </button>
 
               {/* AI result banners — animate in */}
               {aiResult === "safe" && (
