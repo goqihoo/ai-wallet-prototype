@@ -107,16 +107,9 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
         <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
           <div className="w-8" />
           <h2 className="text-base font-semibold text-foreground flex-1 text-center">{t("receive.receiveToken")}</h2>
-          <div className="flex items-center gap-2">
-            <button className="p-2 rounded-lg hover:bg-surface-container-high transition-colors">
-              <svg className="w-5 h-5 text-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M3 3h6v6H3z M15 3h6v6h-6z M3 15h6v6H3z M15 15h6v6h-6z" />
-              </svg>
-            </button>
-            <button onClick={onClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
-              <X className="w-5 h-5 text-foreground" />
-            </button>
-          </div>
+          <button onClick={onClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+            <X className="w-5 h-5 text-foreground" />
+          </button>
         </header>
 
         {/* Content */}
