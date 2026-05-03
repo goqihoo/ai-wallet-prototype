@@ -1,34 +1,25 @@
 "use client"
 
-import { ShieldCheck, ShieldAlert, ShieldX, Check } from "lucide-react"
+import { Check } from "lucide-react"
 import { useTranslation } from "@/lib/language-context"
 
 type AiBannerVariant = "safe" | "risky" | "dangerous"
 
 const config = {
   safe: {
-    bg:        "color-mix(in srgb, var(--color-positive) 10%, transparent)",
-    border:    "color-mix(in srgb, var(--color-positive) 25%, transparent)",
-    iconBg:    "color-mix(in srgb, var(--color-positive) 20%, transparent)",
+    bg:        "var(--color-positive-bg)",
+    border:    "var(--color-positive)",
     color:     "var(--color-positive)",
-    descColor: "color-mix(in srgb, var(--color-positive) 80%, var(--foreground))",
-    Icon:      ShieldCheck,
   },
   risky: {
-    bg:        "color-mix(in srgb, var(--color-warning) 10%, transparent)",
-    border:    "color-mix(in srgb, var(--color-warning) 25%, transparent)",
-    iconBg:    "color-mix(in srgb, var(--color-warning) 20%, transparent)",
+    bg:        "var(--color-warning-bg)",
+    border:    "var(--color-warning)",
     color:     "var(--color-warning)",
-    descColor: "color-mix(in srgb, var(--color-warning) 80%, var(--foreground))",
-    Icon:      ShieldAlert,
   },
   dangerous: {
-    bg:        "color-mix(in srgb, var(--color-negative) 10%, transparent)",
-    border:    "color-mix(in srgb, var(--color-negative) 25%, transparent)",
-    iconBg:    "color-mix(in srgb, var(--color-negative) 20%, transparent)",
-    color:     "var(--color-negative)",
-    descColor: "color-mix(in srgb, var(--color-negative) 80%, var(--foreground))",
-    Icon:      ShieldX,
+    bg:        "var(--error-container)",
+    border:    "var(--color-error)",
+    color:     "var(--color-error)",
   },
 } as const
 
@@ -51,25 +42,41 @@ export function AiCheckBanner({
   className = "",
 }: AiCheckBannerProps) {
   const { t } = useTranslation()
-  const { bg, border, iconBg, color, descColor, Icon } = config[variant]
+  const { bg, border, color } = config[variant]
 
   return (
     <div
-      className={`rounded-2xl p-4 mb-4 ${className}`}
-      style={{ background: bg, border: `1px solid ${border}` }}
+      className={`rounded-2xl p-4 mb-4 border ${className}`}
+      style={{ background: bg, borderColor: border }}
     >
       <div className="flex items-start gap-3">
-        {/* Shield icon + AI label */}
-        <div className="flex flex-col items-center gap-0.5 shrink-0 mt-0.5">
-          <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center"
-            style={{ background: iconBg }}
+        {/* AI Robot Icon in Circle */}
+        <div
+          className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0 border-2"
+          style={{ background: color, borderColor: color }}
+        >
+          {/* Robot icon SVG */}
+          <svg
+            className="w-7 h-7"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="white"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           >
-            <Icon className="w-5 h-5" style={{ color }} />
-          </div>
-          <span className="text-[9px] font-bold tracking-widest uppercase" style={{ color }}>
-            AI
-          </span>
+            {/* Robot head - rounded square */}
+            <rect x="5" y="9" width="14" height="9" rx="2" ry="2" />
+            {/* Robot eyes */}
+            <circle cx="9.5" cy="13" r="1" fill="white" />
+            <circle cx="14.5" cy="13" r="1" fill="white" />
+            {/* Antenna/receiver on left */}
+            <line x1="7" y1="7.5" x2="7" y2="9" strokeWidth="1" />
+            {/* Antenna/receiver on right */}
+            <line x1="17" y1="7.5" x2="17" y2="9" strokeWidth="1" />
+            {/* Top accent - mouth area */}
+            <line x1="9.5" y1="15.5" x2="14.5" y2="15.5" strokeWidth="1" />
+          </svg>
         </div>
 
         {/* Text */}
@@ -77,7 +84,7 @@ export function AiCheckBanner({
           <p className="text-sm font-semibold mb-1" style={{ color }}>
             {title}
           </p>
-          <p className="text-sm leading-relaxed" style={{ color: descColor }}>
+          <p className="text-sm leading-relaxed" style={{ color }}>
             {description}
           </p>
 
