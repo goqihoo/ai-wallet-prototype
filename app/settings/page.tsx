@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import {
   ChevronRight, ExternalLink, Settings,
   Shield, Users, Globe, DollarSign, Moon, BadgeCheck, Trash2, LayoutGrid, Code2, FileText, Lock, Info, LogOut, X, Check, Wallet, Palette,
-  Plus, Pencil, Copy, Search, ShieldAlert, QrCode, ClipboardPaste, ChevronLeft,
+  Pencil, Copy, Search, ShieldAlert, QrCode, ClipboardPaste, ChevronLeft,
   ArrowLeftRight, Sparkles, KeyRound,
 } from 'lucide-react'
 import { useWallet, UserType } from '@/lib/wallet-context'
@@ -21,6 +21,8 @@ import { SearchInput } from '@/components/search-input'
 import { Sheet, SheetContent } from '@/components/ui/sheet'
 import { SettingsList } from '@/components/settings-list'
 import { ContactItem } from '@/components/contact-item'
+import { AddButton } from "@/components/add-button"
+import { Contact, INITIAL_CONTACTS, loadContacts, saveContacts } from "@/lib/contacts"
 
 import { Empty, EmptyMedia, EmptyHeader, EmptyDescription } from '@/components/ui/empty'
 
@@ -62,22 +64,7 @@ function ThemeCard({ def, isActive, onSelect }: { def: ThemeDefinition; isActive
   )
 }
 
-// ─── Contacts types & data ────────────────────────────────────────────────────
-
-type ContactStatus = "safe" | "risky"
-
-interface Contact {
-  id: string
-  name: string
-  address: string
-  status: ContactStatus
-}
-
-const INITIAL_CONTACTS: Contact[] = [
-  { id: "1", name: "我的冷钱包",   address: "0x71C7656EC7ab88b098defB72", status: "safe" },
-  { id: "2", name: "币安充值地址", address: "0x71C7656EC7ab88b098defB72", status: "safe" },
-  { id: "3", name: "小明 (朋友)",  address: "0x32Be343B94f860124dC4fEe2", status: "risky" },
-]
+// ─── Contacts helpers ─────────────────────────────────────────────────────────
 
 function truncateAddress(addr: string, head = 10, tail = 6) {
   if (addr.length <= head + tail) return addr
@@ -379,7 +366,16 @@ function SwipeableContactCard({
 function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => string }) {
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === "light"
-  const [contacts, setContacts] = useState<Contact[]>(INITIAL_CONTACTS)
+  const [contacts, setContactsState] = useState<Contact[]>(loadContacts)
+
+  // Wrapper to persist contacts to localStorage on every change
+  const setContacts = (updater: Contact[] | ((prev: Contact[]) => Contact[])) => {
+    setContactsState((prev) => {
+      const next = typeof updater === 'function' ? updater(prev) : updater
+      saveContacts(next)
+      return next
+    })
+  }
   const [search, setSearch] = useState("")
   const [copied, setCopied] = useState<string | null>(null)
   const [showAdd, setShowAdd] = useState(false)
@@ -435,13 +431,7 @@ function ContactsSheet({ onClose, t }: { onClose: () => void; t: (k: string) => 
           {/* Search + Add */}
           <div className="px-4 pt-3 pb-3 flex flex-col gap-2 shrink-0">
             <SearchInput value={search} onChange={setSearch} placeholder={t("contacts.searchPlaceholder")} />
-            <button
-              onClick={() => setShowAdd(true)}
-              className="w-full h-10 rounded-2xl border border-dashed border-primary-container/40 flex items-center justify-center gap-2 hover:bg-primary-weak active:scale-[0.98] transition-all"
-            >
-              <Plus className="w-4 h-4 text-primary-container" strokeWidth={2} />
-              <span className="text-sm font-medium text-primary-container">{t("contacts.addContact")}</span>
-            </button>
+            <AddButton label={t("contacts.addContact")} onClick={() => setShowAdd(true)} />
           </div>
 
           {/* List */}
@@ -621,6 +611,7 @@ export default function SettingsPage() {
                 key={level.id}
                 onClick={() => {
                   setUserType(level.id)
+                  localStorage.setItem("userType", level.id)
                   setShowUserLevelSheet(false)
                 }}
                 className={`w-full flex items-center gap-3 px-5 py-4 transition-colors ${i < arr.length - 1 ? "border-b border-outline-variant/20" : ""} ${

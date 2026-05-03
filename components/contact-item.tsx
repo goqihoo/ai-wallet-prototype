@@ -3,6 +3,7 @@
 import React from "react"
 import { Minus, Pencil, Copy, Check } from "lucide-react"
 import { useAppTheme } from "@/lib/theme-context"
+import { formatAddress } from "@/lib/contacts"
 
 interface Contact {
   id: string
@@ -22,10 +23,6 @@ interface ContactItemProps {
   onClick?: () => void
   /** Custom right-side content (replaces default edit/copy buttons) */
   right?: React.ReactNode
-}
-
-const truncateAddress = (address: string) => {
-  return `${address.slice(0, 10)}...${address.slice(-10)}`
 }
 
 export function ContactItem({
@@ -69,8 +66,8 @@ export function ContactItem({
       {/* Info */}
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-foreground truncate">{contact.name}</p>
-        <p className="text-xs text-on-surface-variant/60 mt-0.5 truncate">
-          {truncateAddress(contact.address)}
+        <p className="text-xs text-on-surface-variant/60 mt-0.5 truncate font-mono">
+          {formatAddress(contact.address)}
         </p>
       </div>
 
