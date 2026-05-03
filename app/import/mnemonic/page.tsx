@@ -1,14 +1,17 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronLeft, HelpCircle, ClipboardPaste, Trash2 } from "lucide-react"
+import { ChevronLeft, ClipboardPaste, Trash2 } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { StepIndicator } from "@/components/step-indicator"
+import { HelpTip } from "@/components/help-tip"
+import { useTranslation } from "@/lib/language-context"
 
 export default function ImportMnemonicPage() {
   const [mnemonic, setMnemonic] = useState("")
   const router = useRouter()
+  const { t } = useTranslation()
 
   const words = mnemonic.trim() === "" ? [] : mnemonic.trim().split(/\s+/)
   const isValid = words.length === 12 || words.length === 24
@@ -50,18 +53,17 @@ export default function ImportMnemonicPage() {
         {/* Title section */}
         <div className="mb-6 shrink-0">
           <div className="flex items-center gap-2 mb-2">
-            <h1
-              className="text-[24px] font-semibold text-foreground tracking-[-0.01em]"
-              style={{ fontFamily: 'var(--font-manrope), Manrope, sans-serif' }}
-            >
-              导入助记词
+            <h1 className="text-2xl font-semibold text-foreground tracking-tight">
+              {t("import.mnemonic.title")}
             </h1>
-            <button className="flex items-center justify-center w-6 h-6 rounded-full border border-outline hover:bg-surface-container-high transition-colors">
-              <HelpCircle className="w-4 h-4 text-primary-container" />
-            </button>
+            <HelpTip
+              title={t("import.mnemonic.helpTitle")}
+              description={t("import.mnemonic.helpDesc")}
+              closeLabel={t("common.gotIt")}
+            />
           </div>
-          <p className="text-sm text-[#cbc3d7]">
-            用 12 或 24 个单词恢复你的钱包
+          <p className="text-sm text-on-surface-variant">
+            {t("import.mnemonic.subtitle")}
           </p>
         </div>
 
@@ -73,7 +75,7 @@ export default function ImportMnemonicPage() {
                 {words.slice(0, 24).map((word, index) => (
                   <div
                     key={index}
-                    className="bg-surface-container-highest border border-[#37333d] rounded-[10px] px-3 py-2.5"
+                    className="bg-surface-container-highest border border-outline-variant rounded-xl px-3 py-2.5"
                   >
                     <p className="text-[11px] text-on-surface-variant mb-0.5">
                       {String(index + 1).padStart(2, "0")}
@@ -92,7 +94,7 @@ export default function ImportMnemonicPage() {
                   className="flex items-center gap-1.5 text-xs text-on-surface-variant hover:text-foreground transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
-                  清除重填
+                  {t("import.mnemonic.clear")}
                 </button>
               </div>
             </div>
@@ -103,17 +105,17 @@ export default function ImportMnemonicPage() {
             <textarea
               value={mnemonic}
               onChange={(e) => setMnemonic(e.target.value)}
-              placeholder="例如: abandon ability able about above absent absorb abstract absurd abuse access accident..."
-              className="w-full h-[140px] px-4 py-4 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant resize-none focus:outline-none leading-6"
+              placeholder={t("import.mnemonic.placeholder")}
+              className="w-full h-[140px] px-4 py-4 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant/60 resize-none focus:outline-none leading-6"
               autoFocus
             />
             {/* Paste button */}
             <button
               onClick={handlePaste}
-              className="absolute bottom-4 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-[#37333d] transition-colors"
+              className="absolute bottom-4 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-surface-container-highest transition-colors"
             >
               <ClipboardPaste className="w-4 h-4 text-primary-container" />
-              <span className="text-sm font-medium text-primary-container">粘贴</span>
+              <span className="text-sm font-medium text-primary-container">{t("common.paste")}</span>
             </button>
           </div>
         )}
@@ -126,14 +128,13 @@ export default function ImportMnemonicPage() {
         <button
           onClick={handleSubmit}
           disabled={!isValid}
-          className={`flex items-center justify-center w-full h-14 rounded-lg text-base font-semibold transition-all active:scale-[0.98] ${
+          className={`flex items-center justify-center w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
             isValid
-              ? "bg-[#a078ff] hover:bg-[#b090ff] text-[#340080]"
-              : "bg-[rgba(160,120,255,0.2)] text-[rgba(224,212,255,0.3)] cursor-not-allowed"
+              ? "bg-primary-container text-on-primary-container glow-primary"
+              : "bg-primary-weak text-on-surface-variant/40 cursor-not-allowed"
           }`}
-          style={isValid ? { boxShadow: "0 0 20px rgba(160,120,255,0.30)" } : undefined}
         >
-          验证并导入
+          {t("import.mnemonic.submit")}
         </button>
       </footer>
     </div>
