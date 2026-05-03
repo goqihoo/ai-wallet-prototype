@@ -185,11 +185,15 @@ export default function TokenDetailPage() {
   const buyAmountNum = parseFloat(buyAmount) || 0
   const buyUsdtSpent = buyAmountNum // Amount in pay token (e.g. USDC)
   const buyTokenReceive = (buyAmountNum / token.usdtRate).toFixed(6)
+  // Use small epsilon for floating point comparison to avoid precision issues
+  const buyExceedsBalance = buyUsdtSpent > 0 && buyUsdtSpent > availableUsdt + 0.0001
 
   // Sell computed values
   const sellAmountNum = parseFloat(sellAmount) || 0
   const sellTokenAmount = sellAmountNum // Amount in current token
   const sellUsdtAmount = (sellAmountNum * token.usdtRate).toFixed(2)
+  // Use small epsilon for floating point comparison to avoid precision issues
+  const sellExceedsBalance = sellTokenAmount > 0 && sellTokenAmount > availableToken + 0.0001
 
   function handleBuyClick() {
     setTradeType("buy")
@@ -576,16 +580,16 @@ export default function TokenDetailPage() {
                 <div className="px-5 pb-6 pt-3">
                   <button
                     onClick={handleBuyProceed}
-                    disabled={!buyAmount || buyUsdtSpent <= 0}
+                    disabled={!buyAmount || buyUsdtSpent <= 0 || buyExceedsBalance}
                     className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
                       buyAmount && buyUsdtSpent > 0
-                        ? buyUsdtSpent > availableUsdt
+                        ? buyExceedsBalance
                           ? "bg-destructive/80 text-on-error"
                           : "bg-primary-container text-on-primary-container glow-primary"
                         : "bg-surface-container-highest text-on-surface-variant"
                     }`}
                   >
-                    {buyAmount && buyUsdtSpent > availableUsdt
+                    {buyExceedsBalance
                       ? t("token.insufficientBalance")
                       : t("token.buyTitle")}
                   </button>
@@ -645,16 +649,16 @@ export default function TokenDetailPage() {
               <div className="px-5 pb-6 pt-3">
                 <button
                   onClick={handleSellProceed}
-                  disabled={!sellAmount || sellTokenAmount <= 0}
+                  disabled={!sellAmount || sellTokenAmount <= 0 || sellExceedsBalance}
                   className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
                     sellAmount && sellTokenAmount > 0
-                      ? sellTokenAmount > availableToken
+                      ? sellExceedsBalance
                         ? "bg-destructive/80 text-on-error"
                         : "bg-primary-container text-on-primary-container glow-primary"
                       : "bg-surface-container-highest text-on-surface-variant"
                   }`}
                 >
-                  {sellAmount && sellTokenAmount > availableToken
+                  {sellExceedsBalance
                     ? t("token.insufficientBalance")
                     : t("token.sellTitle")}
                 </button>
