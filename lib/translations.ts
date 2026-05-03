@@ -441,6 +441,10 @@ export const translations: Record<Language, Record<string, string>> = {
     "import.mnemonic.placeholder": "e.g.: abandon ability able about above absent absorb abstract absurd abuse access accident...",
     "import.mnemonic.clear": "Clear and Refill",
     "import.mnemonic.submit": "Verify and Import",
+    // import success page
+    "import.success.title": "Your Wallet is Back",
+    "import.success.desc": "Your assets are now fully under your control, and AI will help you manage them securely",
+    "import.success.enterWallet": "Enter Wallet",
     // account sheet
     "account.exchangeAccount": "Exchange Account",
     "account.newAccount": "New Account",
@@ -622,10 +626,10 @@ export const translations: Record<Language, Record<string, string>> = {
     "airdrop.createWallet": "สร้างกระเป๋า",
     "airdrop.createWalletDesc": "ดำเนินการสร้างกระเป๋าให้เสร็จสมบูรณ์",
     "airdrop.firstDeposit": "ฝากครั้งแรก",
-    "airdrop.firstDepositDesc": "โอนโทเค็นจำนวนเท่าใดก็ได้เข้ากระเป๋าของคุณ",
+    "airdrop.firstDepositDesc": "โอนโ��เค็นจำนวนเท่าใดก็ได้เข้ากระเป๋าของคุณ",
     "airdrop.firstTransaction": "ทำธุรกรรมครั้งแรก",
     "airdrop.firstTransactionDesc": "ส่งหรือแลกเปลี่ยนโทเค็นใดก็ได้",
-    "airdrop.followTwitter": "ติดตาม Twitter ทางการ",
+    "airdrop.followTwitter": "ติดตาม Twitter ทา��การ",
     "airdrop.inviteFriend": "ชวนเพื่อน",
     "airdrop.inviteFriendDesc": "ชวนเพื่อน 1 คนมาใช้กระเป๋า",
     "airdrop.joinTelegram": "เข้าร่วมชุมชน Telegram",
@@ -808,7 +812,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "home.startTransfer": "เริ่มโอน",
     "home.totalAssets": "สินทรัพย์รวม",
     "home.walletTransferDesc": "แชร์ลิงก์หรือ QR Code ผ่านแอป เพื่อนสามารถโอนตรงถึงคุณได้เลย",
-    "home.walletTransferTitle": "รับโอนจากกระเป๋า",
+    "home.walletTransferTitle": "รับโอน���ากกระเป๋า",
     // import
     "import.mnemonicPlaceholder": "เช่น: abandon ability able about above absent absorb abstract absurd abuse access accident...",
     "import.privateKeyPlaceholder": "ใส่หรือวาง private key ที่นี่...",
@@ -999,7 +1003,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // success
     "success.backupMnemonic": "สำรองกระเป๋า",
     "success.enterWallet": "เข้าสู่กระเป๋า",
-    "success.subtitle": "สินทรัพย์ของคุณอยู่ในการควบคุมของคุณอย่างสมบูรณ์ AI จะช่วยดูแลความปลอดภัยให้คุณ",
+    "success.subtitle": "สินทรัพย์ของคุ��อยู่ในการควบคุมของคุณอย่างสมบูรณ์ AI จะช่วยดูแลความปลอดภัยให้คุณ",
     "success.title": "คุณมีกระเป๋าของตัวเองแล้ว",
     // password guard
     "password.checkAuth": "กำลังตรวจสอบการยืนยันตัวตน",
@@ -1123,7 +1127,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "trade.sellTitle": "ขาย {token}",
     "trade.sentAmount": "จำนวนที่ส่ง",
     "trade.tradeSuccess": "ซื้อขายสำเร็จ",
-    "trade.tradeSummary": "สรุปการซื้อขาย",
+    "trade.tradeSummary": "สร��ปการซื้อขาย",
     // tx
     "tx.all": "ทั้งหมด",
     "tx.transfer": "โอนเงิน",
@@ -2821,7 +2825,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "backup.continueCta": "继续备份",
     "backup.mnemonicDesc": "按顺序抄写以下 12 个单词，并妥善保管在离线的安全场所。",
     "backup.warningBanner": "切勿分享、截图或上传到云端。一旦泄露，你的资产将永久丢失。",
-    "backup.verifyDesc": "请选出每个位置对应的正确单词，确认你已成功记录助记词。",
+    "backup.verifyDesc": "请选出每个位置对应的正确单词，确认你已成功记录助��词。",
     "backup.wordPosition": "第 #{pos} 个单词",
     "backup.verifyAndContinue": "验证并继续",
     "backup.restart": "重新开始",
@@ -3036,7 +3040,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "receive.addressCopied": "地址已复制",
     "receive.copyAddress": "复制地址",
     "receive.myAddress": "我的地址",
-    "receive.scanToSend": "扫描二维码向此地址转账",
+    "receive.scanToSend": "扫描二维码���此地址转账",
     "receive.shareAddress": "分享地址",
     "receive.title": "接收",
     "receive.backupFirst": "请先备份钱包",
@@ -3192,7 +3196,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "network.switchTo": "切换到此网络",
     // import drawer
     "import.selectMethod": "选择导入方式",
-    "import.selectMethodDesc": "选择助记词或私钥导入已有钱包",
+    "import.selectMethodDesc": "选择���记词或私钥导入已有钱包",
     "import.mnemonicTitle": "导入助记词",
     "import.mnemonicRecommended": "[推荐]",
     "import.privateKeyTitle": "导入私钥",
@@ -3204,6 +3208,10 @@ export const translations: Record<Language, Record<string, string>> = {
     "import.mnemonic.placeholder": "例如: abandon ability able about above absent absorb abstract absurd abuse access accident...",
     "import.mnemonic.clear": "清除重填",
     "import.mnemonic.submit": "验证并导入",
+    // import success page
+    "import.success.title": "你的钱包回来了",
+    "import.success.desc": "你的资产现在由你完全掌控，AI 将帮你安全管理",
+    "import.success.enterWallet": "进入钱包",
     // account sheet
     "account.exchangeAccount": "交易所帐户",
     "account.newAccount": "新建账户",
