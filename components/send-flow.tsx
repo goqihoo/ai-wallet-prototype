@@ -85,7 +85,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
       setAddressChecking(false)
       setAddressChecked(false)
       setShowInFiat(false)
-      setRiskAcknowledged(false)
       setShowTxDetails(false)
     }
   }, [open, preselectedToken, initialToken])
