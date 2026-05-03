@@ -18,7 +18,6 @@ import {
   Gift,
   Settings,
   ChevronLeft,
-  ChevronRight,
 } from "lucide-react"
 import { SendFlow } from "@/components/send-flow"
 import { ReceiveSheet } from "@/components/receive-sheet"
@@ -40,6 +39,7 @@ import { isWhitelisted, isStablecoin } from "@/lib/whitelist-tokens"
 import Image from "next/image"
 import { TokenCard } from "@/components/token-card"
 import { ActionButton } from "@/components/action-button"
+import { GuidanceCard } from "@/components/guidance-card"
 
 type WalletEntryType = "new" | "exchange" | "import"
 
@@ -100,23 +100,13 @@ function EmptyWalletHome({
       </div>
 
       {/* Main CTA card */}
-      <div className={`mx-5 mb-4 p-5 rounded-2xl ${isLightMode ? "bg-background shadow-elevation-1" : "phantom-card"}`}>
-        <h3 className="text-base font-semibold text-foreground mb-2">
-          {isFromExchange ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
-        </h3>
-        <p className="text-sm text-on-surface-variant leading-relaxed mb-4">
-          {isFromExchange
-            ? t("home.exchangeTransferDesc")
-            : t("home.walletTransferDesc")}
-        </p>
-        <button 
-          onClick={isFromExchange ? onExchangeWithdrawClick : onReceiveClick}
-          className="inline-flex items-center gap-1 px-5 py-3 rounded-xl bg-primary-container glow-primary text-on-primary-container text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all btn-elevated"
-        >
-          {isFromExchange ? t("home.startTransfer") : t("home.receiveTransfer")}
-          <ChevronRight className="w-4 h-4" />
-        </button>
-      </div>
+      <GuidanceCard
+        title={isFromExchange ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
+        description={isFromExchange ? t("home.exchangeTransferDesc") : t("home.walletTransferDesc")}
+        buttonLabel={isFromExchange ? t("home.startTransfer") : t("home.receiveTransfer")}
+        onButtonClick={isFromExchange ? onExchangeWithdrawClick : onReceiveClick}
+        isLightMode={isLightMode}
+      />
 
       {/* Secondary action rows */}
       <div className="mx-5 space-y-2 mb-24">
@@ -192,23 +182,13 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
       {!hasAssets && (
         <>
           {/* Main guidance card */}
-          <div className={`mx-5 mb-4 p-5 rounded-2xl ${isLightMode ? "bg-background shadow-elevation-1" : "phantom-card"}`}>
-            <h3 className="text-base font-semibold text-foreground mb-2">
-              {entryType === "exchange" ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
-            </h3>
-            <p className="text-sm text-on-surface-variant leading-relaxed mb-4">
-              {entryType === "exchange"
-                ? t("home.exchangeTransferDesc")
-                : t("home.walletTransferDesc")}
-            </p>
-            <button
-              onClick={entryType === "exchange" ? onExchangeWithdrawClick : onReceiveClick}
-              className="inline-flex items-center gap-1 px-5 py-3 rounded-xl bg-primary-container glow-primary text-on-primary-container text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all btn-elevated"
-            >
-              {entryType === "exchange" ? t("home.startTransfer") : t("home.receiveTransfer")}
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
+          <GuidanceCard
+            title={entryType === "exchange" ? t("home.exchangeTransferTitle") : t("home.walletTransferTitle")}
+            description={entryType === "exchange" ? t("home.exchangeTransferDesc") : t("home.walletTransferDesc")}
+            buttonLabel={entryType === "exchange" ? t("home.startTransfer") : t("home.receiveTransfer")}
+            onButtonClick={entryType === "exchange" ? (onExchangeWithdrawClick ?? (() => {})) : onReceiveClick}
+            isLightMode={isLightMode}
+          />
           {/* Secondary entries */}
           <div className="mx-5 space-y-2 mb-4">
             <ActionCard
