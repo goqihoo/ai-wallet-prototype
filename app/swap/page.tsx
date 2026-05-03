@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { useSearchParams } from "next/navigation"
 import { ChevronDown, ArrowUpDown, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck, Wallet, AlertCircle, Info, X, Loader2 } from "lucide-react"
 import { SwapSettingsSheet } from "@/components/swap-settings-sheet"
 import { SwapSettingsButton } from "@/components/swap-settings-button"
@@ -41,14 +42,38 @@ function TokenIcon({ symbol, logo, size = "w-6 h-6" }: { symbol: string; logo: s
 
 export default function SwapPage() {
   const { t } = useTranslation()
+  const searchParams = useSearchParams()
 
   const { formatCurrency } = useCurrency()
   const { tokenBalances } = useWallet()
   const { addTransaction } = useTransactions()
 
-  const [payAmount, setPayAmount] = useState("1208.43")
-  const [payToken, setPayToken] = useState(ALL_TOKENS.find(t => t.symbol === "USDT") || ALL_TOKENS[0])
-  const [receiveToken, setReceiveToken] = useState(ALL_TOKENS.find(t => t.symbol === "ETH") || ALL_TOKENS[1])
+  // Get pre-filled tokens from URL params (e.g., /swap?pay=USDC&receive=ETH)
+  const paySymbolParam = searchParams.get("pay")
+  const receiveSymbolParam = searchParams.get("receive")
+  
+  const defaultPayToken = (paySymbolParam && ALL_TOKENS.find(t => t.symbol === paySymbolParam)) 
+    || ALL_TOKENS.find(t => t.symbol === "USDT") 
+    || ALL_TOKENS[0]
+  const defaultReceiveToken = (receiveSymbolParam && ALL_TOKENS.find(t => t.symbol === receiveSymbolParam)) 
+    || ALL_TOKENS.find(t => t.symbol === "ETH") 
+    || ALL_TOKENS[1]
+
+  const [payAmount, setPayAmount] = useState("")
+  const [payToken, setPayToken] = useState(defaultPayToken)
+  const [receiveToken, setReceiveToken] = useState(defaultReceiveToken)
+  
+  // Update tokens when URL params change
+  useEffect(() => {
+    if (paySymbolParam) {
+      const found = ALL_TOKENS.find(t => t.symbol === paySymbolParam)
+      if (found) setPayToken(found)
+    }
+    if (receiveSymbolParam) {
+      const found = ALL_TOKENS.find(t => t.symbol === receiveSymbolParam)
+      if (found) setReceiveToken(found)
+    }
+  }, [paySymbolParam, receiveSymbolParam])
 
   // From selector: only tokens with balance > 0, excluding receiveToken
   const fromTokens = ALL_TOKENS.filter(t => {
