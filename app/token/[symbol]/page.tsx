@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, Info, X } from "lucide-react"
+import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, Info, X, Loader2 } from "lucide-react"
 import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ActionButton } from "@/components/action-button"
@@ -162,12 +162,16 @@ export default function TokenDetailPage() {
   const [buyStep, setBuyStep] = useState<"input" | "aiCheck" | "confirm">("input")
   const [buyAiResult, setBuyAiResult] = useState<"checking" | "safe" | "risky" | "dangerous">("checking")
   const [showBuyRiskDialog, setShowBuyRiskDialog] = useState(false)
+  const [buyScanProgress, setBuyScanProgress] = useState(0)
+  const [buyScanMessages, setBuyScanMessages] = useState<string[]>([])
   const [buyAmount, setBuyAmount] = useState("")
   const [buyInputMode, setBuyInputMode] = useState<"usdt" | "token">("usdt")
   const [showSellConfirm, setShowSellConfirm] = useState(false)
   const [sellStep, setSellStep] = useState<"input" | "aiCheck" | "confirm">("input")
   const [sellAiResult, setSellAiResult] = useState<"checking" | "safe" | "risky" | "dangerous">("checking")
   const [showSellRiskDialog, setShowSellRiskDialog] = useState(false)
+  const [sellScanProgress, setSellScanProgress] = useState(0)
+  const [sellScanMessages, setSellScanMessages] = useState<string[]>([])
   const [sellAmount, setSellAmount] = useState("")
   const [sellInputMode, setSellInputMode] = useState<"usdt" | "token">("token")
   const [showTradeSuccess, setShowTradeSuccess] = useState(false)
@@ -241,15 +245,33 @@ export default function TokenDetailPage() {
     if (!buyAmount || parseFloat(buyAmount) <= 0) return
     // Start AI check
     setBuyAiResult("checking")
+    setBuyScanProgress(0)
+    setBuyScanMessages([])
     setBuyStep("aiCheck")
     
-    // Simulate AI check (1.5s)
-    setTimeout(() => {
-      // Randomly assign result for demo: 80% safe, 15% risky, 5% dangerous
-      const rand = Math.random()
-      const result = rand < 0.8 ? "safe" : rand < 0.95 ? "risky" : "dangerous"
-      setBuyAiResult(result)
-    }, 1500)
+    // Simulate progressive scan (like swap)
+    const messages = [
+      t("swap.scan.checkContract"),
+      t("swap.scan.checkLiquidity"),
+      t("swap.scan.checkSlippage"),
+      t("swap.scan.checkRisk"),
+    ]
+    let i = 0
+    const interval = setInterval(() => {
+      i++
+      setBuyScanProgress(Math.min((i / messages.length) * 100, 100))
+      if (i <= messages.length) {
+        setBuyScanMessages(messages.slice(0, i))
+      }
+      if (i >= messages.length) {
+        clearInterval(interval)
+        setTimeout(() => {
+          const rand = Math.random()
+          const result = rand < 0.8 ? "safe" : rand < 0.95 ? "risky" : "dangerous"
+          setBuyAiResult(result)
+        }, 400)
+      }
+    }, 600)
   }
   
   function handleBuyAiContinue() {
@@ -283,14 +305,33 @@ export default function TokenDetailPage() {
     if (!sellAmount || parseFloat(sellAmount) <= 0) return
     // Start AI check
     setSellAiResult("checking")
+    setSellScanProgress(0)
+    setSellScanMessages([])
     setSellStep("aiCheck")
     
-    // Simulate AI check (1.5s)
-    setTimeout(() => {
-      const rand = Math.random()
-      const result = rand < 0.8 ? "safe" : rand < 0.95 ? "risky" : "dangerous"
-      setSellAiResult(result)
-    }, 1500)
+    // Simulate progressive scan (like swap)
+    const messages = [
+      t("swap.scan.checkContract"),
+      t("swap.scan.checkLiquidity"),
+      t("swap.scan.checkSlippage"),
+      t("swap.scan.checkRisk"),
+    ]
+    let i = 0
+    const interval = setInterval(() => {
+      i++
+      setSellScanProgress(Math.min((i / messages.length) * 100, 100))
+      if (i <= messages.length) {
+        setSellScanMessages(messages.slice(0, i))
+      }
+      if (i >= messages.length) {
+        clearInterval(interval)
+        setTimeout(() => {
+          const rand = Math.random()
+          const result = rand < 0.8 ? "safe" : rand < 0.95 ? "risky" : "dangerous"
+          setSellAiResult(result)
+        }, 400)
+      }
+    }, 600)
   }
   
   function handleSellAiContinue() {
@@ -689,42 +730,86 @@ export default function TokenDetailPage() {
                 </div>
               </div>
             </div>
-          ) : buyStep === "aiCheck" ? (
-            <div className="flex flex-col flex-1 min-h-0">
-              <div className="flex-1 flex flex-col items-center justify-center px-6">
-                <AiCheckStatus
-                  status={buyAiResult}
-                  title={
-                    buyAiResult === "checking" ? t("send.aiChecking") :
-                    buyAiResult === "safe" ? t("send.aiSafe") :
-                    buyAiResult === "risky" ? t("send.aiRisky") :
-                    t("send.aiDangerous")
-                  }
-                  description={
-                    buyAiResult === "checking" ? t("send.aiCheckingDesc") :
-                    buyAiResult === "safe" ? t("send.aiSafeDesc") :
-                    buyAiResult === "risky" ? t("send.aiRiskyDesc") :
-                    t("send.aiDangerousDesc")
-                  }
-                />
-              </div>
-              
-              {buyAiResult !== "checking" && (
-                <div className="px-6 pb-8 pt-4 shrink-0">
-                  <button
-                    onClick={handleBuyAiContinue}
-                    className={`w-full h-14 rounded-2xl text-base font-semibold active:scale-[0.98] transition-transform ${
-                      buyAiResult === "safe"
-                        ? "bg-primary-container text-on-primary-container glow-primary"
-                        : "bg-surface-container-high text-foreground"
-                    }`}
-                  >
-                    {buyAiResult === "safe" ? t("send.continue") : t("send.continueAnyway")}
-                  </button>
+          ) : buyStep === "aiCheck" ? (() => {
+            const ALL_MESSAGES = [
+              t("swap.scan.checkContract"),
+              t("swap.scan.checkLiquidity"),
+              t("swap.scan.checkSlippage"),
+              t("swap.scan.checkRisk"),
+            ]
+            return (
+              <div className="flex flex-col flex-1 min-h-0">
+                <div className="flex-1 flex flex-col items-center px-5 pt-6 gap-5 overflow-y-auto">
+                  <AiCheckStatus
+                    status={buyAiResult}
+                    title={
+                      buyAiResult === "checking" ? t("swap.scan.title") :
+                      buyAiResult === "safe" ? t("send.aiSafe") :
+                      buyAiResult === "risky" ? t("send.aiRisky") :
+                      t("send.aiDangerous")
+                    }
+                    description={
+                      buyAiResult === "checking" ? t("swap.scan.desc") :
+                      buyAiResult === "safe" ? t("send.aiSafeDesc") :
+                      buyAiResult === "risky" ? t("send.aiRiskyDesc") :
+                      t("send.aiDangerousDesc")
+                    }
+                  />
+                  
+                  {buyAiResult === "checking" && (
+                    <>
+                      {/* Progress Bar */}
+                      <div className="w-full h-0.5 rounded-full bg-outline-variant/30 overflow-hidden -mt-2">
+                        <div
+                          className="h-full rounded-full bg-primary-container transition-all duration-500"
+                          style={{ width: `${buyScanProgress}%` }}
+                        />
+                      </div>
+
+                      {/* Scan Messages */}
+                      <div className="w-full flex flex-col">
+                        {ALL_MESSAGES.map((msg, i) => {
+                          const done = i < buyScanMessages.length
+                          const active = i === buyScanMessages.length && buyScanProgress < 100
+                          const visible = done || active
+                          return (
+                            <div
+                              key={i}
+                              className={`flex items-center gap-3 px-1 py-2.5 transition-opacity duration-300 ${i < ALL_MESSAGES.length - 1 ? "border-b border-outline-variant/20" : ""}`}
+                              style={{ opacity: visible ? 1 : 0 }}
+                            >
+                              {done
+                                ? <CheckCircle2 className="w-4 h-4 shrink-0 text-primary-container" />
+                                : <Loader2 className="w-4 h-4 shrink-0 animate-spin text-on-surface-variant" />
+                              }
+                              <span className={`text-sm ${done ? "text-foreground" : "text-on-surface-variant"}`}>
+                                {done ? msg : t("swap.scan.checking")}
+                              </span>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </>
+                  )}
                 </div>
-              )}
-            </div>
-          ) : (
+                
+                {buyAiResult !== "checking" && (
+                  <div className="px-6 pb-8 pt-4 shrink-0">
+                    <button
+                      onClick={handleBuyAiContinue}
+                      className={`w-full h-14 rounded-2xl text-base font-semibold active:scale-[0.98] transition-transform ${
+                        buyAiResult === "safe"
+                          ? "bg-primary-container text-on-primary-container glow-primary"
+                          : "bg-surface-container-high text-foreground"
+                      }`}
+                    >
+                      {buyAiResult === "safe" ? t("send.continue") : t("send.continueAnyway")}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )
+          })() : (
             <div className="flex flex-col flex-1 min-h-0">
               <div className="flex-1 overflow-y-auto px-6 pb-6">
                 <div className="flex flex-col items-center py-8">
@@ -858,42 +943,86 @@ export default function TokenDetailPage() {
                 </div>
               </div>
             </div>
-          ) : sellStep === "aiCheck" ? (
-            <div className="flex flex-col flex-1 min-h-0">
-              <div className="flex-1 flex flex-col items-center justify-center px-6">
-                <AiCheckStatus
-                  status={sellAiResult}
-                  title={
-                    sellAiResult === "checking" ? t("send.aiChecking") :
-                    sellAiResult === "safe" ? t("send.aiSafe") :
-                    sellAiResult === "risky" ? t("send.aiRisky") :
-                    t("send.aiDangerous")
-                  }
-                  description={
-                    sellAiResult === "checking" ? t("send.aiCheckingDesc") :
-                    sellAiResult === "safe" ? t("send.aiSafeDesc") :
-                    sellAiResult === "risky" ? t("send.aiRiskyDesc") :
-                    t("send.aiDangerousDesc")
-                  }
-                />
-              </div>
-              
-              {sellAiResult !== "checking" && (
-                <div className="px-6 pb-8 pt-4 shrink-0">
-                  <button
-                    onClick={handleSellAiContinue}
-                    className={`w-full h-14 rounded-2xl text-base font-semibold active:scale-[0.98] transition-transform ${
-                      sellAiResult === "safe"
-                        ? "bg-primary-container text-on-primary-container glow-primary"
-                        : "bg-surface-container-high text-foreground"
-                    }`}
-                  >
-                    {sellAiResult === "safe" ? t("send.continue") : t("send.continueAnyway")}
-                  </button>
+          ) : sellStep === "aiCheck" ? (() => {
+            const ALL_MESSAGES = [
+              t("swap.scan.checkContract"),
+              t("swap.scan.checkLiquidity"),
+              t("swap.scan.checkSlippage"),
+              t("swap.scan.checkRisk"),
+            ]
+            return (
+              <div className="flex flex-col flex-1 min-h-0">
+                <div className="flex-1 flex flex-col items-center px-5 pt-6 gap-5 overflow-y-auto">
+                  <AiCheckStatus
+                    status={sellAiResult}
+                    title={
+                      sellAiResult === "checking" ? t("swap.scan.title") :
+                      sellAiResult === "safe" ? t("send.aiSafe") :
+                      sellAiResult === "risky" ? t("send.aiRisky") :
+                      t("send.aiDangerous")
+                    }
+                    description={
+                      sellAiResult === "checking" ? t("swap.scan.desc") :
+                      sellAiResult === "safe" ? t("send.aiSafeDesc") :
+                      sellAiResult === "risky" ? t("send.aiRiskyDesc") :
+                      t("send.aiDangerousDesc")
+                    }
+                  />
+                  
+                  {sellAiResult === "checking" && (
+                    <>
+                      {/* Progress Bar */}
+                      <div className="w-full h-0.5 rounded-full bg-outline-variant/30 overflow-hidden -mt-2">
+                        <div
+                          className="h-full rounded-full bg-primary-container transition-all duration-500"
+                          style={{ width: `${sellScanProgress}%` }}
+                        />
+                      </div>
+
+                      {/* Scan Messages */}
+                      <div className="w-full flex flex-col">
+                        {ALL_MESSAGES.map((msg, i) => {
+                          const done = i < sellScanMessages.length
+                          const active = i === sellScanMessages.length && sellScanProgress < 100
+                          const visible = done || active
+                          return (
+                            <div
+                              key={i}
+                              className={`flex items-center gap-3 px-1 py-2.5 transition-opacity duration-300 ${i < ALL_MESSAGES.length - 1 ? "border-b border-outline-variant/20" : ""}`}
+                              style={{ opacity: visible ? 1 : 0 }}
+                            >
+                              {done
+                                ? <CheckCircle2 className="w-4 h-4 shrink-0 text-primary-container" />
+                                : <Loader2 className="w-4 h-4 shrink-0 animate-spin text-on-surface-variant" />
+                              }
+                              <span className={`text-sm ${done ? "text-foreground" : "text-on-surface-variant"}`}>
+                                {done ? msg : t("swap.scan.checking")}
+                              </span>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </>
+                  )}
                 </div>
-              )}
-            </div>
-          ) : (
+                
+                {sellAiResult !== "checking" && (
+                  <div className="px-6 pb-8 pt-4 shrink-0">
+                    <button
+                      onClick={handleSellAiContinue}
+                      className={`w-full h-14 rounded-2xl text-base font-semibold active:scale-[0.98] transition-transform ${
+                        sellAiResult === "safe"
+                          ? "bg-primary-container text-on-primary-container glow-primary"
+                          : "bg-surface-container-high text-foreground"
+                      }`}
+                    >
+                      {sellAiResult === "safe" ? t("send.continue") : t("send.continueAnyway")}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )
+          })() : (
             <div className="flex flex-col flex-1 min-h-0">
               <div className="flex-1 overflow-y-auto px-6 pb-6">
                 <div className="flex flex-col items-center py-8">
