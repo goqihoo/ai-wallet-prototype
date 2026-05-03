@@ -1,7 +1,6 @@
 "use client"
 
 import { Search, X } from "lucide-react"
-import { useAppTheme } from "@/lib/theme-context"
 
 interface SearchInputProps {
   value: string
@@ -11,16 +10,9 @@ interface SearchInputProps {
 }
 
 export function SearchInput({ value, onChange, placeholder, className = "" }: SearchInputProps) {
-  const { currentDef } = useAppTheme()
-  const isLightMode = currentDef?.mode === "light"
-
   return (
     <div
-      className={`flex items-center gap-2.5 px-4 py-3 rounded-2xl transition-colors
-        ${isLightMode
-          ? "bg-surface-container border border-outline-variant focus-within:border-primary-container"
-          : "bg-surface-container-high"
-        } ${className}`}
+      className={`flex items-center gap-2.5 px-4 py-3 rounded-2xl transition-colors bg-surface-container-high ${className}`}
     >
       <Search className="w-4 h-4 text-on-surface-variant shrink-0" strokeWidth={1.8} />
       <input
