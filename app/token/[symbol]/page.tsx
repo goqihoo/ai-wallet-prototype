@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, Info, X } from "lucide-react"
+import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, Info, X, Settings2 } from "lucide-react"
 import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ActionButton } from "@/components/action-button"
@@ -22,6 +22,7 @@ import { PaymentMethodSelector } from "@/components/payment-method-selector"
 import { PercentageButtons } from "@/components/percentage-buttons"
 import { NumericKeypad } from "@/components/numeric-keypad"
 import { TokenSelectorSheet } from "@/components/token-selector-sheet"
+import { SwapSettingsSheet } from "@/components/swap-settings-sheet"
 import Image from "next/image"
 
 // Build a lookup map from the whitelist
@@ -171,6 +172,12 @@ export default function TokenDetailPage() {
   const [payToken, setPayToken] = useState<{ symbol: string; name: string; logo: string }>({ symbol: "USDT", name: "Tether USD", logo: "/tokens/usdt.png" })
   const [showReceiveTokenSelector, setShowReceiveTokenSelector] = useState(false)
   const [receiveToken, setReceiveToken] = useState<{ symbol: string; name: string; logo: string }>({ symbol: "USDC", name: "USD Coin", logo: "/tokens/usdc.png" })
+  
+  // Swap settings
+  const [showSwapSettings, setShowSwapSettings] = useState(false)
+  const [slippage, setSlippage] = useState("0.5")
+  const [gasPriority, setGasPriority] = useState<"auto" | "low" | "medium" | "high">("auto")
+  const [smartRiskControl, setSmartRiskControl] = useState(true)
   
   // Available balances for trading - use real wallet balances
   const paymentTokenBalance = tokenBalances[receiveToken.symbol]?.balance || 0
@@ -540,9 +547,14 @@ export default function TokenDetailPage() {
             <h1 className="text-base font-semibold text-foreground flex-1 text-center">
               {buyStep === "input" ? `${t("token.buyTitle")} ${token.symbol}` : t("token.confirmBuy")}
             </h1>
-            <button onClick={() => setShowBuyConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
-              <X className="w-6 h-6 text-foreground" />
-            </button>
+            <div className="flex items-center gap-1">
+              <button onClick={() => setShowSwapSettings(true)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+                <Settings2 className="w-5 h-5 text-on-surface-variant" />
+              </button>
+              <button onClick={() => setShowBuyConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+                <X className="w-6 h-6 text-foreground" />
+              </button>
+            </div>
           </header>
 
           {buyStep === "input" ? (
@@ -659,9 +671,14 @@ export default function TokenDetailPage() {
             <h1 className="text-base font-semibold text-foreground flex-1 text-center">
               {sellStep === "input" ? `${t("token.sellTitle")} ${token.symbol}` : t("token.confirmSell")}
             </h1>
-            <button onClick={() => setShowSellConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
-              <X className="w-6 h-6 text-foreground" />
-            </button>
+            <div className="flex items-center gap-1">
+              <button onClick={() => setShowSwapSettings(true)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+                <Settings2 className="w-5 h-5 text-on-surface-variant" />
+              </button>
+              <button onClick={() => setShowSellConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+                <X className="w-6 h-6 text-foreground" />
+              </button>
+            </div>
           </header>
 
           {sellStep === "input" ? (
@@ -857,6 +874,18 @@ export default function TokenDetailPage() {
         onSelect={(sym, name, logo) => { setReceiveToken({ symbol: sym, name, logo }); setSellAmount("") }}
         title={t("token.youReceive")}
         excludeSymbol={token.symbol}
+      />
+
+      {/* Swap Settings Sheet */}
+      <SwapSettingsSheet
+        open={showSwapSettings}
+        onClose={() => setShowSwapSettings(false)}
+        slippage={slippage}
+        onSlippageChange={setSlippage}
+        gasPriority={gasPriority}
+        onGasPriorityChange={setGasPriority}
+        smartRiskControl={smartRiskControl}
+        onSmartRiskControlChange={setSmartRiskControl}
       />
     </div>
   )
