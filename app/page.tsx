@@ -192,7 +192,7 @@ function LanguagePicker() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen(v => !v)}
-        className="flex items-center gap-1.5 px-2 py-1.5 rounded-[10px] hover:bg-white/5 transition-all"
+        className="flex items-center gap-1.5 px-2 py-1.5 rounded-[10px] hover:bg-surface-container-high transition-all"
         aria-label="Select language"
       >
         <span className="text-[18px] leading-none">{flags[language]}</span>
@@ -239,35 +239,32 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
     <div className="flex items-center gap-4">
       <div
         className={`flex items-center justify-center w-12 h-12 rounded-full shrink-0 ${option.isPrimary
-          ? "bg-primary-container text-white"
-          : "bg-primary-container/15 text-primary-container"
+          ? "bg-primary-strong text-on-primary-container"
+          : "bg-primary-weak text-primary-container"
           }`}
       >
         {option.icon}
       </div>
       <div className="flex-1 text-left min-w-0">
-        <h3 className={`text-base leading-6 ${option.isPrimary ? "font-bold text-white" : "font-semibold text-foreground"}`}>
+        <h3 className={`text-base leading-6 ${option.isPrimary ? "font-bold text-on-primary-container" : "font-semibold text-foreground"}`}>
           {t(option.titleKey)}
         </h3>
-        <p className={`text-[13px] mt-0.5 leading-5 truncate ${option.isPrimary ? "text-white/80" : "text-on-surface-variant"}`}>
+        <p className={`text-[13px] mt-0.5 leading-5 truncate ${option.isPrimary ? "text-on-primary-container/80" : "text-on-surface-variant"}`}>
           {t(option.descKey)}
         </p>
       </div>
-      <ChevronRight className={`w-5 h-5 shrink-0 ${option.isPrimary ? "text-white/80" : "text-on-surface-variant"}`} />
+      <ChevronRight className={`w-5 h-5 shrink-0 ${option.isPrimary ? "text-on-primary-container/80" : "text-on-surface-variant"}`} />
     </div>
   )
 
-  const baseClass = `w-full p-4 rounded-[20px] transition-all duration-200 active:scale-[0.98] block backdrop-blur-xl border`
-  const primaryClass = `${baseClass} bg-primary-container text-white border-primary-container/50 hover:border-primary-container`
-  const secondaryClass = `${baseClass} bg-primary-container/10 border-primary-container/30 hover:border-primary-container/60`
+  const baseClass = `w-full p-4 rounded-[20px] transition-all duration-200 active:scale-[0.98] block border`
+  const primaryClass = `${baseClass} bg-primary-container border-primary-accent hover:border-primary-strong glow-primary`
+  const secondaryClass = `${baseClass} bg-primary-weak border-primary-accent/40 hover:border-primary-accent`
 
   if (option.isDrawer) {
     return (
       <ImportDrawer>
-        <div
-          className={secondaryClass}
-          style={{ boxShadow: "0 4px 16px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.04)" }}
-        >
+        <div className={secondaryClass}>
           {cardContent}
         </div>
       </ImportDrawer>
@@ -275,15 +272,7 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   }
 
   return (
-    <Link
-      href={option.href || "/"}
-      className={option.isPrimary ? primaryClass : secondaryClass}
-      style={{
-        boxShadow: option.isPrimary
-          ? "0 8px 24px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.06)"
-          : "0 4px 16px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.04)"
-      }}
-    >
+    <Link href={option.href || "/"} className={option.isPrimary ? primaryClass : secondaryClass}>
       {cardContent}
     </Link>
   )
@@ -331,7 +320,7 @@ export default function OnboardingPage() {
   ]
 
   return (
-    <div className="h-screen flex flex-col bg-surface-container overflow-hidden">
+    <div className="h-screen flex flex-col bg-background overflow-hidden">
 
       {/* Auto-redirect if wallet already exists */}
       <OnboardingRedirect />
@@ -345,10 +334,7 @@ export default function OnboardingPage() {
       <header className="relative z-50 flex items-center justify-between px-5 pt-12 pb-4 shrink-0">
         <div className="flex items-center gap-2">
           <Logo className="w-6 h-6" />
-          <span
-            className="text-base font-semibold text-foreground tracking-tight"
-            style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
-          >
+          <span className="text-base font-semibold text-foreground tracking-tight font-sans">
             Omniporta
           </span>
         </div>
@@ -358,10 +344,7 @@ export default function OnboardingPage() {
       {/* ── Animation area + Hero text ── */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center pb-8 min-h-0">
         <div className="text-center px-5">
-          <h1
-            className="text-[28px] font-semibold text-foreground leading-[1.25] tracking-[-0.01em] mb-2"
-            style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
-          >
+          <h1 className="text-2xl font-semibold text-foreground leading-snug tracking-tight mb-2 font-sans text-balance">
             {t("onboarding.heroTitle")}
           </h1>
           <p className="text-sm text-on-surface-variant leading-5">
