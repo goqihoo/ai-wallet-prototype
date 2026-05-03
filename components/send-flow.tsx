@@ -532,28 +532,23 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
               {/* Transaction Summary Card - Collapsible */}
               <div className="bg-surface-container-high rounded-2xl mb-4 [animation:fade-in-up_0.3s_0.05s_ease_both] overflow-hidden">
-                {/* Label */}
-                <div className="px-4 pt-3 pb-1">
-                  <p className="text-xs text-on-surface-variant">{t("send.sendingAmount")}</p>
-                </div>
-
-                {/* Amount row — always visible */}
                 <button
                   onClick={() => setShowTxDetails(!showTxDetails)}
-                  className="w-full flex items-center gap-3 px-4 py-3 text-left"
+                  className="w-full flex items-center gap-3 px-4 py-4 text-left"
                 >
-                  {/* Token logo */}
+                  {/* Token logo with neutral bg */}
                   {selectedToken && (
-                    <div className="w-9 h-9 rounded-full overflow-hidden shrink-0">
-                      <Image src={selectedToken.logo} alt={selectedToken.symbol} width={36} height={36} className="w-full h-full object-cover" />
+                    <div className="w-11 h-11 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 overflow-hidden">
+                      <Image src={selectedToken.logo} alt={selectedToken.symbol} width={44} height={44} className="w-full h-full object-cover" />
                     </div>
                   )}
 
-                  {/* Amount — center of gravity */}
+                  {/* Label + amount */}
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-baseline gap-1.5 flex-wrap">
-                      <span className="text-3xl font-bold text-foreground leading-none">{getTokenAmount()}</span>
-                      <span className="text-base font-semibold text-on-surface-variant">{selectedToken?.symbol}</span>
+                    <p className="text-xs text-on-surface-variant mb-0.5">{t("send.sendingAmount")}</p>
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-2xl font-bold text-foreground leading-none tracking-tight">{getTokenAmount()}</span>
+                      <span className="text-sm font-semibold text-on-surface-variant">{selectedToken?.symbol}</span>
                     </div>
                   </div>
 
@@ -563,18 +558,20 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
                 {/* Expanded details */}
                 {showTxDetails && (
-                  <div className="px-4 pb-3 pt-2 border-t border-outline-variant/30 space-y-2 animate-fade-in-up">
-                    <div className="flex items-center justify-between gap-3">
+                  <div className="mx-4 mb-3 rounded-xl bg-surface-container-highest overflow-hidden animate-fade-in-up">
+                    <div className="flex items-center justify-between px-3 py-2.5">
                       <span className="text-xs text-on-surface-variant">{t("send.estimatedValue")}</span>
-                      <span className="text-xs text-foreground">{selectedToken && getSendFiatValue()}</span>
+                      <span className="text-xs font-medium text-foreground">{selectedToken && getSendFiatValue()}</span>
                     </div>
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="h-px bg-outline-variant/20 mx-3" />
+                    <div className="flex items-start justify-between px-3 py-2.5 gap-3">
                       <span className="text-xs text-on-surface-variant shrink-0">{t("send.recipientShort")}</span>
-                      <span className="text-xs text-foreground text-right break-all font-mono">{address}</span>
+                      <span className="text-xs font-medium text-foreground text-right break-all font-mono">{address}</span>
                     </div>
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="h-px bg-outline-variant/20 mx-3" />
+                    <div className="flex items-center justify-between px-3 py-2.5">
                       <span className="text-xs text-on-surface-variant">{t("send.estimatedFee")}</span>
-                      <span className="text-xs text-foreground">~0.00042 ETH</span>
+                      <span className="text-xs font-medium text-foreground">~0.00042 ETH</span>
                     </div>
                   </div>
                 )}
