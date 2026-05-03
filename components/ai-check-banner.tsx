@@ -1,6 +1,6 @@
 "use client"
 
-import { Check } from "lucide-react"
+import { Shield, Check } from "lucide-react"
 import { useTranslation } from "@/lib/language-context"
 
 type AiBannerVariant = "safe" | "risky" | "dangerous"
@@ -50,37 +50,12 @@ export function AiCheckBanner({
       style={{ background: bg, borderColor: border }}
     >
       <div className="flex items-start gap-3">
-        {/* AI Robot Icon in Circle */}
+        {/* Shield Icon in Circle */}
         <div
           className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 border-2"
           style={{ background: color, borderColor: color }}
         >
-          {/* AI/Chip icon SVG - compact microchip design */}
-          <svg
-            className="w-7 h-7"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="white"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            {/* Central processor square */}
-            <rect x="9" y="9" width="6" height="6" rx="1" />
-            {/* Connection dots - top left */}
-            <circle cx="7" cy="7" r="1" fill="white" />
-            {/* Connection dots - top right */}
-            <circle cx="17" cy="7" r="1" fill="white" />
-            {/* Connection dots - bottom left */}
-            <circle cx="7" cy="17" r="1" fill="white" />
-            {/* Connection dots - bottom right */}
-            <circle cx="17" cy="17" r="1" fill="white" />
-            {/* Connection lines */}
-            <line x1="7" y1="7" x2="9" y2="9" />
-            <line x1="17" y1="7" x2="15" y2="9" />
-            <line x1="7" y1="17" x2="9" y2="15" />
-            <line x1="17" y1="17" x2="15" y2="15" />
-          </svg>
+          <Shield className="w-6 h-6 text-white" strokeWidth={1.5} />
         </div>
 
         {/* Text */}
