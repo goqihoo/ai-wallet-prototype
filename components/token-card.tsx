@@ -1,7 +1,6 @@
 import React from "react"
 import Link from "next/link"
 import { ShieldCheck } from "lucide-react"
-import { useAppTheme } from "@/lib/theme-context"
 
 export interface TokenCardToken {
   symbol: string
@@ -26,20 +25,15 @@ type TokenCardProps =
   | (TokenCardBaseProps & { href: string; onClick?: never })
   | (TokenCardBaseProps & { onClick: () => void; href?: never })
 
-const cardClassName = (selected?: boolean, isLightMode?: boolean, isLast?: boolean, extra?: string) => {
-  if (isLightMode) {
-    // 亮色模式：列表样式，无背景卡片，底部分隔线（最后一个不显示）
-    const borderClass = !isLast ? "border-b" : ""
-    return `w-full flex items-center gap-4 px-4 py-4 transition-colors text-left ${borderClass} ${
-      selected ? "bg-surface-container-low" : "hover:bg-surface-container-low"
-    } ${extra ?? ""}`
-  }
-  // 暗色模式：保持原有卡片样式
-  return `w-full flex items-center gap-4 px-5 py-5 rounded-3xl transition-colors text-left ${
-    selected
-      ? "bg-primary-container/15 ring-1 ring-primary-container/40"
-      : "bg-surface-container-high hover:bg-surface-container-highest"
-  } ${extra ?? ""}`
+const cardClassName = (selected?: boolean, isLast?: boolean, extra?: string) => {
+  // Light mode: list style with border divider (no bottom border for last item)
+  // Dark mode: card style with rounded corners
+  const borderClass = !isLast ? "border-b dark:border-0" : ""
+  const selectedClass = selected 
+    ? "light:bg-surface-container-low dark:bg-primary-container/15 dark:ring-1 dark:ring-primary-container/40"
+    : "light:hover:bg-surface-container-low dark:bg-surface-container-high dark:hover:bg-surface-container-highest"
+  
+  return `w-full flex items-center gap-4 px-4 py-4 light:px-4 light:py-4 dark:px-5 dark:py-5 dark:rounded-3xl transition-colors text-left ${borderClass} ${selectedClass} ${extra ?? ""}`
 }
 
 function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "token" | "quantity" | "right">) {
@@ -72,18 +66,17 @@ function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "to
 }
 
 export function TokenCard({ token, selected, onClick, href, quantity, right, className, isLast }: TokenCardProps) {
-  const { currentDef } = useAppTheme()
-  const isLightMode = currentDef?.mode === "light"
+  const dividerStyle = !isLast ? { borderColor: "var(--divider-variant)" } : undefined
   
   if (href) {
     return (
-      <Link href={href} prefetch={true} className={cardClassName(selected, isLightMode, isLast, className)} style={isLightMode && !isLast ? { borderColor: "var(--divider-variant)" } : undefined}>
+      <Link href={href} prefetch={true} className={cardClassName(selected, isLast, className)} style={dividerStyle}>
         <TokenCardInner token={token} quantity={quantity} right={right} />
       </Link>
     )
   }
   return (
-    <button onClick={onClick} className={cardClassName(selected, isLightMode, isLast, className)} style={isLightMode && !isLast ? { borderColor: "var(--divider-variant)" } : undefined}>
+    <button onClick={onClick} className={cardClassName(selected, isLast, className)} style={dividerStyle}>
       <TokenCardInner token={token} quantity={quantity} right={right} />
     </button>
   )

@@ -34,7 +34,6 @@ import { ActionCard } from "@/components/action-card"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
-import { useAppTheme } from "@/lib/theme-context"
 import { isWhitelisted, isStablecoin } from "@/lib/whitelist-tokens"
 import Image from "next/image"
 import { TokenCard } from "@/components/token-card"
@@ -48,23 +47,22 @@ function EmptyWalletHome({
   entryType, 
   onReceiveClick, 
   onBuyClick,
-  onExchangeWithdrawClick
-}: { 
-  entryType: "new" | "exchange"
+  onSendClick,
+  onHistoryClick
+}: {
+  entryType: WalletEntryType
   onReceiveClick: () => void
   onBuyClick: () => void
-  onExchangeWithdrawClick: () => void
+  onSendClick: () => void
+  onHistoryClick: () => void
 }) {
   const { t } = useTranslation()
-  const { formatCurrency } = useCurrency()
-  const { currentDef } = useAppTheme()
-  const isLightMode = currentDef?.mode === 'light'
   const isFromExchange = entryType === "exchange"
 
   return (
     <>
       {/* Balance card */}
-      <div className={`mx-5 mb-4 p-6 rounded-2xl ${isLightMode ? "bg-background shadow-elevation-1" : "card-premium"}`}>
+      <div className="mx-5 mb-4 p-6 rounded-2xl bg-background shadow-elevation-1 dark:card-premium">
         <p className="text-xs text-on-surface-variant uppercase tracking-wider font-medium mb-3 text-center">{t("home.totalAssets")}</p>
         <div className="mb-3">
           <p className="text-5xl font-bold text-foreground text-center tracking-tighter">{formatCurrency(0)}</p>
@@ -113,8 +111,6 @@ function EmptyWalletHome({
           icon={<DollarSign className="w-5 h-5 text-primary-container" />}
           label={t("home.cashBuy")}
           onClick={onBuyClick}
-          isLightMode={isLightMode}
-          isPhantomRow={!isLightMode}
         />
         <ActionCard
           icon={isFromExchange
@@ -122,8 +118,6 @@ function EmptyWalletHome({
             : <Building2 className="w-5 h-5 text-primary-container" />}
           label={isFromExchange ? t("home.receiveQR") : t("home.exchangeTransferTitle")}
           onClick={onReceiveClick}
-          isLightMode={isLightMode}
-          isPhantomRow={!isLightMode}
         />
       </div>
     </>
@@ -140,9 +134,7 @@ interface TokenDisplay {
 }
 
 function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchangeWithdrawClick, onHistoryClick, balance = 4852.35, hasAssets = true, entryType = "import", displayTokens = [] }: { onSendClick: () => void; onReceiveClick: () => void; onBuyClick: () => void; onExchangeWithdrawClick?: () => void; onHistoryClick: () => void; balance?: number; hasAssets?: boolean; entryType?: WalletEntryType; displayTokens?: TokenDisplay[] }) {
-  const { currentDef } = useAppTheme()
   const { formatCurrency } = useCurrency()
-  const isLightMode = currentDef?.mode === 'light'
   const { t } = useTranslation()
   const [showBalance, setShowBalance] = useState(true)
   const [showHidden, setShowHidden] = useState(false)
@@ -193,16 +185,12 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               icon={<DollarSign className="w-5 h-5 text-primary-container" />}
               label={t("home.cashBuy")}
               onClick={onBuyClick}
-              isLightMode={isLightMode}
-              isPhantomRow={!isLightMode}
             />
             {entryType === "exchange" && (
               <ActionCard
                 icon={<QrCode className="w-5 h-5 text-primary-container" />}
                 label={t("home.receiveQR")}
                 onClick={onReceiveClick}
-                isLightMode={isLightMode}
-                isPhantomRow={!isLightMode}
               />
             )}
           </div>
@@ -211,10 +199,10 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
 
       {hasAssets && (
         <div className="mx-5 mb-6 flex gap-3">
-          <ActionButton icon={Send}       label={t("home.send")}    onClick={onSendClick}    isLightMode={isLightMode} />
-          <ActionButton icon={QrCode}     label={t("home.receive")} onClick={onReceiveClick} isLightMode={isLightMode} />
-          <ActionButton icon={DollarSign} label={t("home.cashBuy")} onClick={onBuyClick}     isLightMode={isLightMode} />
-          <ActionButton icon={ClockIcon}  label={t("home.history")} onClick={onHistoryClick} isLightMode={isLightMode} />
+          <ActionButton icon={Send}       label={t("home.send")}    onClick={onSendClick}    />
+          <ActionButton icon={QrCode}     label={t("home.receive")} onClick={onReceiveClick} />
+          <ActionButton icon={DollarSign} label={t("home.cashBuy")} onClick={onBuyClick}     />
+          <ActionButton icon={ClockIcon}  label={t("home.history")} onClick={onHistoryClick} />
         </div>
       )}
 
@@ -289,15 +277,11 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
               <HelpCircle className="w-4 h-4 text-on-surface-variant" />
               <span className="text-xs text-on-surface-variant">{t("home.learnWhy")}</span>
             </div>
-            <div className={`mt-3 ${isLightMode ? "space-y-0" : "space-y-2"}`}>
+            <div className="mt-3 space-y-0 dark:space-y-2">
               {hiddenTokens.map((token) => (
                 <div
                   key={token.symbol}
-                  className={`flex items-center justify-between gap-4 px-4 py-4 opacity-50 hover:opacity-80 transition-opacity ${
-                    isLightMode
-                      ? "border-b border-outline-variant/30 last:border-b-0"
-                      : "phantom-row"
-                  }`}
+                  className="flex items-center justify-between gap-4 px-4 py-4 opacity-50 hover:opacity-80 transition-opacity border-b border-outline-variant/30 last:border-b-0 dark:phantom-row dark:border-0"
                 >
                   {/* Left: Icon + Name + Amount */}
                   <div className="flex items-center gap-3 flex-1 min-w-0">
