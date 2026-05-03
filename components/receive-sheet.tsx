@@ -61,7 +61,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
     return (
       <>
         <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-          <SheetContent side="bottom" className="bg-background rounded-t-[28px] p-0 border-0 outline-none">
+      <SheetContent side="bottom" className="h-[85vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
               <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
@@ -102,7 +102,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
 
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
-      <SheetContent side="bottom" className="bg-background rounded-t-[28px] p-0 border-0 outline-none">
+      <SheetContent side="bottom" className="h-[85vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
         {/* Header */}
         <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
           <div className="w-8" />
@@ -113,7 +113,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
         </header>
 
         {/* Content */}
-        <div className="px-5 pt-6 pb-8 flex flex-col items-center gap-6 overflow-y-auto">
+        <div className="flex-1 px-5 pt-8 pb-10 flex flex-col items-center gap-6 overflow-y-auto">
           {/* QR Code - Large and prominent */}
           {(() => {
             // Light theme: classic white bg + dark modules
@@ -187,8 +187,11 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
             {t("receive.networkWarning")}
           </p>
 
+          {/* Spacer to push buttons down */}
+          <div className="flex-1 min-h-8" />
+
           {/* Action buttons - Side by side */}
-          <div className="w-full flex gap-3">
+          <div className="w-full flex gap-3 mt-auto">
             <button
               onClick={handleCopy}
               className="flex-1 py-3.5 rounded-2xl font-semibold text-sm bg-surface-container-high text-foreground hover:bg-surface-container-highest transition-colors active:scale-95 flex items-center justify-center gap-2"
