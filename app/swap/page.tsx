@@ -106,7 +106,7 @@ export default function SwapPage() {
               </button>
             </div>
             <p className="text-sm text-on-surface-variant">
-              {t("swap.balance")}: {payAmount ? `${payAmount} ${payToken.symbol}` : `0 ${payToken.symbol}`}
+              {t("swap.balance")}: {tokenBalances[payToken.symbol]?.balance.toFixed(payToken.symbol === 'ETH' ? 6 : 2) || '0'} {payToken.symbol}
             </p>
           </SwapCard>
 
