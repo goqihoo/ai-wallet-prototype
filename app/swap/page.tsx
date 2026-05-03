@@ -94,6 +94,11 @@ export default function SwapPage() {
     ? (parseFloat(payAmount) * exchangeRate).toFixed(6).replace(/\.?0+$/, "")
     : ""
 
+  const payBalance = tokenBalances[payToken.symbol]?.balance ?? 0
+  const payAmountNum = parseFloat(payAmount) || 0
+  const isInsufficientBalance = payAmountNum > 0 && payAmountNum > payBalance
+  const canSwap = !isInsufficientBalance && payAmountNum > 0 && !!receiveAmount
+
   function handleSwapConfirm() {
     // Record swap transaction
     const payAmountNum = parseFloat(payAmount) || 0
@@ -147,8 +152,8 @@ export default function SwapPage() {
                 <ChevronDown className="w-4 h-4 text-on-surface-variant" />
               </button>
             </div>
-            <p className="text-sm text-on-surface-variant">
-              {t("swap.balance")}: {tokenBalances[payToken.symbol]?.balance.toFixed(payToken.symbol === 'ETH' ? 6 : 2) || '0'} {payToken.symbol}
+            <p className={`text-sm transition-colors ${isInsufficientBalance ? "text-[var(--color-error)]" : "text-on-surface-variant"}`}>
+              {t("swap.balance")}: {payBalance.toFixed(payToken.symbol === 'ETH' ? 6 : 2)} {payToken.symbol}
             </p>
           </SwapCard>
 
@@ -198,10 +203,17 @@ export default function SwapPage() {
 
         {/* Swap Button */}
         <button
-          onClick={() => setShowTradeFlow(true)}
-          className="mt-8 w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold transition-all active:scale-[0.98] glow-primary"
+          onClick={() => canSwap && setShowTradeFlow(true)}
+          disabled={!canSwap}
+          className={`mt-8 w-full h-14 rounded-2xl text-base font-semibold transition-all ${
+            isInsufficientBalance
+              ? "bg-destructive/15 text-[var(--color-error)] cursor-not-allowed"
+              : canSwap
+              ? "bg-primary-container text-on-primary-container active:scale-[0.98] glow-primary"
+              : "bg-surface-container-high text-on-surface-variant cursor-not-allowed opacity-50"
+          }`}
         >
-          {t("swap.swap")}
+          {isInsufficientBalance ? t("swap.insufficientBalance") : t("swap.swap")}
         </button>
 
         {/* Security Footer */}
