@@ -228,7 +228,7 @@ export default function TokenDetailPage() {
   }
   
   function handleBuyKeyPress(key: string) {
-    if (key === "backspace") {
+    if (key === "delete") {
       setBuyAmount(prev => prev.slice(0, -1))
     } else if (key === "." && !buyAmount.includes(".")) {
       setBuyAmount(prev => prev + ".")
@@ -296,7 +296,7 @@ export default function TokenDetailPage() {
   }
   
   function handleSellKeyPress(key: string) {
-    if (key === "backspace") {
+    if (key === "delete") {
       setSellAmount(prev => prev.slice(0, -1))
     } else if (key === "." && !sellAmount.includes(".")) {
       setSellAmount(prev => prev + ".")
