@@ -52,30 +52,30 @@ export function AiCheckBanner({
       <div className="flex items-start gap-3">
         {/* AI Robot Icon in Circle */}
         <div
-          className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0 border-2"
+          className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 border-2"
           style={{ background: color, borderColor: color }}
         >
           {/* Robot icon SVG */}
           <svg
-            className="w-7 h-7"
+            className="w-6 h-6"
             viewBox="0 0 24 24"
             fill="none"
             stroke="white"
-            strokeWidth="1.5"
+            strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
           >
             {/* Robot head - rounded square */}
             <rect x="5" y="9" width="14" height="9" rx="2" ry="2" />
             {/* Robot eyes */}
-            <circle cx="9.5" cy="13" r="1" fill="white" />
-            <circle cx="14.5" cy="13" r="1" fill="white" />
+            <circle cx="9.5" cy="13" r="1.2" fill="white" />
+            <circle cx="14.5" cy="13" r="1.2" fill="white" />
             {/* Antenna/receiver on left */}
-            <line x1="7" y1="7.5" x2="7" y2="9" strokeWidth="1" />
+            <line x1="7" y1="7.5" x2="7" y2="9" strokeWidth="1.2" />
             {/* Antenna/receiver on right */}
-            <line x1="17" y1="7.5" x2="17" y2="9" strokeWidth="1" />
+            <line x1="17" y1="7.5" x2="17" y2="9" strokeWidth="1.2" />
             {/* Top accent - mouth area */}
-            <line x1="9.5" y1="15.5" x2="14.5" y2="15.5" strokeWidth="1" />
+            <line x1="9.5" y1="15.5" x2="14.5" y2="15.5" strokeWidth="1.2" />
           </svg>
         </div>
 
