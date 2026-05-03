@@ -12,7 +12,7 @@ export function NumericKeypad({ onKeyPress, showDecimal = true }: NumericKeypadP
     ["1", "2", "3"],
     ["4", "5", "6"],
     ["7", "8", "9"],
-    [showDecimal ? "." : "", "0", "backspace"]
+    [showDecimal ? "." : "", "0", "delete"]
   ]
 
   return (
@@ -24,7 +24,7 @@ export function NumericKeypad({ onKeyPress, showDecimal = true }: NumericKeypadP
               return <div key={keyIndex} className="flex-1" />
             }
 
-            const isBackspace = key === "backspace"
+            const isDelete = key === "delete"
 
             return (
               <button
@@ -32,7 +32,7 @@ export function NumericKeypad({ onKeyPress, showDecimal = true }: NumericKeypadP
                 onClick={() => onKeyPress(key)}
                 className="flex-1 h-14 rounded-xl bg-surface-container-high flex items-center justify-center transition-all active:scale-[0.97] active:bg-surface-container-highest"
               >
-                {isBackspace ? (
+                {isDelete ? (
                   <ChevronLeft className="w-6 h-6 text-foreground" />
                 ) : (
                   <span className="text-xl font-semibold text-foreground">{key}</span>
