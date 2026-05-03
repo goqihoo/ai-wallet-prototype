@@ -4,6 +4,7 @@ import { useState } from "react"
 import { ChevronLeft, HelpCircle, ClipboardPaste, Trash2 } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
+import { ImportStepIndicator } from "@/components/import-step-indicator"
 
 export default function ImportMnemonicPage() {
   const [mnemonic, setMnemonic] = useState("")
@@ -45,6 +46,8 @@ export default function ImportMnemonicPage() {
       </header>
 
       <div className="h-px bg-surface-container-highest mx-4 shrink-0" />
+
+      <ImportStepIndicator currentStep={1} />
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col px-5 pt-6 min-h-0">

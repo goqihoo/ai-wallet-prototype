@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Suspense, useState, useEffect } from "react"
 import { useTranslation } from "@/lib/language-context"
+import { ImportStepIndicator } from "@/components/import-step-indicator"
 
 function FaceIdIcon({ className }: { className?: string }) {
   return (
@@ -108,6 +109,8 @@ function BiometricSetupContent() {
           <ChevronLeft className="w-6 h-6 text-foreground" />
         </Link>
       </header>
+
+      <ImportStepIndicator currentStep={2} />
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col items-center px-5 min-h-0">
