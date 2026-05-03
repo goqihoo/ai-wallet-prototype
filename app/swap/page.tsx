@@ -311,34 +311,39 @@ export default function SwapPage() {
         <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
 
           {/* ── STEP 1: CONFIRM ── */}
-          {swapStep === "confirm" && (
-            <div className="flex flex-col px-5 pt-5 pb-8 gap-5">
-              {/* Header */}
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-semibold text-foreground">{t("swap.confirmTitle")}</h2>
-                <button onClick={() => setShowSuccess(false)} className="p-1 rounded-full hover:bg-surface-container-high">
-                  <X className="w-5 h-5 text-foreground" />
-                </button>
-              </div>
+          {swapStep === "confirm" && (<>
+            <header className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
+              <div className="w-8" />
+              <h2 className="text-base font-semibold text-foreground flex-1 text-center">{t("swap.confirmTitle")}</h2>
+              <button onClick={() => setShowSuccess(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+                <X className="w-5 h-5 text-foreground" />
+              </button>
+            </header>
 
-              {/* Token Flow */}
-              <div className="bg-surface-container-high rounded-2xl px-4 py-4 flex flex-col gap-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <TokenIcon symbol={payToken.symbol} logo={payToken.logo} size="w-8 h-8" />
+            <div className="flex flex-col px-5 pt-5 pb-8 gap-4">
+              {/* Token Flow Card */}
+              <div className="bg-surface-container-high rounded-2xl overflow-hidden">
+                {/* Pay row */}
+                <div className="flex items-center justify-between px-4 py-4">
+                  <div className="flex items-center gap-3">
+                    <TokenIcon symbol={payToken.symbol} logo={payToken.logo} size="w-10 h-10" />
                     <div>
                       <p className="text-xs text-on-surface-variant">{t("swap.sent")}</p>
                       <p className="text-base font-bold text-foreground">{payAmount} {payToken.symbol}</p>
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-2 pl-1">
-                  <ArrowUpDown className="w-4 h-4 text-on-surface-variant/50" />
+                {/* Divider with arrow */}
+                <div className="flex items-center gap-3 px-4 py-1 border-t border-b border-outline-variant/30">
+                  <div className="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0">
+                    <ArrowUpDown className="w-4 h-4 text-primary-container" />
+                  </div>
                   <span className="text-xs text-on-surface-variant">1 {payToken.symbol} ≈ {exchangeRate.toFixed(6).replace(/\.?0+$/, "")} {receiveToken.symbol}</span>
                 </div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <TokenIcon symbol={receiveToken.symbol} logo={receiveToken.logo} size="w-8 h-8" />
+                {/* Receive row */}
+                <div className="flex items-center justify-between px-4 py-4">
+                  <div className="flex items-center gap-3">
+                    <TokenIcon symbol={receiveToken.symbol} logo={receiveToken.logo} size="w-10 h-10" />
                     <div>
                       <p className="text-xs text-on-surface-variant">{t("swap.received")}</p>
                       <p className="text-base font-bold text-primary-container">{receiveAmount} {receiveToken.symbol}</p>
@@ -348,24 +353,28 @@ export default function SwapPage() {
               </div>
 
               {/* Details */}
-              <div className="flex flex-col gap-2.5 px-1">
-                <div className="flex items-center justify-between">
+              <div className="bg-surface-container-high rounded-2xl px-4 py-3 flex flex-col gap-0">
+                <div className="flex items-center justify-between py-2.5">
                   <span className="text-sm text-on-surface-variant">{t("swap.settings.slippageTitle")}</span>
                   <span className="text-sm font-medium text-foreground">{slippage}%</span>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="border-t border-outline-variant/30" />
+                <div className="flex items-center justify-between py-2.5">
                   <span className="text-sm text-on-surface-variant">{t("swap.networkFee")}</span>
                   <span className="text-sm font-medium text-foreground">0.0005 USDT</span>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="border-t border-outline-variant/30" />
+                <div className="flex items-center justify-between py-2.5">
                   <span className="text-sm text-on-surface-variant">{t("swap.settings.riskControlTitle")}</span>
-                  <span className={`text-sm font-medium ${smartRiskControl ? "text-primary-container" : "text-on-surface-variant"}`}>
-                    {smartRiskControl ? t("common.on") : t("common.off")}
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <ShieldCheck className={`w-3.5 h-3.5 ${smartRiskControl ? "text-primary-container" : "text-on-surface-variant"}`} />
+                    <span className={`text-sm font-medium ${smartRiskControl ? "text-primary-container" : "text-on-surface-variant"}`}>
+                      {smartRiskControl ? t("common.on") : t("common.off")}
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              {/* Confirm Button */}
               <button
                 onClick={startAIScan}
                 className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold active:scale-[0.98] transition-transform glow-primary"
@@ -373,7 +382,7 @@ export default function SwapPage() {
                 {t("swap.confirmSwap")}
               </button>
             </div>
-          )}
+          </>)}
 
           {/* ── STEP 2: AI SCANNING ── */}
           {swapStep === "scanning" && (() => {
@@ -384,105 +393,107 @@ export default function SwapPage() {
               t("swap.scan.checkRisk"),
             ]
             return (
-            <div className="flex flex-col items-center px-5 pt-8 pb-10 gap-6">
-              {/* Animated AI Icon */}
-              <div className="relative w-24 h-24 flex items-center justify-center">
-                <div className="absolute inset-0 rounded-full animate-ping opacity-20" style={{ backgroundColor: "var(--primary-container)" }} />
-                <div className="absolute inset-2 rounded-full animate-pulse opacity-30" style={{ backgroundColor: "var(--primary-container)" }} />
-                <div className="w-20 h-20 rounded-full flex items-center justify-center" style={{ backgroundColor: "var(--primary-weak)", border: "2px solid var(--primary-accent)" }}>
-                  <Bot className="w-10 h-10" style={{ color: "var(--primary-container)" }} />
+              <div className="flex flex-col items-center px-5 pt-8 pb-10 gap-5">
+                {/* Animated AI Icon */}
+                <div className="relative w-20 h-20 flex items-center justify-center shrink-0">
+                  <div className="absolute inset-0 rounded-full animate-ping opacity-20" style={{ backgroundColor: "var(--primary-container)" }} />
+                  <div className="absolute inset-2 rounded-full animate-pulse opacity-25" style={{ backgroundColor: "var(--primary-container)" }} />
+                  <div className="w-20 h-20 rounded-full flex items-center justify-center" style={{ backgroundColor: "var(--primary-weak)", border: "2px solid var(--primary-accent)" }}>
+                    <Bot className="w-9 h-9" style={{ color: "var(--primary-container)" }} />
+                  </div>
+                </div>
+
+                <div className="text-center">
+                  <p className="text-base font-semibold text-foreground">{t("swap.scan.title")}</p>
+                  <p className="text-xs text-on-surface-variant mt-1">{t("swap.scan.desc")}</p>
+                </div>
+
+                {/* Progress Bar */}
+                <div className="w-full h-1 rounded-full bg-surface-container-high overflow-hidden">
+                  <div
+                    className="h-full rounded-full transition-all duration-500"
+                    style={{ width: `${scanProgress}%`, background: "linear-gradient(90deg, var(--primary-container), var(--primary-strong))" }}
+                  />
+                </div>
+
+                {/* Scan Messages — all 4 always rendered, opacity only */}
+                <div className="w-full flex flex-col gap-2">
+                  {ALL_MESSAGES.map((msg, i) => {
+                    const done = i < scanMessages.length
+                    const active = i === scanMessages.length && scanProgress < 100
+                    const visible = done || active
+                    return (
+                      <div
+                        key={i}
+                        className="flex items-center gap-3 px-4 py-3 rounded-2xl transition-opacity duration-300"
+                        style={{
+                          backgroundColor: done ? "color-mix(in srgb, var(--primary-container) 10%, transparent)" : "var(--surface-container-high)",
+                          border: done ? "1px solid var(--primary-accent)" : "1px solid transparent",
+                          opacity: visible ? 1 : 0,
+                        }}
+                      >
+                        {done
+                          ? <CheckCircle2 className="w-4 h-4 shrink-0 text-primary-container" />
+                          : <Loader2 className="w-4 h-4 shrink-0 animate-spin text-on-surface-variant" />
+                        }
+                        <span className={`text-sm ${done ? "text-foreground" : "text-on-surface-variant"}`}>
+                          {done ? msg : t("swap.scan.checking")}
+                        </span>
+                      </div>
+                    )
+                  })}
                 </div>
               </div>
-
-              <div className="text-center">
-                <p className="text-base font-semibold text-foreground">{t("swap.scan.title")}</p>
-                <p className="text-xs text-on-surface-variant mt-1">{t("swap.scan.desc")}</p>
-              </div>
-
-              {/* Progress Bar */}
-              <div className="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
-                <div
-                  className="h-full rounded-full transition-all duration-500"
-                  style={{ width: `${scanProgress}%`, backgroundColor: "var(--primary-container)" }}
-                />
-              </div>
-
-              {/* Scan Messages — all 4 always rendered to prevent height jitter */}
-              <div className="w-full flex flex-col gap-2">
-                {ALL_MESSAGES.map((msg, i) => {
-                  const done = i < scanMessages.length
-                  const active = i === scanMessages.length && scanProgress < 100
-                  const visible = done || active
-                  return (
-                    <div
-                      key={i}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-opacity duration-300"
-                      style={{
-                        backgroundColor: "var(--surface-container-high)",
-                        opacity: visible ? 1 : 0,
-                      }}
-                    >
-                      {done
-                        ? <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "var(--primary-container)" }} />
-                        : <Loader2 className="w-4 h-4 shrink-0 animate-spin text-on-surface-variant" />
-                      }
-                      <span className={`text-sm ${done ? "text-foreground" : "text-on-surface-variant"}`}>
-                        {done ? msg : t("swap.scan.checking")}
-                      </span>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
             )
           })()}
 
           {/* ── STEP 3: SUCCESS ── */}
           {swapStep === "success" && (
-          <div className="flex-1 flex flex-col px-5 py-6 gap-5 overflow-y-auto">
-            <div className="flex flex-col items-center gap-3">
-              <div className="w-16 h-16 rounded-full bg-primary-weak flex items-center justify-center">
-                <CheckCircle2 className="w-9 h-9 text-primary-container" />
+            <div className="flex flex-col px-5 pt-6 pb-8 gap-5">
+              {/* Success Icon */}
+              <div className="flex flex-col items-center gap-3 py-2">
+                <div className="relative w-16 h-16">
+                  <div className="absolute inset-0 rounded-full opacity-30 animate-pulse" style={{ backgroundColor: "var(--primary-container)" }} />
+                  <div className="w-16 h-16 rounded-full bg-primary-weak flex items-center justify-center" style={{ border: "2px solid var(--primary-accent)" }}>
+                    <CheckCircle2 className="w-8 h-8 text-primary-container" />
+                  </div>
+                </div>
+                <div className="text-center">
+                  <p className="text-xl font-bold text-foreground">{t("swap.successTitle")}</p>
+                  <p className="text-xs text-on-surface-variant mt-1">{txTime}</p>
+                </div>
               </div>
-              <div className="text-center">
-                <p className="text-[22px] font-bold text-foreground">{t("swap.successTitle")}</p>
-                <p className="text-xs text-on-surface-variant mt-1">{txTime}</p>
-              </div>
-            </div>
 
-            <div className="bg-surface-container-high rounded-2xl overflow-hidden">
-              <div className="px-4 pt-4 pb-3 flex flex-col gap-3">
-                <div className="flex items-center justify-between">
+              {/* Summary */}
+              <div className="bg-surface-container-high rounded-2xl overflow-hidden">
+                <div className="flex items-center justify-between px-4 py-3">
                   <span className="text-sm text-on-surface-variant">{t("swap.sent")}</span>
-                  <p className="text-sm font-semibold text-foreground">{payAmount} {payToken.symbol}</p>
+                  <span className="text-sm font-semibold text-foreground">{payAmount} {payToken.symbol}</span>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="border-t border-outline-variant/30" />
+                <div className="flex items-center justify-between px-4 py-3">
                   <span className="text-sm text-on-surface-variant">{t("swap.received")}</span>
-                  <div className="text-right">
-                    <p className="text-sm font-semibold text-primary-container">{receiveAmount} {receiveToken.symbol}</p>
-                    <p className="text-xs text-on-surface-variant">{t("swap.rate")}: 1 {receiveToken.symbol} ≈ {(1 / receiveToken.rate).toFixed(2)} {payToken.symbol}</p>
-                  </div>
+                  <span className="text-sm font-semibold text-primary-container">{receiveAmount} {receiveToken.symbol}</span>
                 </div>
-              </div>
+                <div className="border-t border-outline-variant/30" />
+                <div className="flex items-center justify-between px-4 py-3">
+                  <span className="text-sm text-on-surface-variant">{t("swap.networkFee")}</span>
+                  <span className="text-sm text-foreground">0.0005 USDT</span>
+                </div>
 
-              <button
-                onClick={() => setSummaryExpanded(v => !v)}
-                className="w-full flex items-center justify-between px-4 py-3 border-t border-outline-variant/30 text-xs text-on-surface-variant active:bg-surface-container-highest/40 transition-colors"
-              >
-                <span>{summaryExpanded ? t("tokenInfo.hideDetails") : t("tokenInfo.showDetails")}</span>
-                <ChevronUp className={`w-4 h-4 transition-transform duration-200 ${summaryExpanded ? "" : "rotate-180"}`} />
-              </button>
+                <button
+                  onClick={() => setSummaryExpanded(v => !v)}
+                  className="w-full flex items-center justify-between px-4 py-3 border-t border-outline-variant/30 text-xs text-on-surface-variant active:bg-surface-container-highest/40 transition-colors"
+                >
+                  <span>{summaryExpanded ? t("tokenInfo.hideDetails") : t("tokenInfo.showDetails")}</span>
+                  <ChevronUp className={`w-4 h-4 transition-transform duration-200 ${summaryExpanded ? "" : "rotate-180"}`} />
+                </button>
 
-              {summaryExpanded && (
-                <div className="px-4 pb-4 flex flex-col gap-3 border-t border-outline-variant/30">
-                  <div className="flex items-center justify-between pt-3">
-                    <span className="text-sm text-on-surface-variant">{t("swap.networkFee")}</span>
-                    <span className="text-sm text-foreground">0.0005 USDT</span>
-                  </div>
-                  <div>
-                    <p className="text-xs text-on-surface-variant mb-1.5">{t("swap.txHash")}</p>
+                {summaryExpanded && (
+                  <div className="px-4 pb-4 flex flex-col gap-3 border-t border-outline-variant/30 pt-3">
+                    <p className="text-xs text-on-surface-variant">{t("swap.txHash")}</p>
                     <div className="flex items-start gap-2 p-3 bg-surface-container-highest rounded-2xl">
-                      <p className="text-xs text-foreground break-all leading-relaxed flex-1 min-w-0">{txHash}</p>
+                      <p className="text-xs text-foreground break-all leading-relaxed flex-1 font-mono">{txHash}</p>
                       <button onClick={handleCopy} className="shrink-0 p-1 mt-0.5">
                         {copied
                           ? <Check className="w-4 h-4 text-primary-container" />
@@ -491,17 +502,16 @@ export default function SwapPage() {
                       </button>
                     </div>
                   </div>
-                </div>
-              )}
-            </div>
+                )}
+              </div>
 
-            <button
-              onClick={() => { setShowSuccess(false); setSwapStep("confirm") }}
-              className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold active:scale-[0.98] transition-transform glow-primary"
-            >
-              {t("swap.done")}
-            </button>
-          </div>
+              <button
+                onClick={() => { setShowSuccess(false); setSwapStep("confirm") }}
+                className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold active:scale-[0.98] transition-transform glow-primary"
+              >
+                {t("swap.done")}
+              </button>
+            </div>
           )}
         </SheetContent>
       </Sheet>
