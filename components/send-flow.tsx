@@ -63,6 +63,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const [showInFiat, setShowInFiat] = useState(false)
   const [riskAcknowledged, setRiskAcknowledged] = useState(false)
   const [addressRiskAcknowledged, setAddressRiskAcknowledged] = useState(false)
+  const [showConfirmDialog, setShowConfirmDialog] = useState(false)
   const [showTxDetails, setShowTxDetails] = useState(false)
 
   useEffect(() => {
@@ -143,18 +144,23 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
   const handleAmountSubmit = () => {
     if (amount.length > 0 && parseFloat(amount) > 0 && addressRisk !== "dangerous") {
-      setStep(4)
-      setAiResult("checking")
-      setTimeout(() => {
-        if (transactionRisk === "dangerous") {
-          setAiResult("dangerous")
-        } else if (addressRisk === "risky" || transactionRisk === "risky") {
-          setAiResult("risky")
-        } else {
-          setAiResult("safe")
-        }
-      }, 2200)
+      setShowConfirmDialog(true)
     }
+  }
+
+  const handleConfirmDialog = () => {
+    setShowConfirmDialog(false)
+    setStep(4)
+    setAiResult("checking")
+    setTimeout(() => {
+      if (transactionRisk === "dangerous") {
+        setAiResult("dangerous")
+      } else if (addressRisk === "risky" || transactionRisk === "risky") {
+        setAiResult("risky")
+      } else {
+        setAiResult("safe")
+      }
+    }, 2200)
   }
 
   const handleConfirmSend = () => {
@@ -372,8 +378,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   variant="risky"
                   title={t("send.riskyAddressTitle")}
                   description={t("send.riskyAddressDesc")}
-                  acknowledged={addressRiskAcknowledged}
-                  onAcknowledge={() => setAddressRiskAcknowledged(v => !v)}
                 />
               )}
 
@@ -400,13 +404,84 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   <NumericKeypad onKeyPress={handleKeyPress} />
                 </div>
 
-                <div className="px-5 pb-6 pt-3">
+                <div className="px-5 pb-6 pt-3 flex flex-col gap-3">
+                  {/* Risk acknowledge checkbox — shown above button */}
+                  {addressChecked && addressRisk === "risky" && (
+                    <button
+                      onClick={() => setAddressRiskAcknowledged(v => !v)}
+                      className="flex items-center gap-3 px-1"
+                    >
+                      <div
+                        className="w-5 h-5 rounded border-2 flex items-center justify-center transition-all shrink-0"
+                        style={addressRiskAcknowledged
+                          ? { background: "var(--color-warning)", borderColor: "var(--color-warning)" }
+                          : { borderColor: "var(--color-warning)" }
+                        }
+                      >
+                        {addressRiskAcknowledged && (
+                          <svg className="w-3 h-3" viewBox="0 0 20 20" fill="white">
+                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                          </svg>
+                        )}
+                      </div>
+                      <span className="text-sm text-left" style={{ color: "var(--color-warning)" }}>
+                        {t("send.riskAcknowledge")}
+                      </span>
+                    </button>
+                  )}
+
                   <button onClick={handleAmountSubmit}
                     disabled={!amount || parseFloat(amount) <= 0 || (addressChecked && addressRisk === "risky" && !addressRiskAcknowledged)}
                     className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${amount && parseFloat(amount) > 0 && !(addressChecked && addressRisk === "risky" && !addressRiskAcknowledged) ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
                     {t("send.continue")}
                   </button>
                 </div>
+
+                {/* Confirm Transaction Dialog */}
+                {showConfirmDialog && (
+                  <div className="absolute inset-0 z-50 flex items-end" style={{ background: "rgba(0,0,0,0.45)" }}>
+                    <div className="w-full bg-background rounded-t-3xl px-5 pt-6 pb-8">
+                      {/* Handle bar */}
+                      <div className="w-10 h-1 rounded-full bg-outline-variant mx-auto mb-5" />
+
+                      <p className="text-lg font-semibold text-foreground mb-1">{t("send.confirmDialogTitle")}</p>
+                      <p className="text-sm text-on-surface-variant mb-5">{t("send.confirmDialogDesc")}</p>
+
+                      {/* Summary */}
+                      <div className="bg-surface-container-high rounded-2xl px-4 py-3 mb-5 flex flex-col gap-2.5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs text-on-surface-variant">{t("send.recipientAddress")}</span>
+                          <span className="text-xs font-mono text-foreground">{formatAddress(address)}</span>
+                        </div>
+                        <div className="h-px bg-outline-variant/50" />
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs text-on-surface-variant">{t("send.amount")}</span>
+                          <span className="text-sm font-bold text-foreground">{getTokenAmount()} {selectedToken?.symbol}</span>
+                        </div>
+                        <div className="h-px bg-outline-variant/50" />
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs text-on-surface-variant">{t("send.estimatedFee")}</span>
+                          <span className="text-xs text-foreground">~0.00042 ETH</span>
+                        </div>
+                      </div>
+
+                      <div className="flex gap-3">
+                        <button
+                          onClick={() => setShowConfirmDialog(false)}
+                          className="flex-1 h-14 rounded-2xl text-base font-semibold bg-surface-container-high text-foreground"
+                        >
+                          {t("send.cancel")}
+                        </button>
+                        <button
+                          onClick={handleConfirmDialog}
+                          className="flex-1 h-14 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container"
+                        >
+                          {t("send.confirmSend")}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
