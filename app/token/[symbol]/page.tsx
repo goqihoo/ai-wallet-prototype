@@ -8,8 +8,6 @@ import { SendFlow } from "@/components/send-flow"
 import { ActionButton } from "@/components/action-button"
 import { GroupList } from "@/components/group-list"
 import { ReceiveSheet } from "@/components/receive-sheet"
-import { BuyFlow } from "@/components/buy-flow"
-
 import { TransactionHistorySheet } from "@/components/transaction-history-sheet"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
@@ -164,7 +162,7 @@ export default function TokenDetailPage() {
   const actionButtons = [
     { icon: Send, labelKey: "home.send", onClick: () => setShowSendFlow(true) },
     { icon: QrCode, labelKey: "home.receive", onClick: () => setShowReceiveSheet(true) },
-    { icon: DollarSign, labelKey: "home.cashBuy", onClick: () => setShowBuyFlow(true) },
+    { icon: DollarSign, labelKey: "home.cashBuy", onClick: handleBuyClick },
     { icon: ClockIcon, labelKey: "home.history", onClick: () => setShowTxHistory(true) },
   ]
 
@@ -364,14 +362,6 @@ export default function TokenDetailPage() {
           {t("token.sell")}
         </button>
       </div>
-
-      {/* Send Flow */}
-      {/* Buy Flow */}
-      <BuyFlow
-        open={showBuyFlow}
-        onClose={() => setShowBuyFlow(false)}
-        preselectedToken={token.symbol}
-      />
 
       {/* Transaction History */}
       <TransactionHistorySheet
