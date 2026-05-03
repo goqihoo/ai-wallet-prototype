@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useMemo } from "react"
-import { ChevronLeft, ChevronRight, Search, Clipboard, QrCode, Clock, ShieldCheck, ArrowUpDown, Check, Loader2, Wallet, AlertTriangle, XCircle, Copy, ChevronDown, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Search, Clipboard, QrCode, Clock, ArrowUpDown, Check, Wallet, AlertTriangle, Copy, ChevronDown, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TradeAmountDisplay } from "@/components/trade-amount-display"
 import { NumericKeypad } from "@/components/numeric-keypad"
@@ -12,6 +12,7 @@ import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
 import { RecipientAddressCard, type RiskLevel } from "@/components/recipient-address-card"
 import { AiCheckBanner } from "@/components/ai-check-banner"
+import { AiCheckStatus } from "@/components/ai-check-status"
 import { RiskConfirmDialog } from "@/components/risk-confirm-dialog"
 import { TokenCard } from "@/components/token-card"
 import { ContactItem } from "@/components/contact-item"
@@ -437,52 +438,22 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
             <div className="flex-1 overflow-auto px-5 py-5">
 
               {/* AI Status Hero */}
-              <div className="flex flex-col items-center py-6 mb-5">
-                {/* Animated icon */}
-                <div className="relative mb-4">
-                  {aiResult === "checking" ? (
-                    <div className="relative w-20 h-20 flex items-center justify-center">
-                      {/* Outer pulse ring */}
-                      <div className="absolute inset-0 rounded-full border-2 border-primary-container/40 animate-ping" />
-                      <div className="absolute inset-2 rounded-full border-2 border-primary-container/30 animate-ping [animation-delay:0.3s]" />
-                      <div className="w-16 h-16 rounded-full bg-primary-container/15 border-2 border-primary-container/50 flex items-center justify-center">
-                        <Loader2 className="w-7 h-7 text-primary-container animate-spin" />
-                      </div>
-                    </div>
-                  ) : aiResult === "safe" ? (
-                    <div className="w-20 h-20 rounded-full flex items-center justify-center [animation:scale-in_0.4s_cubic-bezier(0.34,1.56,0.64,1)_both]" style={{ background: "var(--color-positive-bg)", border: "2px solid var(--color-positive)" }}>
-                      <ShieldCheck className="w-9 h-9 [animation:scale-in_0.5s_cubic-bezier(0.34,1.56,0.64,1)_0.1s_both]" style={{ color: "var(--color-positive)" }} />
-                    </div>
-                  ) : aiResult === "risky" ? (
-                    <div className="w-20 h-20 rounded-full flex items-center justify-center [animation:scale-in_0.4s_cubic-bezier(0.34,1.56,0.64,1)_both]" style={{ background: "var(--color-warning-bg)", border: "2px solid var(--color-warning)" }}>
-                      <AlertTriangle className="w-9 h-9 [animation:scale-in_0.5s_cubic-bezier(0.34,1.56,0.64,1)_0.1s_both]" style={{ color: "var(--color-warning)" }} />
-                    </div>
-                  ) : (
-                    <div className="w-20 h-20 rounded-full flex items-center justify-center [animation:scale-in_0.4s_cubic-bezier(0.34,1.56,0.64,1)_both]" style={{ background: "var(--error-container)", border: "2px solid var(--color-error)" }}>
-                      <XCircle className="w-9 h-9 [animation:scale-in_0.5s_cubic-bezier(0.34,1.56,0.64,1)_0.1s_both]" style={{ color: "var(--color-error)" }} />
-                    </div>
-                  )}
-                </div>
-
-                {/* Title + description */}
-                <p className={`text-lg font-bold text-center mb-1 [animation:fade-in-up_0.35s_ease_both] ${
-                  aiResult === "safe"      ? "text-[var(--color-positive)]" :
-                  aiResult === "risky"     ? "text-[var(--color-warning)]" :
-                  aiResult === "dangerous" ? "text-[var(--color-error)]" :
-                  "text-foreground"
-                }`}>
-                  {aiResult === "checking" && t("send.aiChecking")}
-                  {aiResult === "safe"      && t("send.aiSafe")}
-                  {aiResult === "risky"     && t("send.aiRisky")}
-                  {aiResult === "dangerous" && t("send.aiDangerous")}
-                </p>
-                <p className="text-sm text-on-surface-variant text-center max-w-[260px] leading-relaxed [animation:fade-in-up_0.35s_0.08s_ease_both]">
-                  {aiResult === "checking" && t("send.aiCheckingDesc")}
-                  {aiResult === "safe"      && t("send.aiSafeDesc")}
-                  {aiResult === "risky"     && t("send.aiRiskyDesc")}
-                  {aiResult === "dangerous" && t("send.aiDangerousDesc")}
-                </p>
-              </div>
+              <AiCheckStatus
+                status={aiResult}
+                title={
+                  aiResult === "checking" ? t("send.aiChecking") :
+                  aiResult === "safe"      ? t("send.aiSafe") :
+                  aiResult === "risky"     ? t("send.aiRisky") :
+                  t("send.aiDangerous")
+                }
+                description={
+                  aiResult === "checking" ? t("send.aiCheckingDesc") :
+                  aiResult === "safe"      ? t("send.aiSafeDesc") :
+                  aiResult === "risky"     ? t("send.aiRiskyDesc") :
+                  t("send.aiDangerousDesc")
+                }
+                className="mb-5"
+              />
 
               {/* Transaction Summary Card - Collapsible */}
               <div className="bg-surface-container-high rounded-2xl mb-4 [animation:fade-in-up_0.3s_0.05s_ease_both] overflow-hidden">
