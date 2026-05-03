@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, ArrowUpDown, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck, Wallet, AlertCircle, Info } from "lucide-react"
+import { ChevronDown, ArrowUpDown, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck, Wallet, AlertCircle, Info, X, Loader2, Bot } from "lucide-react"
 import { SwapSettingsSheet } from "@/components/swap-settings-sheet"
 import { SwapSettingsButton } from "@/components/swap-settings-button"
 import { WalletHeader } from "@/components/wallet-header"
@@ -57,6 +57,10 @@ export default function SwapPage() {
   const [showPaySheet, setShowPaySheet] = useState(false)
   const [showReceiveSheet, setShowReceiveSheet] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
+  // "confirm" | "scanning" | "success"
+  const [swapStep, setSwapStep] = useState<"confirm" | "scanning" | "success">("confirm")
+  const [scanProgress, setScanProgress] = useState(0)
+  const [scanMessages, setScanMessages] = useState<string[]>([])
   const [swapError, setSwapError] = useState<string | null>(null)
   const [showSettings, setShowSettings] = useState(false)
   const [slippage, setSlippage] = useState("0.5")
@@ -79,6 +83,35 @@ export default function SwapPage() {
     navigator.clipboard.writeText(txHash).catch(() => {})
     setCopied(true)
     setTimeout(() => setCopied(false), 1500)
+  }
+
+  function openConfirm() {
+    setSwapStep("confirm")
+    setScanProgress(0)
+    setScanMessages([])
+    setShowSuccess(true)
+  }
+
+  function startAIScan() {
+    setSwapStep("scanning")
+    setScanProgress(0)
+    setScanMessages([])
+    const messages = [
+      t("swap.scan.checkContract"),
+      t("swap.scan.checkLiquidity"),
+      t("swap.scan.checkSlippage"),
+      t("swap.scan.checkRisk"),
+    ]
+    let i = 0
+    const interval = setInterval(() => {
+      i++
+      setScanProgress(i * 25)
+      setScanMessages(prev => [...prev, messages[i - 1]])
+      if (i >= messages.length) {
+        clearInterval(interval)
+        setTimeout(() => setSwapStep("success"), 600)
+      }
+    }, 700)
   }
 
   function handleSwapDirection() {
@@ -185,7 +218,7 @@ export default function SwapPage() {
 
         {/* Swap Button */}
         <button
-          onClick={() => setShowSuccess(true)}
+          onClick={openConfirm}
           className="mt-8 w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold transition-all active:scale-[0.98] glow-primary"
         >
           {t("swap.swap")}
@@ -273,9 +306,120 @@ export default function SwapPage() {
         }}
       />
 
-      {/* Success Bottom Sheet */}
-      <Sheet open={showSuccess} onOpenChange={setShowSuccess}>
+      {/* Swap Flow Sheet: confirm → scanning → success */}
+      <Sheet open={showSuccess} onOpenChange={(o) => { if (!o) { setShowSuccess(false); setSwapStep("confirm") } }}>
         <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
+
+          {/* ── STEP 1: CONFIRM ── */}
+          {swapStep === "confirm" && (
+            <div className="flex flex-col px-5 pt-5 pb-8 gap-5">
+              {/* Header */}
+              <div className="flex items-center justify-between">
+                <h2 className="text-base font-semibold text-foreground">{t("swap.confirmTitle")}</h2>
+                <button onClick={() => setShowSuccess(false)} className="p-1 rounded-full hover:bg-surface-container-high">
+                  <X className="w-5 h-5 text-foreground" />
+                </button>
+              </div>
+
+              {/* Token Flow */}
+              <div className="bg-surface-container-high rounded-2xl px-4 py-4 flex flex-col gap-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <TokenIcon symbol={payToken.symbol} logo={payToken.logo} size="w-8 h-8" />
+                    <div>
+                      <p className="text-xs text-on-surface-variant">{t("swap.sent")}</p>
+                      <p className="text-base font-bold text-foreground">{payAmount} {payToken.symbol}</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 pl-1">
+                  <ArrowUpDown className="w-4 h-4 text-on-surface-variant/50" />
+                  <span className="text-xs text-on-surface-variant">1 {payToken.symbol} ≈ {exchangeRate.toFixed(6).replace(/\.?0+$/, "")} {receiveToken.symbol}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <TokenIcon symbol={receiveToken.symbol} logo={receiveToken.logo} size="w-8 h-8" />
+                    <div>
+                      <p className="text-xs text-on-surface-variant">{t("swap.received")}</p>
+                      <p className="text-base font-bold text-primary-container">{receiveAmount} {receiveToken.symbol}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Details */}
+              <div className="flex flex-col gap-2.5 px-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-on-surface-variant">{t("swap.settings.slippageTitle")}</span>
+                  <span className="text-sm font-medium text-foreground">{slippage}%</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-on-surface-variant">{t("swap.networkFee")}</span>
+                  <span className="text-sm font-medium text-foreground">0.0005 USDT</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-on-surface-variant">{t("swap.settings.riskControlTitle")}</span>
+                  <span className={`text-sm font-medium ${smartRiskControl ? "text-primary-container" : "text-on-surface-variant"}`}>
+                    {smartRiskControl ? t("common.on") : t("common.off")}
+                  </span>
+                </div>
+              </div>
+
+              {/* Confirm Button */}
+              <button
+                onClick={startAIScan}
+                className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold active:scale-[0.98] transition-transform glow-primary"
+              >
+                {t("swap.confirmSwap")}
+              </button>
+            </div>
+          )}
+
+          {/* ── STEP 2: AI SCANNING ── */}
+          {swapStep === "scanning" && (
+            <div className="flex flex-col items-center px-5 pt-8 pb-10 gap-6">
+              {/* Animated AI Icon */}
+              <div className="relative w-24 h-24 flex items-center justify-center">
+                <div className="absolute inset-0 rounded-full animate-ping opacity-20" style={{ backgroundColor: "var(--primary-container)" }} />
+                <div className="absolute inset-2 rounded-full animate-pulse opacity-30" style={{ backgroundColor: "var(--primary-container)" }} />
+                <div className="w-20 h-20 rounded-full flex items-center justify-center" style={{ backgroundColor: "var(--primary-weak)", border: "2px solid var(--primary-accent)" }}>
+                  <Bot className="w-10 h-10" style={{ color: "var(--primary-container)" }} />
+                </div>
+              </div>
+
+              <div className="text-center">
+                <p className="text-base font-semibold text-foreground">{t("swap.scan.title")}</p>
+                <p className="text-xs text-on-surface-variant mt-1">{t("swap.scan.desc")}</p>
+              </div>
+
+              {/* Progress Bar */}
+              <div className="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all duration-500"
+                  style={{ width: `${scanProgress}%`, backgroundColor: "var(--primary-container)" }}
+                />
+              </div>
+
+              {/* Scan Messages */}
+              <div className="w-full flex flex-col gap-2">
+                {scanMessages.map((msg, i) => (
+                  <div key={i} className="flex items-center gap-2.5 px-3 py-2 rounded-xl" style={{ backgroundColor: "var(--surface-container-high)" }}>
+                    <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "var(--primary-container)" }} />
+                    <span className="text-sm text-foreground">{msg}</span>
+                  </div>
+                ))}
+                {scanProgress < 100 && (
+                  <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl" style={{ backgroundColor: "var(--surface-container-high)" }}>
+                    <Loader2 className="w-4 h-4 shrink-0 animate-spin text-on-surface-variant" />
+                    <span className="text-sm text-on-surface-variant">{t("swap.scan.checking")}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* ── STEP 3: SUCCESS ── */}
+          {swapStep === "success" && (
           <div className="flex-1 flex flex-col px-5 py-6 gap-5 overflow-y-auto">
             <div className="flex flex-col items-center gap-3">
               <div className="w-16 h-16 rounded-full bg-primary-weak flex items-center justify-center">
@@ -333,12 +477,13 @@ export default function SwapPage() {
             </div>
 
             <button
-              onClick={() => setShowSuccess(false)}
+              onClick={() => { setShowSuccess(false); setSwapStep("confirm") }}
               className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold active:scale-[0.98] transition-transform glow-primary"
             >
-              {t("swap.confirm")}
+              {t("swap.done")}
             </button>
           </div>
+          )}
         </SheetContent>
       </Sheet>
     </div>
