@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, ArrowUpDown, HelpCircle, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck, Wallet } from "lucide-react"
+import { ChevronDown, ArrowUpDown, HelpCircle, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck, Wallet, AlertCircle } from "lucide-react"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
@@ -40,14 +40,14 @@ export default function SwapPage() {
   const { formatCurrency } = useCurrency()
   const { tokenBalances } = useWallet()
 
-  // From selector: only tokens with balance > 0
+  // From selector: only tokens with balance > 0, excluding receiveToken
   const fromTokens = ALL_TOKENS.filter(t => {
     const tb = tokenBalances[t.symbol]
-    return tb && tb.balance > 0
+    return tb && tb.balance > 0 && t.symbol !== receiveToken.symbol
   })
 
-  // To selector: all tokens
-  const toTokens = ALL_TOKENS
+  // To selector: all tokens excluding payToken
+  const toTokens = ALL_TOKENS.filter(t => t.symbol !== payToken.symbol)
 
   const [payAmount, setPayAmount] = useState("1208.43")
   const [payToken, setPayToken] = useState(ALL_TOKENS.find(t => t.symbol === "USDT") || ALL_TOKENS[0])
@@ -55,6 +55,7 @@ export default function SwapPage() {
   const [showPaySheet, setShowPaySheet] = useState(false)
   const [showReceiveSheet, setShowReceiveSheet] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
+  const [swapError, setSwapError] = useState<string | null>(null)
   const [summaryExpanded, setSummaryExpanded] = useState(false)
   const [copied, setCopied] = useState(false)
 
@@ -75,6 +76,12 @@ export default function SwapPage() {
   }
 
   function handleSwapDirection() {
+    const toTokenBalance = tokenBalances[receiveToken.symbol]?.balance ?? 0
+    if (toTokenBalance <= 0) {
+      setSwapError(t("swap.errorNoBalance", { symbol: receiveToken.symbol }))
+      return
+    }
+    setSwapError(null)
     const prevPayToken = payToken
     const prevReceiveAmount = receiveAmount
     setPayToken(receiveToken)
@@ -142,6 +149,14 @@ export default function SwapPage() {
           </SwapCard>
         </div>
 
+        {/* Error message */}
+        {swapError && (
+          <div className="flex items-center gap-2 mt-3 px-1">
+            <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+            <p className="text-sm text-red-400">{swapError}</p>
+          </div>
+        )}
+
         {/* Fee Estimate */}
         <div className="flex items-center justify-between mt-6 px-1">
           <div className="flex items-center gap-1.5">
@@ -172,7 +187,10 @@ export default function SwapPage() {
       <TokenSelectSheet
         open={showPaySheet}
         onClose={() => setShowPaySheet(false)}
-        onSelect={(token) => setPayToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || payToken)}
+        onSelect={(token) => {
+          setPayToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || payToken)
+          setSwapError(null)
+        }}
         tokens={fromTokens.map(t => {
           const tb = tokenBalances[t.symbol]
           return { ...t, quantity: tb ? tb.balance.toFixed(tb.balance < 1 ? 6 : 4) : "0" }
@@ -203,7 +221,10 @@ export default function SwapPage() {
       <TokenSelectSheet
         open={showReceiveSheet}
         onClose={() => setShowReceiveSheet(false)}
-        onSelect={(token) => setReceiveToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || receiveToken)}
+        onSelect={(token) => {
+          setReceiveToken(ALL_TOKENS.find(t => t.symbol === token.symbol) || receiveToken)
+          setSwapError(null)
+        }}
         tokens={toTokens.map(t => {
           const tb = tokenBalances[t.symbol]
           return { ...t, quantity: tb && tb.balance > 0 ? tb.balance.toFixed(tb.balance < 1 ? 6 : 4) : "0" }
