@@ -520,6 +520,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "swap.settings.gasHigh": "Fast",
     "swap.settings.gasHighDesc": "Faster confirmation.",
     "swap.settings.confirm": "Confirm",
+    "swap.settings.riskControlTitle": "Smart Risk Control",
+    "swap.settings.riskControlDesc": "Automatically detects risky contracts and suspicious transactions, providing real-time protection for your assets.",
     // token
     "token.balance": "Balance",
     "token.buy": "Buy",
@@ -621,7 +623,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "backup.confirmBackup": "ฉันสำรองแล้ว",
     "backup.continueCta": "ดำเนินการสำรอง",
     "backup.mnemonicDesc": "จด 12 คำนี้ตามลำดับและเก็บในที่ปลอดภัยแบบออฟไลน์",
-    "backup.warningBanner": "ห้ามแชร์ ถ่ายภาพหน้าจอ หรือเก็บในคลาวด์ หากรั่วไหล ทรัพย์สินของคุณจะหายไปตลอดกาล",
+    "backup.warningBanner": "ห��ามแชร์ ถ่ายภาพหน้าจอ หรือเก็บในคลาวด์ หากรั่วไหล ทรัพย์สินของคุณจะหายไปตลอดกาล",
     "backup.verifyDesc": "เลือกคำที่ถูกต้องในแต่ละตำแหน่งเพื่อยืนยันการสำรอง",
     "backup.wordPosition": "คำที่ #{pos}",
     "backup.verifyAndContinue": "ยืนยันและดำเนินการต่อ",
@@ -812,7 +814,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "network.title": "เลือกเครือข่าย",
     // onboarding
     "onboarding.createWallet": "สร้างกระเป๋าใหม่",
-    "onboarding.createWalletDesc": "สร้างกระเป๋าก่อน โอนทีหลัง",
+    "onboarding.createWalletDesc": "สร้างกระเป๋าก่อน โอน��ีหลัง",
     "onboarding.disclaimer": "การใช้แอปนี้ถือว่าคุณยอมรับข้อกำหนดการใช้บริการและนโยบายความเป็นส่วนตัว",
     "onboarding.exchangeUser": "ผู้ใช้กระดานซื้อขาย",
     "onboarding.fromExchange": "จากกระดานซื้อขาย",
@@ -1088,7 +1090,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "tokenInfo.name": "ชื่อ",
     "tokenInfo.showDetails": "แสดงรายละเอียด",
     "tokenInfo.symbol": "สัญลักษณ์",
-    "tokenInfo.totalSupply": "จำนวนทั้งหมด",
+    "tokenInfo.totalSupply": "จำนวนทั��งหมด",
     // trade
     "trade.actualReceived": "ได้รับจริง",
     "trade.buyTitle": "ซื้อ {token}",
@@ -3138,7 +3140,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "theme.groupDark": "深色",
     "theme.groupLight": "浅色",
     "theme.violet": "紫罗兰",
-    "theme.violetDesc": "深空紫色 — AI 原生感，顶级 DeFi 钱包首选",
+    "theme.violetDesc": "深空紫色 — AI ��生感，顶级 DeFi 钱包首选",
     "theme.lavender": "薰衣草",
     "theme.lavenderDesc": "钴蓝 × 石墨黑 — 机构级权威感（Coinbase 风格）",
     "theme.azure": "天青",
@@ -3261,6 +3263,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "swap.settings.gasHigh": "快速",
     "swap.settings.gasHighDesc": "确认更快。",
     "swap.settings.confirm": "确认",
+    "swap.settings.riskControlTitle": "智能风控",
+    "swap.settings.riskControlDesc": "自动检测风险合约和可疑交易，实时保护您的资产安全。",
     // token
     "token.balance": "余额",
     "token.buy": "买入",

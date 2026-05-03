@@ -60,6 +60,7 @@ export default function SwapPage() {
   const [showSettings, setShowSettings] = useState(false)
   const [slippage, setSlippage] = useState("0.5")
   const [gasPriority, setGasPriority] = useState<"auto" | "low" | "medium" | "high">("auto")
+  const [smartRiskControl, setSmartRiskControl] = useState(true)
   const [summaryExpanded, setSummaryExpanded] = useState(false)
   const [copied, setCopied] = useState(false)
 
@@ -209,6 +210,8 @@ export default function SwapPage() {
         onSlippageChange={setSlippage}
         gasPriority={gasPriority}
         onGasPriorityChange={setGasPriority}
+        smartRiskControl={smartRiskControl}
+        onSmartRiskControlChange={setSmartRiskControl}
       />
 
       {/* From token select sheet — only tokens with balance */}

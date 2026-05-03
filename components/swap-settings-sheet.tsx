@@ -1,10 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import { X, Zap, Info } from "lucide-react"
+import { X, Zap, Info, ShieldCheck } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"
+import { Switch } from "@/components/ui/switch"
 
 interface SwapSettingsSheetProps {
   open: boolean
@@ -13,6 +14,8 @@ interface SwapSettingsSheetProps {
   onSlippageChange: (v: string) => void
   gasPriority: "low" | "medium" | "high" | "auto"
   onGasPriorityChange: (v: "low" | "medium" | "high" | "auto") => void
+  smartRiskControl: boolean
+  onSmartRiskControlChange: (v: boolean) => void
 }
 
 const SLIPPAGE_PRESETS = ["0.1", "0.5", "1.0"]
@@ -25,7 +28,7 @@ const GAS_OPTIONS: { id: "auto" | "low" | "medium" | "high"; labelKey: string; d
 ]
 
 export function SwapSettingsSheet({
-  open, onClose, slippage, onSlippageChange, gasPriority, onGasPriorityChange,
+  open, onClose, slippage, onSlippageChange, gasPriority, onGasPriorityChange, smartRiskControl, onSmartRiskControlChange,
 }: SwapSettingsSheetProps) {
   const { t } = useTranslation()
   const { currentDef } = useAppTheme()
@@ -150,6 +153,23 @@ export function SwapSettingsSheet({
                   </button>
                 )
               })}
+            </div>
+          </section>
+
+          {/* Smart Risk Control */}
+          <section>
+            <div className="flex items-center justify-between">
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-1">
+                  <ShieldCheck className="w-4 h-4 text-primary-container" />
+                  <h3 className="text-sm font-semibold text-foreground">{t("swap.settings.riskControlTitle")}</h3>
+                </div>
+                <p className="text-xs text-on-surface-variant leading-relaxed pr-4">{t("swap.settings.riskControlDesc")}</p>
+              </div>
+              <Switch
+                checked={smartRiskControl}
+                onCheckedChange={onSmartRiskControlChange}
+              />
             </div>
           </section>
         </div>
