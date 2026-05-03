@@ -93,7 +93,15 @@ const defaultAccount: Account = {
 export function WalletProvider({ children }: { children: ReactNode }) {
   const [onboardingMethod, setOnboardingMethodState] = useState<OnboardingMethod>(null)
   const [isBackedUp, setIsBackedUpState] = useState(false)
-  const [userType, setUserType] = useState<UserType>("beginner")
+  const [userType, setUserTypeState] = useState<UserType>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('userType')
+      if (saved === 'beginner' || saved === 'normal' || saved === 'professional') {
+        return saved as UserType
+      }
+    }
+    return 'beginner'
+  })
   const [currentChain, setCurrentChain] = useState<ChainType>("base")
   const [currentAccount, setCurrentAccount] = useState<Account>(defaultAccount)
   const [hasBalance, setHasBalance] = useState(false)
@@ -130,6 +138,14 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       }
       return updated
     })
+  }, [])
+
+  // Persist userType to localStorage
+  const setUserType = useCallback((type: UserType) => {
+    setUserTypeState(type)
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('userType', type)
+    }
   }, [])
 
   // Persist fiatBalance to localStorage

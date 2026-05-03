@@ -616,6 +616,7 @@ export default function SettingsPage() {
                 key={level.id}
                 onClick={() => {
                   setUserType(level.id)
+                  localStorage.setItem("userType", level.id)
                   setShowUserLevelSheet(false)
                 }}
                 className={`w-full flex items-center gap-3 px-5 py-4 transition-colors ${i < arr.length - 1 ? "border-b border-outline-variant/20" : ""} ${
