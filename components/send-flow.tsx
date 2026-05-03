@@ -416,48 +416,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                   })()}
                 </div>
 
-                {/* Risk Warning Dialog */}
-                {showConfirmDialog && (
-                  <div className="absolute inset-0 z-50 flex items-end" style={{ background: "rgba(0,0,0,0.45)" }}>
-                    <div className="w-full bg-background rounded-t-3xl px-5 pt-6 pb-8">
-                      {/* Handle bar */}
-                      <div className="w-10 h-1 rounded-full bg-outline-variant mx-auto mb-5" />
-
-                      {/* Warning icon */}
-                      <div className="flex justify-center mb-4">
-                        <div
-                          className="w-14 h-14 rounded-full flex items-center justify-center"
-                          style={{ background: "var(--color-warning-bg)" }}
-                        >
-                          <AlertTriangle className="w-7 h-7" style={{ color: "var(--color-warning)" }} />
-                        </div>
-                      </div>
-
-                      <p className="text-lg font-semibold text-center mb-2" style={{ color: "var(--color-warning)" }}>
-                        {t("send.riskDialogTitle")}
-                      </p>
-                      <p className="text-sm text-center text-on-surface-variant mb-5">
-                        {t("send.riskDialogDesc")}
-                      </p>
-
-                      <div className="flex gap-3">
-                        <button
-                          onClick={() => setShowConfirmDialog(false)}
-                          className="flex-1 h-14 rounded-2xl text-base font-semibold bg-surface-container-high text-foreground"
-                        >
-                          {t("send.cancel")}
-                        </button>
-                        <button
-                          onClick={handleConfirmDialog}
-                          className="flex-1 h-14 rounded-2xl text-base font-semibold"
-                          style={{ background: "var(--color-warning)", color: "white" }}
-                        >
-                          {t("send.continueAnyway")}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
               </div>
             )}
 
@@ -676,6 +634,44 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container">
                 {t("send.done")}
               </button>
+            </div>
+          </div>
+        )}
+
+        {/* Risk Warning Dialog — top-level overlay, works for both step 3 and step 4 */}
+        {showConfirmDialog && (
+          <div className="absolute inset-0 z-50 flex items-end rounded-t-[28px] overflow-hidden" style={{ background: "rgba(0,0,0,0.45)" }}>
+            <div className="w-full bg-background px-5 pt-6 pb-8">
+              <div className="w-10 h-1 rounded-full bg-outline-variant mx-auto mb-5" />
+
+              <div className="flex justify-center mb-4">
+                <div className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: "var(--color-warning-bg)" }}>
+                  <AlertTriangle className="w-7 h-7" style={{ color: "var(--color-warning)" }} />
+                </div>
+              </div>
+
+              <p className="text-lg font-semibold text-center mb-2" style={{ color: "var(--color-warning)" }}>
+                {t("send.riskDialogTitle")}
+              </p>
+              <p className="text-sm text-center text-on-surface-variant mb-5">
+                {t("send.riskDialogDesc")}
+              </p>
+
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setShowConfirmDialog(false)}
+                  className="flex-1 h-14 rounded-2xl text-base font-semibold bg-surface-container-high text-foreground"
+                >
+                  {t("send.cancel")}
+                </button>
+                <button
+                  onClick={handleConfirmDialog}
+                  className="flex-1 h-14 rounded-2xl text-base font-semibold"
+                  style={{ background: "var(--color-warning)", color: "white" }}
+                >
+                  {t("send.continueAnyway")}
+                </button>
+              </div>
             </div>
           </div>
         )}
