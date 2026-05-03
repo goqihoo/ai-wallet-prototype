@@ -10,6 +10,7 @@ import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
+import { useTransactions } from "@/lib/transaction-context"
 import { RecipientAddressCard, type RiskLevel } from "@/components/recipient-address-card"
 import { AiCheckBanner } from "@/components/ai-check-banner"
 import { AiCheckStatus } from "@/components/ai-check-status"
@@ -32,6 +33,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const { t } = useTranslation()
   const { currency, convertFromUSD, formatCurrency, formatNative } = useCurrency()
   const { tokenBalances, sellToken } = useWallet()
+  const { addTransaction } = useTransactions()
   const contacts = useMemo(() => loadContacts(), [])
 
   // Build token list from wallet context — only tokens with balance > 0
@@ -179,6 +181,16 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
       const tokenAmt = parseFloat(getTokenAmount())
       const usdValue = tokenAmt * selectedToken.price
       sellToken(selectedToken.symbol, tokenAmt, usdValue)
+      
+      // Record transaction
+      addTransaction({
+        type: "send",
+        status: "success",
+        symbol: selectedToken.symbol,
+        amount: `-${tokenAmt}`,
+        usdValue,
+        toAddress: address,
+      })
     }
     setStep(5)
   }

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, Manrope } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { WalletProvider } from '@/lib/wallet-context'
+import { TransactionProvider } from '@/lib/transaction-context'
 import { LanguageProvider } from '@/lib/language-context'
 import { AppThemeProvider } from '@/lib/theme-context'
 import { CurrencyProvider } from '@/lib/currency-context'
@@ -108,7 +109,9 @@ export default function RootLayout({
             <CurrencyProvider>
               <PasswordGuard>
                 <WalletProvider>
-                  {children}
+                  <TransactionProvider>
+                    {children}
+                  </TransactionProvider>
                 </WalletProvider>
               </PasswordGuard>
             </CurrencyProvider>

@@ -11,6 +11,7 @@ import { useTranslation } from "@/lib/language-context"
 import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
+import { useTransactions } from "@/lib/transaction-context"
 import { GroupList } from "@/components/group-list"
 import { SuccessIcon } from "@/components/success-icon"
 
@@ -36,6 +37,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   const { t } = useTranslation()
   const { currency, formatCurrency, getCurrencySymbol, convertFromUSD } = useCurrency()
   const { buyToken } = useWallet()
+  const { addTransaction } = useTransactions()
   const allTokens = [...recommendedTokens, ...popularTokens]
   
   // If preselectedToken provided, skip step 1 (token selection)
@@ -127,6 +129,15 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
           0,
           receivedAmountUSD
         )
+        
+        // Record transaction
+        addTransaction({
+          type: "buy",
+          status: "success",
+          symbol: selectedToken.symbol,
+          amount: `+${tokenAmountNum}`,
+          usdValue: receivedAmountUSD,
+        })
       }
       setStep(step + 1)
     }

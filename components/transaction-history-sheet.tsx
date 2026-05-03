@@ -7,27 +7,7 @@ import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TransactionItem } from "@/components/transaction-item"
-
-interface Transaction {
-  id: string
-  type: "receive" | "send" | "buy" | "sell"
-  status: "success" | "failed" | "pending"
-  amount: string
-  symbol: string
-  usdValue: number  // Store in USD for conversion
-  from: string
-  date: string
-  group: string
-}
-
-const mockTransactions: Transaction[] = [
-  { id: "1", type: "receive", status: "success", amount: "+0.52", symbol: "ETH", usdValue: 1240.50, from: "0x71C...3E4D", date: "14:32", group: "today" },
-  { id: "2", type: "send", status: "success", amount: "-500.00", symbol: "USDT", usdValue: 500.00, from: "0x71C...3E4D", date: "10:15", group: "today" },
-  { id: "3", type: "buy", status: "success", amount: "+450.00", symbol: "OP", usdValue: 980.00, from: "Uniswap", date: "18:42", group: "yesterday" },
-  { id: "4", type: "sell", status: "failed", amount: "-1.20", symbol: "ETH", usdValue: 2860.00, from: "Uniswap", date: "15:20", group: "yesterday" },
-  { id: "5", type: "buy", status: "success", amount: "+450.00", symbol: "OP", usdValue: 980.00, from: "Uniswap", date: "12:30", group: "2daysAgo" },
-  { id: "6", type: "sell", status: "failed", amount: "-1.20", symbol: "ETH", usdValue: 2860.00, from: "Uniswap", date: "09:15", group: "2daysAgo" },
-]
+import { useTransactions, type Transaction } from "@/lib/transaction-context"
 
 export function TransactionHistorySheet({
   isOpen,
@@ -40,16 +20,26 @@ export function TransactionHistorySheet({
 }) {
   const { t } = useTranslation()
   const { formatCurrency } = useCurrency()
+  const { transactions } = useTransactions()
   const [filter, setFilter] = useState<"all" | "transfer" | "swap" | "cashBuy">("all")
   const [searchQuery, setSearchQuery] = useState("")
 
   if (!isOpen) return null
 
-  const filteredTx = mockTransactions.filter((tx) => {
+  const filteredTx = transactions.filter((tx) => {
+    // Filter by token if specified
+    if (tokenSymbol && tokenSymbol !== "ALL" && tx.symbol !== tokenSymbol) return false
+    // Filter by type
     if (filter === "transfer" && !["send", "receive"].includes(tx.type)) return false
-    if (filter === "swap" && !["buy", "sell"].includes(tx.type)) return false
-    if (filter === "cashBuy" && !["buy"].includes(tx.type)) return false
-    if (searchQuery && !tx.from.toLowerCase().includes(searchQuery.toLowerCase())) return false
+    if (filter === "swap" && tx.type !== "swap") return false
+    if (filter === "cashBuy" && tx.type !== "buy") return false
+    // Filter by search (address or symbol)
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase()
+      const matchSymbol = tx.symbol.toLowerCase().includes(query)
+      const matchAddress = tx.toAddress?.toLowerCase().includes(query) || tx.fromAddress?.toLowerCase().includes(query)
+      if (!matchSymbol && !matchAddress) return false
+    }
     return true
   })
 
@@ -64,17 +54,18 @@ export function TransactionHistorySheet({
       case "receive": return t("tx.received")
       case "send": return t("tx.sent")
       case "buy": return t("tx.bought")
-      case "sell": return t("tx.sold")
+      case "swap": return t("tx.swapped")
     }
   }
 
   const getGroupLabel = (group: string) => {
-    switch (group) {
-      case "today": return t("tx.today")
-      case "yesterday": return t("tx.yesterday")
-      case "2daysAgo": return t("tx.daysAgo", { days: "2" })
-      default: return group
+    if (group === "today") return t("tx.today")
+    if (group === "yesterday") return t("tx.yesterday")
+    if (group.endsWith("daysAgo")) {
+      const days = group.replace("daysAgo", "")
+      return t("tx.daysAgo", { days })
     }
+    return group
   }
 
   return (
@@ -127,19 +118,34 @@ export function TransactionHistorySheet({
             <div key={group} className="mb-6">
               <p className="text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-3">{getGroupLabel(group)}</p>
               <div className="flex flex-col gap-2">
-                {txs.map((tx, i) => (
-                  <TransactionItem
-                    key={tx.id}
-                    isLast={i === txs.length - 1}
-                    tx={{
-                      ...tx,
-                      usdValue: formatCurrency(tx.usdValue),
-                      typeLabel: getTypeLabel(tx.type),
-                      fromLabel: tx.type === "send" ? t("tx.sentTo") : t("tx.from"),
-                      pendingLabel: t("tx.pending"),
-                    }}
-                  />
-                ))}
+                {txs.map((tx, i) => {
+                  // Determine the "from" display based on transaction type
+                  let fromDisplay = ""
+                  if (tx.type === "send" && tx.toAddress) {
+                    fromDisplay = `${tx.toAddress.slice(0, 6)}...${tx.toAddress.slice(-4)}`
+                  } else if (tx.type === "swap" && tx.fromSymbol) {
+                    fromDisplay = `${tx.fromSymbol} → ${tx.toSymbol}`
+                  } else if (tx.type === "buy") {
+                    fromDisplay = "Cash Buy"
+                  } else if (tx.fromAddress) {
+                    fromDisplay = `${tx.fromAddress.slice(0, 6)}...${tx.fromAddress.slice(-4)}`
+                  }
+                  
+                  return (
+                    <TransactionItem
+                      key={tx.id}
+                      isLast={i === txs.length - 1}
+                      tx={{
+                        ...tx,
+                        from: fromDisplay,
+                        usdValue: formatCurrency(tx.usdValue),
+                        typeLabel: getTypeLabel(tx.type),
+                        fromLabel: tx.type === "send" ? t("tx.sentTo") : tx.type === "swap" ? t("tx.swap") : t("tx.from"),
+                        pendingLabel: t("tx.pending"),
+                      }}
+                    />
+                  )
+                })}
               </div>
             </div>
           ))}

@@ -13,6 +13,7 @@ import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TokenSelectSheet, type SelectableToken } from "@/components/token-select-sheet"
 import { useCurrency } from "@/lib/currency-context"
 import { useWallet } from "@/lib/wallet-context"
+import { useTransactions } from "@/lib/transaction-context"
 import Image from "next/image"
 import { SwapCard } from "@/components/swap-card"
 import { AiCheckStatus } from "@/components/ai-check-status"
@@ -43,6 +44,7 @@ export default function SwapPage() {
 
   const { formatCurrency } = useCurrency()
   const { tokenBalances } = useWallet()
+  const { addTransaction } = useTransactions()
 
   const [payAmount, setPayAmount] = useState("1208.43")
   const [payToken, setPayToken] = useState(ALL_TOKENS.find(t => t.symbol === "USDT") || ALL_TOKENS[0])
@@ -111,6 +113,22 @@ export default function SwapPage() {
       setScanMessages(prev => [...prev, messages[i - 1]])
       if (i >= messages.length) {
         clearInterval(interval)
+        
+        // Record swap transaction
+        const payAmountNum = parseFloat(payAmount) || 0
+        const receiveAmountNum = parseFloat(receiveAmount) || 0
+        addTransaction({
+          type: "swap",
+          status: "success",
+          symbol: receiveToken.symbol,
+          amount: `+${receiveAmountNum}`,
+          usdValue: receiveAmountNum * receiveToken.priceNum,
+          fromSymbol: payToken.symbol,
+          fromAmount: `-${payAmountNum}`,
+          toSymbol: receiveToken.symbol,
+          toAmount: `+${receiveAmountNum}`,
+        })
+        
         setTimeout(() => setSwapStep("success"), 600)
       }
     }, 700)
