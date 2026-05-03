@@ -99,7 +99,8 @@ function BiometricSetupContent() {
   }, [scanComplete, successUrl, router])
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
+    <div className="h-screen overflow-hidden flex flex-col bg-surface-container relative">
+      <ImportStepIndicator currentStep={2} />
       {/* Header with back button */}
       <header className="flex items-center px-4 pt-12 pb-2 shrink-0">
         <Link
@@ -109,8 +110,6 @@ function BiometricSetupContent() {
           <ChevronLeft className="w-6 h-6 text-foreground" />
         </Link>
       </header>
-
-      <ImportStepIndicator currentStep={2} />
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col items-center px-5 min-h-0">

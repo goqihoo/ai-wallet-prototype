@@ -81,12 +81,9 @@ function ImportSuccessContent() {
 
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-surface-container relative">
+      <ImportStepIndicator currentStep={3} />
       {/* Confetti celebration */}
       {showConfetti && <Confetti />}
-
-      <div className="pt-14 shrink-0">
-        <ImportStepIndicator currentStep={3} />
-      </div>
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col items-center justify-center px-5 min-h-0">

@@ -29,7 +29,8 @@ export default function ImportPrivateKeyPage() {
   const isValid = privateKey.trim().length >= 64
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
+    <div className="h-screen overflow-hidden flex flex-col bg-surface-container relative">
+      <ImportStepIndicator currentStep={1} />
       {/* Header with back button */}
       <header className="flex items-center px-4 pt-12 pb-2 shrink-0">
         <Link
@@ -42,8 +43,6 @@ export default function ImportPrivateKeyPage() {
 
       {/* Divider */}
       <div className="h-px bg-outline mx-4 shrink-0" />
-
-      <ImportStepIndicator currentStep={1} />
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col px-5 pt-6 min-h-0">
