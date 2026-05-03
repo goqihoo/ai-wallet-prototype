@@ -1,6 +1,6 @@
 "use client"
 
-import { SlidersHorizontal, ChevronDown } from "lucide-react"
+import { ChevronDown, Settings2 } from "lucide-react"
 import Image from "next/image"
 
 interface PaymentMethodSelectorProps {
@@ -8,8 +8,17 @@ interface PaymentMethodSelectorProps {
   tokenLogo?: string
   label: string
   onOpenSelector?: () => void
-  onSwap?: () => void
+  onOpenSettings?: () => void
   showSwapButton?: boolean
+  slippage?: string
+  gasPriority?: "auto" | "low" | "medium" | "high"
+}
+
+const GAS_LABEL: Record<string, string> = {
+  auto: "Auto",
+  low: "Low",
+  medium: "Std",
+  high: "Fast",
 }
 
 export function PaymentMethodSelector({
@@ -17,8 +26,10 @@ export function PaymentMethodSelector({
   tokenLogo,
   label,
   onOpenSelector,
-  onSwap,
+  onOpenSettings,
   showSwapButton = true,
+  slippage = "0.5",
+  gasPriority = "auto",
 }: PaymentMethodSelectorProps) {
   return (
     <div className="flex items-center justify-between px-5">
@@ -39,12 +50,16 @@ export function PaymentMethodSelector({
         <ChevronDown className="w-4 h-4 text-on-surface-variant" />
       </button>
 
-      {showSwapButton && onSwap && (
+      {showSwapButton && onOpenSettings && (
         <button
-          onClick={onSwap}
-          className="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center transition-colors hover:bg-surface-container-highest active:scale-95"
+          onClick={onOpenSettings}
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all active:scale-95 hover:bg-surface-container-high"
+          style={{ border: "1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent)" }}
         >
-          <SlidersHorizontal className="w-5 h-5 text-on-surface-variant" />
+          <Settings2 className="w-3.5 h-3.5 text-primary-container" strokeWidth={2} />
+          <span className="text-xs font-medium text-primary-container">
+            {slippage}% · {GAS_LABEL[gasPriority]}
+          </span>
         </button>
       )}
     </div>

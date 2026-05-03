@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, Info, X, Settings2 } from "lucide-react"
+import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, ShieldCheck, ChevronRight, Copy, Check, CheckCircle2, Info, X } from "lucide-react"
 import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ActionButton } from "@/components/action-button"
@@ -547,14 +547,9 @@ export default function TokenDetailPage() {
             <h1 className="text-base font-semibold text-foreground flex-1 text-center">
               {buyStep === "input" ? `${t("token.buyTitle")} ${token.symbol}` : t("token.confirmBuy")}
             </h1>
-            <div className="flex items-center gap-1">
-              <button onClick={() => setShowSwapSettings(true)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
-                <Settings2 className="w-5 h-5 text-on-surface-variant" />
-              </button>
-              <button onClick={() => setShowBuyConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
-                <X className="w-6 h-6 text-foreground" />
-              </button>
-            </div>
+            <button onClick={() => setShowBuyConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+              <X className="w-6 h-6 text-foreground" />
+            </button>
           </header>
 
           {buyStep === "input" ? (
@@ -566,7 +561,9 @@ export default function TokenDetailPage() {
                   tokenLogo={payToken.logo}
                   label={t("token.pay")}
                   onOpenSelector={() => setShowPayTokenSelector(true)}
-                  onSwap={() => { setBuyAmount("") }}
+                  onOpenSettings={() => setShowSwapSettings(true)}
+                  slippage={slippage}
+                  gasPriority={gasPriority}
                 />
               </div>
 
@@ -671,14 +668,9 @@ export default function TokenDetailPage() {
             <h1 className="text-base font-semibold text-foreground flex-1 text-center">
               {sellStep === "input" ? `${t("token.sellTitle")} ${token.symbol}` : t("token.confirmSell")}
             </h1>
-            <div className="flex items-center gap-1">
-              <button onClick={() => setShowSwapSettings(true)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
-                <Settings2 className="w-5 h-5 text-on-surface-variant" />
-              </button>
-              <button onClick={() => setShowSellConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
-                <X className="w-6 h-6 text-foreground" />
-              </button>
-            </div>
+            <button onClick={() => setShowSellConfirm(false)} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+              <X className="w-6 h-6 text-foreground" />
+            </button>
           </header>
 
           {sellStep === "input" ? (
@@ -690,7 +682,9 @@ export default function TokenDetailPage() {
                   tokenLogo={receiveToken.logo}
                   label={t("token.receive")}
                   onOpenSelector={() => setShowReceiveTokenSelector(true)}
-                  onSwap={() => { setSellAmount("") }}
+                  onOpenSettings={() => setShowSwapSettings(true)}
+                  slippage={slippage}
+                  gasPriority={gasPriority}
                 />
               </div>
 
