@@ -178,6 +178,7 @@ export default function SwapPage() {
           <SwapSettingsButton
             slippage={slippage}
             gasPriority={gasPriority}
+            smartRiskControl={smartRiskControl}
             onClick={() => setShowSettings(true)}
           />
         </div>

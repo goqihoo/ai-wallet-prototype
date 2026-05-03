@@ -564,6 +564,7 @@ export default function TokenDetailPage() {
                   onOpenSettings={() => setShowSwapSettings(true)}
                   slippage={slippage}
                   gasPriority={gasPriority}
+                  smartRiskControl={smartRiskControl}
                 />
               </div>
 
@@ -685,6 +686,7 @@ export default function TokenDetailPage() {
                   onOpenSettings={() => setShowSwapSettings(true)}
                   slippage={slippage}
                   gasPriority={gasPriority}
+                  smartRiskControl={smartRiskControl}
                 />
               </div>
 

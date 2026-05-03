@@ -13,6 +13,7 @@ interface PaymentMethodSelectorProps {
   showSwapButton?: boolean
   slippage?: string
   gasPriority?: "auto" | "low" | "medium" | "high"
+  smartRiskControl?: boolean
 }
 
 export function PaymentMethodSelector({
@@ -24,6 +25,7 @@ export function PaymentMethodSelector({
   showSwapButton = true,
   slippage = "0.5",
   gasPriority = "auto",
+  smartRiskControl = true,
 }: PaymentMethodSelectorProps) {
   return (
     <div className="flex items-center justify-between px-5">
@@ -48,6 +50,7 @@ export function PaymentMethodSelector({
         <SwapSettingsButton
           slippage={slippage}
           gasPriority={gasPriority}
+          smartRiskControl={smartRiskControl}
           onClick={onOpenSettings}
         />
       )}

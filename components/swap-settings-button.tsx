@@ -1,6 +1,6 @@
 "use client"
 
-import { Settings2 } from "lucide-react"
+import { Settings2, ShieldCheck, ShieldOff } from "lucide-react"
 import { useTranslation } from "@/lib/language-context"
 
 const GAS_LABEL_KEY: Record<string, string> = {
@@ -13,6 +13,7 @@ const GAS_LABEL_KEY: Record<string, string> = {
 interface SwapSettingsButtonProps {
   slippage?: string
   gasPriority?: "auto" | "low" | "medium" | "high"
+  smartRiskControl?: boolean
   onClick: () => void
   className?: string
 }
@@ -20,6 +21,7 @@ interface SwapSettingsButtonProps {
 export function SwapSettingsButton({
   slippage = "0.5",
   gasPriority = "auto",
+  smartRiskControl = true,
   onClick,
   className = "",
 }: SwapSettingsButtonProps) {
@@ -45,6 +47,24 @@ export function SwapSettingsButton({
       >
         {slippage}% · {t(GAS_LABEL_KEY[gasPriority])}
       </span>
+      {/* Divider */}
+      <span
+        className="w-px h-3 mx-0.5"
+        style={{ backgroundColor: "var(--primary-accent)" }}
+      />
+      {smartRiskControl ? (
+        <ShieldCheck
+          className="w-3.5 h-3.5"
+          style={{ color: "var(--primary-container)" }}
+          strokeWidth={2}
+        />
+      ) : (
+        <ShieldOff
+          className="w-3.5 h-3.5"
+          style={{ color: "var(--on-surface-variant)" }}
+          strokeWidth={2}
+        />
+      )}
     </button>
   )
 }
