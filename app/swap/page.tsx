@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useSearchParams } from "next/navigation"
-import { ChevronDown, ArrowUpDown, ChevronUp, ShieldCheck, Wallet, AlertCircle, Info  } from "lucide-react"
+import { ChevronDown, ArrowUpDown, ChevronUp, ShieldCheck, Wallet, Info } from "lucide-react"
 import { SwapSettingsSheet } from "@/components/swap-settings-sheet"
 import { SwapSettingsButton } from "@/components/swap-settings-button"
 import { WalletHeader } from "@/components/wallet-header"
@@ -188,14 +188,6 @@ export default function SwapPage() {
             </p>
           </SwapCard>
         </div>
-
-        {/* Error message */}
-        {swapError && (
-          <div className="flex items-center gap-2 mt-3 px-1">
-            <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
-            <p className="text-sm text-red-400">{swapError}</p>
-          </div>
-        )}
 
         {/* Advanced Settings Row */}
         <div className="flex items-center justify-between mt-6 px-1">
