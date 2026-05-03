@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, ArrowUpDown, HelpCircle, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck, Wallet, AlertCircle } from "lucide-react"
+import { ChevronDown, ArrowUpDown, Settings2, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck, Wallet, AlertCircle, Info } from "lucide-react"
+import { SwapSettingsSheet } from "@/components/swap-settings-sheet"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
@@ -56,6 +57,9 @@ export default function SwapPage() {
   const [showReceiveSheet, setShowReceiveSheet] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
   const [swapError, setSwapError] = useState<string | null>(null)
+  const [showSettings, setShowSettings] = useState(false)
+  const [slippage, setSlippage] = useState("0.5")
+  const [gasPriority, setGasPriority] = useState<"auto" | "low" | "medium" | "high">("auto")
   const [summaryExpanded, setSummaryExpanded] = useState(false)
   const [copied, setCopied] = useState(false)
 
@@ -157,13 +161,28 @@ export default function SwapPage() {
           </div>
         )}
 
-        {/* Fee Estimate */}
+        {/* Advanced Settings Row */}
         <div className="flex items-center justify-between mt-6 px-1">
           <div className="flex items-center gap-1.5">
-            <span className="text-sm text-on-surface-variant">{t("swap.estimatedFee")}</span>
-            <HelpCircle className="w-4 h-4 text-on-surface-variant" />
+            <span className="text-sm text-on-surface-variant">{t("swap.advancedSettings")}</span>
+            <button
+              onClick={() => setShowSettings(true)}
+              className="p-0.5 rounded-full hover:bg-surface-container-high transition-colors"
+              title={t("swap.advancedSettingsDesc")}
+            >
+              <Info className="w-4 h-4 text-on-surface-variant/60" />
+            </button>
           </div>
-          <span className="text-sm text-foreground">0.0005 USDT</span>
+          <button
+            onClick={() => setShowSettings(true)}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all active:scale-95 hover:bg-surface-container-high"
+            style={{ border: "1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent)" }}
+          >
+            <Settings2 className="w-3.5 h-3.5 text-primary-container" strokeWidth={2} />
+            <span className="text-xs font-medium text-primary-container">
+              {slippage}% · {t(`swap.settings.gas${gasPriority.charAt(0).toUpperCase() + gasPriority.slice(1)}`)}
+            </span>
+          </button>
         </div>
 
         {/* Swap Button */}
@@ -182,6 +201,15 @@ export default function SwapPage() {
       </main>
 
       <BottomNav active="swap" />
+
+      <SwapSettingsSheet
+        open={showSettings}
+        onClose={() => setShowSettings(false)}
+        slippage={slippage}
+        onSlippageChange={setSlippage}
+        gasPriority={gasPriority}
+        onGasPriorityChange={setGasPriority}
+      />
 
       {/* From token select sheet — only tokens with balance */}
       <TokenSelectSheet
