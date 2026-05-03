@@ -28,3 +28,9 @@ export function saveContacts(contacts: Contact[]): void {
   if (typeof window === "undefined") return
   localStorage.setItem("contacts", JSON.stringify(contacts))
 }
+
+/** Format address as 0x1234...abcdef (first 6 chars + last 6 chars) */
+export function formatAddress(address: string): string {
+  if (!address || address.length < 12) return address
+  return `${address.slice(0, 6)}...${address.slice(-6)}`
+}

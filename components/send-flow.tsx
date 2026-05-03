@@ -13,7 +13,7 @@ import { useWallet } from "@/lib/wallet-context"
 import { TokenCard } from "@/components/token-card"
 import { ContactItem } from "@/components/contact-item"
 import { SearchInput } from "@/components/search-input"
-import { loadContacts } from "@/lib/contacts"
+import { loadContacts, formatAddress } from "@/lib/contacts"
 
 interface SendFlowProps {
   open: boolean
@@ -283,7 +283,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 />
               </div>
               <div className="flex gap-3 mb-6">
-                <button onClick={() => { setAddress("0x742d...f44e1A"); setAddressRisk("safe") }}
+                <button onClick={() => { setAddress("0x742d35Cc6634C0532925a3b844Bc454e4438f44e"); setAddressRisk("safe") }}
                   className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest active:scale-95 transition-all">
                   <Clipboard className="w-4 h-4 text-primary-container" />
                   <span className="text-sm text-foreground">{t("send.paste")}</span>
@@ -384,7 +384,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                         </div>
                       ) : null}
                     </div>
-                    <p className="text-sm font-medium text-foreground break-all">{address}</p>
+                    <p className="text-sm font-medium text-foreground font-mono">{formatAddress(address)}</p>
                   </div>
                 </div>
                 {/* Risk warning - floats below the box */}
