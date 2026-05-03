@@ -1,8 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, ArrowUpDown, Settings2, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck, Wallet, AlertCircle, Info } from "lucide-react"
+import { ChevronDown, ArrowUpDown, Check, CheckCircle2, Copy, ChevronUp, ShieldCheck, Wallet, AlertCircle, Info } from "lucide-react"
 import { SwapSettingsSheet } from "@/components/swap-settings-sheet"
+import { SwapSettingsButton } from "@/components/swap-settings-button"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
@@ -174,16 +175,11 @@ export default function SwapPage() {
               <Info className="w-4 h-4 text-on-surface-variant/60" />
             </button>
           </div>
-          <button
+          <SwapSettingsButton
+            slippage={slippage}
+            gasPriority={gasPriority}
             onClick={() => setShowSettings(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all active:scale-95 hover:bg-surface-container-high"
-            style={{ border: "1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent)" }}
-          >
-            <Settings2 className="w-3.5 h-3.5 text-primary-container" strokeWidth={2} />
-            <span className="text-xs font-medium text-primary-container">
-              {slippage}% · {t(`swap.settings.gas${gasPriority.charAt(0).toUpperCase() + gasPriority.slice(1)}`)}
-            </span>
-          </button>
+          />
         </div>
 
         {/* Swap Button */}

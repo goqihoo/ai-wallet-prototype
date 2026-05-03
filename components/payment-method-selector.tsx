@@ -1,7 +1,8 @@
 "use client"
 
-import { ChevronDown, Settings2 } from "lucide-react"
+import { ChevronDown } from "lucide-react"
 import Image from "next/image"
+import { SwapSettingsButton } from "@/components/swap-settings-button"
 
 interface PaymentMethodSelectorProps {
   tokenSymbol: string
@@ -12,13 +13,6 @@ interface PaymentMethodSelectorProps {
   showSwapButton?: boolean
   slippage?: string
   gasPriority?: "auto" | "low" | "medium" | "high"
-}
-
-const GAS_LABEL: Record<string, string> = {
-  auto: "Auto",
-  low: "Low",
-  medium: "Std",
-  high: "Fast",
 }
 
 export function PaymentMethodSelector({
@@ -51,16 +45,11 @@ export function PaymentMethodSelector({
       </button>
 
       {showSwapButton && onOpenSettings && (
-        <button
+        <SwapSettingsButton
+          slippage={slippage}
+          gasPriority={gasPriority}
           onClick={onOpenSettings}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all active:scale-95 hover:bg-surface-container-high"
-          style={{ border: "1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent)" }}
-        >
-          <Settings2 className="w-3.5 h-3.5 text-primary-container" strokeWidth={2} />
-          <span className="text-xs font-medium text-primary-container">
-            {slippage}% · {GAS_LABEL[gasPriority]}
-          </span>
-        </button>
+        />
       )}
     </div>
   )
