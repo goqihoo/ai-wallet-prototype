@@ -37,7 +37,13 @@ export default function AirdropPage() {
 
       <div className="flex-1 overflow-y-auto pb-24">
         {/* Hero card */}
-        <div className={`mx-5 mb-5 rounded-2xl overflow-hidden ${isLightMode ? 'bg-surface-container-high border border-outline-variant/50' : 'card-premium'}`}>
+        <div
+        className="mx-5 mb-5 rounded-2xl overflow-hidden"
+        style={isLightMode
+          ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+          : { backgroundColor: "var(--surface-container-high)" }
+        }
+      >
           {/* Top accent strip */}
           <div className="h-1 w-full bg-primary-container" />
 
@@ -79,7 +85,13 @@ export default function AirdropPage() {
           <h3 className="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-3">
             {t("airdrop.mainTasks")}
           </h3>
-          <div className={`rounded-2xl overflow-hidden ${isLightMode ? 'bg-surface-container-high border border-outline-variant/50' : 'phantom-card'}`}>
+          <div
+            className="rounded-2xl overflow-hidden"
+            style={isLightMode
+              ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+              : { backgroundColor: "var(--surface-container-high)" }
+            }
+          >
             {tasksConfig.map((task, i) => (
               <div
                 key={task.id}
@@ -152,7 +164,11 @@ export default function AirdropPage() {
             {socialTasksConfig.map(({ id, titleKey, Icon, reward }) => (
               <button
                 key={id}
-                className={`flex flex-col items-center gap-2.5 p-4 rounded-2xl active:scale-95 transition-all ${isLightMode ? 'bg-surface-container-high border border-outline-variant/50 hover:border-primary-container/40' : 'phantom-row'}`}
+                className="flex flex-col items-center gap-2.5 p-4 rounded-2xl active:scale-95 transition-all"
+                style={isLightMode
+                  ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+                  : { backgroundColor: "var(--surface-container-high)" }
+                }
               >
                 <div className="w-10 h-10 rounded-xl bg-primary-weak flex items-center justify-center">
                   <Icon className="w-5 h-5 text-primary-container" />
