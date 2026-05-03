@@ -72,9 +72,11 @@ export default function SwapPage() {
   }
 
   function handleSwapDirection() {
-    const prev = payToken
+    const prevPayToken = payToken
+    const prevReceiveAmount = receiveAmount
     setPayToken(receiveToken)
-    setReceiveToken(prev)
+    setReceiveToken(prevPayToken)
+    setPayAmount(prevReceiveAmount)
   }
 
   return (
