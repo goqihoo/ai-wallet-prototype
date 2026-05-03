@@ -531,29 +531,36 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               </div>
 
               {/* Transaction Summary Card - Collapsible */}
-              <button
-                onClick={() => setShowTxDetails(!showTxDetails)}
-                className="w-full bg-surface-container-high rounded-2xl p-4 mb-4 [animation:fade-in-up_0.3s_0.05s_ease_both] text-left transition-all"
-              >
-                <div className="flex items-center gap-3">
+              <div className="bg-surface-container-high rounded-2xl mb-4 [animation:fade-in-up_0.3s_0.05s_ease_both] overflow-hidden">
+                {/* Amount row — always visible */}
+                <button
+                  onClick={() => setShowTxDetails(!showTxDetails)}
+                  className="w-full flex items-center gap-3 px-4 py-3 text-left"
+                >
+                  {/* Token logo */}
                   {selectedToken && (
-                    <div className="w-10 h-10 rounded-full overflow-hidden shrink-0">
-                      <Image src={selectedToken.logo} alt={selectedToken.symbol} width={40} height={40} className="w-full h-full object-cover" />
+                    <div className="w-9 h-9 rounded-full overflow-hidden shrink-0">
+                      <Image src={selectedToken.logo} alt={selectedToken.symbol} width={36} height={36} className="w-full h-full object-cover" />
                     </div>
                   )}
+
+                  {/* Amount — center of gravity */}
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs text-on-surface-variant">{t("send.sendingAmount")}</p>
-                    <p className="text-xl font-bold text-foreground">{getTokenAmount()} {selectedToken?.symbol}</p>
+                    <div className="flex items-baseline gap-1.5 flex-wrap">
+                      <span className="text-3xl font-bold text-foreground leading-none">{getTokenAmount()}</span>
+                      <span className="text-base font-semibold text-on-surface-variant">{selectedToken?.symbol}</span>
+                    </div>
                     <p className="text-xs text-on-surface-variant mt-0.5">{selectedToken && getSendFiatValue()}</p>
                   </div>
-                  <svg className={`w-5 h-5 text-on-surface-variant shrink-0 transition-transform ${showTxDetails ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                  </svg>
-                </div>
+
+                  {/* Expand chevron */}
+                  <ChevronDown className={`w-4 h-4 text-on-surface-variant shrink-0 transition-transform duration-200 ${showTxDetails ? "rotate-180" : ""}`} />
+                </button>
 
                 {/* Expanded details */}
                 {showTxDetails && (
-                  <div className="mt-3 pt-3 border-t border-outline-variant/30 space-y-2 animate-fade-in-up">
+                  <div className="px-4 pb-3 pt-0 border-t border-outline-variant/30 space-y-2 animate-fade-in-up">
+                    <div className="h-2" />
                     <div className="flex items-start justify-between gap-3">
                       <span className="text-xs text-on-surface-variant shrink-0">{t("send.recipientShort")}</span>
                       <span className="text-xs text-foreground text-right break-all font-mono">{address}</span>
@@ -564,7 +571,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                     </div>
                   </div>
                 )}
-              </button>
+              </div>
 
               {/* AI result banners — animate in */}
               {aiResult === "safe" && (
