@@ -26,14 +26,14 @@ type TokenCardProps =
   | (TokenCardBaseProps & { onClick: () => void; href?: never })
 
 const cardClassName = (selected?: boolean, isLast?: boolean, extra?: string) => {
-  // Light mode: list style with border divider (no bottom border for last item)
-  // Dark mode: card style with rounded corners
+  // Light mode (default): list style with border divider (no bottom border for last item)
+  // Dark mode: card style with rounded corners and different background
   const borderClass = !isLast ? "border-b dark:border-0" : ""
   const selectedClass = selected 
-    ? "light:bg-surface-container-low dark:bg-primary-container/15 dark:ring-1 dark:ring-primary-container/40"
-    : "light:hover:bg-surface-container-low dark:bg-surface-container-high dark:hover:bg-surface-container-highest"
+    ? "bg-surface-container-low dark:bg-primary-container/15 dark:ring-1 dark:ring-primary-container/40"
+    : "hover:bg-surface-container-low dark:bg-surface-container-high dark:hover:bg-surface-container-highest"
   
-  return `w-full flex items-center gap-4 px-4 py-4 light:px-4 light:py-4 dark:px-5 dark:py-5 dark:rounded-3xl transition-colors text-left ${borderClass} ${selectedClass} ${extra ?? ""}`
+  return `w-full flex items-center gap-4 px-4 py-4 dark:px-5 dark:py-5 dark:rounded-3xl transition-colors text-left ${borderClass} ${selectedClass} ${extra ?? ""}`
 }
 
 function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "token" | "quantity" | "right">) {
