@@ -364,6 +364,15 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 formatAddress={formatAddress}
               />
 
+              {/* Risky address: warning banner */}
+              {addressChecked && addressRisk === "risky" && (
+                <AiCheckBanner
+                  variant="risky"
+                  title={t("send.riskyAddressTitle")}
+                  description={t("send.riskyAddressDesc")}
+                />
+              )}
+
               {/* Dangerous: AI block banner */}
               {addressChecked && addressRisk === "dangerous" ? (
                 <AiCheckBanner
