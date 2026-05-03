@@ -113,7 +113,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
         </header>
 
         {/* Content */}
-        <div className="flex-1 px-5 pt-8 pb-10 flex flex-col items-center gap-6 overflow-y-auto">
+        <div className="flex-1 px-5 pt-6 pb-8 flex flex-col items-center gap-5 overflow-hidden">
           {/* QR Code - Large and prominent */}
           {(() => {
             // Light theme: classic white bg + dark modules
@@ -133,7 +133,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
             )
 
             return (
-              <div className="rounded-3xl p-6 w-full max-w-sm" style={cardStyle}>
+              <div className="rounded-3xl p-5 w-full max-w-xs shrink-0" style={cardStyle}>
                 <svg width="100%" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" className="aspect-square">
                   <BgRect />
                   {/* Top-left finder */}
@@ -188,7 +188,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
           </p>
 
           {/* Spacer to push buttons down */}
-          <div className="flex-1 min-h-8" />
+          <div className="flex-1" />
 
           {/* Action buttons - Side by side */}
           <div className="w-full flex gap-3 mt-auto">
