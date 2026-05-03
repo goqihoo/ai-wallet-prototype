@@ -87,8 +87,8 @@ export function SwapSettingsSheet({
                   onClick={() => handleSlippagePreset(v)}
                   className="flex-1 h-11 rounded-2xl text-sm font-medium transition-all active:scale-95"
                   style={!isCustom && slippage === v
-                    ? { backgroundColor: "var(--primary-container)", color: "var(--on-primary-container)" }
-                    : cardStyle
+                    ? { backgroundColor: "var(--primary-container)", color: "var(--on-primary-container)", border: "1px solid var(--primary-container)" }
+                    : { ...cardStyle, border: cardStyle.border || "1px solid transparent" }
                   }
                 >
                   {v}%
@@ -97,7 +97,10 @@ export function SwapSettingsSheet({
               {/* Custom input */}
               <div
                 className="flex-1 h-11 rounded-2xl flex items-center px-3 transition-all"
-                style={isCustom ? { backgroundColor: "var(--primary-container)", border: "none" } : cardStyle}
+                style={isCustom
+                  ? { backgroundColor: "var(--primary-container)", border: "1px solid var(--primary-container)" }
+                  : { ...cardStyle, border: cardStyle.border || "1px solid transparent" }
+                }
               >
                 <input
                   type="text"
@@ -138,8 +141,8 @@ export function SwapSettingsSheet({
                     onClick={() => onGasPriorityChange(opt.id)}
                     className="p-2.5 rounded-xl text-center transition-all active:scale-[0.97]"
                     style={isActive
-                      ? { backgroundColor: "var(--primary-container)", border: "none" }
-                      : cardStyle
+                      ? { backgroundColor: "var(--primary-container)", border: "1px solid var(--primary-container)" }
+                      : { ...cardStyle, border: cardStyle.border || "1px solid transparent" }
                     }
                   >
                     <span className="text-lg mb-0.5 block">{opt.icon}</span>
