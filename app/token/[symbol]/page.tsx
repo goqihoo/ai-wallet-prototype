@@ -854,7 +854,7 @@ export default function TokenDetailPage() {
         onClose={() => setShowReceiveSheet(false)}
       />
 
-      {/* Pay Token Selector */}
+      {/* Pay Token Selector — buying, show all tokens */}
       <TokenSelectorSheet
         open={showPayTokenSelector}
         onClose={() => setShowPayTokenSelector(false)}
@@ -863,13 +863,14 @@ export default function TokenDetailPage() {
         excludeSymbol={token.symbol}
       />
 
-      {/* Receive Token Selector */}
+      {/* Receive Token Selector — selling, only show tokens the user owns */}
       <TokenSelectorSheet
         open={showReceiveTokenSelector}
         onClose={() => setShowReceiveTokenSelector(false)}
         onSelect={(sym, name, logo) => { setReceiveToken({ symbol: sym, name, logo }); setSellAmount("") }}
         title={t("token.youReceive")}
         excludeSymbol={token.symbol}
+        onlyOwned
       />
 
       {/* Swap Settings Sheet */}

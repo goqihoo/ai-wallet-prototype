@@ -22,6 +22,8 @@ interface TokenSelectorSheetProps {
   onSelect: (symbol: string, name: string, logo: string) => void
   title: string
   excludeSymbol?: string
+  /** When true, only show tokens the user currently holds (balance > 0) */
+  onlyOwned?: boolean
 }
 
 export function TokenSelectorSheet({
@@ -30,11 +32,16 @@ export function TokenSelectorSheet({
   onSelect,
   title,
   excludeSymbol,
+  onlyOwned = false,
 }: TokenSelectorSheetProps) {
   const [search, setSearch] = useState("")
 
   const tokens = WHITELIST_TOKENS.filter((t) => {
     if (excludeSymbol && t.symbol === excludeSymbol) return false
+    if (onlyOwned) {
+      const bal = TOKEN_BALANCES[t.symbol]
+      if (!bal || bal.amount <= 0) return false
+    }
     if (!search) return true
     return (
       t.symbol.toLowerCase().includes(search.toLowerCase()) ||
@@ -76,33 +83,38 @@ export function TokenSelectorSheet({
 
         {/* Token List */}
         <div className="flex-1 overflow-y-auto px-4 pb-8">
-          <div className="flex flex-col gap-2">
-            {tokens.map((token) => {
-              const bal = TOKEN_BALANCES[token.symbol]
-              const usdVal = bal ? bal.usdValue : 0
-              const amount = bal ? bal.amount : 0
-              const change = token.change ?? 0
+          {tokens.length === 0 ? (
+            <p className="text-sm text-on-surface-variant text-center py-10">No tokens found</p>
+          ) : (
+            <div className="flex flex-col gap-2">
+              {tokens.map((token) => {
+                const bal = TOKEN_BALANCES[token.symbol]
+                const amount = bal ? bal.amount : 0
+                const change = token.change ?? 0
+                const isPositive = change >= 0
 
-              return (
-                <TokenCard
-                  key={token.symbol}
-                  token={{ ...token, verified: true }}
-                  quantity={amount > 0 ? amount : 0}
-                  onClick={() => handleSelect(token.symbol, token.name, token.logo)}
-                  right={
-                    <div className="text-right">
-                      <p className="text-sm font-semibold text-foreground">
-                        {usdVal > 0 ? `$${usdVal.toFixed(2)}` : "-"}
-                      </p>
-                      <p className={`text-xs font-medium ${change >= 0 ? "text-green-400" : "text-red-400"}`}>
-                        {change >= 0 ? "+" : ""}{change.toFixed(2)}%
-                      </p>
-                    </div>
-                  }
-                />
-              )
-            })}
-          </div>
+                return (
+                  <TokenCard
+                    key={token.symbol}
+                    token={{ ...token, verified: true }}
+                    quantity={amount > 0 ? amount : undefined}
+                    onClick={() => handleSelect(token.symbol, token.name, token.logo)}
+                    right={
+                      <div className="text-right shrink-0">
+                        <p className="text-sm font-semibold text-foreground">{token.price}</p>
+                        <p
+                          className="text-xs font-medium"
+                          style={{ color: isPositive ? "var(--color-positive)" : "var(--color-negative)" }}
+                        >
+                          {isPositive ? "+" : ""}{change.toFixed(2)}%
+                        </p>
+                      </div>
+                    }
+                  />
+                )
+              })}
+            </div>
+          )}
         </div>
       </SheetContent>
     </Sheet>
