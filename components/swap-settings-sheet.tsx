@@ -124,31 +124,27 @@ export function SwapSettingsSheet({
 
           {/* Gas Priority */}
           <section>
-            <div className="flex items-center gap-2 mb-3">
+            <div className="flex items-center gap-2 mb-2">
               <h3 className="text-sm font-semibold text-foreground">{t("swap.settings.gasTitle")}</h3>
               <Info className="w-4 h-4 text-on-surface-variant/60" strokeWidth={1.5} />
             </div>
-            <p className="text-xs text-on-surface-variant mb-4 leading-relaxed">{t("swap.settings.gasDesc")}</p>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-4 gap-2">
               {GAS_OPTIONS.map((opt) => {
                 const isActive = gasPriority === opt.id
                 return (
                   <button
                     key={opt.id}
                     onClick={() => onGasPriorityChange(opt.id)}
-                    className="p-4 rounded-2xl text-left transition-all active:scale-[0.97]"
+                    className="p-2.5 rounded-xl text-center transition-all active:scale-[0.97]"
                     style={isActive
                       ? { backgroundColor: "var(--primary-container)", border: "none" }
                       : cardStyle
                     }
                   >
-                    <span className="text-xl mb-1.5 block">{opt.icon}</span>
-                    <p className="text-sm font-semibold mb-0.5" style={{ color: isActive ? "var(--on-primary-container)" : "var(--foreground)" }}>
+                    <span className="text-lg mb-0.5 block">{opt.icon}</span>
+                    <p className="text-xs font-semibold" style={{ color: isActive ? "var(--on-primary-container)" : "var(--foreground)" }}>
                       {t(opt.labelKey)}
-                    </p>
-                    <p className="text-xs leading-relaxed" style={{ color: isActive ? "color-mix(in srgb, var(--on-primary-container) 75%, transparent)" : "var(--on-surface-variant)" }}>
-                      {t(opt.descKey)}
                     </p>
                   </button>
                 )
