@@ -107,13 +107,41 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
     setAddress(contact.address)
     setAddressRisk(contact.risk)
     setTransactionRisk(contact.txRisk)
+    setAddressChecked(true)
     setStep(3)
   }
 
-  const handleAddressSubmit = () => {
-    if (address.length > 0) {
+  // Simulate address risk check when address changes
+  const checkAddressRisk = (addr: string) => {
+    setAddress(addr)
+    if (addr.length >= 10) {
+      // Simulate checking
+      setAddressChecking(true)
+      setAddressChecked(false)
+      setTimeout(() => {
+        setAddressChecking(false)
+        setAddressChecked(true)
+        // Demo: detect risky/dangerous addresses by pattern
+        if (addr.toLowerCase().includes("dead") || addr.toLowerCase().includes("0x000")) {
+          setAddressRisk("dangerous")
+          setTransactionRisk("dangerous")
+        } else if (addr.toLowerCase().includes("risk") || addr.toLowerCase().includes("warn")) {
+          setAddressRisk("risky")
+          setTransactionRisk("risky")
+        } else {
+          setAddressRisk("safe")
+          setTransactionRisk("safe")
+        }
+      }, 800)
+    } else {
+      setAddressChecking(false)
+      setAddressChecked(false)
       setAddressRisk("safe")
-      setTransactionRisk("safe")
+    }
+  }
+
+  const handleAddressSubmit = () => {
+    if (address.length > 0 && addressChecked && addressRisk !== "dangerous") {
       setStep(3)
     }
   }
@@ -274,16 +302,41 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         {step === 2 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
             <div className="flex-1 overflow-auto px-4 py-4">
-              <div className="flex items-center gap-2 px-4 py-3 bg-surface-container-high rounded-2xl mb-3">
+              <div className={`flex items-center gap-2 px-4 py-3 rounded-2xl mb-2 transition-all ${
+                addressChecking ? "bg-surface-container-high border-2 border-primary-container" :
+                addressChecked && addressRisk === "dangerous" ? "bg-surface-container-high border-2 border-[#ef4444]" :
+                addressChecked && addressRisk === "risky" ? "bg-surface-container-high border-2 border-[#f59e0b]" :
+                addressChecked && addressRisk === "safe" ? "bg-surface-container-high border-2 border-[#22c55e]" :
+                "bg-surface-container-high border border-outline-variant"
+              }`}>
                 <Search className="w-5 h-5 text-on-surface-variant shrink-0" />
                 <input
                   type="text" placeholder={t("send.addressPlaceholder")}
-                  value={address} onChange={(e) => setAddress(e.target.value)}
+                  value={address} onChange={(e) => checkAddressRisk(e.target.value)}
                   className="flex-1 bg-transparent text-sm text-foreground placeholder:text-on-surface-variant outline-none"
                 />
+                {addressChecking && <Loader2 className="w-4 h-4 text-primary-container animate-spin shrink-0" />}
+                {addressChecked && addressRisk === "safe" && <ShieldCheck className="w-4 h-4 text-[#22c55e] shrink-0" />}
+                {addressChecked && addressRisk === "risky" && <AlertTriangle className="w-4 h-4 text-[#f59e0b] shrink-0" />}
+                {addressChecked && addressRisk === "dangerous" && <XCircle className="w-4 h-4 text-[#ef4444] shrink-0" />}
               </div>
+
+              {/* Risk warning under address input */}
+              {addressChecked && addressRisk === "risky" && (
+                <div className="flex items-center gap-2 px-3 py-2 mb-3 rounded-xl bg-[#f59e0b]/10">
+                  <AlertTriangle className="w-4 h-4 text-[#f59e0b] shrink-0" />
+                  <p className="text-xs text-[#f59e0b]">{t("send.riskyAddressWarning")}</p>
+                </div>
+              )}
+              {addressChecked && addressRisk === "dangerous" && (
+                <div className="flex items-center gap-2 px-3 py-2 mb-3 rounded-xl bg-[#ef4444]/10">
+                  <XCircle className="w-4 h-4 text-[#ef4444] shrink-0" />
+                  <p className="text-xs text-[#ef4444]">{t("send.dangerousAddressWarning")}</p>
+                </div>
+              )}
+
               <div className="flex gap-3 mb-6">
-                <button onClick={() => { setAddress("0x742d35Cc6634C0532925a3b844Bc454e4438f44e"); setAddressRisk("safe") }}
+                <button onClick={() => checkAddressRisk("0x742d35Cc6634C0532925a3b844Bc454e4438f44e")}
                   className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest active:scale-95 transition-all">
                   <Clipboard className="w-4 h-4 text-primary-container" />
                   <span className="text-sm text-foreground">{t("send.paste")}</span>
@@ -325,9 +378,16 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               </div>
             </div>
             <div className="px-4 pb-8 pt-4">
-              <button onClick={handleAddressSubmit} disabled={!address}
-                className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${address ? "bg-primary-container glow-primary text-on-primary-container" : "bg-surface-container-highest text-on-surface-variant"}`}>
-                {t("send.continue")}
+              <button 
+                onClick={handleAddressSubmit} 
+                disabled={!address || !addressChecked || addressRisk === "dangerous" || addressChecking}
+                className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
+                  address && addressChecked && addressRisk !== "dangerous" && !addressChecking
+                    ? "bg-primary-container glow-primary text-on-primary-container" 
+                    : "bg-surface-container-highest text-on-surface-variant cursor-not-allowed"
+                }`}
+              >
+                {addressChecking ? t("send.checking") : addressRisk === "dangerous" ? t("send.blocked") : t("send.continue")}
               </button>
             </div>
           </div>
