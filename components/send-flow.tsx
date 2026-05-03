@@ -11,6 +11,7 @@ import { useCurrency } from "@/lib/currency-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
 import { RecipientAddressCard, type RiskLevel } from "@/components/recipient-address-card"
+import { AiCheckBanner } from "@/components/ai-check-banner"
 import { TokenCard } from "@/components/token-card"
 import { ContactItem } from "@/components/contact-item"
 import { SearchInput } from "@/components/search-input"
@@ -365,17 +366,11 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
               {/* Dangerous: AI block banner */}
               {addressChecked && addressRisk === "dangerous" ? (
-                <div className="p-4 bg-[var(--error-container)] border border-[var(--color-error)]/30 rounded-xl mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-[var(--color-error)]/20 flex items-center justify-center shrink-0">
-                      <Shield className="w-5 h-5 text-[var(--color-error)]" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-[var(--color-error)] mb-1">{t("send.dangerousBlockTitle")}</p>
-                      <p className="text-xs text-[var(--color-error)] leading-relaxed">{t("send.dangerousBlockDesc")}</p>
-                    </div>
-                  </div>
-                </div>
+                <AiCheckBanner
+                  variant="dangerous"
+                  title={t("send.dangerousBlockTitle")}
+                  description={t("send.dangerousBlockDesc")}
+                />
               ) : (
                 <TradeAmountDisplay
                   amount={getDisplayAmount()}
@@ -468,42 +463,30 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 </div>
               </div>
 
-              {/* Safe Confirmation Banner */}
               {aiResult === "safe" && (
-                <div className="rounded-2xl p-4 mb-4" style={{ background: "color-mix(in srgb, var(--color-positive) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--color-positive) 25%, transparent)" }}>
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: "color-mix(in srgb, var(--color-positive) 20%, transparent)" }}>
-                      <ShieldCheck className="w-5 h-5" style={{ color: "var(--color-positive)" }} />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold mb-0.5" style={{ color: "var(--color-positive)" }}>{t("send.safeConfirmTitle")}</p>
-                      <p className="text-xs leading-relaxed" style={{ color: "color-mix(in srgb, var(--color-positive) 80%, var(--foreground))" }}>{t("send.safeConfirmDesc")}</p>
-                    </div>
-                  </div>
-                </div>
+                <AiCheckBanner
+                  variant="safe"
+                  title={t("send.safeConfirmTitle")}
+                  description={t("send.safeConfirmDesc")}
+                />
               )}
 
-              {/* Risk Warning Banner — risky */}
               {aiResult === "risky" && (
-                <div className="rounded-2xl p-4 mb-4" style={{ background: "color-mix(in srgb, var(--color-warning) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--color-warning) 25%, transparent)" }}>
-                  <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--color-warning)" }}>{t("send.riskWarningDesc")}</p>
-                  <button
-                    onClick={() => setRiskAcknowledged(v => !v)}
-                    className="flex items-center gap-2"
-                  >
-                    <div className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-all shrink-0`} style={riskAcknowledged ? { background: "var(--color-warning)", borderColor: "var(--color-warning)" } : { borderColor: "var(--color-warning)" }}>
-                      {riskAcknowledged && <Check className="w-2.5 h-2.5 text-white" strokeWidth={3} />}
-                    </div>
-                    <span className="text-sm text-foreground">{t("send.riskAcknowledge")}</span>
-                  </button>
-                </div>
+                <AiCheckBanner
+                  variant="risky"
+                  title={t("send.riskWarningTitle")}
+                  description={t("send.riskWarningDesc")}
+                  acknowledged={riskAcknowledged}
+                  onAcknowledge={() => setRiskAcknowledged(v => !v)}
+                />
               )}
 
-              {/* Dangerous Reason Banner */}
               {aiResult === "dangerous" && (
-                <div className="rounded-2xl p-4 mb-4" style={{ background: "color-mix(in srgb, var(--color-negative) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--color-negative) 25%, transparent)" }}>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--color-negative)" }}>{t("send.dangerousDesc")}</p>
-                </div>
+                <AiCheckBanner
+                  variant="dangerous"
+                  title={t("send.dangerousTitle")}
+                  description={t("send.dangerousDesc")}
+                />
               )}
             </div>
 
