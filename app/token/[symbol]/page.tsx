@@ -110,7 +110,7 @@ export default function TokenDetailPage() {
   const router = useRouter()
   const { t, language } = useTranslation()
   const { currency, currencyInfo, formatCurrency, formatNative } = useCurrency()
-  const { swapTokens, tokenBalances } = useWallet()
+  const { swapTokens, tokenBalances, currentChain } = useWallet()
   const { addTransaction } = useTransactions()
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === 'light'
@@ -168,39 +168,54 @@ export default function TokenDetailPage() {
   // Pay token selector (for buy - user pays with their tokens)
   const [showPayTokenSelector, setShowPayTokenSelector] = useState(false)
   
-  // Find the stablecoin with highest balance as default pay token
+  // Chain native gas token map
+  const CHAIN_GAS_TOKEN: Record<string, string> = {
+    base: "ETH",
+    ethereum: "ETH",
+    arbitrum: "ETH",
+    optimism: "ETH",
+    polygon: "ETH",
+  }
+
+  // Default pay token selection: 3-level priority
+  // 1. Stablecoin with highest balance (must have balance > 0)
+  // 2. Any stablecoin with balance (already covered by #1 sorted desc)
+  // 3. Current chain's native gas token with balance
   const defaultPayToken = useMemo(() => {
+    // Step 1 & 2: Find stablecoins that have a balance, sorted by balance desc
     const stablecoinsWithBalance = STABLECOIN_SYMBOLS
-      .map(symbol => {
-        const tokenData = WHITELIST_TOKENS.find(t => t.symbol === symbol)
-        const balance = tokenBalances[symbol]?.balance || 0
-        return { symbol, balance, tokenData }
+      .map(sym => {
+        const tokenData = WHITELIST_TOKENS.find(t => t.symbol === sym)
+        const balance = tokenBalances[sym]?.balance || 0
+        return { symbol: sym, balance, tokenData }
       })
-      .filter(item => item.tokenData) // Ensure token data exists
-      .sort((a, b) => b.balance - a.balance) // Sort by balance descending
-    
-    // Return the stablecoin with highest balance, or default to USDC
-    if (stablecoinsWithBalance.length > 0 && stablecoinsWithBalance[0].balance > 0) {
+      .filter(item => item.tokenData && item.balance > 0)
+      .sort((a, b) => b.balance - a.balance)
+
+    if (stablecoinsWithBalance.length > 0) {
       const best = stablecoinsWithBalance[0]
-      return { 
-        symbol: best.symbol, 
-        name: best.tokenData!.name, 
-        logo: best.tokenData!.logo 
+      return { symbol: best.symbol, name: best.tokenData!.name, logo: best.tokenData!.logo }
+    }
+
+    // Step 3: Fall back to current chain's gas token if it has balance
+    const gasSymbol = CHAIN_GAS_TOKEN[currentChain] || "ETH"
+    const gasBalance = tokenBalances[gasSymbol]?.balance || 0
+    if (gasBalance > 0) {
+      const gasTokenData = WHITELIST_TOKENS.find(t => t.symbol === gasSymbol)
+      if (gasTokenData) {
+        return { symbol: gasSymbol, name: gasTokenData.name, logo: gasTokenData.logo }
       }
     }
-    
-    // Default fallback to USDC
+
+    // Last resort: USDC with no balance (user will see 0 available)
     return { symbol: "USDC", name: "USD Coin", logo: "/tokens/usdc.png" }
-  }, [tokenBalances])
-  
+  }, [tokenBalances, currentChain])
+
   const [payToken, setPayToken] = useState<{ symbol: string; name: string; logo: string }>(defaultPayToken)
-  
-  // Update payToken when defaultPayToken changes (e.g., after balances load)
+
+  // Sync payToken when balances load for the first time
   useEffect(() => {
-    // Only update if user hasn't manually selected a different token
-    if (payToken.symbol === "USDC" && defaultPayToken.symbol !== "USDC") {
-      setPayToken(defaultPayToken)
-    }
+    setPayToken(defaultPayToken)
   }, [defaultPayToken])
   // Receive token selector (for sell - user receives any token)
   const [showReceiveTokenSelector, setShowReceiveTokenSelector] = useState(false)
@@ -744,6 +759,8 @@ export default function TokenDetailPage() {
         title={t("token.youPay")}
         excludeSymbol={token.symbol}
         onlyOwned
+        sortPriority="stablecoin-first"
+        currentChain={currentChain}
       />
 
       {/* Receive Token Selector — selling: user receives any token */}

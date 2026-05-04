@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
+import { WHITELIST_TOKENS, STABLECOIN_SYMBOLS } from "@/lib/whitelist-tokens"
 import { TokenCard } from "@/components/token-card"
 import { SearchInput } from "@/components/search-input"
 import { useWallet } from "@/lib/wallet-context"
@@ -16,6 +16,10 @@ interface TokenSelectorSheetProps {
   excludeSymbol?: string
   /** When true, only show tokens the user currently holds (balance > 0) */
   onlyOwned?: boolean
+  /** Priority sorting: "stablecoin-first" sorts stablecoins by balance, then gas token; "none" keeps original order */
+  sortPriority?: "stablecoin-first" | "none"
+  /** Current network chain for gas token identification */
+  currentChain?: string
 }
 
 export function TokenSelectorSheet({
@@ -25,11 +29,22 @@ export function TokenSelectorSheet({
   title,
   excludeSymbol,
   onlyOwned = false,
+  sortPriority = "none",
+  currentChain,
 }: TokenSelectorSheetProps) {
   const [search, setSearch] = useState("")
-  const { tokenBalances } = useWallet()
+  const { tokenBalances, currentChain: defaultChain } = useWallet()
+  const chain = currentChain || defaultChain
 
-  const tokens = WHITELIST_TOKENS.filter((t) => {
+  const CHAIN_GAS_TOKEN: Record<string, string> = {
+    base: "ETH",
+    ethereum: "ETH",
+    arbitrum: "ETH",
+    optimism: "ETH",
+    polygon: "ETH",
+  }
+
+  let tokens = WHITELIST_TOKENS.filter((t) => {
     if (excludeSymbol && t.symbol === excludeSymbol) return false
     if (onlyOwned) {
       const bal = tokenBalances[t.symbol]
@@ -41,6 +56,34 @@ export function TokenSelectorSheet({
       t.name.toLowerCase().includes(search.toLowerCase())
     )
   })
+
+  // Sort by priority if specified
+  if (sortPriority === "stablecoin-first" && onlyOwned) {
+    const gasSymbol = CHAIN_GAS_TOKEN[chain] || "ETH"
+    
+    tokens = tokens.sort((a, b) => {
+      const aIsStable = STABLECOIN_SYMBOLS.includes(a.symbol)
+      const bIsStable = STABLECOIN_SYMBOLS.includes(b.symbol)
+      const aIsGas = a.symbol === gasSymbol
+      const bIsGas = b.symbol === gasSymbol
+      
+      // Stablecoins come first, sorted by balance descending
+      if (aIsStable && !bIsStable) return -1
+      if (!aIsStable && bIsStable) return 1
+      if (aIsStable && bIsStable) {
+        const aBalance = tokenBalances[a.symbol]?.balance || 0
+        const bBalance = tokenBalances[b.symbol]?.balance || 0
+        return bBalance - aBalance // Descending
+      }
+      
+      // Gas token comes next
+      if (aIsGas && !bIsGas) return -1
+      if (!aIsGas && bIsGas) return 1
+      
+      // Default order for others
+      return 0
+    })
+  }
 
   function handleSelect(symbol: string, name: string, logo: string) {
     onSelect(symbol, name, logo)
