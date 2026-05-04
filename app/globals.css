@@ -613,8 +613,8 @@ body {
 /* THEME: Coral (Coral Pink × Charcoal)
    Warm, playful coral pink aesthetic */
 .theme-coral {
-  --background: #000000;
-  --surface-container-lowest: #000000;
+  --background: #0B0F14;
+  --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
   --surface-container: #1a1a1c;
   --surface-container-high: #151D28;
