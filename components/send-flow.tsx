@@ -193,10 +193,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
       })
     }
     setStep(5)
-    // Auto close after showing success for a moment
-    setTimeout(() => {
-      onClose()
-    }, 2000)
   }
 
   const handleKeyPress = (key: string) => {
