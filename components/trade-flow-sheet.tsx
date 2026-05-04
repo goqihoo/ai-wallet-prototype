@@ -329,44 +329,19 @@ export function TradeFlowSheet({ open, onClose, config }: TradeFlowSheetProps) {
 
         {/* Success Step */}
         {step === "success" && (
-          <div className="px-6 pt-8 pb-8">
-            <div className="flex flex-col items-center mb-8">
-              <div className="relative mb-5">
-                <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center">
-                    <Check className="w-7 h-7 text-primary-container" strokeWidth={2.5} />
-                  </div>
-                </div>
-              </div>
-              <h2 className="text-xl font-bold text-foreground mb-1">{t("token.tradeSuccess")}</h2>
-              <p className="text-[32px] font-bold text-primary-container leading-tight">
-                +{config.receiveAmount} {config.receiveSymbol}
-              </p>
-              <p className="text-sm text-on-surface-variant mt-1">{txTime}</p>
-            </div>
-
-            <div className="bg-surface-container-high rounded-2xl p-4 mb-5 space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-on-surface-variant">
-                  {config.type === "sell" ? t("token.sellAmount") : t("token.payAmount")}
-                </span>
-                <span className="text-sm font-medium text-foreground">
-                  {config.payAmount} {config.paySymbol}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-on-surface-variant">{t("token.rate")}</span>
-                <span className="text-sm text-foreground">
-                  1 {config.type === "sell" ? config.paySymbol : config.receiveSymbol} = {config.exchangeRate.toLocaleString()} {config.type === "sell" ? config.receiveSymbol : config.paySymbol}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-on-surface-variant">{t("token.fee")}</span>
-                <span className="text-sm text-foreground">{config.networkFee}</span>
+          <div className="px-6 pt-10 pb-8 flex flex-col items-center">
+            <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center mb-5">
+              <div className="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center">
+                <Check className="w-7 h-7 text-primary-container" strokeWidth={2.5} />
               </div>
             </div>
+            <h2 className="text-xl font-bold text-foreground mb-2">{t("token.tradeSuccess")}</h2>
+            <p className="text-[32px] font-bold text-primary-container leading-tight">
+              +{config.receiveAmount} {config.receiveSymbol}
+            </p>
+            <p className="text-sm text-on-surface-variant mt-1 mb-8">{txTime}</p>
 
-            <div className="bg-surface-container-high rounded-2xl p-4 mb-6">
+            <div className="w-full bg-surface-container-high rounded-2xl p-4 mb-6">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs text-on-surface-variant">{t("token.txHash")}</span>
                 <button onClick={handleCopy} className="flex items-center gap-1 text-xs text-primary-container">
