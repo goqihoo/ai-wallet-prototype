@@ -18,16 +18,14 @@ const EXPLORE_GROUPS = [
   {
     id: "stable",
     labelKey: "explore.stableAssets",
-    emoji: "🏦",
     tokens: [
-      { symbol: "USDC", description: { en: "USD-backed stablecoin by Circle", "zh-CN": "Circle发行的美元稳定币" } },
-      { symbol: "USDT", description: { en: "Most widely used stablecoin", "zh-CN": "使用最广泛的稳定币" } },
+      { symbol: "USDC", tag: undefined, description: { en: "USD-backed stablecoin by Circle", "zh-CN": "Circle发行的美元稳定币" } },
+      { symbol: "USDT", tag: undefined, description: { en: "Most widely used stablecoin", "zh-CN": "使用最广泛的稳定币" } },
     ],
   },
   {
     id: "rwa",
     labelKey: "explore.realWorldAssets",
-    emoji: "🏛️",
     tokens: [
       { symbol: "PAXG", tag: "Gold", description: { en: "Backed by real gold bars", "zh-CN": "由实物黄金支持" } },
       { symbol: "USDY", tag: "US Treasury", description: { en: "Earn 4–5% yield on your dollars", "zh-CN": "美元收益约4–5%" } },
@@ -36,25 +34,21 @@ const EXPLORE_GROUPS = [
   {
     id: "bluechip",
     labelKey: "explore.blueChipCrypto",
-    emoji: "💎",
     tokens: [
-      { symbol: "ETH", description: { en: "Leading smart contract platform", "zh-CN": "领先的智能合约平台" } },
-      { symbol: "cbBTC", description: { en: "Bitcoin on Base chain", "zh-CN": "Base链上的比特币" } },
+      { symbol: "ETH", tag: undefined, description: { en: "Leading smart contract platform", "zh-CN": "领先的智能合约平台" } },
+      { symbol: "cbBTC", tag: undefined, description: { en: "Bitcoin on Base chain", "zh-CN": "Base链上的比特币" } },
     ],
   },
   {
     id: "defi",
     labelKey: "explore.defiBlueChip",
-    emoji: "⚡",
     tokens: [
-      { symbol: "AAVE", description: { en: "DeFi lending protocol", "zh-CN": "DeFi借贷协议" } },
-      { symbol: "LINK", description: { en: "DeFi oracle protocol", "zh-CN": "DeFi预言机协议" } },
-      { symbol: "UNI", description: { en: "Leading DEX protocol", "zh-CN": "领先的DEX协议" } },
+      { symbol: "AAVE", tag: undefined, description: { en: "DeFi lending protocol", "zh-CN": "DeFi借贷协议" } },
+      { symbol: "LINK", tag: undefined, description: { en: "DeFi oracle protocol", "zh-CN": "DeFi预言机协议" } },
+      { symbol: "UNI", tag: undefined, description: { en: "Leading DEX protocol", "zh-CN": "领先的DEX协议" } },
     ],
   },
-] as const
-
-type GroupId = (typeof EXPLORE_GROUPS)[number]["id"]
+]
 
 const getTokenData = (symbol: string) => WHITELIST_TOKENS.find((t) => t.symbol === symbol) ?? null
 
@@ -86,7 +80,7 @@ function TokenCard({
     <Link
       href={`/token/${symbol}`}
       prefetch
-      className={`relative flex flex-col rounded-2xl p-4 transition-all active:scale-95 shrink-0 w-44 ${
+      className={`relative flex flex-col rounded-2xl p-4 transition-all active:scale-95 ${
         isLightMode
           ? "bg-surface-container/70 border border-outline-variant/20"
           : "bg-surface-container-high/40 border border-outline-variant/10"
@@ -336,25 +330,23 @@ export default function MarketsPage() {
                 <section key={group.id}>
                   {/* Group header */}
                   <div className="flex items-center justify-between px-5 mb-3">
-                    <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
-                      <span>{group.emoji}</span>
-                      {t(group.labelKey)}
+                    <h2 className="text-sm font-semibold text-foreground">
+                      {t(group.labelKey as any)}
                     </h2>
                     <ChevronRight className="w-4 h-4 text-on-surface-variant/50" />
                   </div>
 
-                  {/* Horizontal scroll row of cards */}
-                  <div className="flex gap-3 overflow-x-auto px-5 pb-1 scrollbar-none snap-x snap-mandatory">
+                  {/* Card grid */}
+                  <div className="grid grid-cols-2 gap-3 px-5">
                     {group.tokens.map((tok) => (
-                      <div key={tok.symbol} className="snap-start">
-                        <TokenCard
-                          symbol={tok.symbol}
-                          tag={"tag" in tok ? (tok as any).tag : undefined}
-                          description={tok.description as { en: string; "zh-CN": string }}
-                          isFavorite={favorites.includes(tok.symbol)}
-                          {...cardProps}
-                        />
-                      </div>
+                      <TokenCard
+                        key={tok.symbol}
+                        symbol={tok.symbol}
+                        tag={tok.tag}
+                        description={tok.description}
+                        isFavorite={favorites.includes(tok.symbol)}
+                        {...cardProps}
+                      />
                     ))}
                   </div>
                 </section>
