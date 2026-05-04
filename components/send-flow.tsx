@@ -265,6 +265,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none">
+        {console.log("[v0] SendFlow rendering, step:", step)}
         {/* Header */}
         <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30">
           {step > 1 && step < 5 ? (
