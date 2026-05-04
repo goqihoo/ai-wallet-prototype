@@ -141,8 +141,8 @@ export default function MarketsPage() {
                       <MarketTokenCard
                         key={tok.symbol}
                         symbol={tok.symbol}
-                        tag={tok.tag}
-                        description={tok.description}
+                        tagKey={tok.tagKey}
+                        descriptionKey={tok.descriptionKey}
                         isFavorite={favorites.includes(tok.symbol)}
                         isLightMode={isLightMode}
                         onToggleFavorite={toggleFavorite}

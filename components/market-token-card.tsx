@@ -10,8 +10,8 @@ const getTokenData = (symbol: string) => WHITELIST_TOKENS.find((t) => t.symbol =
 
 export interface MarketTokenCardProps {
   symbol: string
-  tag?: string
-  description: { en: string; "zh-CN": string }
+  tagKey?: string
+  descriptionKey: string
   isLightMode: boolean
   isFavorite: boolean
   onToggleFavorite: (symbol: string) => void
@@ -20,8 +20,8 @@ export interface MarketTokenCardProps {
 
 export function MarketTokenCard({
   symbol,
-  tag,
-  description,
+  tagKey,
+  descriptionKey,
   isLightMode,
   isFavorite,
   onToggleFavorite,
@@ -32,6 +32,8 @@ export function MarketTokenCard({
   if (!token) return null
 
   const isUp = token.change >= 0
+  const tag = tagKey ? t(tagKey as any) : undefined
+  const description = t(descriptionKey as any)
 
   return (
     <Link
@@ -90,7 +92,7 @@ export function MarketTokenCard({
 
       {/* Description */}
       <p className="text-[11px] text-on-surface-variant leading-snug mb-3 line-clamp-2 flex-1">
-        {description.en}
+        {description}
       </p>
 
       {/* Price + change */}
