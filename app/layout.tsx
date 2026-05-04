@@ -81,6 +81,7 @@ export default function RootLayout({
                   var theme = localStorage.getItem('app-theme');
                   var themeClasses = {
                     'violet': 'theme-violet',
+                    'lavender': '',
                     'azure': 'theme-azure',
                     'cyan': 'theme-cyan',
                     'midnight': 'theme-midnight',
@@ -91,16 +92,32 @@ export default function RootLayout({
                     'sky': 'theme-sky',
                     'fuchsia': 'theme-fuchsia'
                   };
-                  var lightThemes = ['frost', 'pearl', 'dusk', 'sky', 'fuchsia'];
+                  var htmlBgMap = {
+                    'violet': '#0B0F14',
+                    'lavender': '#0B0F14',
+                    'azure': '#0B0F14',
+                    'cyan': '#0B0F14',
+                    'midnight': '#0B0F14',
+                    'coral': '#0B0F14',
+                    'frost': '#ffffff',
+                    'pearl': '#ffffff',
+                    'dusk': '#ffffff',
+                    'sky': '#ffffff',
+                    'fuchsia': '#ffffff'
+                  };
                   var html = document.documentElement;
-                  var isLight = theme && lightThemes.indexOf(theme) !== -1;
-                  if (theme && themeClasses[theme]) {
-                    html.classList.add(themeClasses[theme]);
+                  var selectedTheme = theme || 'lavender';
+                  if (themeClasses[selectedTheme]) {
+                    html.classList.add(themeClasses[selectedTheme]);
+                  }
+                  // Set background immediately to avoid flash
+                  html.style.background = htmlBgMap[selectedTheme] || '#0B0F14';
+                  // Set dark/light mode
+                  if (selectedTheme === 'frost' || selectedTheme === 'pearl' || selectedTheme === 'dusk' || selectedTheme === 'sky' || selectedTheme === 'fuchsia') {
+                    html.classList.remove('dark');
                   } else {
                     html.classList.add('dark');
                   }
-                  // Hardcode background to avoid flash: #0B0F14 for dark, #ffffff for light
-                  html.style.background = isLight ? '#ffffff' : '#0B0F14';
                 } catch (e) {}
               })();
             `,
