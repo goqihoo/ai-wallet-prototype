@@ -759,6 +759,8 @@ export default function TokenDetailPage() {
         title={t("token.youPay")}
         excludeSymbol={token.symbol}
         onlyOwned
+        sortPriority="stablecoin-first"
+        currentChain={currentChain}
       />
 
       {/* Receive Token Selector — selling: user receives any token */}
