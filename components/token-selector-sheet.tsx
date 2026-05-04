@@ -137,8 +137,6 @@ export function TokenSelectorSheet({
                     token={{ ...token, verified: true }}
                     quantity={amount > 0 ? amount : undefined}
                     onClick={() => handleSelect(token.symbol, token.name, token.logo)}
-                    tagKey={translationKeys?.tagKey}
-                    descriptionKey={translationKeys?.descriptionKey}
                     right={
                       <div className="flex flex-col gap-0">
                         <p className="text-base font-semibold text-foreground leading-6 h-6">{token.price}</p>
