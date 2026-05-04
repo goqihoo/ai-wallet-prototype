@@ -262,8 +262,8 @@ body {
 
 /* THEME: Violet (Indigo × Charcoal) */
 .theme-violet {
-  --background: #000000;
-  --surface-container-lowest: #000000;
+  --background: #0B0F14;
+  --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
   --surface-container: #1a1a1c;
   --surface-container-high: #151D28;
@@ -350,8 +350,8 @@ body {
 /* THEME: Azure (Cool Blue × Charcoal)
    Professional banking aesthetic with cool sky blue accents */
 .theme-azure {
-  --background: #000000;
-  --surface-container-lowest: #000000;
+  --background: #0B0F14;
+  --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
   --surface-container: #1a1a1c;
   --surface-container-high: #151D28;
@@ -437,8 +437,8 @@ body {
    "Secure Greens" — the emerging trend in 2026 fintech.
    "Green bridges emotional reassurance that blue can't reach." */
 .theme-cyan {
-  --background: #000000;
-  --surface-container-lowest: #000000;
+  --background: #0B0F14;
+  --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
   --surface-container: #1a1a1c;
   --surface-container-high: #151D28;
@@ -525,8 +525,8 @@ body {
 /* THEME: Midnight (Deep Blue × Charcoal)
    Quiet, sophisticated deep blue aesthetic */
 .theme-midnight {
-  --background: #000000;
-  --surface-container-lowest: #000000;
+  --background: #0B0F14;
+  --surface-container-lowest: #0B0F14;
   --surface-container-low: #0f1419;
   --surface-container: #1a1a1c;
   --surface-container-high: #151D28;
