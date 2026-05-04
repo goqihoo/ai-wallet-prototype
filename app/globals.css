@@ -8,7 +8,7 @@ html {
   width: 100%;
   height: 100%;
   height: 100dvh;
-  background: var(--background);
+  /* Background set by JS in layout.tsx to avoid CSS variable issues */
 }
 
 body {
@@ -20,7 +20,7 @@ body {
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
-  background: var(--background);
+  background: inherit;
 }
 
 /* Desktop preview only: center body with max-width and shadow */
@@ -1166,11 +1166,8 @@ body {
   * {
     @apply border-border outline-ring/50;
   }
-  html {
-    @apply bg-background;
-  }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
   }
 }
 
@@ -1617,7 +1614,7 @@ body {
 
 /* ═══════════════════════════════════════════════════════════���═══
    PRIMARY COLOR SYSTEM — Three tiers for different use cases
-════════════════��══════════════════════════════════════════════ */
+════════════════���══════════════════════════════════════════════ */
 
 /* Tier 1: Strong Primary — High emphasis actions (buttons, CTAs) */
 .bg-primary-strong {
