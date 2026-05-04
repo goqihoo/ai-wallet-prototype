@@ -79,15 +79,15 @@ export function MarketTokenCard({
         )}
       </div>
 
-      {/* Symbol + tag row */}
+      {/* Symbol + tag + verified row */}
       <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
         <span className="text-sm font-semibold text-foreground leading-none">{symbol}</span>
-        <ShieldCheck className="w-3 h-3 text-on-surface-variant/35 shrink-0" strokeWidth={1.5} />
         {tag && (
           <span className="px-1.5 py-0.5 text-[9px] font-semibold tracking-wide rounded-md bg-primary-container/60 text-on-primary-container">
             {tag}
           </span>
         )}
+        <ShieldCheck className="w-3 h-3 text-on-surface-variant/35 shrink-0" strokeWidth={1.5} />
       </div>
 
       {/* Description */}

@@ -5,7 +5,7 @@ export const TOKEN_TRANSLATION_KEYS: Record<string, { tagKey?: string; descripti
   PAXG: { tagKey: "explore.paxgTag", descriptionKey: "explore.paxg" },
   USDY: { tagKey: "explore.usdyTag", descriptionKey: "explore.usdy" },
   ETH: { tagKey: "explore.ethTag", descriptionKey: "explore.eth" },
-  cbBTC: { descriptionKey: "explore.cbbtc" },
+  cbBTC: { tagKey: "explore.cbbtcTag", descriptionKey: "explore.cbbtc" },
   AAVE: { descriptionKey: "explore.aave" },
   LINK: { descriptionKey: "explore.link" },
   UNI: { descriptionKey: "explore.uni" },
@@ -25,7 +25,7 @@ export const EXPLORE_GROUPS = [
     labelKey: "explore.blueChipCrypto",
     tokens: [
       { symbol: "ETH", tagKey: "explore.ethTag", descriptionKey: "explore.eth" },
-      { symbol: "cbBTC", tagKey: undefined, descriptionKey: "explore.cbbtc" },
+      { symbol: "cbBTC", tagKey: "explore.cbbtcTag", descriptionKey: "explore.cbbtc" },
     ],
   },
   {
