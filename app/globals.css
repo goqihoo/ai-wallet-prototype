@@ -29,7 +29,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #0B0F14 !important;
+    background: #0D1520 !important;
   }
 
   html:not(.dark) {
@@ -57,8 +57,8 @@ body {
   /* ═══════════════════════════════════════════════════════════════
      SURFACE LAYERS — Clear depth hierarchy for information architecture
   ═══════════════════════════════════════════════════════════════ */
-  --background: #0B0F14;
-  --surface-container-lowest: #0B0F14;
+  --background: #0D1520;
+  --surface-container-lowest: #0D1520;
   --surface-container-low: #0f1419;
   --surface-container: #1a1a1c;
   --surface-container-high: #151D28;
