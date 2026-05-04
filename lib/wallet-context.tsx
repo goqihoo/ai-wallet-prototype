@@ -313,7 +313,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     })
   }, [recalculateTotalBalance, setTokenBalances])
 
-  // Clear all wallet data (for logout)
+  // Clear all wallet data (for reset wallet)
   const clearWalletData = useCallback(() => {
     if (typeof window !== 'undefined') {
       localStorage.removeItem('wallet_onboardingMethod')
@@ -321,6 +321,10 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       localStorage.removeItem('wallet_tokenBalances')
       localStorage.removeItem('wallet_fiatBalance')
       localStorage.removeItem('wallet_transactions')
+      localStorage.removeItem('userType')
+      localStorage.removeItem('contacts')
+      localStorage.removeItem('market_favorites')
+      localStorage.removeItem('app_authenticated')
     }
     // Reset all state to initial values
     setOnboardingMethodState(null)
@@ -329,7 +333,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     setTotalBalance(0)
     setHasBalance(false)
     setFiatBalanceState(10000)
-    setUserType("beginner")
+    setUserTypeState("beginner")
     setCurrentChain("base")
     setCurrentAccount(defaultAccount)
   }, [])

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, ShieldCheck, ChevronRight, Info, X } from "lucide-react"
 import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
@@ -17,11 +17,12 @@ import { NumericKeypad } from "@/components/numeric-keypad"
 import { TokenSelectorSheet } from "@/components/token-selector-sheet"
 import { SwapSettingsControl, type SwapSettingsValues } from "@/components/swap-settings-control"
 import { TradeFlowSheet } from "@/components/trade-flow-sheet"
+import { BuyFlow } from "@/components/buy-flow"
 import { useTransactions } from "@/lib/transaction-context"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
 import { useAppTheme } from "@/lib/theme-context"
-import { WHITELIST_TOKENS, isWhitelisted } from "@/lib/whitelist-tokens"
+import { WHITELIST_TOKENS, isWhitelisted, STABLECOIN_SYMBOLS } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
 
 import Image from "next/image"
@@ -154,6 +155,7 @@ export default function TokenDetailPage() {
   const [showSendFlow, setShowSendFlow] = useState(false)
   const [showReceiveSheet, setShowReceiveSheet] = useState(false)
   const [showTxHistory, setShowTxHistory] = useState(false)
+  const [showBuyFlow, setShowBuyFlow] = useState(false)
   
   // Buy/Sell sheet states
   const [showBuyInput, setShowBuyInput] = useState(false)
@@ -165,7 +167,41 @@ export default function TokenDetailPage() {
   
   // Pay token selector (for buy - user pays with their tokens)
   const [showPayTokenSelector, setShowPayTokenSelector] = useState(false)
-  const [payToken, setPayToken] = useState<{ symbol: string; name: string; logo: string }>({ symbol: "USDC", name: "USD Coin", logo: "/tokens/usdc.png" })
+  
+  // Find the stablecoin with highest balance as default pay token
+  const defaultPayToken = useMemo(() => {
+    const stablecoinsWithBalance = STABLECOIN_SYMBOLS
+      .map(symbol => {
+        const tokenData = WHITELIST_TOKENS.find(t => t.symbol === symbol)
+        const balance = tokenBalances[symbol]?.balance || 0
+        return { symbol, balance, tokenData }
+      })
+      .filter(item => item.tokenData) // Ensure token data exists
+      .sort((a, b) => b.balance - a.balance) // Sort by balance descending
+    
+    // Return the stablecoin with highest balance, or default to USDC
+    if (stablecoinsWithBalance.length > 0 && stablecoinsWithBalance[0].balance > 0) {
+      const best = stablecoinsWithBalance[0]
+      return { 
+        symbol: best.symbol, 
+        name: best.tokenData!.name, 
+        logo: best.tokenData!.logo 
+      }
+    }
+    
+    // Default fallback to USDC
+    return { symbol: "USDC", name: "USD Coin", logo: "/tokens/usdc.png" }
+  }, [tokenBalances])
+  
+  const [payToken, setPayToken] = useState<{ symbol: string; name: string; logo: string }>(defaultPayToken)
+  
+  // Update payToken when defaultPayToken changes (e.g., after balances load)
+  useEffect(() => {
+    // Only update if user hasn't manually selected a different token
+    if (payToken.symbol === "USDC" && defaultPayToken.symbol !== "USDC") {
+      setPayToken(defaultPayToken)
+    }
+  }, [defaultPayToken])
   // Receive token selector (for sell - user receives any token)
   const [showReceiveTokenSelector, setShowReceiveTokenSelector] = useState(false)
   const [receiveToken, setReceiveToken] = useState<{ symbol: string; name: string; logo: string }>({ symbol: "USDC", name: "USD Coin", logo: "/tokens/usdc.png" })
@@ -175,18 +211,26 @@ export default function TokenDetailPage() {
   
   // Available balances for trading
   const paymentTokenBalance = tokenBalances[payToken.symbol]?.balance || 0
-  const availableUsdt = paymentTokenBalance
   const currentTokenBalance = tokenBalances[token.symbol]?.balance || 0
   const availableToken = currentTokenBalance
+  
+  // Get payToken price from whitelist (USD value)
+  const payTokenData = WHITELIST_TOKENS.find(t => t.symbol === payToken.symbol)
+  const payTokenPriceUsd = payTokenData?.priceNum || 1 // Default to 1 for stablecoins
+  
+  // Calculate payToken balance in fiat (current currency)
+  const payTokenFiatValue = paymentTokenBalance * payTokenPriceUsd
 
   const chartData = generateCandlestickData(token.priceNum, activePeriod)
 
-  // Buy computed values
-  const buyAmountNum = parseFloat(buyAmount) || 0
-  const buyUsdtSpent = buyAmountNum // Amount in pay token (e.g. USDC)
-  const buyTokenReceive = (buyAmountNum / token.usdtRate).toFixed(6)
-  // Use small epsilon for floating point comparison to avoid precision issues
-  const buyExceedsBalance = buyUsdtSpent > 0 && buyUsdtSpent > availableUsdt + 0.0001
+  // Buy computed values - input is in fiat currency
+  const buyAmountNum = parseFloat(buyAmount) || 0 // Fiat amount (e.g. $100)
+  // Calculate how much payToken needed to spend for this fiat amount
+  const buyPayTokenAmount = buyAmountNum / payTokenPriceUsd // Amount of payToken to spend
+  // Calculate how much target token user will receive
+  const buyTokenReceive = (buyAmountNum / token.priceNum).toFixed(6) // Target token amount
+  // Check if exceeds balance based on fiat value
+  const buyExceedsBalance = buyAmountNum > 0 && buyAmountNum > payTokenFiatValue + 0.0001
 
   // Sell computed values
   const sellAmountNum = parseFloat(sellAmount) || 0
@@ -202,7 +246,8 @@ export default function TokenDetailPage() {
   }
   
   function handleBuyAmountPercent(percent: number) {
-    const base = availableUsdt
+    // Calculate based on fiat value of payToken balance
+    const base = payTokenFiatValue
     setBuyAmount((base * percent / 100).toFixed(2))
   }
   
@@ -252,14 +297,15 @@ export default function TokenDetailPage() {
   function handleTradeConfirm() {
     const paymentToken = tradeType === "buy" ? payToken : receiveToken
     
-    if (tradeType === "buy" && buyUsdtSpent > 0) {
+    if (tradeType === "buy" && buyAmountNum > 0) {
       const receiveAmt = parseFloat(buyTokenReceive)
+      const payTokenAmt = buyPayTokenAmount // Amount of payToken to spend
       swapTokens(
         paymentToken.symbol,
-        buyUsdtSpent,
+        payTokenAmt,
         paymentToken.name,
         paymentToken.logo,
-        1,
+        payTokenPriceUsd,
         token.symbol,
         receiveAmt,
         token.name,
@@ -272,9 +318,9 @@ export default function TokenDetailPage() {
         status: "success",
         symbol: token.symbol,
         amount: `+${receiveAmt}`,
-        usdValue: buyUsdtSpent,
+        usdValue: buyAmountNum, // Fiat value of the trade
         fromSymbol: paymentToken.symbol,
-        fromAmount: `-${buyUsdtSpent}`,
+        fromAmount: `-${payTokenAmt.toFixed(6)}`,
         toSymbol: token.symbol,
         toAmount: `+${receiveAmt}`,
       })
@@ -310,7 +356,7 @@ export default function TokenDetailPage() {
   const actionButtons = [
     { icon: Send, labelKey: "home.send", onClick: () => setShowSendFlow(true) },
     { icon: QrCode, labelKey: "home.receive", onClick: () => setShowReceiveSheet(true) },
-    { icon: DollarSign, labelKey: "home.cashBuy", onClick: handleBuyClick },
+    { icon: DollarSign, labelKey: "home.cashBuy", onClick: () => setShowBuyFlow(true) },
     { icon: ClockIcon, labelKey: "home.history", onClick: () => setShowTxHistory(true) },
   ]
 
@@ -561,7 +607,7 @@ export default function TokenDetailPage() {
                 <TradeAmountDisplay
                   amount={buyAmount || "0"}
                   currencySymbol={currencyInfo.symbol}
-                  availableBalance={`${formatCurrency(availableUsdt)} ${t("token.available")}`}
+                  availableBalance={`${formatCurrency(payTokenFiatValue)} ${t("token.available")}`}
                 />
               </div>
 
@@ -580,9 +626,9 @@ export default function TokenDetailPage() {
                 <div className="px-5 pb-6 pt-3">
                   <button
                     onClick={handleBuyProceed}
-                    disabled={!buyAmount || buyUsdtSpent <= 0 || buyExceedsBalance}
+                    disabled={!buyAmount || buyAmountNum <= 0 || buyExceedsBalance}
                     className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
-                      buyAmount && buyUsdtSpent > 0
+                      buyAmount && buyAmountNum > 0
                         ? buyExceedsBalance
                           ? "bg-destructive/80 text-on-error"
                           : "bg-primary-container text-on-primary-container glow-primary"
@@ -675,12 +721,14 @@ export default function TokenDetailPage() {
         config={{
           type: tradeType,
           paySymbol: tradeType === "buy" ? payToken.symbol : token.symbol,
-          payAmount: tradeType === "buy" ? buyAmount : sellAmount,
+          // For buy: payAmount is the amount of payToken (calculated from fiat input)
+          // For sell: payAmount is the amount of current token
+          payAmount: tradeType === "buy" ? buyPayTokenAmount.toFixed(6) : sellAmount,
           payLogo: tradeType === "buy" ? payToken.logo : token.logo,
           receiveSymbol: tradeType === "buy" ? token.symbol : receiveToken.symbol,
           receiveAmount: tradeType === "buy" ? buyTokenReceive : sellUsdtAmount,
           receiveLogo: tradeType === "buy" ? token.logo : receiveToken.logo,
-          exchangeRate: token.usdtRate,
+          exchangeRate: token.priceNum,
           networkFee: "0.0005 USDT",
           slippage: settings.slippage,
           aiRiskControl: settings.aiRiskControl,
@@ -705,6 +753,13 @@ export default function TokenDetailPage() {
         onSelect={(sym, name, logo) => { setReceiveToken({ symbol: sym, name, logo }); setSellAmount("") }}
         title={t("token.youReceive")}
         excludeSymbol={token.symbol}
+      />
+
+      {/* Buy Flow — Cash purchase with MoonPay */}
+      <BuyFlow
+        open={showBuyFlow}
+        onClose={() => setShowBuyFlow(false)}
+        preselectedToken={token.symbol}
       />
 
     </div>

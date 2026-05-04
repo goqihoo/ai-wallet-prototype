@@ -520,6 +520,7 @@ export default function SettingsPage() {
   const [showClearCacheConfirm, setShowClearCacheConfirm] = useState(false)
   const [cacheCleared, setCacheCleared] = useState(false)
   const [showContactsSheet, setShowContactsSheet] = useState(false)
+  const [showResetConfirm, setShowResetConfirm] = useState(false)
 
   const chevron = <ChevronRight className="w-5 h-5 shrink-0" style={{ color: isLightMode ? "var(--on-surface-variant)" : "var(--divider-variant)" }} strokeWidth={1.5} />
   const extLink = <ExternalLink className="w-4 h-4 shrink-0" style={{ color: isLightMode ? "var(--on-surface-variant)" : "var(--divider-variant)" }} strokeWidth={1.5} />
@@ -577,7 +578,7 @@ export default function SettingsPage() {
 
           {/* Group 5: Danger */}
           <div className="bg-surface-container-high rounded-3xl overflow-hidden">
-            <button onClick={() => { clearWalletData(); router.push("/") }}
+            <button onClick={() => setShowResetConfirm(true)}
               className="w-full flex items-center gap-3 px-4 py-[18px] hover:bg-surface-container-highest/50 transition-colors">
               <div className="w-8 h-8 rounded-full bg-destructive/15 flex items-center justify-center shrink-0">
                 <LogOut className="w-[18px] h-[18px] text-destructive" strokeWidth={1.8} />
@@ -879,6 +880,52 @@ export default function SettingsPage() {
               </div>
             </div>
             <div className="h-6" />
+          </div>
+        </div>
+      )}
+
+      {/* Reset Wallet Confirmation Dialog */}
+      {showResetConfirm && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowResetConfirm(false)} />
+          <div className="relative bg-background rounded-t-[28px] w-full max-w-[430px] overflow-hidden">
+            {/* Drag handle */}
+            <div className="flex justify-center pt-3 pb-1">
+              <div className="w-10 h-1 rounded-full bg-surface-container-highest" />
+            </div>
+
+            {/* Icon + title + description */}
+            <div className="flex flex-col items-center px-5 pt-4 pb-2">
+              <div className="w-14 h-14 rounded-full bg-destructive/15 flex items-center justify-center mb-4">
+                <LogOut className="w-7 h-7 text-destructive" strokeWidth={1.8} />
+              </div>
+              <h2 className="text-base font-semibold text-foreground mb-2 text-center">
+                {t("settings.resetWalletConfirmTitle")}
+              </h2>
+              <p className="text-sm text-on-surface-variant text-center leading-relaxed">
+                {t("settings.resetWalletConfirmDesc")}
+              </p>
+            </div>
+
+            {/* Actions */}
+            <div className="flex gap-3 px-5 pb-10 pt-5">
+              <button
+                onClick={() => setShowResetConfirm(false)}
+                className="flex-1 h-14 rounded-2xl bg-surface-container-high text-foreground text-sm font-medium transition-all active:scale-[0.98]"
+              >
+                {t("common.cancel")}
+              </button>
+              <button
+                onClick={() => {
+                  clearWalletData()
+                  setShowResetConfirm(false)
+                  router.push("/")
+                }}
+                className="flex-1 h-14 rounded-2xl bg-destructive/15 text-destructive text-sm font-semibold transition-all active:scale-[0.98]"
+              >
+                {t("settings.logout")}
+              </button>
+            </div>
           </div>
         </div>
       )}
