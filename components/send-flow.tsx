@@ -169,11 +169,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
   const handleConfirmDialog = () => {
     setShowConfirmDialog(false)
-    if (step === 4) {
-      handleConfirmSend()
-    } else {
-      proceedToAiCheck()
-    }
+    handleConfirmSend()
   }
 
   const handleConfirmSend = () => {
