@@ -43,7 +43,7 @@ export default function SwapPage() {
   const searchParams = useSearchParams()
 
   const { formatCurrency } = useCurrency()
-  const { tokenBalances } = useWallet()
+  const { tokenBalances, swapTokens } = useWallet()
   const { addTransaction } = useTransactions()
 
   // Get pre-filled tokens from URL params (e.g., /swap?pay=USDC&receive=ETH)
@@ -113,9 +113,24 @@ export default function SwapPage() {
   const canSwap = !isInsufficientBalance && payAmountNum > 0 && !!receiveAmount
 
   function handleSwapConfirm() {
-    // Record swap transaction
-    const payAmountNum = parseFloat(payAmount) || 0
+    const payAmountNum = parseFloat(displayPayAmount) || 0
     const receiveAmountNum = parseFloat(receiveAmount) || 0
+    
+    // Update wallet balances
+    swapTokens(
+      payToken.symbol,
+      payAmountNum,
+      payToken.name,
+      payToken.logo,
+      payToken.priceNum,
+      receiveToken.symbol,
+      receiveAmountNum,
+      receiveToken.name,
+      receiveToken.logo,
+      receiveToken.priceNum
+    )
+    
+    // Record swap transaction
     addTransaction({
       type: "swap",
       status: "success",
