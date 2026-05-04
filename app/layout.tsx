@@ -71,7 +71,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="zh-CN" className={`${inter.variable} ${manrope.variable} bg-background`} suppressHydrationWarning>
+    <html lang="zh-CN" className={`${inter.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -91,12 +91,16 @@ export default function RootLayout({
                     'sky': 'theme-sky',
                     'fuchsia': 'theme-fuchsia'
                   };
+                  var lightThemes = ['frost', 'pearl', 'dusk', 'sky', 'fuchsia'];
                   var html = document.documentElement;
+                  var isLight = theme && lightThemes.indexOf(theme) !== -1;
                   if (theme && themeClasses[theme]) {
                     html.classList.add(themeClasses[theme]);
                   } else {
                     html.classList.add('dark');
                   }
+                  // Hardcode background to avoid flash: #0B0F14 for dark, #ffffff for light
+                  html.style.background = isLight ? '#ffffff' : '#0B0F14';
                 } catch (e) {}
               })();
             `,
