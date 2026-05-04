@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Wallet, BarChart3, RefreshCw, Gift, Settings } from "lucide-react"
+import { Wallet, Compass, RefreshCw, Gift, Settings } from "lucide-react"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 
@@ -14,7 +14,7 @@ export function BottomNav({ active }: { active: NavTab }) {
 
   const leftTabs = [
     { id: "wallet"   as NavTab, icon: Wallet,         labelKey: "nav.home",     href: walletHref  },
-    { id: "markets"  as NavTab, icon: BarChart3,      labelKey: "nav.markets",  href: "/markets"  },
+    { id: "markets"  as NavTab, icon: Compass,        labelKey: "nav.explore",  href: "/markets"  },
   ]
   const rightTabs = [
     { id: "swap"     as NavTab, icon: RefreshCw,      labelKey: "nav.swap",     href: "/swap"     },

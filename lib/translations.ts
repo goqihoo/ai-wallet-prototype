@@ -225,6 +225,11 @@ export const translations: Record<Language, Record<string, string>> = {
     // import
     "import.mnemonicPlaceholder": "e.g.: abandon ability able about above absent absorb abstract absurd abuse access accident...",
     "import.privateKeyPlaceholder": "Enter or paste your private key here...",
+    // explore
+    "explore.stableAssets": "Stable Assets",
+    "explore.realWorldAssets": "Real World Assets",
+    "explore.blueChipCrypto": "Blue Chip Crypto",
+    "explore.defiBlueChip": "DeFi Blue Chip",
     // markets
     "markets.change": "Change",
     "markets.favorites": "Favorites",
@@ -237,6 +242,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "markets.volume": "Volume",
     // nav
     "nav.airdrop": "Airdrop",
+    "nav.explore": "Explore",
     "nav.home": "Home",
     "nav.markets": "Markets",
     "nav.settings": "Settings",
@@ -822,7 +828,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "exchange.later": "ไว้ทีหลัง",
     "exchange.guideTitle": "ถอน ETH จากกระดานซื้อขาย",
     "exchange.guideDesc": "เลือกถอน ETH บนกระดานและกรอกข้อมูลต่อไปนี้:",
-    "exchange.withdrawAddress": "ที่อยู่ถอน",
+    "exchange.withdrawAddress": "��ี่อยู่ถอน",
     "exchange.copied": "คัดลอกแล้ว",
     "exchange.copy": "คัดลอก",
     "exchange.withdrawNetwork": "เครือข่ายถอน",
@@ -865,6 +871,11 @@ export const translations: Record<Language, Record<string, string>> = {
     // import
     "import.mnemonicPlaceholder": "เช่น: abandon ability able about above absent absorb abstract absurd abuse access accident...",
     "import.privateKeyPlaceholder": "ใส่หรือวาง private key ที่นี่...",
+    // explore
+    "explore.stableAssets": "สินทรัพย์มั่นคง",
+    "explore.realWorldAssets": "สินทรัพย์โลกจริง",
+    "explore.blueChipCrypto": "คริปโตชั้นนำ",
+    "explore.defiBlueChip": "DeFi ชั้นนำ",
     // markets
     "markets.change": "เปลี่ยนแปลง",
     "markets.favorites": "รายการโปรด",
@@ -877,6 +888,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "markets.volume": "ปริมาณ",
     // nav
     "nav.airdrop": "Airdrop",
+    "nav.explore": "สำรวจ",
     "nav.home": "หน้าหลัก",
     "nav.markets": "ตลาด",
     "nav.settings": "ตั้งค่า",
@@ -1423,6 +1435,11 @@ export const translations: Record<Language, Record<string, string>> = {
     // import
     "import.mnemonicPlaceholder": "vd: abandon ability able about above absent absorb abstract absurd abuse access accident...",
     "import.privateKeyPlaceholder": "Nhập hoặc dán private key vào đây...",
+    // explore
+    "explore.stableAssets": "Tài sản ổn định",
+    "explore.realWorldAssets": "Tài sản thực",
+    "explore.blueChipCrypto": "Crypto hàng đầu",
+    "explore.defiBlueChip": "DeFi hàng đầu",
     // markets
     "markets.change": "Thay đổi",
     "markets.favorites": "Yêu thích",
@@ -1435,6 +1452,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "markets.volume": "Khối lượng",
     // nav
     "nav.airdrop": "Airdrop",
+    "nav.explore": "Khám phá",
     "nav.home": "Trang chủ",
     "nav.markets": "Thị trường",
     "nav.settings": "Cài đặt",
@@ -1515,7 +1533,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.aiCheckingDesc": "Đang phân tích rủi ro giao dịch...",
     "send.aiSafe": "Giao dịch an toàn",
     "send.aiSafeDesc": "Không phát hiện rủi ro, an toàn để gửi",
-    "send.aiRisky": "Phát hiện rủi ro",
+    "send.aiRisky": "Phát hi���n rủi ro",
     "send.aiRiskyDesc": "Vui lòng kiểm tra kỹ trước khi tiếp tục",
     "send.aiDangerous": "Rủi ro cao",
     "send.aiDangerousDesc": "Giao dịch bị chặn",
@@ -1988,6 +2006,11 @@ export const translations: Record<Language, Record<string, string>> = {
     // import
     "import.mnemonicPlaceholder": "contoh: abandon ability able about above absent absorb abstract absurd abuse access accident...",
     "import.privateKeyPlaceholder": "Masukkan atau tempel private key di sini...",
+    // explore
+    "explore.stableAssets": "Aset Stabil",
+    "explore.realWorldAssets": "Aset Dunia Nyata",
+    "explore.blueChipCrypto": "Kripto Unggulan",
+    "explore.defiBlueChip": "DeFi Unggulan",
     // markets
     "markets.change": "Perubahan",
     "markets.favorites": "Favorit",
@@ -2000,6 +2023,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "markets.volume": "Volume",
     // nav
     "nav.airdrop": "Airdrop",
+    "nav.explore": "Jelajahi",
     "nav.home": "Beranda",
     "nav.markets": "Pasar",
     "nav.settings": "Pengaturan",
@@ -2556,6 +2580,11 @@ export const translations: Record<Language, Record<string, string>> = {
     // import
     "import.mnemonicPlaceholder": "contoh: abandon ability able about above absent absorb abstract absurd abuse access accident...",
     "import.privateKeyPlaceholder": "Masukkan atau tampal private key di sini...",
+    // explore
+    "explore.stableAssets": "Aset Stabil",
+    "explore.realWorldAssets": "Aset Dunia Sebenar",
+    "explore.blueChipCrypto": "Kripto Terkemuka",
+    "explore.defiBlueChip": "DeFi Terkemuka",
     // markets
     "markets.change": "Perubahan",
     "markets.favorites": "Kegemaran",
@@ -2568,6 +2597,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "markets.volume": "Isipadu",
     // nav
     "nav.airdrop": "Airdrop",
+    "nav.explore": "Terokai",
     "nav.home": "Utama",
     "nav.markets": "Pasaran",
     "nav.settings": "Tetapan",
@@ -3072,7 +3102,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "exchange.received": "已到账",
     "exchange.withdrawTitle": "交易所提现",
     "exchange.backupFirst": "请先备份钱包",
-    "exchange.backupFirstDesc": "为了保护你的资产安全，请先备份助记词。备份后即可进行交易所提现。",
+    "exchange.backupFirstDesc": "为了保护你的资产安��，请先备份助记词。备份后即可进行交易所提现。",
     "exchange.backupNow": "立即备份",
     "exchange.later": "稍后再说",
     "exchange.guideTitle": "交易所转出 ETH",
@@ -3120,6 +3150,11 @@ export const translations: Record<Language, Record<string, string>> = {
     // import
     "import.mnemonicPlaceholder": "e.g.: abandon ability able about above absent absorb abstract absurd abuse access accident...",
     "import.privateKeyPlaceholder": "Enter or paste your private key here...",
+    // explore
+    "explore.stableAssets": "稳定资产",
+    "explore.realWorldAssets": "真实世界资产",
+    "explore.blueChipCrypto": "蓝筹加密货币",
+    "explore.defiBlueChip": "DeFi 蓝筹",
     // markets
     "markets.change": "涨跌幅",
     "markets.favorites": "收藏",
@@ -3132,6 +3167,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "markets.volume": "成交额",
     // nav
     "nav.airdrop": "空投",
+    "nav.explore": "探索",
     "nav.home": "首页",
     "nav.markets": "市场",
     "nav.settings": "设置",
@@ -3402,7 +3438,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "token.payAmount": "支付金额",
     "token.networkFee": "网络手续费",
     "token.maxSlippage": "最大滑点",
-    "token.confirmTrade": "确认交易",
+    "token.confirmTrade": "确认���易",
     "token.cancel": "取消",
     "token.sellAmount": "卖出数量",
     "token.tradeSuccess": "交易成功",
