@@ -75,29 +75,28 @@ const getTokenData = (tokenBalances: Record<string, any>, tokenSymbol: string): 
   }
 }
 
-function generateLineChartData(basePrice: number, period: string, changePercent: number) {
-  // More points for smoother curve
-  const points = period === "1H" ? 60 : period === "1D" ? 96 : period === "1W" ? 84 : 120
-  const data = []
-  
-  // Calculate start price based on change percent (if +5%, start price was current / 1.05)
-  const endPrice = basePrice
-  const startPrice = endPrice / (1 + changePercent / 100)
-  
-  // Generate smooth curve from start to end with some noise
-  for (let i = 0; i < points; i++) {
-    const progress = i / (points - 1)
-    // Base interpolation from start to end
-    const baseP = startPrice + (endPrice - startPrice) * progress
-    // Add some noise for natural look (less noise as we approach the end)
-    const noise = (Math.random() - 0.5) * basePrice * 0.015 * (1 - progress * 0.5)
-    const price = Math.max(baseP + noise, basePrice * 0.5)
-    data.push({
-      time: `${i}`,
-      price: price,
-    })
-  }
-  return data
+// Mock chart data - smooth curve with many points
+const MOCK_CHART_UP = [
+  45, 46, 45.5, 47, 48, 47.5, 49, 50, 49, 51, 52, 51.5, 53, 54, 53, 55, 56, 55.5, 57, 58,
+  57, 59, 60, 59.5, 61, 62, 61, 63, 64, 63.5, 65, 66, 65, 67, 68, 67.5, 69, 70, 69, 71,
+  72, 71.5, 73, 74, 73, 75, 76, 75.5, 77, 78, 77, 79, 80, 79.5, 81, 82, 81, 83, 84, 83.5,
+  85, 86, 85, 87, 88, 87.5, 89, 90, 89, 91, 92, 91.5, 93, 94, 93, 95, 96, 95.5, 97, 98,
+]
+
+const MOCK_CHART_DOWN = [
+  98, 97, 97.5, 96, 95, 95.5, 94, 93, 93.5, 92, 91, 91.5, 90, 89, 89.5, 88, 87, 87.5, 86, 85,
+  85.5, 84, 83, 83.5, 82, 81, 81.5, 80, 79, 79.5, 78, 77, 77.5, 76, 75, 75.5, 74, 73, 73.5, 72,
+  71, 71.5, 70, 69, 69.5, 68, 67, 67.5, 66, 65, 65.5, 64, 63, 63.5, 62, 61, 61.5, 60, 59, 59.5,
+  58, 57, 57.5, 56, 55, 55.5, 54, 53, 53.5, 52, 51, 51.5, 50, 49, 49.5, 48, 47, 47.5, 46, 45,
+]
+
+function generateLineChartData(basePrice: number, changePercent: number) {
+  const mockData = changePercent >= 0 ? MOCK_CHART_UP : MOCK_CHART_DOWN
+  const scale = basePrice / mockData[mockData.length - 1]
+  return mockData.map((price, i) => ({
+    time: `${i}`,
+    price: price * scale,
+  }))
 }
 
 const periods = ["1H", "1D", "1W", "1M", "YTD", "ALL"]
@@ -233,7 +232,7 @@ export default function TokenDetailPage() {
   // Calculate payToken balance in fiat (current currency)
   const payTokenFiatValue = paymentTokenBalance * payTokenPriceUsd
 
-  const chartData = generateLineChartData(token.priceNum, activePeriod, token.change)
+  const chartData = generateLineChartData(token.priceNum, token.change)
 
   // Buy computed values - input is in fiat currency
   const buyAmountNum = parseFloat(buyAmount) || 0 // Fiat amount (e.g. $100)
