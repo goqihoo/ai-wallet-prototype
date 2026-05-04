@@ -75,28 +75,33 @@ const getTokenData = (tokenBalances: Record<string, any>, tokenSymbol: string): 
   }
 }
 
-// Mock chart data - smooth curve with many points
-const MOCK_CHART_UP = [
-  45, 46, 45.5, 47, 48, 47.5, 49, 50, 49, 51, 52, 51.5, 53, 54, 53, 55, 56, 55.5, 57, 58,
-  57, 59, 60, 59.5, 61, 62, 61, 63, 64, 63.5, 65, 66, 65, 67, 68, 67.5, 69, 70, 69, 71,
-  72, 71.5, 73, 74, 73, 75, 76, 75.5, 77, 78, 77, 79, 80, 79.5, 81, 82, 81, 83, 84, 83.5,
-  85, 86, 85, 87, 88, 87.5, 89, 90, 89, 91, 92, 91.5, 93, 94, 93, 95, 96, 95.5, 97, 98,
-]
-
-const MOCK_CHART_DOWN = [
-  98, 97, 97.5, 96, 95, 95.5, 94, 93, 93.5, 92, 91, 91.5, 90, 89, 89.5, 88, 87, 87.5, 86, 85,
-  85.5, 84, 83, 83.5, 82, 81, 81.5, 80, 79, 79.5, 78, 77, 77.5, 76, 75, 75.5, 74, 73, 73.5, 72,
-  71, 71.5, 70, 69, 69.5, 68, 67, 67.5, 66, 65, 65.5, 64, 63, 63.5, 62, 61, 61.5, 60, 59, 59.5,
-  58, 57, 57.5, 56, 55, 55.5, 54, 53, 53.5, 52, 51, 51.5, 50, 49, 49.5, 48, 47, 47.5, 46, 45,
-]
+// Realistic-looking price curves per symbol — stable, not random
+const MOCK_CURVES: Record<string, number[]> = {
+  UP: [
+    100, 99.2, 98.5, 99.8, 101.3, 100.6, 99.1, 97.8, 98.4, 100.1,
+    101.8, 103.2, 102.4, 101.0, 102.7, 104.5, 103.8, 102.1, 103.6, 105.2,
+    106.8, 105.4, 104.0, 105.7, 107.3, 108.9, 107.6, 106.2, 107.8, 109.5,
+    111.2, 110.0, 108.8, 110.4, 112.1, 113.8, 112.5, 111.3, 112.9, 114.6,
+    116.3, 115.1, 113.9, 115.5, 117.2, 118.9, 117.7, 116.5, 118.1, 119.8,
+    121.4, 120.2, 119.1, 120.7, 122.3, 124.0, 122.8, 121.6, 123.2, 124.9,
+    126.5, 125.3, 124.2, 125.8, 127.4, 129.1, 127.9, 126.7, 128.3, 130.0,
+  ],
+  DOWN: [
+    100, 100.8, 101.5, 100.3, 98.9, 99.6, 101.1, 102.3, 101.0, 99.5,
+    97.8, 96.2, 97.5, 98.9, 97.3, 95.6, 94.0, 95.3, 96.7, 95.1,
+    93.5, 91.9, 93.2, 94.6, 93.0, 91.4, 89.8, 91.1, 92.5, 90.9,
+    89.3, 87.7, 89.0, 90.4, 88.8, 87.2, 85.6, 86.9, 88.3, 86.7,
+    85.1, 83.5, 84.8, 86.2, 84.6, 83.0, 81.4, 82.7, 84.1, 82.5,
+    80.9, 79.3, 80.6, 82.0, 80.4, 78.8, 77.2, 78.5, 79.9, 78.3,
+    76.7, 75.1, 76.4, 77.8, 76.2, 74.6, 73.0, 74.3, 75.7, 74.0,
+  ],
+}
 
 function generateLineChartData(basePrice: number, changePercent: number) {
-  const mockData = changePercent >= 0 ? MOCK_CHART_UP : MOCK_CHART_DOWN
-  const scale = basePrice / mockData[mockData.length - 1]
-  return mockData.map((price, i) => ({
-    time: `${i}`,
-    price: price * scale,
-  }))
+  const curve = changePercent >= 0 ? MOCK_CURVES.UP : MOCK_CURVES.DOWN
+  // Scale so the last point always equals basePrice
+  const scale = basePrice / curve[curve.length - 1]
+  return curve.map((p, i) => ({ time: `${i}`, price: +(p * scale).toFixed(4) }))
 }
 
 const periods = ["1H", "1D", "1W", "1M", "YTD", "ALL"]
@@ -232,7 +237,9 @@ export default function TokenDetailPage() {
   // Calculate payToken balance in fiat (current currency)
   const payTokenFiatValue = paymentTokenBalance * payTokenPriceUsd
 
-  const chartData = generateLineChartData(token.priceNum, token.change)
+  const chartData = useMemo(() => generateLineChartData(token.priceNum, token.change), [token.priceNum, token.change])
+  const chartIsUp = chartData.length > 1 && chartData[chartData.length - 1].price >= chartData[0].price
+  const chartColor = chartIsUp ? "var(--color-positive)" : "var(--color-negative)"
 
   // Buy computed values - input is in fiat currency
   const buyAmountNum = parseFloat(buyAmount) || 0 // Fiat amount (e.g. $100)
@@ -446,20 +453,11 @@ export default function TokenDetailPage() {
                 <Line
                   type="monotone"
                   dataKey="price"
-                  stroke={token.change >= 0 ? "var(--color-positive)" : "var(--color-negative)"}
+                  stroke={chartColor}
                   dot={(props) => {
                     const { cx, cy, index } = props
-                    // Only show dot on last point
                     if (index === chartData.length - 1) {
-                      return (
-                        <circle
-                          cx={cx}
-                          cy={cy}
-                          r={4}
-                          fill={token.change >= 0 ? "var(--color-positive)" : "var(--color-negative)"}
-                          stroke="none"
-                        />
-                      )
+                      return <circle cx={cx} cy={cy} r={4} fill={chartColor} stroke="none" />
                     }
                     return <></>
                   }}
