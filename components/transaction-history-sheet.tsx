@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import { RefreshCw, X, ArrowUpRight, ArrowDownLeft, Zap, UserPlus, Copy, Check, ExternalLink } from "lucide-react"
+import { RefreshCw, X, ArrowUpRight, ArrowDownLeft, Zap, UserPlus, Copy, Check, ExternalLink, DollarSign } from "lucide-react"
 import { SearchInput } from "@/components/search-input"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
@@ -255,6 +255,8 @@ export function TransactionHistorySheet({
                       <ArrowUpRight className="w-8 h-8 text-primary-container" />
                     ) : selectedTx.type === "receive" ? (
                       <ArrowDownLeft className="w-8 h-8 text-primary-container" />
+                    ) : selectedTx.type === "buy" ? (
+                      <DollarSign className="w-8 h-8 text-primary-container" />
                     ) : (
                       <RefreshCw className="w-8 h-8 text-primary-container" />
                     )}
