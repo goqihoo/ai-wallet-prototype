@@ -169,8 +169,9 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
   const handleConfirmDialog = () => {
     console.log("[v0] handleConfirmDialog called, calling handleConfirmSend")
-    setShowConfirmDialog(false)
     handleConfirmSend()
+    // Close dialog after state update
+    setTimeout(() => setShowConfirmDialog(false), 0)
   }
 
   const handleConfirmSend = () => {
