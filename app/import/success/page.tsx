@@ -82,7 +82,7 @@ function ImportSuccessContent() {
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-background">
       {/* Header */}
-      <header className="flex items-center justify-center px-4 pb-3 shrink-0 border-b border-outline-variant/20" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 12px)' }}>
+      <header className="flex items-center justify-center px-4 pt-12 pb-3 shrink-0 border-b border-outline-variant/20">
         <StepIndicator currentStep={3} totalSteps={3} />
       </header>
       {/* Confetti celebration */}

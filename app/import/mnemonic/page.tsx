@@ -39,7 +39,7 @@ export default function ImportMnemonicPage() {
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-background">
       {/* Header */}
-      <header className="flex items-center justify-between px-4 pb-3 shrink-0 border-b border-outline-variant/20" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 12px)' }}>
+      <header className="flex items-center justify-between px-4 pt-12 pb-3 shrink-0 border-b border-outline-variant/20">
         <Link href="/" className="p-2 rounded-full hover:bg-surface-container-high transition-colors">
           <ChevronLeft className="w-6 h-6 text-foreground" />
         </Link>
