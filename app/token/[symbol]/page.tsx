@@ -17,6 +17,7 @@ import { NumericKeypad } from "@/components/numeric-keypad"
 import { TokenSelectorSheet } from "@/components/token-selector-sheet"
 import { SwapSettingsControl, type SwapSettingsValues } from "@/components/swap-settings-control"
 import { TradeFlowSheet } from "@/components/trade-flow-sheet"
+import { BuyFlow } from "@/components/buy-flow"
 import { useTransactions } from "@/lib/transaction-context"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
@@ -154,6 +155,7 @@ export default function TokenDetailPage() {
   const [showSendFlow, setShowSendFlow] = useState(false)
   const [showReceiveSheet, setShowReceiveSheet] = useState(false)
   const [showTxHistory, setShowTxHistory] = useState(false)
+  const [showBuyFlow, setShowBuyFlow] = useState(false)
   
   // Buy/Sell sheet states
   const [showBuyInput, setShowBuyInput] = useState(false)
@@ -310,7 +312,7 @@ export default function TokenDetailPage() {
   const actionButtons = [
     { icon: Send, labelKey: "home.send", onClick: () => setShowSendFlow(true) },
     { icon: QrCode, labelKey: "home.receive", onClick: () => setShowReceiveSheet(true) },
-    { icon: DollarSign, labelKey: "home.cashBuy", onClick: handleBuyClick },
+    { icon: DollarSign, labelKey: "home.cashBuy", onClick: () => setShowBuyFlow(true) },
     { icon: ClockIcon, labelKey: "home.history", onClick: () => setShowTxHistory(true) },
   ]
 
@@ -705,6 +707,13 @@ export default function TokenDetailPage() {
         onSelect={(sym, name, logo) => { setReceiveToken({ symbol: sym, name, logo }); setSellAmount("") }}
         title={t("token.youReceive")}
         excludeSymbol={token.symbol}
+      />
+
+      {/* Buy Flow — Cash purchase with MoonPay */}
+      <BuyFlow
+        open={showBuyFlow}
+        onClose={() => setShowBuyFlow(false)}
+        preselectedToken={token.symbol}
       />
 
     </div>
