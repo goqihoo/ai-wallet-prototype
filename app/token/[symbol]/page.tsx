@@ -562,7 +562,7 @@ export default function TokenDetailPage() {
               <div className="flex-1 flex items-center justify-center">
                 <TradeAmountDisplay
                   amount={buyAmount || "0"}
-                  currencySymbol={currencyInfo.symbol}
+                  currencySymbol=""
                   availableBalance={`${formatCurrency(availableUsdt)} ${t("token.available")}`}
                 />
               </div>
