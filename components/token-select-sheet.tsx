@@ -6,7 +6,7 @@ import { Check, X } from "lucide-react"
 import { SearchInput } from "@/components/search-input"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { useTranslation } from "@/lib/language-context"
-import Image from "next/image"
+import { TOKEN_TRANSLATION_KEYS } from "@/lib/explore-groups"
 import { TokenCard } from "@/components/token-card"
 
 export interface SelectableToken {
@@ -15,6 +15,8 @@ export interface SelectableToken {
   logo: string
   verified?: boolean
   quantity?: string | number
+  tagKey?: string
+  descriptionKey?: string
 }
 
 interface TokenSelectContentProps {
@@ -71,33 +73,28 @@ export function TokenSelectContent({
 
       {/* Token list */}
       <div className="flex-1 overflow-y-auto px-4 pb-8">
-        {/* Recommended grid */}
+        {/* Recommended list */}
         {showRecommended && (
           <div className="mb-5">
             <p className="text-xs text-on-surface-variant mb-3">{t("buy.recommended")}</p>
-            <div className="grid grid-cols-2 gap-3">
-              {recommended.map((token) => (
-                <button
-                  key={token.symbol}
-                  onClick={() => { onSelect(token); onClose() }}
-                  className={`flex flex-col items-center gap-3 p-4 rounded-2xl transition-colors ${
-                    selectedSymbol === token.symbol
-                      ? "bg-primary-container/15 ring-1 ring-primary-container/40"
-                      : "bg-surface-container-high hover:bg-surface-container-highest"
-                  }`}
-                >
-                  <div className="w-12 h-12 rounded-full overflow-hidden shrink-0">
-                    <Image src={token.logo} alt={token.name} width={48} height={48} className="w-full h-full object-cover" />
-                  </div>
-                  <div className="text-center">
-                    <p className="text-sm font-medium text-foreground mb-0.5">{token.name}</p>
-                    <p className="text-xs text-on-surface-variant">{token.symbol}</p>
-                  </div>
-                  {selectedSymbol === token.symbol && (
-                    <Check className="w-4 h-4 text-primary-container" strokeWidth={2.5} />
-                  )}
-                </button>
-              ))}
+            <div className="space-y-2">
+              {recommended.map((token) => {
+                const translationKeys = TOKEN_TRANSLATION_KEYS[token.symbol]
+                return (
+                  <TokenCard
+                    key={token.symbol}
+                    token={{ ...token, verified: true }}
+                    selected={selectedSymbol === token.symbol}
+                    onClick={() => { onSelect(token); onClose() }}
+                    tagKey={token.tagKey ?? translationKeys?.tagKey}
+                    descriptionKey={token.descriptionKey ?? translationKeys?.descriptionKey}
+                    right={selectedSymbol === token.symbol
+                      ? <Check className="w-4 h-4 text-primary-container" strokeWidth={2.5} />
+                      : undefined
+                    }
+                  />
+                )
+              })}
             </div>
           </div>
         )}
@@ -112,15 +109,20 @@ export function TokenSelectContent({
           emptyNode ?? <p className="text-sm text-on-surface-variant text-center py-8">{t("markets.noResults")}</p>
         ) : (
           <div className="space-y-2">
-            {filteredList.map((token) => (
-              <TokenCard
-                key={token.symbol}
-                token={token}
-                quantity={token.quantity}
-                onClick={() => { onSelect(token); onClose() }}
-                right={renderRight ? renderRight(token) : undefined}
-              />
-            ))}
+            {filteredList.map((token) => {
+              const translationKeys = TOKEN_TRANSLATION_KEYS[token.symbol]
+              return (
+                <TokenCard
+                  key={token.symbol}
+                  token={token}
+                  quantity={token.quantity}
+                  onClick={() => { onSelect(token); onClose() }}
+                  tagKey={token.tagKey ?? translationKeys?.tagKey}
+                  descriptionKey={token.descriptionKey ?? translationKeys?.descriptionKey}
+                  right={renderRight ? renderRight(token) : undefined}
+                />
+              )
+            })}
           </div>
         )}
       </div>

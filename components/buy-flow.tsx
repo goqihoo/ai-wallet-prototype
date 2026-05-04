@@ -23,15 +23,23 @@ interface BuyFlowProps {
 
 const presetAmounts = [50, 100, 500, 1000]
 
-// First 2 whitelist tokens as recommended, rest as popular
+// Recommended: ETH, USDC, USDT — Popular: PAXG, USDY first, then the rest
+const RECOMMENDED_SYMBOLS = ["ETH", "USDC", "USDT"]
+const POPULAR_FIRST_SYMBOLS = ["PAXG", "USDY"]
+
 const allWhitelistTokens = WHITELIST_TOKENS.map((t) => ({
   symbol: t.symbol,
   name:   t.name,
   logo:   t.logo,
   price:  t.priceNum,
 }))
-const recommendedTokens = allWhitelistTokens.slice(0, 2)
-const popularTokens = allWhitelistTokens.slice(2)
+const recommendedTokens = RECOMMENDED_SYMBOLS
+  .map(s => allWhitelistTokens.find(t => t.symbol === s))
+  .filter(Boolean) as typeof allWhitelistTokens
+const popularTokens = [
+  ...POPULAR_FIRST_SYMBOLS.map(s => allWhitelistTokens.find(t => t.symbol === s)).filter(Boolean),
+  ...allWhitelistTokens.filter(t => !RECOMMENDED_SYMBOLS.includes(t.symbol) && !POPULAR_FIRST_SYMBOLS.includes(t.symbol)),
+] as typeof allWhitelistTokens
 
 export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   const { t } = useTranslation()
@@ -191,7 +199,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             onClose={() => {}} // Don't close the sheet when selecting, handleSelectToken advances to step 2
             tokens={allTokens.map(t => ({ ...t, verified: true }))}
             selectedSymbol={selectedToken?.symbol}
-            recommendedCount={2}
+            recommendedCount={3}
             search={searchToken}
             onSearchChange={setSearchToken}
           />
