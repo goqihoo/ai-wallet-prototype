@@ -341,30 +341,36 @@ export default function TokenDetailPage() {
         toAmount: `+${receiveAmt}`,
       })
     } else if (tradeType === "sell" && sellTokenAmount > 0) {
-      const receiveAmt = parseFloat(sellUsdtAmount)
+      // Sell: user sells current token, receives receiveToken (e.g., USDC)
+      const receiveTokenData = WHITELIST_TOKENS.find(t => t.symbol === receiveToken.symbol)
+      const receiveTokenPrice = receiveTokenData?.priceNum || 1
+      // Calculate how much receiveToken user will get based on USD value
+      const sellUsdValue = sellTokenAmount * token.priceNum
+      const receiveAmt = sellUsdValue / receiveTokenPrice
+      
       swapTokens(
         token.symbol,
         sellTokenAmount,
         token.name,
         token.logo,
-        token.usdtRate,
-        paymentToken.symbol,
+        token.priceNum,
+        receiveToken.symbol,
         receiveAmt,
-        paymentToken.name,
-        paymentToken.logo,
-        1
+        receiveToken.name,
+        receiveToken.logo,
+        receiveTokenPrice
       )
       
       addTransaction({
         type: "swap",
         status: "success",
-        symbol: paymentToken.symbol,
-        amount: `+${receiveAmt}`,
-        usdValue: receiveAmt,
+        symbol: receiveToken.symbol,
+        amount: `+${receiveAmt.toFixed(6)}`,
+        usdValue: sellUsdValue,
         fromSymbol: token.symbol,
-        fromAmount: `-${sellTokenAmount}`,
-        toSymbol: paymentToken.symbol,
-        toAmount: `+${receiveAmt}`,
+        fromAmount: `-${sellTokenAmount.toFixed(6)}`,
+        toSymbol: receiveToken.symbol,
+        toAmount: `+${receiveAmt.toFixed(6)}`,
       })
     }
   }
