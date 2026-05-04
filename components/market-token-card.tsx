@@ -3,6 +3,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { Star, ShieldCheck, TrendingUp, TrendingDown } from "lucide-react"
+import { useTranslation } from "@/lib/language-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 const getTokenData = (symbol: string) => WHITELIST_TOKENS.find((t) => t.symbol === symbol) ?? null
@@ -26,6 +27,7 @@ export function MarketTokenCard({
   onToggleFavorite,
   formatCurrency,
 }: MarketTokenCardProps) {
+  const { t } = useTranslation()
   const token = getTokenData(symbol)
   if (!token) return null
 
@@ -49,7 +51,7 @@ export function MarketTokenCard({
           onToggleFavorite(symbol)
         }}
         className="absolute top-3 right-3 p-0.5 rounded-full"
-        aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+        aria-label={isFavorite ? t("explore.removeFromFavorites") : t("explore.addToFavorites")}
       >
         <Star
           className={`w-3.5 h-3.5 transition-colors ${

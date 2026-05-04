@@ -230,6 +230,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "explore.realWorldAssets": "Real World Assets",
     "explore.blueChipCrypto": "Blue Chip Crypto",
     "explore.defiBlueChip": "DeFi Blue Chip",
+    "explore.addToFavorites": "Add to favorites",
+    "explore.removeFromFavorites": "Remove from favorites",
     // markets
     "markets.change": "Change",
     "markets.favorites": "Favorites",
@@ -876,6 +878,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "explore.realWorldAssets": "สินทรัพย์โลกจริง",
     "explore.blueChipCrypto": "คริปโตชั้นนำ",
     "explore.defiBlueChip": "DeFi ชั้นนำ",
+    "explore.addToFavorites": "เพิ่มไปยังรายการโปรด",
+    "explore.removeFromFavorites": "นำออกจากรายการโปรด",
     // markets
     "markets.change": "เปลี่ยนแปลง",
     "markets.favorites": "รายการโปรด",
@@ -1074,7 +1078,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "password.placeholder": "ใส่รหัสผ่าน",
     "password.wrongPassword": "รหัสผ่านผิด กรุณาลองใหม่",
     "password.enter": "เข้าแอป",
-    "password.privateProject": "นี่คือโปรเจกต์ส่วน���ัว กรุณาใส่รหัสผ่านเพื่อเข้าถึง",
+    "password.privateProject": "นี่คือโปรเจกต์ส่วน�����ัว กรุณาใส่รหัสผ่านเพื่อเข้าถึง",
     // network sheet
     "network.selectNetwork": "เลือกเครือข่าย",
     "network.switchTo": "สลับไปเครือข่ายนี้",
@@ -1206,7 +1210,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "tx.history": "ประวัติธุรกรรม",
     "tx.noTransactions": "ยังไม่มีธุรกรรม",
     "tx.pending": "รอดำเนินการ",
-    "tx.sold": "ขายแล้ว",
+    "tx.sold": "ขายแล้��",
     "tx.swapped": "แลกแล้ว",
     "tx.title": "ประวัติธุรกรรม",
     "tx.to": "ไปยัง",
@@ -1371,7 +1375,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // home
     "home.addAssets": "Thêm tài sản crypto đầu tiên",
     "home.airdropDesc": "Tham gia hoạt động và nhận phần thưởng",
-    "home.airdropSubDesc": "Hoàn thành nhiệm vụ hoặc mời bạn bè để nhận token airdrop",
+    "home.airdropSubDesc": "Hoàn thành nhi��m vụ hoặc mời bạn bè để nhận token airdrop",
     "home.airdropBannerText": "Sự kiện Airdrop đang diễn ra — kiếm điểm ngay",
     "home.airdropTitle": "Airdrop dành riêng người dùng mới",
     "home.buy": "Mua bằng tiền mặt",
@@ -1440,6 +1444,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "explore.realWorldAssets": "Tài sản thực",
     "explore.blueChipCrypto": "Crypto hàng đầu",
     "explore.defiBlueChip": "DeFi hàng đầu",
+    "explore.addToFavorites": "Thêm vào yêu thích",
+    "explore.removeFromFavorites": "Xóa khỏi yêu thích",
     // markets
     "markets.change": "Thay đổi",
     "markets.favorites": "Yêu thích",
@@ -2011,6 +2017,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "explore.realWorldAssets": "Aset Dunia Nyata",
     "explore.blueChipCrypto": "Kripto Unggulan",
     "explore.defiBlueChip": "DeFi Unggulan",
+    "explore.addToFavorites": "Tambah ke favorit",
+    "explore.removeFromFavorites": "Hapus dari favorit",
     // markets
     "markets.change": "Perubahan",
     "markets.favorites": "Favorit",
@@ -2585,6 +2593,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "explore.realWorldAssets": "Aset Dunia Sebenar",
     "explore.blueChipCrypto": "Kripto Terkemuka",
     "explore.defiBlueChip": "DeFi Terkemuka",
+    "explore.addToFavorites": "Tambah ke kegemaran",
+    "explore.removeFromFavorites": "Buang dari kegemaran",
     // markets
     "markets.change": "Perubahan",
     "markets.favorites": "Kegemaran",
@@ -3155,6 +3165,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "explore.realWorldAssets": "真实世界资产",
     "explore.blueChipCrypto": "蓝筹加密货币",
     "explore.defiBlueChip": "DeFi 蓝筹",
+    "explore.addToFavorites": "添加到收藏",
+    "explore.removeFromFavorites": "从收藏移除",
     // markets
     "markets.change": "涨跌幅",
     "markets.favorites": "收藏",
@@ -3311,7 +3323,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "settings.beginner": "初级",
     "settings.beginnerDesc": "为新用户优化的简洁界面",
     "settings.clearCache": "清除缓存",
-    "settings.clearCacheDesc": "这将清除所有临时文件和缓存数据。此操作无法撤销。",
+    "settings.clearCacheDesc": "这将清除所有临时文件和缓存数据。此操作无法��销。",
     "settings.closeDevMode": "关闭开发者模式",
     "settings.contacts": "常用联系人",
     "settings.contactsDesc": "快速转账给信任的联系人",
