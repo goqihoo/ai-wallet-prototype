@@ -71,10 +71,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
 
   useEffect(() => {
     if (!open) {
-      // Reset step immediately so closing animation doesn't show stale step
-      setStep(1)
       setTimeout(() => {
-        setSelectedToken(null); setAddress(""); setAddressRisk("safe"); setTransactionRisk("safe")
+        setStep(1); setSelectedToken(null); setAddress(""); setAddressRisk("safe"); setTransactionRisk("safe")
         setAmount(""); setSearchToken(""); setAiResult(null)
         setAddressChecking(false); setAddressChecked(false)
         setShowInFiat(false); setShowTxDetails(false)
