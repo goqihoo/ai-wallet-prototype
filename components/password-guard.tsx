@@ -4,18 +4,15 @@ import { useState, useEffect } from 'react'
 import { Lock, Eye, EyeOff } from 'lucide-react'
 import { Logo } from './logo'
 import { useTranslation } from '@/lib/language-context'
-import { useAppTheme } from '@/lib/theme-context'
 
 export function PasswordGuard({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation()
-  const { currentDef } = useAppTheme()
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const CORRECT_PASSWORD = 'Omniporta2026'
-  const isLightMode = currentDef?.mode === 'light'
 
   useEffect(() => {
     // Check if authentication is saved in localStorage
@@ -46,11 +43,11 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
 
   if (!isAuthenticated) {
     return (
-      <div className={`fixed inset-0 ${isLightMode ? 'bg-background text-foreground' : 'bg-background text-foreground'} flex items-center justify-center z-50`}>
+      <div className="fixed inset-0 bg-background text-foreground flex items-center justify-center z-50">
         <div className="w-full max-w-sm px-6">
           {/* Logo */}
           <div className="flex flex-col items-center gap-2 mb-12">
-            <div className={`w-16 h-16 rounded-full ${isLightMode ? 'bg-primary/10' : 'bg-primary-container/20'} flex items-center justify-center`}>
+            <div className="w-16 h-16 rounded-full bg-primary-weak flex items-center justify-center">
               <Logo className="w-8 h-8" />
             </div>
             <h1 className="text-[24px] font-bold text-foreground">Omniporta</h1>
@@ -69,11 +66,7 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
                     setError('')
                   }}
                   placeholder={t('password.placeholder')}
-                  className={`w-full px-4 py-3 rounded-[12px] text-foreground placeholder:text-muted-foreground outline-none focus:border-primary transition-colors ${
-                    isLightMode
-                      ? 'bg-surface-container border border-outline-variant'
-                      : 'bg-surface-container border border-outline-variant'
-                  }`}
+                  className="w-full px-4 py-3 rounded-[12px] bg-surface-container border border-outline-variant text-foreground placeholder:text-muted-foreground outline-none focus:border-primary transition-colors"
                   autoFocus
                 />
                 <button
@@ -92,7 +85,7 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
 
             {/* Error Message */}
             {error && (
-              <div className={`px-3 py-2 rounded-lg ${isLightMode ? 'bg-destructive/10 border border-destructive/30' : 'bg-destructive/15 border border-destructive/40'}`}>
+              <div className="px-3 py-2 rounded-lg bg-destructive/10 border border-destructive/30">
                 <p className="text-xs text-destructive">{error}</p>
               </div>
             )}
