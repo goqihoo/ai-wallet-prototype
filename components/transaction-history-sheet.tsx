@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import { RefreshCw, X, ArrowUpRight, ArrowDownLeft, Zap, UserPlus, Copy, Check, ExternalLink, DollarSign } from "lucide-react"
+import { ArrowLeftRight, X, ArrowUpRight, ArrowDownLeft, Zap, UserPlus, Copy, Check, ExternalLink, DollarSign } from "lucide-react"
 import { SearchInput } from "@/components/search-input"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
@@ -205,7 +205,7 @@ export function TransactionHistorySheet({
           {Object.keys(groupedTx).length === 0 && (
             <div className="flex flex-col items-center justify-center py-20">
               <div className="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-4">
-                <RefreshCw className="w-8 h-8 text-on-surface-variant" />
+                      <ArrowLeftRight className="w-8 h-8 text-on-surface-variant" />
               </div>
               <p className="text-base text-on-surface-variant">{t("tx.empty")}</p>
               <p className="text-sm text-on-surface-variant/60 mt-1">{t("tx.emptyDesc")}</p>
@@ -258,7 +258,7 @@ export function TransactionHistorySheet({
                     ) : selectedTx.type === "buy" ? (
                       <DollarSign className="w-8 h-8 text-primary-container" />
                     ) : (
-                      <RefreshCw className="w-8 h-8 text-primary-container" />
+                      <ArrowLeftRight className="w-8 h-8 text-primary-container" />
                     )}
                   </div>
                   <p className={`text-2xl font-bold ${selectedTx.amount.startsWith("+") ? "text-color-positive" : "text-foreground"}`}>
