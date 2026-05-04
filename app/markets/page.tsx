@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useMemo, useEffect } from "react"
-import { Star, ShieldCheck, TrendingUp, TrendingDown, ChevronRight } from "lucide-react"
+import { Star, ShieldCheck, TrendingUp, TrendingDown } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { WalletHeader } from "@/components/wallet-header"
@@ -331,11 +331,10 @@ export default function MarketsPage() {
               {filteredGroups.map((group) => (
                 <section key={group.id}>
                   {/* Group header */}
-                  <div className="flex items-center justify-between px-5 mb-3">
+                  <div className="px-5 mb-3">
                     <h2 className="text-sm font-semibold text-foreground">
                       {t(group.labelKey as any)}
                     </h2>
-                    <ChevronRight className="w-4 h-4 text-on-surface-variant/50" />
                   </div>
 
                   {/* Card grid */}
