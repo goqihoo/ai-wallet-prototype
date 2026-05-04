@@ -100,7 +100,7 @@ export default function ImportMnemonicPage() {
           </div>
         ) : (
           /* Textarea (shown when editing) */
-          <div className="relative bg-surface-container border border-outline-variant/60 rounded-xl overflow-hidden shrink-0">
+          <div className="relative bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden shrink-0">
             <textarea
               value={mnemonic}
               onChange={(e) => setMnemonic(e.target.value)}

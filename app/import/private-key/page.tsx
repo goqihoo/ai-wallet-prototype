@@ -62,7 +62,7 @@ export default function ImportPrivateKeyPage() {
         </div>
 
         {/* Textarea container */}
-        <div className="relative bg-surface-container border border-outline-variant/60 rounded-xl overflow-hidden shrink-0">
+        <div className="relative bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden shrink-0">
           <textarea
             value={privateKey}
             onChange={(e) => setPrivateKey(e.target.value)}
