@@ -399,14 +399,16 @@ export function TransactionHistorySheet({
                     </button>
                   )}
 
-                  {/* View on Explorer */}
-                  <button
-                    onClick={() => window.open(`https://basescan.org/tx/${selectedTx.id}`, "_blank")}
-                    className="w-full flex items-center justify-center gap-2 h-14 rounded-2xl bg-surface-container-high text-foreground text-sm font-medium transition-all active:scale-[0.98]"
-                  >
-                    <ExternalLink className="w-5 h-5" />
-                    {t("txDetail.viewOnExplorer")}
-                  </button>
+                  {/* View on Explorer - only for on-chain transactions */}
+                  {selectedTx.type !== "cashBuy" && (
+                    <button
+                      onClick={() => window.open(`https://basescan.org/tx/${selectedTx.id}`, "_blank")}
+                      className="w-full flex items-center justify-center gap-2 h-14 rounded-2xl bg-surface-container-high text-foreground text-sm font-medium transition-all active:scale-[0.98]"
+                    >
+                      <ExternalLink className="w-5 h-5" />
+                      {t("txDetail.viewOnExplorer")}
+                    </button>
+                  )}
                 </div>
               </div>
 
