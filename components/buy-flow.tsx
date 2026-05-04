@@ -202,6 +202,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
             recommendedCount={3}
             search={searchToken}
             onSearchChange={setSearchToken}
+            showDescription={true}
           />
         )}
 

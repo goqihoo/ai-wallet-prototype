@@ -30,6 +30,8 @@ interface TokenSelectContentProps {
   /** Optional renderer for the right side of each row. Return null to show nothing. */
   renderRight?: (token: SelectableToken) => React.ReactNode
   emptyNode?: React.ReactNode
+  /** Whether to show token descriptions and tags */
+  showDescription?: boolean
 }
 
 /** Reusable inner content — used both inside BuyFlow's Sheet and in standalone TokenSelectSheet */
@@ -43,6 +45,7 @@ export function TokenSelectContent({
   onSearchChange,
   renderRight,
   emptyNode,
+  showDescription = false,
 }: TokenSelectContentProps) {
   const { t } = useTranslation()
 
@@ -86,8 +89,8 @@ export function TokenSelectContent({
                     token={{ ...token, verified: true }}
                     selected={selectedSymbol === token.symbol}
                     onClick={() => { onSelect(token); onClose() }}
-                    tagKey={token.tagKey ?? translationKeys?.tagKey}
-                    descriptionKey={token.descriptionKey ?? translationKeys?.descriptionKey}
+                    tagKey={showDescription ? (token.tagKey ?? translationKeys?.tagKey) : undefined}
+                    descriptionKey={showDescription ? (token.descriptionKey ?? translationKeys?.descriptionKey) : undefined}
                     right={selectedSymbol === token.symbol
                       ? <Check className="w-4 h-4 text-primary-container" strokeWidth={2.5} />
                       : undefined
@@ -117,8 +120,8 @@ export function TokenSelectContent({
                   token={token}
                   quantity={token.quantity}
                   onClick={() => { onSelect(token); onClose() }}
-                  tagKey={token.tagKey ?? translationKeys?.tagKey}
-                  descriptionKey={token.descriptionKey ?? translationKeys?.descriptionKey}
+                  tagKey={showDescription ? (token.tagKey ?? translationKeys?.tagKey) : undefined}
+                  descriptionKey={showDescription ? (token.descriptionKey ?? translationKeys?.descriptionKey) : undefined}
                   right={renderRight ? renderRight(token) : undefined}
                 />
               )
@@ -140,6 +143,8 @@ interface TokenSelectSheetProps {
   recommendedCount?: number
   renderRight?: (token: SelectableToken) => React.ReactNode
   emptyNode?: React.ReactNode
+  /** Whether to show token descriptions and tags (only for Cash Buy) */
+  showDescription?: boolean
 }
 
 /** Standalone sheet wrapper — used by Buy flow and Swap page */
@@ -153,6 +158,7 @@ export function TokenSelectSheet({
   recommendedCount,
   renderRight,
   emptyNode,
+  showDescription = false,
 }: TokenSelectSheetProps) {
   const { t } = useTranslation()
   const [search, setSearch] = useState("")
@@ -178,17 +184,15 @@ export function TokenSelectSheet({
           </button>
         </header>
 
-        <TokenSelectContent
-          onSelect={onSelect}
-          onClose={onClose}
-          tokens={tokens}
-          selectedSymbol={selectedSymbol}
-          recommendedCount={recommendedCount}
-          search={search}
-          onSearchChange={setSearch}
-          renderRight={renderRight}
-          emptyNode={emptyNode}
-        />
+      <TokenSelectContent
+        recommended={recommendedTokens}
+        popular={popularTokens}
+        selectedSymbol={selectedSymbol}
+        onSelect={onSelect}
+        onClose={onClose}
+        renderRight={renderRight}
+        showDescription={showDescription}
+      />
       </SheetContent>
     </Sheet>
   )
