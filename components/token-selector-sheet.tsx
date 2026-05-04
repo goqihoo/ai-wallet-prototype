@@ -140,10 +140,10 @@ export function TokenSelectorSheet({
                     tagKey={translationKeys?.tagKey}
                     descriptionKey={translationKeys?.descriptionKey}
                     right={
-                      <div className="text-right shrink-0">
-                        <p className="text-sm font-semibold text-foreground">{token.price}</p>
+                      <div className="flex flex-col gap-0">
+                        <p className="text-base font-semibold text-foreground leading-6 h-6">{token.price}</p>
                         <p
-                          className="text-xs font-medium"
+                          className="text-sm font-medium leading-5 h-5"
                           style={{ color: isPositive ? "var(--color-positive)" : "var(--color-negative)" }}
                         >
                           {isPositive ? "+" : ""}{change.toFixed(2)}%

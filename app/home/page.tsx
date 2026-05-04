@@ -163,7 +163,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
       <div className="mx-5 mb-8 pt-2">
         <div className="flex items-baseline justify-between mb-3">
           <p className="text-5xl font-bold text-foreground tracking-tight">
-            {showBalance ? formatCurrency(balance) : "••••••"}
+            {showBalance ? formatCurrency(balance) : "���•••••"}
           </p>
           <button onClick={() => setShowBalance(!showBalance)} className="hover:opacity-80 transition-opacity">
             {showBalance ? <Eye className="w-5 h-5 text-on-surface-variant" /> : <EyeOff className="w-5 h-5 text-on-surface-variant" />}
@@ -234,7 +234,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
                   quantity={token.amount}
                   isLast={i === displayStablecoins.length - 1}
                   right={
-                    <p className="text-sm font-medium text-foreground">{formatCurrency(token.valueUSD)}</p>
+                    <p className="text-base font-medium text-foreground leading-6 h-6">{formatCurrency(token.valueUSD)}</p>
                   }
                 />
               ))}
@@ -258,9 +258,9 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
                   quantity={token.amount}
                   isLast={i === displayCryptoAssets.length - 1}
                   right={
-                    <div>
-                      <p className="text-sm font-medium text-foreground mb-1">{formatCurrency(token.valueUSD)}</p>
-                      <p className="text-xs h-4">
+                    <div className="flex flex-col gap-0">
+                      <p className="text-base font-medium text-foreground leading-6 h-6">{formatCurrency(token.valueUSD)}</p>
+                      <p className="text-sm leading-5 h-5">
                         {token.profit !== 0 && (
                           <span style={{ color: token.profit > 0 ? 'var(--color-positive)' : 'var(--color-negative)' }}>
                             {token.profit > 0 ? '+' : '-'}{formatCurrency(Math.abs(token.profit))}
