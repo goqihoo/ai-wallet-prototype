@@ -71,7 +71,7 @@ function TokenCardInner({ token, quantity, right, tagKey, descriptionKey }: Pick
         )}
       </div>
       {right !== undefined && (
-        <div className="shrink-0 text-right">{right}</div>
+        <div className="shrink-0 text-right flex items-center">{right}</div>
       )}
     </>
   )
