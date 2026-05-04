@@ -58,6 +58,8 @@ export default function SwapPage() {
     || ALL_TOKENS[1]
 
   const [payAmount, setPayAmount] = useState("")
+  const [receiveAmountInput, setReceiveAmountInput] = useState("")
+  const [editingField, setEditingField] = useState<"pay" | "receive">("pay")
   const [payToken, setPayToken] = useState(defaultPayToken)
   const [receiveToken, setReceiveToken] = useState(defaultReceiveToken)
   
@@ -87,15 +89,26 @@ export default function SwapPage() {
   const [settings, setSettings] = useState<SwapSettingsValues>({ slippage: "0.5", gasPriority: "auto", aiRiskControl: true })
   const [summaryExpanded, setSummaryExpanded] = useState(false)
 
-  // Convert: payAmount of payToken → receiveToken
+  // Convert: payAmount of payToken → receiveToken (bidirectional)
   // Using USD price: payAmount * (payToken.priceNum / receiveToken.priceNum)
   const exchangeRate = payToken.priceNum / receiveToken.priceNum
-  const receiveAmount = payAmount && parseFloat(payAmount) > 0
-    ? (parseFloat(payAmount) * exchangeRate).toFixed(6).replace(/\.?0+$/, "")
-    : ""
+  const reverseExchangeRate = receiveToken.priceNum / payToken.priceNum
+  
+  // Calculate derived values based on which field is being edited
+  const receiveAmount = editingField === "pay" 
+    ? (payAmount && parseFloat(payAmount) > 0
+      ? (parseFloat(payAmount) * exchangeRate).toFixed(6).replace(/\.?0+$/, "")
+      : "")
+    : receiveAmountInput
+    
+  const displayPayAmount = editingField === "receive"
+    ? (receiveAmountInput && parseFloat(receiveAmountInput) > 0
+      ? (parseFloat(receiveAmountInput) * reverseExchangeRate).toFixed(6).replace(/\.?0+$/, "")
+      : "")
+    : payAmount
 
   const payBalance = tokenBalances[payToken.symbol]?.balance ?? 0
-  const payAmountNum = parseFloat(payAmount) || 0
+  const payAmountNum = parseFloat(displayPayAmount) || 0
   const isInsufficientBalance = payAmountNum > 0 && payAmountNum > payBalance
   const canSwap = !isInsufficientBalance && payAmountNum > 0 && !!receiveAmount
 
@@ -136,9 +149,13 @@ export default function SwapPage() {
             <div className="flex items-center justify-between mb-3">
               <input
                 type="number"
-                value={payAmount}
-                onChange={e => setPayAmount(e.target.value)}
-                className="bg-transparent text-[36px] font-semibold text-foreground w-[55%] outline-none"
+                value={editingField === "pay" ? payAmount : displayPayAmount}
+                onChange={e => {
+                  setEditingField("pay")
+                  setPayAmount(e.target.value)
+                }}
+                onFocus={() => setEditingField("pay")}
+                className="bg-transparent text-[36px] font-semibold text-foreground w-[55%] outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 placeholder="0"
               />
               <button
@@ -168,7 +185,17 @@ export default function SwapPage() {
           {/* Receive Card */}
           <SwapCard label={t("swap.to")} className="mt-3">
             <div className="flex items-center justify-between mb-3">
-              <p className="text-[36px] font-semibold text-foreground">{receiveAmount}</p>
+              <input
+                type="number"
+                value={editingField === "receive" ? receiveAmountInput : receiveAmount}
+                onChange={e => {
+                  setEditingField("receive")
+                  setReceiveAmountInput(e.target.value)
+                }}
+                onFocus={() => setEditingField("receive")}
+                className="bg-transparent text-[36px] font-semibold text-foreground w-[55%] outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                placeholder="0"
+              />
               <button
                 onClick={() => setShowReceiveSheet(true)}
                 className="flex items-center gap-2 px-3 py-2 bg-surface-container-highest hover:brightness-110 rounded-full transition-all active:scale-95"
