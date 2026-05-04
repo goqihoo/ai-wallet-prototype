@@ -10,6 +10,7 @@ import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"
 import { SearchInput } from "@/components/search-input"
 import { useCurrency } from "@/lib/currency-context"
+import { useWallet } from "@/lib/wallet-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 // ─── Explore groups ───────────────────────────────────────────────────────────
@@ -236,17 +237,26 @@ export default function MarketsPage() {
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === "light"
   const { formatCurrency } = useCurrency()
+  const { tokenBalances } = useWallet()
 
   const [search, setSearch] = useState("")
   const [activeTab, setActiveTab] = useState<TabType>("hot")
   const [favorites, setFavorites] = useState<string[]>([])
 
+  // Load favorites from localStorage and auto-add tokens with balance
   useEffect(() => {
     try {
       const saved = localStorage.getItem("market_favorites")
-      if (saved) setFavorites(JSON.parse(saved))
+      let favoriteList = saved ? JSON.parse(saved) : []
+      
+      // Auto-add tokens that have balance
+      const tokensWithBalance = Object.keys(tokenBalances)
+      const mergedFavorites = Array.from(new Set([...favoriteList, ...tokensWithBalance]))
+      
+      setFavorites(mergedFavorites)
+      localStorage.setItem("market_favorites", JSON.stringify(mergedFavorites))
     } catch {}
-  }, [])
+  }, [tokenBalances])
 
   const toggleFavorite = (symbol: string) => {
     setFavorites((prev) => {
