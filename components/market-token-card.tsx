@@ -39,7 +39,7 @@ export function MarketTokenCard({
     <Link
       href={`/token/${symbol}`}
       prefetch
-      className={`relative flex gap-3 rounded-2xl p-4 transition-all active:scale-95 ${
+      className={`relative flex flex-col rounded-2xl p-4 transition-all active:scale-95 ${
         isLightMode
           ? "bg-surface-container/70 border border-outline-variant/20"
           : "bg-surface-container-high/40 border border-outline-variant/10"
@@ -63,7 +63,7 @@ export function MarketTokenCard({
       </button>
 
       {/* Icon */}
-      <div className="shrink-0">
+      <div className="mb-3">
         {token.logo ? (
           <Image
             src={token.logo}
@@ -79,41 +79,38 @@ export function MarketTokenCard({
         )}
       </div>
 
-      {/* Content */}
-      <div className="flex-1 min-w-0">
-        {/* Symbol + tag + verified row */}
-        <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
-          <span className="text-base font-semibold text-foreground leading-none">{symbol}</span>
-          {tag && (
-            <span className="px-1.5 py-0.5 text-[10px] font-semibold tracking-wide rounded-md bg-primary-container/60 text-on-primary-container">
-              {tag}
-            </span>
-          )}
-          <ShieldCheck className="w-3 h-3 text-on-surface-variant/35 shrink-0" strokeWidth={1.5} />
-        </div>
-
-        {/* Description */}
-        <p className="text-sm text-on-surface-variant leading-snug mb-2 line-clamp-1">
-          {description}
-        </p>
-
-        {/* Price + change */}
-        <div className="flex items-center gap-2">
-          <p className="text-base font-semibold text-foreground">
-            {formatCurrency(token.priceNum, { showSymbol: true })}
-          </p>
-          <span
-            className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold"
-            style={{
-              color: isUp ? "var(--color-positive)" : "var(--color-negative)",
-              backgroundColor: isUp ? "var(--color-positive-bg)" : "var(--color-negative-bg)",
-            }}
-          >
-            {isUp ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-            {isUp ? "+" : ""}
-            {token.change.toFixed(2)}%
+      {/* Symbol + tag + verified row */}
+      <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
+        <span className="text-sm font-semibold text-foreground leading-none">{symbol}</span>
+        {tag && (
+          <span className="px-1.5 py-0.5 text-[9px] font-semibold tracking-wide rounded-md bg-primary-container/60 text-on-primary-container">
+            {tag}
           </span>
-        </div>
+        )}
+        <ShieldCheck className="w-3 h-3 text-on-surface-variant/35 shrink-0" strokeWidth={1.5} />
+      </div>
+
+      {/* Description */}
+      <p className="text-[11px] text-on-surface-variant leading-snug mb-3 line-clamp-2 flex-1">
+        {description}
+      </p>
+
+      {/* Price + change */}
+      <div className="mt-auto">
+        <p className="text-sm font-semibold text-foreground mb-1">
+          {formatCurrency(token.priceNum, { showSymbol: true })}
+        </p>
+        <span
+          className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold"
+          style={{
+            color: isUp ? "var(--color-positive)" : "var(--color-negative)",
+            backgroundColor: isUp ? "var(--color-positive-bg)" : "var(--color-negative-bg)",
+          }}
+        >
+          {isUp ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
+          {isUp ? "+" : ""}
+          {token.change.toFixed(2)}%
+        </span>
       </div>
     </Link>
   )
