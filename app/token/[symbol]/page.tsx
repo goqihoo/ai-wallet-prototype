@@ -560,15 +560,13 @@ export default function TokenDetailPage() {
       <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-5 pb-10 pt-4 border-t border-outline-variant/30 flex gap-4 bg-background">
         <button
           onClick={handleBuyClick}
-          className="flex-1 h-12 rounded-2xl text-sm font-semibold transition-all active:scale-[0.98]"
-          style={{ backgroundColor: 'rgba(12,166,120,0.15)', color: 'var(--positive, #0CA678)' }}
+          className="flex-1 h-12 rounded-2xl bg-primary-container text-on-primary-container text-sm font-semibold transition-all active:scale-[0.98] glow-primary"
         >
           {t("token.buy")}
         </button>
         <button
           onClick={handleSellClick}
-          className="flex-1 h-12 rounded-2xl text-sm font-semibold transition-all active:scale-[0.98]"
-          style={{ backgroundColor: 'rgba(226,75,74,0.12)', color: 'var(--negative, #E24B4A)' }}
+          className="flex-1 h-12 rounded-2xl bg-primary-weak text-primary-container text-sm font-semibold transition-all active:scale-[0.98]"
         >
           {t("token.sell")}
         </button>
