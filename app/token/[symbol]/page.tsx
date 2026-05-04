@@ -126,21 +126,22 @@ const MOCK_CURVES: Record<string, Array<{ open: number; high: number; low: numbe
 function generateCandlestickData(basePrice: number, changePercent: number) {
   const curve = changePercent >= 0 ? MOCK_CURVES.UP : MOCK_CURVES.DOWN
   const scale = basePrice / curve[curve.length - 1].close
-  return curve.map((candle, i) => ({
-    time: `${i}`,
-    open: +(candle.open * scale).toFixed(4),
-    high: +(candle.high * scale).toFixed(4),
-    low: +(candle.low * scale).toFixed(4),
-    close: +(candle.close * scale).toFixed(4),
-    isUp: candle.close >= candle.open,
-  }))
-}
-
-function generateLineChartData(basePrice: number, changePercent: number) {
-  const curve = changePercent >= 0 ? MOCK_CURVES.UP : MOCK_CURVES.DOWN
-  // Scale so the last point always equals basePrice
-  const scale = basePrice / curve[curve.length - 1]
-  return curve.map((p, i) => ({ time: `${i}`, price: +(p * scale).toFixed(4) }))
+  return curve.map((candle, i) => {
+    const open = +(candle.open * scale).toFixed(4)
+    const high = +(candle.high * scale).toFixed(4)
+    const low = +(candle.low * scale).toFixed(4)
+    const close = +(candle.close * scale).toFixed(4)
+    const isUp = close >= open
+    return {
+      time: `${i}`,
+      open,
+      high,
+      low,
+      close,
+      isUp,
+      body: [Math.min(open, close), Math.max(open, close)],
+    }
+  })
 }
 
 const periods = ["1H", "1D", "1W", "1M", "YTD", "ALL"]
