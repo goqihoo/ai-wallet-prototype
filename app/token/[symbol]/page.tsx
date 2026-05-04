@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, ShieldCheck, ChevronRight, Info, X } from "lucide-react"
 import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
@@ -22,7 +22,7 @@ import { useTransactions } from "@/lib/transaction-context"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
 import { useAppTheme } from "@/lib/theme-context"
-import { WHITELIST_TOKENS, isWhitelisted } from "@/lib/whitelist-tokens"
+import { WHITELIST_TOKENS, isWhitelisted, STABLECOIN_SYMBOLS } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
 
 import Image from "next/image"
@@ -167,7 +167,41 @@ export default function TokenDetailPage() {
   
   // Pay token selector (for buy - user pays with their tokens)
   const [showPayTokenSelector, setShowPayTokenSelector] = useState(false)
-  const [payToken, setPayToken] = useState<{ symbol: string; name: string; logo: string }>({ symbol: "USDC", name: "USD Coin", logo: "/tokens/usdc.png" })
+  
+  // Find the stablecoin with highest balance as default pay token
+  const defaultPayToken = useMemo(() => {
+    const stablecoinsWithBalance = STABLECOIN_SYMBOLS
+      .map(symbol => {
+        const tokenData = WHITELIST_TOKENS.find(t => t.symbol === symbol)
+        const balance = tokenBalances[symbol]?.balance || 0
+        return { symbol, balance, tokenData }
+      })
+      .filter(item => item.tokenData) // Ensure token data exists
+      .sort((a, b) => b.balance - a.balance) // Sort by balance descending
+    
+    // Return the stablecoin with highest balance, or default to USDC
+    if (stablecoinsWithBalance.length > 0 && stablecoinsWithBalance[0].balance > 0) {
+      const best = stablecoinsWithBalance[0]
+      return { 
+        symbol: best.symbol, 
+        name: best.tokenData!.name, 
+        logo: best.tokenData!.logo 
+      }
+    }
+    
+    // Default fallback to USDC
+    return { symbol: "USDC", name: "USD Coin", logo: "/tokens/usdc.png" }
+  }, [tokenBalances])
+  
+  const [payToken, setPayToken] = useState<{ symbol: string; name: string; logo: string }>(defaultPayToken)
+  
+  // Update payToken when defaultPayToken changes (e.g., after balances load)
+  useEffect(() => {
+    // Only update if user hasn't manually selected a different token
+    if (payToken.symbol === "USDC" && defaultPayToken.symbol !== "USDC") {
+      setPayToken(defaultPayToken)
+    }
+  }, [defaultPayToken])
   // Receive token selector (for sell - user receives any token)
   const [showReceiveTokenSelector, setShowReceiveTokenSelector] = useState(false)
   const [receiveToken, setReceiveToken] = useState<{ symbol: string; name: string; logo: string }>({ symbol: "USDC", name: "USD Coin", logo: "/tokens/usdc.png" })
