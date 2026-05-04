@@ -75,13 +75,23 @@ const getTokenData = (tokenBalances: Record<string, any>, tokenSymbol: string): 
   }
 }
 
-function generateLineChartData(basePrice: number, period: string) {
-  const points = period === "1H" ? 12 : period === "1D" ? 24 : period === "1W" ? 14 : 20
+function generateLineChartData(basePrice: number, period: string, changePercent: number) {
+  // More points for smoother curve
+  const points = period === "1H" ? 60 : period === "1D" ? 96 : period === "1W" ? 84 : 120
   const data = []
-  let price = basePrice * 0.97
+  
+  // Calculate start price based on change percent (if +5%, start price was current / 1.05)
+  const endPrice = basePrice
+  const startPrice = endPrice / (1 + changePercent / 100)
+  
+  // Generate smooth curve from start to end with some noise
   for (let i = 0; i < points; i++) {
-    const change = (Math.random() - 0.48) * basePrice * 0.03
-    price = Math.max(price + change, basePrice * 0.85)
+    const progress = i / (points - 1)
+    // Base interpolation from start to end
+    const baseP = startPrice + (endPrice - startPrice) * progress
+    // Add some noise for natural look (less noise as we approach the end)
+    const noise = (Math.random() - 0.5) * basePrice * 0.015 * (1 - progress * 0.5)
+    const price = Math.max(baseP + noise, basePrice * 0.5)
     data.push({
       time: `${i}`,
       price: price,
@@ -223,7 +233,7 @@ export default function TokenDetailPage() {
   // Calculate payToken balance in fiat (current currency)
   const payTokenFiatValue = paymentTokenBalance * payTokenPriceUsd
 
-  const chartData = generateLineChartData(token.priceNum, activePeriod)
+  const chartData = generateLineChartData(token.priceNum, activePeriod, token.change)
 
   // Buy computed values - input is in fiat currency
   const buyAmountNum = parseFloat(buyAmount) || 0 // Fiat amount (e.g. $100)
