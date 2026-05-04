@@ -61,7 +61,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: '#0B0F14',
+  themeColor: '#020B15',
   viewportFit: 'cover',
 }
 
@@ -93,12 +93,12 @@ export default function RootLayout({
                     'fuchsia': 'theme-fuchsia'
                   };
                   var htmlBgMap = {
-                    'violet': '#0B0F14',
-                    'lavender': '#0B0F14',
-                    'azure': '#0B0F14',
-                    'cyan': '#0B0F14',
-                    'midnight': '#0B0F14',
-                    'coral': '#0B0F14',
+                    'violet': '#020B15',
+                    'lavender': '#020B15',
+                    'azure': '#020B15',
+                    'cyan': '#020B15',
+                    'midnight': '#020B15',
+                    'coral': '#020B15',
                     'frost': '#ffffff',
                     'pearl': '#ffffff',
                     'dusk': '#ffffff',
@@ -111,7 +111,7 @@ export default function RootLayout({
                     html.classList.add(themeClasses[selectedTheme]);
                   }
                   // Set background immediately to avoid flash
-                  html.style.background = htmlBgMap[selectedTheme] || '#0B0F14';
+                  html.style.background = htmlBgMap[selectedTheme] || '#020B15';
                   // Set dark/light mode
                   if (selectedTheme === 'frost' || selectedTheme === 'pearl' || selectedTheme === 'dusk' || selectedTheme === 'sky' || selectedTheme === 'fuchsia') {
                     html.classList.remove('dark');
