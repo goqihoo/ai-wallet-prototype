@@ -234,7 +234,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
                   quantity={token.amount}
                   isLast={i === displayStablecoins.length - 1}
                   right={
-                    <p className="text-base font-medium text-foreground">{formatCurrency(token.valueUSD)}</p>
+                    <p className="text-base font-medium text-foreground leading-6 h-6">{formatCurrency(token.valueUSD)}</p>
                   }
                 />
               ))}
@@ -258,9 +258,9 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
                   quantity={token.amount}
                   isLast={i === displayCryptoAssets.length - 1}
                   right={
-                    <div>
-                      <p className="text-base font-medium text-foreground mb-1">{formatCurrency(token.valueUSD)}</p>
-                      <p className="text-sm h-4">
+                    <div className="flex flex-col gap-0">
+                      <p className="text-base font-medium text-foreground leading-6 h-6">{formatCurrency(token.valueUSD)}</p>
+                      <p className="text-sm leading-5 h-5">
                         {token.profit !== 0 && (
                           <span style={{ color: token.profit > 0 ? 'var(--color-positive)' : 'var(--color-negative)' }}>
                             {token.profit > 0 ? '+' : '-'}{formatCurrency(Math.abs(token.profit))}

@@ -50,8 +50,8 @@ function TokenCardInner({ token, quantity, right, tagKey, descriptionKey }: Pick
       </div>
       <div className="flex-1 min-w-0">
         {/* Row 1: name + tag + verified */}
-        <div className="flex items-center gap-1.5 min-w-0">
-          <span className="text-base font-semibold text-foreground truncate">{token.name}</span>
+        <div className="flex items-center gap-1.5 min-w-0 h-6">
+          <span className="text-base font-semibold text-foreground truncate leading-6">{token.name}</span>
           {tag && (
             <span className="shrink-0 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide rounded-md bg-primary-container/60 text-on-primary-container">
               {tag}
@@ -63,15 +63,17 @@ function TokenCardInner({ token, quantity, right, tagKey, descriptionKey }: Pick
         </div>
         {/* Row 2: description when available, otherwise symbol + quantity */}
         {description ? (
-          <p className="text-xs text-on-surface-variant/60 truncate mt-1">{description}</p>
+          <p className="text-xs text-on-surface-variant/60 truncate h-5 leading-5">{description}</p>
         ) : (
-          <span className="text-sm text-on-surface-variant/60">
+          <span className="text-sm text-on-surface-variant/60 block h-5 leading-5">
             {quantity !== undefined && quantity !== "" ? `${quantity} ` : ""}{token.symbol}
           </span>
         )}
       </div>
       {right !== undefined && (
-        <div className="shrink-0 text-right flex items-center">{right}</div>
+        <div className="shrink-0 text-right flex flex-col justify-between h-11">
+          {right}
+        </div>
       )}
     </>
   )
