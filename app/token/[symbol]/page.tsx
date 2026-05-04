@@ -78,25 +78,24 @@ const getTokenData = (tokenBalances: Record<string, any>, tokenSymbol: string): 
 function generateCandlestickData(basePrice: number, period: string) {
   const points = period === "1H" ? 12 : period === "1D" ? 24 : period === "1W" ? 14 : 20
   const data = []
-  let price = basePrice * 0.97
+  let price = basePrice * 0.95
+  
   for (let i = 0; i < points; i++) {
     const open = price
     const change = (Math.random() - 0.48) * basePrice * 0.03
-    const close = Math.max(price + change, basePrice * 0.85)
-    const high = Math.max(open, close) + Math.random() * basePrice * 0.01
-    const low = Math.min(open, close) - Math.random() * basePrice * 0.01
+    const close = Math.max(price + change, basePrice * 0.8)
+    const high = Math.max(open, close) + Math.random() * basePrice * 0.015
+    const low = Math.min(open, close) - Math.random() * basePrice * 0.015
     const isUp = close >= open
+    
     data.push({
       time: `${i}`,
       open,
       high,
       low,
       close,
-      // For stacked bar chart: bottom wick, body, top wick
-      bottomWick: low,
-      body: [Math.min(open, close), Math.max(open, close)],
-      topWick: high,
       isUp,
+      body: [Math.min(open, close), Math.max(open, close)],
     })
     price = close
   }
@@ -236,7 +235,7 @@ export default function TokenDetailPage() {
   // Calculate payToken balance in fiat (current currency)
   const payTokenFiatValue = paymentTokenBalance * payTokenPriceUsd
 
-  const chartData = generateCandlestickData(token.priceNum, activePeriod)
+  const chartData = useMemo(() => generateCandlestickData(token.priceNum, activePeriod), [token.priceNum, activePeriod])
 
   // Buy computed values - input is in fiat currency
   const buyAmountNum = parseFloat(buyAmount) || 0 // Fiat amount (e.g. $100)
@@ -247,12 +246,14 @@ export default function TokenDetailPage() {
   // Check if exceeds balance based on fiat value
   const buyExceedsBalance = buyAmountNum > 0 && buyAmountNum > payTokenFiatValue + 0.0001
 
-  // Sell computed values
-  const sellAmountNum = parseFloat(sellAmount) || 0
-  const sellTokenAmount = sellAmountNum // Amount in current token
-  const sellUsdtAmount = (sellAmountNum * token.usdtRate).toFixed(2)
+  // Sell computed values - input is in fiat currency (same as buy)
+  const sellAmountNum = parseFloat(sellAmount) || 0 // Fiat amount
+  const tokenPriceInFiat = token.priceNum * (EXCHANGE_RATES[currency] ?? 1)
+  const sellTokenAmount = tokenPriceInFiat > 0 ? sellAmountNum / tokenPriceInFiat : 0 // Token amount to sell
+  const sellUsdtAmount = (sellTokenAmount * token.usdtRate).toFixed(2)
+  const availableTokenFiatValue = availableToken * tokenPriceInFiat // Available balance in fiat
   // Use small epsilon for floating point comparison to avoid precision issues
-  const sellExceedsBalance = sellTokenAmount > 0 && sellTokenAmount > availableToken + 0.0001
+  const sellExceedsBalance = sellAmountNum > 0 && sellAmountNum > availableTokenFiatValue + 0.0001
 
   function handleBuyClick() {
     setTradeType("buy")
@@ -289,8 +290,8 @@ export default function TokenDetailPage() {
   }
   
   function handleSellAmountPercent(percent: number) {
-    const base = availableToken
-    setSellAmount((base * percent / 100).toFixed(4))
+    const fiatValue = availableTokenFiatValue * percent / 100
+    setSellAmount(fiatValue.toFixed(2))
   }
   
   function handleSellKeyPress(key: string) {
@@ -340,30 +341,36 @@ export default function TokenDetailPage() {
         toAmount: `+${receiveAmt}`,
       })
     } else if (tradeType === "sell" && sellTokenAmount > 0) {
-      const receiveAmt = parseFloat(sellUsdtAmount)
+      // Sell: user sells current token, receives receiveToken (e.g., USDC)
+      const receiveTokenData = WHITELIST_TOKENS.find(t => t.symbol === receiveToken.symbol)
+      const receiveTokenPrice = receiveTokenData?.priceNum || 1
+      // Calculate how much receiveToken user will get based on USD value
+      const sellUsdValue = sellTokenAmount * token.priceNum
+      const receiveAmt = sellUsdValue / receiveTokenPrice
+      
       swapTokens(
         token.symbol,
         sellTokenAmount,
         token.name,
         token.logo,
-        token.usdtRate,
-        paymentToken.symbol,
+        token.priceNum,
+        receiveToken.symbol,
         receiveAmt,
-        paymentToken.name,
-        paymentToken.logo,
-        1
+        receiveToken.name,
+        receiveToken.logo,
+        receiveTokenPrice
       )
       
       addTransaction({
         type: "swap",
         status: "success",
-        symbol: paymentToken.symbol,
-        amount: `+${receiveAmt}`,
-        usdValue: receiveAmt,
+        symbol: receiveToken.symbol,
+        amount: `+${receiveAmt.toFixed(6)}`,
+        usdValue: sellUsdValue,
         fromSymbol: token.symbol,
-        fromAmount: `-${sellTokenAmount}`,
-        toSymbol: paymentToken.symbol,
-        toAmount: `+${receiveAmt}`,
+        fromAmount: `-${sellTokenAmount.toFixed(6)}`,
+        toSymbol: receiveToken.symbol,
+        toAmount: `+${receiveAmt.toFixed(6)}`,
       })
     }
   }
@@ -443,9 +450,11 @@ export default function TokenDetailPage() {
                 <Tooltip
                   contentStyle={{ background: "var(--surface-container-high)", border: "1px solid var(--outline-variant)", borderRadius: 8 }}
                   labelStyle={{ color: "var(--on-surface-variant)", fontSize: 12 }}
-                  formatter={(value: number | number[], name: string) => {
-                    if (Array.isArray(value)) return [`$${value[0].toFixed(2)} - $${value[1].toFixed(2)}`, t("token.range")]
-                    return [`$${value.toFixed(2)}`, name === "high" ? t("token.high") : name === "low" ? t("token.low") : t("token.price")]
+                  formatter={(value: number | number[]) => {
+                    if (Array.isArray(value)) {
+                      return [`$${value[0].toFixed(2)} - $${value[1].toFixed(2)}`, ""]
+                    }
+                    return [`$${value.toFixed(2)}`, ""]
                   }}
                 />
                 {/* Wick lines */}
@@ -456,14 +465,17 @@ export default function TokenDetailPage() {
                       { x: entry.time, y: entry.low },
                       { x: entry.time, y: entry.high }
                     ]}
-                    stroke={entry.isUp ? "#30a46c" : "#e5484d"}
+                    stroke={entry.isUp ? "var(--color-positive)" : "var(--color-negative)"}
                     strokeWidth={1}
                   />
                 ))}
                 {/* Candle bodies */}
-                <Bar dataKey="body" barSize={8}>
+                <Bar dataKey="body" barSize={6} radius={[1, 1, 0, 0]}>
                   {chartData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.isUp ? "#30a46c" : "#e5484d"} />
+                    <Cell
+                      key={`cell-${index}`}
+                      fill={entry.isUp ? "var(--color-positive)" : "var(--color-negative)"}
+                    />
                   ))}
                 </Bar>
               </ComposedChart>
@@ -558,15 +570,13 @@ export default function TokenDetailPage() {
       <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-5 pb-10 pt-4 border-t border-outline-variant/30 flex gap-4 bg-background">
         <button
           onClick={handleBuyClick}
-          className="flex-1 h-12 rounded-2xl text-sm font-semibold transition-all active:scale-[0.98]"
-          style={{ backgroundColor: 'rgba(12,166,120,0.15)', color: 'var(--positive, #0CA678)' }}
+          className="flex-1 h-12 rounded-2xl bg-primary-container text-on-primary-container text-sm font-semibold transition-all active:scale-[0.98] glow-primary"
         >
           {t("token.buy")}
         </button>
         <button
           onClick={handleSellClick}
-          className="flex-1 h-12 rounded-2xl text-sm font-semibold transition-all active:scale-[0.98]"
-          style={{ backgroundColor: 'rgba(226,75,74,0.12)', color: 'var(--negative, #E24B4A)' }}
+          className="flex-1 h-12 rounded-2xl bg-primary-container text-on-primary-container text-sm font-semibold transition-all active:scale-[0.98] glow-primary"
         >
           {t("token.sell")}
         </button>
@@ -690,8 +700,8 @@ export default function TokenDetailPage() {
             <div className="flex-1 flex items-center justify-center">
               <TradeAmountDisplay
                 amount={sellAmount || "0"}
-                currencySymbol=""
-                availableBalance={`${availableToken.toFixed(4)} ${token.symbol} ${t("token.available")}`}
+                currencySymbol={currencyInfo.symbol}
+                availableBalance={`${formatCurrency(availableTokenFiatValue)} ${t("token.available")}`}
               />
             </div>
 
@@ -738,7 +748,7 @@ export default function TokenDetailPage() {
           paySymbol: tradeType === "buy" ? payToken.symbol : token.symbol,
           // For buy: payAmount is the amount of payToken (calculated from fiat input)
           // For sell: payAmount is the amount of current token
-          payAmount: tradeType === "buy" ? buyPayTokenAmount.toFixed(6) : sellAmount,
+          payAmount: tradeType === "buy" ? buyPayTokenAmount.toFixed(6) : sellTokenAmount.toFixed(6),
           payLogo: tradeType === "buy" ? payToken.logo : token.logo,
           receiveSymbol: tradeType === "buy" ? token.symbol : receiveToken.symbol,
           receiveAmount: tradeType === "buy" ? buyTokenReceive : sellUsdtAmount,

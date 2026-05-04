@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useMemo } from "react"
+import { useState, useEffect, useMemo, useRef } from "react"
 import { ChevronLeft, ChevronRight, Search, Clipboard, QrCode, Clock, ArrowUpDown, Wallet, AlertTriangle, Copy, ChevronDown, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TradeAmountDisplay } from "@/components/trade-amount-display"
@@ -69,6 +69,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const [showConfirmDialog, setShowConfirmDialog] = useState(false)
   const [showTxDetails, setShowTxDetails] = useState(false)
 
+  const prevOpenRef = useRef(open)
+
   useEffect(() => {
     if (!open) {
       setTimeout(() => {
@@ -77,8 +79,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         setAddressChecking(false); setAddressChecked(false)
         setShowInFiat(false); setShowTxDetails(false)
       }, 300)
-    } else if (open && preselectedToken && initialToken) {
-      // When opening with preselectedToken, initialize to step 2
+    } else if (open && !prevOpenRef.current && preselectedToken && initialToken) {
+      // Only initialize when open transitions from false to true
       setStep(2)
       setSelectedToken(initialToken)
       setAddress("")
@@ -92,6 +94,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
       setShowInFiat(false)
       setShowTxDetails(false)
     }
+    prevOpenRef.current = open
   }, [open, preselectedToken, initialToken])
 
   // Address scanning animation when entering step 3
@@ -168,12 +171,9 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   }
 
   const handleConfirmDialog = () => {
-    setShowConfirmDialog(false)
-    if (step === 4) {
-      handleConfirmSend()
-    } else {
-      proceedToAiCheck()
-    }
+    handleConfirmSend()
+    // Close dialog after state update
+    setTimeout(() => setShowConfirmDialog(false), 0)
   }
 
   const handleConfirmSend = () => {
