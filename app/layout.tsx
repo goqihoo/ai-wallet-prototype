@@ -124,7 +124,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans antialiased bg-background" suppressHydrationWarning>
+      <body className="font-sans antialiased" suppressHydrationWarning>
         <AppThemeProvider>
           <LanguageProvider>
             <CurrencyProvider>
