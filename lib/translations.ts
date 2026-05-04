@@ -241,6 +241,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "explore.aave": "Largest decentralized lending protocol for crypto",
     "explore.link": "Decentralized oracle network, connects blockchain to real-world data",
     "explore.uni": "Most used decentralized exchange protocol globally",
+    "explore.usdc": "Dollar stablecoin issued by Circle, 1:1 backed by USD",
+    "explore.usdt": "World's most widely used dollar stablecoin",
     // markets
     "markets.change": "Change",
     "markets.favorites": "Favorites",
@@ -862,7 +864,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "exchange.enterWallet": "เข้ากระเป๋า",
     "exchange.backupMnemonic": "สำรองวลีกู้คืนกระเป๋า",
     "home.hiddenTokens": "ซ่อน {count} รายการโทเค็น",
-    "home.joinNow": "เข้าร่วมเลย",
+    "home.joinNow": "เข้าร่วมเล��",
     "home.learnWhy": "ทำไมถึงซ่อนบางโทเค็น",
     "home.myAssets": "สินทรัพย์ของฉัน",
     "home.stableAssets": "สินทรัพย์ที่เสถียร",
@@ -898,6 +900,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "explore.aave": "โปรโตคอลการให้ยืมแบบกระจายศูนย์ที่ใหญ่ที่สุดสำหรับคริปโต",
     "explore.link": "เครือข่ายออราเคิลแบบกระจายศูนย์ เชื่อมต่อบล็อคเชนกับข้อมูลในโลกจริง",
     "explore.uni": "โปรโตคอลแลกเปลี่ยนแบบกระจายศูนย์ที่ใช้มากที่สุดในโลก",
+    "explore.usdc": "สกุลเงินเสถียรดอลลาร์ออกโดย Circle หนุนหลัง 1:1 ด้วย USD",
+    "explore.usdt": "สกุลเงินเสถียรดอลลาร์ที่ใช้กันมากที่สุดในโลก",
     // markets
     "markets.change": "เปลี่ยนแปลง",
     "markets.favorites": "รายการโปรด",
@@ -1070,7 +1074,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "theme.groupDark": "มืด",
     "theme.groupLight": "สว่าง",
     "theme.violet": "Violet",
-    "theme.violetDesc": "ม่วงกาแล็กซี — สไตล์ AI สุดล้ำ ใช้โดย DeFi ชั้นนำ",
+    "theme.violetDesc": "ม่วงกาแล็กซี — ���ไตล์ AI สุดล้ำ ใช้โดย DeFi ชั้นนำ",
     "theme.lavender": "Lavender",
     "theme.lavenderDesc": "ฟ้าโคบอลต์ — ความน่าเชื่อถือระดับสถาบัน",
     "theme.azure": "Azure",
@@ -1473,6 +1477,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "explore.aave": "Giao thức cho vay phi tập trung lớn nhất cho tiền điện tử",
     "explore.link": "Mạng oracle phi tập trung, kết nối blockchain với dữ liệu thế giới thực",
     "explore.uni": "Giao thức trao đổi phi tập trung được sử dụng nhiều nhất trên toàn cầu",
+    "explore.usdc": "Stablecoin đô la do Circle phát hành, được bảo đảm 1:1 bằng USD",
+    "explore.usdt": "Stablecoin đô la được sử dụng rộng rãi nhất thế giới",
     // markets
     "markets.change": "Thay đổi",
     "markets.favorites": "Yêu thích",
@@ -2055,6 +2061,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "explore.aave": "Protokol peminjaman terdesentralisasi terbesar untuk kripto",
     "explore.link": "Jaringan oracle terdesentralisasi, menghubungkan blockchain dengan data dunia nyata",
     "explore.uni": "Protokol pertukaran terdesentralisasi yang paling banyak digunakan di dunia",
+    "explore.usdc": "Stablecoin dolar yang diterbitkan Circle, didukung 1:1 oleh USD",
+    "explore.usdt": "Stablecoin dolar yang paling banyak digunakan di dunia",
     // markets
     "markets.change": "Perubahan",
     "markets.favorites": "Favorit",
@@ -2640,6 +2648,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "explore.aave": "Protokol pinjaman terdesentralisasi terbesar untuk kripto",
     "explore.link": "Rangkaian oracle terdesentralisasi, sambungkan blockchain dengan data dunia sebenar",
     "explore.uni": "Protokol pertukaran terdesentralisasi yang paling banyak digunakan di dunia",
+    "explore.usdc": "Stablecoin dolar yang diterbitkan Circle, disokong 1:1 oleh USD",
+    "explore.usdt": "Stablecoin dolar yang paling banyak digunakan di dunia",
     // markets
     "markets.change": "Perubahan",
     "markets.favorites": "Kegemaran",
@@ -3060,7 +3070,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "backup.warning": "请勿分享您的助记词",
     "backup.warningTitle": "保护您的助记词",
     "backup.warningDesc": "助记词是您钱包的最高权限密钥，请妥善保管并离线存储。",
-    "backup.checkboxSimple": "我已了解风险",
+    "backup.checkboxSimple": "我已���解风险",
     "backup.writeDown": "按顺序抄写这些单词",
     "backup.yourMnemonic": "您的助记词",
     // biometric
@@ -3221,6 +3231,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "explore.aave": "加密货币最大的去中心化借贷协议",
     "explore.link": "去中心化预言机网络，连接区块链与真实数据",
     "explore.uni": "全球使用最广泛的去中心化交易所协议",
+    "explore.usdc": "Circle发行的美元稳定币，1:1 由美元支持",
+    "explore.usdt": "全球使用最广泛的美元稳定币",
     // markets
     "markets.change": "涨跌幅",
     "markets.favorites": "收藏",

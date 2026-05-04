@@ -49,20 +49,25 @@ function TokenCardInner({ token, quantity, right, tagKey, descriptionKey }: Pick
         />
       </div>
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="text-base font-semibold text-foreground">{token.name}</span>
+        {/* Row 1: name + verified + tag */}
+        <div className="flex items-center gap-1.5 min-w-0">
+          <span className="text-sm font-semibold text-foreground truncate">{token.name}</span>
           {token.verified && (
-            <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/50 shrink-0" strokeWidth={1.5} />
+            <ShieldCheck className="w-3 h-3 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
           )}
           {tag && (
-            <span className="px-1.5 py-0.5 text-[9px] font-semibold tracking-wide rounded-md bg-primary-container/60 text-on-primary-container">
+            <span className="shrink-0 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide rounded-md bg-primary-container/60 text-on-primary-container">
               {tag}
             </span>
           )}
         </div>
-        <span className="text-sm text-on-surface-variant/70">{quantity !== undefined && quantity !== "" ? `${quantity} ` : ""}{token.symbol}</span>
-        {description && (
-          <p className="text-xs text-on-surface-variant/60 mt-0.5 line-clamp-1">{description}</p>
+        {/* Row 2: description when available, otherwise symbol + quantity */}
+        {description ? (
+          <p className="text-xs text-on-surface-variant/60 truncate mt-0.5">{description}</p>
+        ) : (
+          <span className="text-xs text-on-surface-variant/60">
+            {quantity !== undefined && quantity !== "" ? `${quantity} ` : ""}{token.symbol}
+          </span>
         )}
       </div>
       {right !== undefined && (
