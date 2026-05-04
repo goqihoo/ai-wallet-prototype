@@ -1614,7 +1614,7 @@ body {
 
 /* ═══════════════════════════════════════════════════════════���═══
    PRIMARY COLOR SYSTEM — Three tiers for different use cases
-════════════════����══════════════════════════════════════════════ */
+════════════════������══════════════════════════════════════════════ */
 
 /* Tier 1: Strong Primary — High emphasis actions (buttons, CTAs) */
 .bg-primary-strong {
@@ -1775,6 +1775,15 @@ body {
   box-shadow: 
     0 1px 2px rgba(0, 0, 0, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Hide scrollbar while keeping scroll functionality */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes check-draw {

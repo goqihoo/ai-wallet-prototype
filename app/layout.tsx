@@ -7,6 +7,7 @@ import { LanguageProvider } from '@/lib/language-context'
 import { AppThemeProvider } from '@/lib/theme-context'
 import { CurrencyProvider } from '@/lib/currency-context'
 import { PasswordGuard } from '@/components/password-guard'
+import { TokenCacheInitializer } from '@/components/token-cache-initializer'
 import './globals.css'
 
 const inter = Inter({ 
@@ -125,6 +126,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased bg-background" suppressHydrationWarning>
+        <TokenCacheInitializer />
         <AppThemeProvider>
           <LanguageProvider>
             <CurrencyProvider>

@@ -1,9 +1,8 @@
 "use client"
 
 import { useState, useMemo, useEffect } from "react"
-import { Star, ChevronUp, ChevronDown, ChevronsUpDown, ShieldCheck } from "lucide-react"
+import { Star, ShieldCheck, TrendingUp, TrendingDown } from "lucide-react"
 import Link from "next/link"
-
 import Image from "next/image"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
@@ -11,104 +10,287 @@ import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"
 import { SearchInput } from "@/components/search-input"
 import { useCurrency } from "@/lib/currency-context"
-import { truncateMiddle } from "@/lib/truncate-middle"
-import { WHITELIST_TOKENS, isStablecoin } from "@/lib/whitelist-tokens"
+import { useWallet } from "@/lib/wallet-context"
+import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
-const tokens = WHITELIST_TOKENS
-  .filter(t => !isStablecoin(t.symbol))
-  .map((t, i) => ({
-    rank: i + 1,
-    symbol: t.symbol,
-    name: t.name,
-    logo: t.logo,
-    volume: t.volume,
-    priceNum: t.priceNum,
-    change: t.change,
-    verified: true,
-  }))
+// ─── Explore groups ───────────────────────────────────────────────────────────
+
+const EXPLORE_GROUPS = [
+  {
+    id: "rwa",
+    labelKey: "explore.realWorldAssets",
+    tokens: [
+      { symbol: "PAXG", tag: "Gold", description: { en: "Backed by real gold bars", "zh-CN": "由实物黄金支持" } },
+      { symbol: "USDY", tag: "US Treasury", description: { en: "Earn 4–5% yield on your dollars", "zh-CN": "美元收益约4–5%" } },
+    ],
+  },
+  {
+    id: "bluechip",
+    labelKey: "explore.blueChipCrypto",
+    tokens: [
+      { symbol: "ETH", tag: undefined, description: { en: "Leading smart contract platform", "zh-CN": "领先的智能合约平台" } },
+      { symbol: "cbBTC", tag: undefined, description: { en: "Bitcoin on Base chain", "zh-CN": "Base链上的比特币" } },
+    ],
+  },
+  {
+    id: "defi",
+    labelKey: "explore.defiBlueChip",
+    tokens: [
+      { symbol: "AAVE", tag: undefined, description: { en: "DeFi lending protocol", "zh-CN": "DeFi借贷协议" } },
+      { symbol: "LINK", tag: undefined, description: { en: "DeFi oracle protocol", "zh-CN": "DeFi预言机协议" } },
+      { symbol: "UNI", tag: undefined, description: { en: "Leading DEX protocol", "zh-CN": "领先的DEX协议" } },
+    ],
+  },
+]
+
+const getTokenData = (symbol: string) => WHITELIST_TOKENS.find((t) => t.symbol === symbol) ?? null
+
+// ─── Token Card ───────────────────────────────────────────────────────────────
+
+function TokenCard({
+  symbol,
+  tag,
+  description,
+  isLightMode,
+  isFavorite,
+  onToggleFavorite,
+  formatCurrency,
+}: {
+  symbol: string
+  tag?: string
+  description: { en: string; "zh-CN": string }
+  isLightMode: boolean
+  isFavorite: boolean
+  onToggleFavorite: (symbol: string) => void
+  formatCurrency: (n: number, opts?: { showSymbol?: boolean }) => string
+}) {
+  const token = getTokenData(symbol)
+  if (!token) return null
+
+  const isUp = token.change >= 0
+
+  return (
+    <Link
+      href={`/token/${symbol}`}
+      prefetch
+      className={`relative flex flex-col rounded-2xl p-4 transition-all active:scale-95 ${
+        isLightMode
+          ? "bg-surface-container/70 border border-outline-variant/20"
+          : "bg-surface-container-high/40 border border-outline-variant/10"
+      }`}
+    >
+      {/* Favorite star */}
+      <button
+        onClickCapture={(e) => {
+          e.preventDefault()
+          e.stopPropagation()
+          onToggleFavorite(symbol)
+        }}
+        className="absolute top-3 right-3 p-0.5 rounded-full"
+        aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+      >
+        <Star
+          className={`w-3.5 h-3.5 transition-colors ${
+            isFavorite ? "text-amber-400 fill-amber-400" : "text-on-surface-variant/30"
+          }`}
+        />
+      </button>
+
+      {/* Icon */}
+      <div className="mb-3">
+        {token.logo ? (
+          <Image
+            src={token.logo}
+            alt={symbol}
+            width={44}
+            height={44}
+            className="w-11 h-11 rounded-full"
+          />
+        ) : (
+          <div className="w-11 h-11 rounded-full bg-primary-container flex items-center justify-center text-base font-bold text-on-primary-container">
+            {symbol.charAt(0)}
+          </div>
+        )}
+      </div>
+
+      {/* Symbol + tag row */}
+      <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
+        <span className="text-sm font-semibold text-foreground leading-none">{symbol}</span>
+        <ShieldCheck className="w-3 h-3 text-on-surface-variant/35 shrink-0" strokeWidth={1.5} />
+        {tag && (
+          <span className="px-1.5 py-0.5 text-[9px] font-semibold tracking-wide rounded-md bg-primary-container/60 text-on-primary-container">
+            {tag}
+          </span>
+        )}
+      </div>
+
+      {/* Description */}
+      <p className="text-[11px] text-on-surface-variant leading-snug mb-3 line-clamp-2 flex-1">
+        {description.en}
+      </p>
+
+      {/* Price + change */}
+      <div className="mt-auto">
+        <p className="text-sm font-semibold text-foreground mb-1">
+          {formatCurrency(token.priceNum, { showSymbol: true })}
+        </p>
+        <span
+          className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg text-[11px] font-semibold"
+          style={{
+            color: isUp ? "var(--color-positive)" : "var(--color-negative)",
+            backgroundColor: isUp ? "var(--color-positive-bg)" : "var(--color-negative-bg)",
+          }}
+        >
+          {isUp ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
+          {isUp ? "+" : ""}
+          {token.change.toFixed(2)}%
+        </span>
+      </div>
+    </Link>
+  )
+}
+
+// ─── Favorites list row ───────────────────────────────────────────────────────
+
+function FavoriteRow({
+  symbol,
+  isLightMode,
+  onToggleFavorite,
+  formatCurrency,
+}: {
+  symbol: string
+  isLightMode: boolean
+  onToggleFavorite: (symbol: string) => void
+  formatCurrency: (n: number, opts?: { showSymbol?: boolean }) => string
+}) {
+  const token = getTokenData(symbol)
+  if (!token) return null
+
+  const isUp = token.change >= 0
+
+  return (
+    <div
+      className={`border-b last:border-b-0 ${
+        isLightMode ? "border-outline-variant/25" : "border-outline-variant/35"
+      }`}
+    >
+      <Link
+        href={`/token/${symbol}`}
+        prefetch
+        className={`flex items-center gap-3 px-5 py-3.5 transition-colors active:opacity-70 ${
+          isLightMode ? "hover:bg-surface-container/50" : "hover:bg-surface-container-high/30"
+        }`}
+      >
+        {token.logo ? (
+          <Image src={token.logo} alt={symbol} width={40} height={40} className="w-10 h-10 rounded-full shrink-0" />
+        ) : (
+          <div className="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-sm font-bold text-on-primary-container shrink-0">
+            {symbol.charAt(0)}
+          </div>
+        )}
+
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-1 mb-0.5">
+            <span className="text-sm font-semibold text-foreground">{symbol}</span>
+            <ShieldCheck className="w-3 h-3 text-on-surface-variant/35 shrink-0" strokeWidth={1.5} />
+          </div>
+          <p className="text-xs text-on-surface-variant truncate">{token.name}</p>
+        </div>
+
+        <div className="shrink-0 text-right">
+          <p className="text-sm font-medium text-foreground mb-0.5">
+            {formatCurrency(token.priceNum, { showSymbol: true })}
+          </p>
+          <span
+            className="inline-flex items-center justify-center px-2 py-0.5 rounded-lg text-xs font-semibold"
+            style={{
+              color: isUp ? "var(--color-positive)" : "var(--color-negative)",
+              backgroundColor: isUp ? "var(--color-positive-bg)" : "var(--color-negative-bg)",
+            }}
+          >
+            {isUp ? "+" : ""}
+            {token.change.toFixed(2)}%
+          </span>
+        </div>
+
+        <button
+          onClickCapture={(e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            onToggleFavorite(symbol)
+          }}
+          className="shrink-0 p-1"
+        >
+          <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
+        </button>
+      </Link>
+    </div>
+  )
+}
+
+// ─── Page ─────────────────────────────────────────────────────────────────────
 
 type TabType = "hot" | "favorites"
-
-type SortField = "name" | "volume" | "price" | "change"
-type SortDir = "asc" | "desc" | "none"
-
-function SortIcon({ field, sortField, sortDir }: { field: SortField; sortField: SortField; sortDir: SortDir }) {
-  if (sortField !== field || sortDir === "none") return <ChevronsUpDown className="w-3 h-3 opacity-40" />
-  return sortDir === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />
-}
 
 export default function MarketsPage() {
   const { t } = useTranslation()
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === "light"
-  const { formatCurrency, currencyInfo } = useCurrency()
+  const { formatCurrency } = useCurrency()
+  const { tokenBalances } = useWallet()
+
   const [search, setSearch] = useState("")
-  const [sortField, setSortField] = useState<SortField>("volume")
-  const [sortDir, setSortDir] = useState<SortDir>("desc")
   const [activeTab, setActiveTab] = useState<TabType>("hot")
   const [favorites, setFavorites] = useState<string[]>([])
 
-  // Load favorites from localStorage
+  // Load favorites from localStorage and auto-add tokens with balance
   useEffect(() => {
-    const saved = localStorage.getItem("market_favorites")
-    if (saved) {
-      try {
-        setFavorites(JSON.parse(saved))
-      } catch {}
-    }
-  }, [])
+    try {
+      const saved = localStorage.getItem("market_favorites")
+      let favoriteList = saved ? JSON.parse(saved) : []
+      
+      // Auto-add tokens that have balance
+      const tokensWithBalance = Object.keys(tokenBalances)
+      const mergedFavorites = Array.from(new Set([...favoriteList, ...tokensWithBalance]))
+      
+      setFavorites(mergedFavorites)
+      localStorage.setItem("market_favorites", JSON.stringify(mergedFavorites))
+    } catch {}
+  }, [tokenBalances])
 
-  // Save favorites to localStorage
   const toggleFavorite = (symbol: string) => {
-    setFavorites(prev => {
-      const newFavorites = prev.includes(symbol)
-        ? prev.filter(s => s !== symbol)
-        : [...prev, symbol]
-      localStorage.setItem("market_favorites", JSON.stringify(newFavorites))
-      return newFavorites
+    setFavorites((prev) => {
+      const next = prev.includes(symbol) ? prev.filter((s) => s !== symbol) : [...prev, symbol]
+      localStorage.setItem("market_favorites", JSON.stringify(next))
+      return next
     })
   }
 
-  function handleSort(field: SortField) {
-    if (sortField === field) {
-      setSortDir(d => d === "desc" ? "asc" : d === "asc" ? "none" : "desc")
-    } else {
-      setSortField(field)
-      setSortDir("desc")
-    }
-  }
+  // Filter groups by search
+  const filteredGroups = useMemo(() => {
+    if (!search) return EXPLORE_GROUPS
 
-  const filtered = useMemo(() => {
-    // Filter by tab first
-    let base = activeTab === "favorites"
-      ? tokens.filter(t => favorites.includes(t.symbol))
-      : tokens
+    const q = search.toLowerCase()
+    return EXPLORE_GROUPS.map((group) => ({
+      ...group,
+      tokens: group.tokens.filter((tok) => {
+        const data = getTokenData(tok.symbol)
+        return (
+          tok.symbol.toLowerCase().includes(q) ||
+          data?.name.toLowerCase().includes(q) ||
+          tok.description.en.toLowerCase().includes(q)
+        )
+      }),
+    })).filter((g) => g.tokens.length > 0)
+  }, [search])
 
-    // Then filter by search
-    const searched = base.filter(t =>
-      t.symbol.toLowerCase().includes(search.toLowerCase()) ||
-      t.name.toLowerCase().includes(search.toLowerCase())
-    )
-    if (sortDir === "none") return searched
-    return [...searched].sort((a, b) => {
-      let diff = 0
-      if (sortField === "name") diff = a.symbol.localeCompare(b.symbol)
-      else if (sortField === "volume") diff = parseFloat(a.volume) - parseFloat(b.volume)
-      else if (sortField === "price") diff = a.priceNum - b.priceNum
-      else if (sortField === "change") diff = a.change - b.change
-      return sortDir === "asc" ? diff : -diff
-    })
-  }, [search, sortField, sortDir, activeTab, favorites])
-
-  const divider = isLightMode
-    ? "border-b border-outline-variant/30"
-    : "border-b border-outline-variant/40"
+  const cardProps = { isLightMode, onToggleFavorite: toggleFavorite, formatCurrency }
 
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-background">
       <WalletHeader />
 
-      {/* Tabs */}
+      {/* Tabs + search */}
       <div className="px-5 pb-3 shrink-0">
         <div className="flex gap-2 mb-3">
           <button
@@ -134,116 +316,62 @@ export default function MarketsPage() {
           </button>
         </div>
 
-        {/* Search */}
-        <SearchInput
-          value={search}
-          onChange={setSearch}
-          placeholder={t("markets.searchPlaceholder")}
-        />
+        <SearchInput value={search} onChange={setSearch} placeholder={t("markets.searchPlaceholder")} />
       </div>
 
-      {/* Column headers */}
-      <div className={`px-5 py-3 shrink-0 ${divider}`}>
-        <div className="flex items-center gap-4">
-          {/* Icon placeholder */}
-          <div className="w-9 shrink-0" />
-
-          {/* Name col */}
-          <div className="flex-1 min-w-0 text-left text-xs text-on-surface-variant font-medium">
-            {t("markets.name")}
-          </div>
-
-          {/* Price col */}
-          <button
-            onClick={() => handleSort("price")}
-            className="w-24 shrink-0 flex items-center justify-end gap-0.5 text-xs text-on-surface-variant font-medium"
-          >
-            {t("markets.price")} <span className="text-on-surface-variant/60 text-xs">({currencyInfo.symbol})</span>
-            <SortIcon field="price" sortField={sortField} sortDir={sortDir} />
-          </button>
-
-          {/* Change col */}
-          <button
-            onClick={() => handleSort("change")}
-            className="w-20 shrink-0 flex items-center justify-end gap-0.5 text-xs text-on-surface-variant font-medium"
-          >
-            {t("markets.change")}
-            <SortIcon field="change" sortField={sortField} sortDir={sortDir} />
-          </button>
-        </div>
-      </div>
-
-      {/* Token list */}
+      {/* Content */}
       <div className="flex-1 overflow-y-auto pb-24 min-h-0">
-        {filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center pt-16 gap-3">
-            <Star className={`w-10 h-10 text-on-surface-variant ${activeTab === "favorites" ? "fill-on-surface-variant/20" : ""}`} />
-            <p className="text-sm text-on-surface-variant">
-              {activeTab === "favorites" ? t("markets.noFavorites") : t("markets.noResults")}
-            </p>
+        {activeTab === "hot" ? (
+          filteredGroups.length === 0 ? (
+            <div className="flex flex-col items-center justify-center pt-20 gap-3">
+              <p className="text-sm text-on-surface-variant">{t("markets.noResults")}</p>
+            </div>
+          ) : (
+            <div className="py-1 space-y-6">
+              {filteredGroups.map((group) => (
+                <section key={group.id}>
+                  {/* Group header */}
+                  <div className="px-5 mb-3">
+                    <h2 className="text-sm font-semibold text-foreground">
+                      {t(group.labelKey as any)}
+                    </h2>
+                  </div>
+
+                  {/* Card grid */}
+                  <div className="grid grid-cols-2 gap-3 px-5">
+                    {group.tokens.map((tok) => (
+                      <TokenCard
+                        key={tok.symbol}
+                        symbol={tok.symbol}
+                        tag={tok.tag}
+                        description={tok.description}
+                        isFavorite={favorites.includes(tok.symbol)}
+                        isLightMode={isLightMode}
+                        onToggleFavorite={toggleFavorite}
+                        formatCurrency={formatCurrency}
+                      />
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          )
+        ) : favorites.length === 0 ? (
+          <div className="flex flex-col items-center justify-center pt-20 gap-3">
+            <Star className="w-12 h-12 text-on-surface-variant/20 fill-on-surface-variant/10" />
+            <p className="text-sm text-on-surface-variant">{t("markets.noFavorites")}</p>
           </div>
         ) : (
           <div>
-              {filtered.map((token) => {
-              const isUp = token.change >= 0
-              return (
-                <div key={token.symbol} className={`${divider} last:border-b-0`}>
-                  <Link
-                    href={`/token/${token.symbol}`}
-                    prefetch={true}
-                    className={`flex items-center gap-4 px-5 py-[18px] transition-colors active:opacity-70 ${isLightMode ? "hover:bg-surface-container/60" : "hover:bg-surface-container-high/40"}`}
-                  >
-                    {/* Token icon */}
-                    {token.logo ? (
-                      <Image
-                        src={token.logo}
-                        alt={token.symbol}
-                        width={36}
-                        height={36}
-                        className="w-9 h-9 shrink-0 rounded-full"
-                      />
-                    ) : (
-                      <div className="w-9 h-9 shrink-0 rounded-full bg-surface-container-highest flex items-center justify-center text-sm font-bold text-on-surface-variant">
-                        {token.symbol.charAt(0)}
-                      </div>
-                    )}
-
-                      {/* Name + Full Name */}
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1.5 mb-1">
-                          <span className="text-sm font-medium text-foreground">{token.symbol}</span>
-                          {token.verified && (
-                            <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/40 flex-shrink-0" strokeWidth={1.5} />
-                          )}
-                        </div>
-                        <span className="text-xs text-on-surface-variant block truncate" title={token.name}>
-                          {truncateMiddle(token.name, 28)}
-                        </span>
-                      </div>
-
-                      {/* Price */}
-                      <div className="w-24 shrink-0 text-right">
-                        <p className="text-sm font-medium text-foreground">
-                          {formatCurrency(token.priceNum, { showSymbol: false })}
-                        </p>
-                      </div>
-
-                      {/* Change badge */}
-                      <div className="w-20 shrink-0 flex justify-end">
-                        <span
-                          className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-sm font-semibold"
-                          style={{
-                            color: isUp ? "var(--color-positive)" : "var(--color-negative)",
-                            backgroundColor: isUp ? "var(--color-positive-bg)" : "var(--color-negative-bg)"
-                          }}
-                        >
-                          {isUp ? "+" : ""}{token.change.toFixed(2)}%
-                        </span>
-                      </div>
-                    </Link>
-                </div>
-              )
-            })}
+            {favorites.map((symbol) => (
+              <FavoriteRow
+                key={symbol}
+                symbol={symbol}
+                isLightMode={isLightMode}
+                onToggleFavorite={toggleFavorite}
+                formatCurrency={formatCurrency}
+              />
+            ))}
           </div>
         )}
       </div>
