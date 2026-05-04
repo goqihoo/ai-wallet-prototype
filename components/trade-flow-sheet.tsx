@@ -339,18 +339,7 @@ export function TradeFlowSheet({ open, onClose, config }: TradeFlowSheetProps) {
             <p className="text-[32px] font-bold text-primary-container leading-tight">
               +{config.receiveAmount} {config.receiveSymbol}
             </p>
-            <p className="text-sm text-on-surface-variant mt-1 mb-8">{txTime}</p>
-
-            <div className="w-full bg-surface-container-high rounded-2xl p-4 mb-6">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs text-on-surface-variant">{t("token.txHash")}</span>
-                <button onClick={handleCopy} className="flex items-center gap-1 text-xs text-primary-container">
-                  {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copied ? t("token.copied") : t("token.copy")}
-                </button>
-              </div>
-              <p className="text-xs text-foreground break-all leading-relaxed">{txHash}</p>
-            </div>
+            <p className="text-sm text-on-surface-variant mt-1 mb-10">{txTime}</p>
 
             <button
               onClick={handleClose}
