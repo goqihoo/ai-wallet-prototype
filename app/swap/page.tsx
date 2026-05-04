@@ -166,9 +166,9 @@ export default function SwapPage() {
           </div>
 
           {/* Receive Card */}
-          <SwapCard label={t("swap.to")} className="mt-3">
+          <SwapCard label={t("swap.to")} className="mt-3" readonly>
             <div className="flex items-center justify-between mb-3">
-              <p className="text-[36px] font-semibold text-foreground">{receiveAmount}</p>
+              <p className="text-[36px] font-semibold text-foreground/60">{receiveAmount}</p>
               <button
                 onClick={() => setShowReceiveSheet(true)}
                 className="flex items-center gap-2 px-3 py-2 bg-surface-container-highest hover:brightness-110 rounded-full transition-all active:scale-95"
