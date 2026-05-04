@@ -51,9 +51,9 @@ function TokenCardInner({ token, quantity, right, tagKey, descriptionKey }: Pick
       <div className="flex-1 min-w-0">
         {/* Row 1: name + tag + verified */}
         <div className="flex items-center gap-1.5 min-w-0">
-          <span className="text-sm font-semibold text-foreground truncate">{token.name}</span>
+          <span className="text-base font-semibold text-foreground truncate">{token.name}</span>
           {tag && (
-            <span className="shrink-0 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide rounded-md bg-primary-container/60 text-on-primary-container">
+            <span className="shrink-0 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide rounded-md bg-primary-container/60 text-on-primary-container">
               {tag}
             </span>
           )}
@@ -63,9 +63,9 @@ function TokenCardInner({ token, quantity, right, tagKey, descriptionKey }: Pick
         </div>
         {/* Row 2: description when available, otherwise symbol + quantity */}
         {description ? (
-          <p className="text-xs text-on-surface-variant/60 truncate mt-0.5">{description}</p>
+          <p className="text-xs text-on-surface-variant/60 truncate mt-1">{description}</p>
         ) : (
-          <span className="text-xs text-on-surface-variant/60">
+          <span className="text-sm text-on-surface-variant/60">
             {quantity !== undefined && quantity !== "" ? `${quantity} ` : ""}{token.symbol}
           </span>
         )}
@@ -93,8 +93,8 @@ export function TokenCard({ token, selected, onClick, href, quantity, right, cla
       }
 
   const cardClass = isLightMode
-    ? `w-full flex items-center gap-4 px-4 py-4 transition-colors text-left ${!selected ? "hover:bg-surface-container-low" : ""} ${className ?? ""}`
-    : `w-full flex items-center gap-4 px-5 py-5 transition-colors text-left ${!selected ? "hover:bg-surface-container-highest" : ""} ${className ?? ""}`
+    ? `w-full flex items-center gap-4 px-4 py-3.5 transition-colors text-left ${!selected ? "hover:bg-surface-container-low" : ""} ${className ?? ""}`
+    : `w-full flex items-center gap-4 px-5 py-4 transition-colors text-left ${!selected ? "hover:bg-surface-container-highest" : ""} ${className ?? ""}`
 
   if (href) {
     return (
