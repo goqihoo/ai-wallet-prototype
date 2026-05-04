@@ -426,7 +426,7 @@ export default function TokenDetailPage() {
         <div className="mb-3">
           <div className="h-[200px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={chartData} margin={{ top: 10, right: 8, bottom: 0, left: 8 }}>
+              <LineChart data={chartData} margin={{ top: 10, right: 16, bottom: 10, left: 8 }}>
                 <XAxis dataKey="time" hide />
                 <YAxis domain={["auto", "auto"]} hide />
                 <Tooltip
@@ -437,8 +437,23 @@ export default function TokenDetailPage() {
                 <Line
                   type="monotone"
                   dataKey="price"
-                  stroke="var(--primary-container)"
-                  dot={false}
+                  stroke={token.change >= 0 ? "var(--color-positive)" : "var(--color-negative)"}
+                  dot={(props) => {
+                    const { cx, cy, index } = props
+                    // Only show dot on last point
+                    if (index === chartData.length - 1) {
+                      return (
+                        <circle
+                          cx={cx}
+                          cy={cy}
+                          r={4}
+                          fill={token.change >= 0 ? "var(--color-positive)" : "var(--color-negative)"}
+                          stroke="none"
+                        />
+                      )
+                    }
+                    return <></>
+                  }}
                   strokeWidth={2}
                   isAnimationActive={false}
                 />
