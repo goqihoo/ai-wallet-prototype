@@ -4,6 +4,7 @@ import { useState } from "react"
 import { X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { WHITELIST_TOKENS, STABLECOIN_SYMBOLS } from "@/lib/whitelist-tokens"
+import { TOKEN_TRANSLATION_KEYS } from "@/lib/explore-groups"
 import { TokenCard } from "@/components/token-card"
 import { SearchInput } from "@/components/search-input"
 import { useWallet } from "@/lib/wallet-context"
@@ -128,6 +129,7 @@ export function TokenSelectorSheet({
                 const amount = bal ? bal.balance : 0
                 const change = token.change ?? 0
                 const isPositive = change >= 0
+                const translationKeys = TOKEN_TRANSLATION_KEYS[token.symbol]
 
                 return (
                   <TokenCard
@@ -135,6 +137,8 @@ export function TokenSelectorSheet({
                     token={{ ...token, verified: true }}
                     quantity={amount > 0 ? amount : undefined}
                     onClick={() => handleSelect(token.symbol, token.name, token.logo)}
+                    tagKey={translationKeys?.tagKey}
+                    descriptionKey={translationKeys?.descriptionKey}
                     right={
                       <div className="text-right shrink-0">
                         <p className="text-sm font-semibold text-foreground">{token.price}</p>

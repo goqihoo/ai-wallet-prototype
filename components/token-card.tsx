@@ -2,6 +2,7 @@ import React from "react"
 import Link from "next/link"
 import { ShieldCheck } from "lucide-react"
 import { useAppTheme } from "@/lib/theme-context"
+import { useTranslation } from "@/lib/language-context"
 
 export interface TokenCardToken {
   symbol: string
@@ -20,13 +21,21 @@ interface TokenCardBaseProps {
   className?: string
   /** Whether this is the last item in a list (controls divider display). */
   isLast?: boolean
+  /** Translation key for tag badge (e.g. "explore.paxgTag"). */
+  tagKey?: string
+  /** Translation key for description text (e.g. "explore.paxg"). */
+  descriptionKey?: string
 }
 
 type TokenCardProps =
   | (TokenCardBaseProps & { href: string; onClick?: never })
   | (TokenCardBaseProps & { onClick: () => void; href?: never })
 
-function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "token" | "quantity" | "right">) {
+function TokenCardInner({ token, quantity, right, tagKey, descriptionKey }: Pick<TokenCardBaseProps, "token" | "quantity" | "right" | "tagKey" | "descriptionKey">) {
+  const { t } = useTranslation()
+  const tag = tagKey ? t(tagKey as any) : undefined
+  const description = descriptionKey ? t(descriptionKey as any) : undefined
+
   return (
     <>
       <div className="w-11 h-11 rounded-full overflow-hidden shrink-0 bg-surface-container-low">
@@ -40,13 +49,21 @@ function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "to
         />
       </div>
       <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 flex-wrap">
           <span className="text-base font-semibold text-foreground">{token.name}</span>
           {token.verified && (
             <ShieldCheck className="w-3.5 h-3.5 text-on-surface-variant/50 shrink-0" strokeWidth={1.5} />
           )}
+          {tag && (
+            <span className="px-1.5 py-0.5 text-[9px] font-semibold tracking-wide rounded-md bg-primary-container/60 text-on-primary-container">
+              {tag}
+            </span>
+          )}
         </div>
         <span className="text-sm text-on-surface-variant/70">{quantity !== undefined && quantity !== "" ? `${quantity} ` : ""}{token.symbol}</span>
+        {description && (
+          <p className="text-xs text-on-surface-variant/60 mt-0.5 line-clamp-1">{description}</p>
+        )}
       </div>
       {right !== undefined && (
         <div className="shrink-0 text-right">{right}</div>
@@ -55,7 +72,7 @@ function TokenCardInner({ token, quantity, right }: Pick<TokenCardBaseProps, "to
   )
 }
 
-export function TokenCard({ token, selected, onClick, href, quantity, right, className, isLast }: TokenCardProps) {
+export function TokenCard({ token, selected, onClick, href, quantity, right, className, isLast, tagKey, descriptionKey }: TokenCardProps) {
   const { currentDef } = useAppTheme()
   const isLightMode = currentDef?.mode === "light"
 
@@ -77,13 +94,13 @@ export function TokenCard({ token, selected, onClick, href, quantity, right, cla
   if (href) {
     return (
       <Link href={href} prefetch={true} className={cardClass} style={cardStyle}>
-        <TokenCardInner token={token} quantity={quantity} right={right} />
+        <TokenCardInner token={token} quantity={quantity} right={right} tagKey={tagKey} descriptionKey={descriptionKey} />
       </Link>
     )
   }
   return (
     <button onClick={onClick} className={cardClass} style={cardStyle}>
-      <TokenCardInner token={token} quantity={quantity} right={right} />
+      <TokenCardInner token={token} quantity={quantity} right={right} tagKey={tagKey} descriptionKey={descriptionKey} />
     </button>
   )
 }

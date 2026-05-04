@@ -6,6 +6,7 @@ import { Check, X } from "lucide-react"
 import { SearchInput } from "@/components/search-input"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { useTranslation } from "@/lib/language-context"
+import { TOKEN_TRANSLATION_KEYS } from "@/lib/explore-groups"
 import Image from "next/image"
 import { TokenCard } from "@/components/token-card"
 
@@ -15,6 +16,8 @@ export interface SelectableToken {
   logo: string
   verified?: boolean
   quantity?: string | number
+  tagKey?: string
+  descriptionKey?: string
 }
 
 interface TokenSelectContentProps {
@@ -112,15 +115,20 @@ export function TokenSelectContent({
           emptyNode ?? <p className="text-sm text-on-surface-variant text-center py-8">{t("markets.noResults")}</p>
         ) : (
           <div className="space-y-2">
-            {filteredList.map((token) => (
-              <TokenCard
-                key={token.symbol}
-                token={token}
-                quantity={token.quantity}
-                onClick={() => { onSelect(token); onClose() }}
-                right={renderRight ? renderRight(token) : undefined}
-              />
-            ))}
+            {filteredList.map((token) => {
+              const translationKeys = TOKEN_TRANSLATION_KEYS[token.symbol]
+              return (
+                <TokenCard
+                  key={token.symbol}
+                  token={token}
+                  quantity={token.quantity}
+                  onClick={() => { onSelect(token); onClose() }}
+                  tagKey={token.tagKey ?? translationKeys?.tagKey}
+                  descriptionKey={token.descriptionKey ?? translationKeys?.descriptionKey}
+                  right={renderRight ? renderRight(token) : undefined}
+                />
+              )
+            })}
           </div>
         )}
       </div>
