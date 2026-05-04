@@ -117,8 +117,6 @@ export default function SwapPage() {
   }
 
   function handleSwapDirection() {
-    const toTokenBalance = tokenBalances[receiveToken.symbol]?.balance ?? 0
-    if (toTokenBalance <= 0) return
     const prevPayToken = payToken
     const prevReceiveAmount = receiveAmount
     setPayToken(receiveToken)
