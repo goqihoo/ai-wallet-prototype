@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useMemo } from "react"
+import { useState, useEffect, useMemo, useRef } from "react"
 import { ChevronLeft, ChevronRight, Search, Clipboard, QrCode, Clock, ArrowUpDown, Wallet, AlertTriangle, Copy, ChevronDown, X } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TradeAmountDisplay } from "@/components/trade-amount-display"
@@ -69,6 +69,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const [showConfirmDialog, setShowConfirmDialog] = useState(false)
   const [showTxDetails, setShowTxDetails] = useState(false)
 
+  const prevOpenRef = useRef(open)
+
   useEffect(() => {
     if (!open) {
       setTimeout(() => {
@@ -77,8 +79,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         setAddressChecking(false); setAddressChecked(false)
         setShowInFiat(false); setShowTxDetails(false)
       }, 300)
-    } else if (open && preselectedToken && initialToken) {
-      // When opening with preselectedToken, initialize to step 2
+    } else if (open && !prevOpenRef.current && preselectedToken && initialToken) {
+      // Only initialize when open transitions from false to true
       setStep(2)
       setSelectedToken(initialToken)
       setAddress("")
@@ -92,6 +94,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
       setShowInFiat(false)
       setShowTxDetails(false)
     }
+    prevOpenRef.current = open
   }, [open, preselectedToken, initialToken])
 
   // Address scanning animation when entering step 3
@@ -168,14 +171,12 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   }
 
   const handleConfirmDialog = () => {
-    console.log("[v0] handleConfirmDialog called, calling handleConfirmSend")
     handleConfirmSend()
     // Close dialog after state update
     setTimeout(() => setShowConfirmDialog(false), 0)
   }
 
   const handleConfirmSend = () => {
-    console.log("[v0] handleConfirmSend called, current step:", step)
     if (selectedToken) {
       const tokenAmt = parseFloat(getTokenAmount())
       const usdValue = tokenAmt * selectedToken.price
@@ -191,7 +192,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         toAddress: address,
       })
     }
-    console.log("[v0] Setting step to 5")
     setStep(5)
   }
 
@@ -266,7 +266,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none">
-        {console.log("[v0] SendFlow rendering, step:", step)}
         {/* Header */}
         <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30">
           {step > 1 && step < 5 ? (
