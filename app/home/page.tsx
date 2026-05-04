@@ -163,7 +163,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
       <div className="mx-5 mb-8 pt-2">
         <div className="flex items-baseline justify-between mb-3">
           <p className="text-5xl font-bold text-foreground tracking-tight">
-            {showBalance ? formatCurrency(balance) : "••••••"}
+            {showBalance ? formatCurrency(balance) : "���•••••"}
           </p>
           <button onClick={() => setShowBalance(!showBalance)} className="hover:opacity-80 transition-opacity">
             {showBalance ? <Eye className="w-5 h-5 text-on-surface-variant" /> : <EyeOff className="w-5 h-5 text-on-surface-variant" />}
@@ -234,7 +234,7 @@ function ImportedWalletHome({ onSendClick, onReceiveClick, onBuyClick, onExchang
                   quantity={token.amount}
                   isLast={i === displayStablecoins.length - 1}
                   right={
-                    <p className="text-sm font-medium text-foreground">{formatCurrency(token.valueUSD)}</p>
+                    <p className="text-base font-medium text-foreground">{formatCurrency(token.valueUSD)}</p>
                   }
                 />
               ))}
