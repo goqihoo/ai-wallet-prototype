@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { ArrowDownLeft, ArrowUpRight, RefreshCw, Check, X } from "lucide-react"
+import { ArrowDownLeft, ArrowUpRight, RefreshCw, DollarSign, Check, X } from "lucide-react"
 import { useAppTheme } from "@/lib/theme-context"
 
 export interface TransactionData {
@@ -28,7 +28,7 @@ function TransactionIcon({ type }: { type: TransactionData["type"] }) {
   switch (type) {
     case "receive": return <ArrowDownLeft className="w-4 h-4 text-primary-container" />
     case "send": return <ArrowUpRight className="w-4 h-4 text-primary-container" />
-    case "buy":
+    case "buy": return <DollarSign className="w-4 h-4 text-primary-container" />
     case "sell":
     case "swap": return <RefreshCw className="w-4 h-4 text-primary-container" />
   }
