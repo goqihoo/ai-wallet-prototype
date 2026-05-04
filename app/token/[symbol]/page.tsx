@@ -247,12 +247,14 @@ export default function TokenDetailPage() {
   // Check if exceeds balance based on fiat value
   const buyExceedsBalance = buyAmountNum > 0 && buyAmountNum > payTokenFiatValue + 0.0001
 
-  // Sell computed values
-  const sellAmountNum = parseFloat(sellAmount) || 0
-  const sellTokenAmount = sellAmountNum // Amount in current token
-  const sellUsdtAmount = (sellAmountNum * token.usdtRate).toFixed(2)
+  // Sell computed values - input is in fiat currency (same as buy)
+  const sellAmountNum = parseFloat(sellAmount) || 0 // Fiat amount
+  const tokenPriceInFiat = token.priceNum * (EXCHANGE_RATES[currency] ?? 1)
+  const sellTokenAmount = tokenPriceInFiat > 0 ? sellAmountNum / tokenPriceInFiat : 0 // Token amount to sell
+  const sellUsdtAmount = (sellTokenAmount * token.usdtRate).toFixed(2)
+  const availableTokenFiatValue = availableToken * tokenPriceInFiat // Available balance in fiat
   // Use small epsilon for floating point comparison to avoid precision issues
-  const sellExceedsBalance = sellTokenAmount > 0 && sellTokenAmount > availableToken + 0.0001
+  const sellExceedsBalance = sellAmountNum > 0 && sellAmountNum > availableTokenFiatValue + 0.0001
 
   function handleBuyClick() {
     setTradeType("buy")
@@ -289,8 +291,8 @@ export default function TokenDetailPage() {
   }
   
   function handleSellAmountPercent(percent: number) {
-    const base = availableToken
-    setSellAmount((base * percent / 100).toFixed(4))
+    const fiatValue = availableTokenFiatValue * percent / 100
+    setSellAmount(fiatValue.toFixed(2))
   }
   
   function handleSellKeyPress(key: string) {
@@ -690,8 +692,8 @@ export default function TokenDetailPage() {
             <div className="flex-1 flex items-center justify-center">
               <TradeAmountDisplay
                 amount={sellAmount || "0"}
-                currencySymbol=""
-                availableBalance={`${availableToken.toFixed(4)} ${token.symbol} ${t("token.available")}`}
+                currencySymbol={currencyInfo.symbol}
+                availableBalance={`${formatCurrency(availableTokenFiatValue)} ${t("token.available")}`}
               />
             </div>
 
@@ -738,7 +740,7 @@ export default function TokenDetailPage() {
           paySymbol: tradeType === "buy" ? payToken.symbol : token.symbol,
           // For buy: payAmount is the amount of payToken (calculated from fiat input)
           // For sell: payAmount is the amount of current token
-          payAmount: tradeType === "buy" ? buyPayTokenAmount.toFixed(6) : sellAmount,
+          payAmount: tradeType === "buy" ? buyPayTokenAmount.toFixed(6) : sellTokenAmount.toFixed(6),
           payLogo: tradeType === "buy" ? payToken.logo : token.logo,
           receiveSymbol: tradeType === "buy" ? token.symbol : receiveToken.symbol,
           receiveAmount: tradeType === "buy" ? buyTokenReceive : sellUsdtAmount,
