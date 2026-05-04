@@ -63,7 +63,7 @@ function TokenCardInner({ token, quantity, right, tagKey, descriptionKey }: Pick
         </div>
         {/* Row 2: description when available, otherwise symbol + quantity */}
         {description ? (
-          <p className="text-xs text-on-surface-variant/60 truncate mt-0.5">{description}</p>
+          <p className="text-xs text-on-surface-variant/60 truncate mt-1">{description}</p>
         ) : (
           <span className="text-sm text-on-surface-variant/60">
             {quantity !== undefined && quantity !== "" ? `${quantity} ` : ""}{token.symbol}
