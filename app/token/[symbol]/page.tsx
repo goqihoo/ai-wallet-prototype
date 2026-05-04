@@ -591,9 +591,9 @@ export default function TokenDetailPage() {
                 <div className="px-5 pb-6 pt-3">
                   <button
                     onClick={handleBuyProceed}
-                    disabled={!buyAmount || buyUsdtSpent <= 0 || buyExceedsBalance}
+                    disabled={!buyAmount || buyAmountNum <= 0 || buyExceedsBalance}
                     className={`w-full h-14 rounded-2xl text-base font-semibold transition-all active:scale-[0.98] ${
-                      buyAmount && buyUsdtSpent > 0
+                      buyAmount && buyAmountNum > 0
                         ? buyExceedsBalance
                           ? "bg-destructive/80 text-on-error"
                           : "bg-primary-container text-on-primary-container glow-primary"
