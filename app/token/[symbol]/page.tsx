@@ -177,18 +177,26 @@ export default function TokenDetailPage() {
   
   // Available balances for trading
   const paymentTokenBalance = tokenBalances[payToken.symbol]?.balance || 0
-  const availableUsdt = paymentTokenBalance
   const currentTokenBalance = tokenBalances[token.symbol]?.balance || 0
   const availableToken = currentTokenBalance
+  
+  // Get payToken price from whitelist (USD value)
+  const payTokenData = WHITELIST_TOKENS.find(t => t.symbol === payToken.symbol)
+  const payTokenPriceUsd = payTokenData?.priceNum || 1 // Default to 1 for stablecoins
+  
+  // Calculate payToken balance in fiat (current currency)
+  const payTokenFiatValue = paymentTokenBalance * payTokenPriceUsd
 
   const chartData = generateCandlestickData(token.priceNum, activePeriod)
 
-  // Buy computed values
-  const buyAmountNum = parseFloat(buyAmount) || 0
-  const buyUsdtSpent = buyAmountNum // Amount in pay token (e.g. USDC)
-  const buyTokenReceive = (buyAmountNum / token.usdtRate).toFixed(6)
-  // Use small epsilon for floating point comparison to avoid precision issues
-  const buyExceedsBalance = buyUsdtSpent > 0 && buyUsdtSpent > availableUsdt + 0.0001
+  // Buy computed values - input is in fiat currency
+  const buyAmountNum = parseFloat(buyAmount) || 0 // Fiat amount (e.g. $100)
+  // Calculate how much payToken needed to spend for this fiat amount
+  const buyPayTokenAmount = buyAmountNum / payTokenPriceUsd // Amount of payToken to spend
+  // Calculate how much target token user will receive
+  const buyTokenReceive = (buyAmountNum / token.priceNum).toFixed(6) // Target token amount
+  // Check if exceeds balance based on fiat value
+  const buyExceedsBalance = buyAmountNum > 0 && buyAmountNum > payTokenFiatValue + 0.0001
 
   // Sell computed values
   const sellAmountNum = parseFloat(sellAmount) || 0
@@ -204,7 +212,8 @@ export default function TokenDetailPage() {
   }
   
   function handleBuyAmountPercent(percent: number) {
-    const base = availableUsdt
+    // Calculate based on fiat value of payToken balance
+    const base = payTokenFiatValue
     setBuyAmount((base * percent / 100).toFixed(2))
   }
   
@@ -562,8 +571,8 @@ export default function TokenDetailPage() {
               <div className="flex-1 flex items-center justify-center">
                 <TradeAmountDisplay
                   amount={buyAmount || "0"}
-                  currencySymbol=""
-                  availableBalance={`${formatCurrency(availableUsdt)} ${t("token.available")}`}
+                  currencySymbol={currencyInfo.symbol}
+                  availableBalance={`${formatCurrency(payTokenFiatValue)} ${t("token.available")}`}
                 />
               </div>
 
@@ -677,12 +686,14 @@ export default function TokenDetailPage() {
         config={{
           type: tradeType,
           paySymbol: tradeType === "buy" ? payToken.symbol : token.symbol,
-          payAmount: tradeType === "buy" ? buyAmount : sellAmount,
+          // For buy: payAmount is the amount of payToken (calculated from fiat input)
+          // For sell: payAmount is the amount of current token
+          payAmount: tradeType === "buy" ? buyPayTokenAmount.toFixed(6) : sellAmount,
           payLogo: tradeType === "buy" ? payToken.logo : token.logo,
           receiveSymbol: tradeType === "buy" ? token.symbol : receiveToken.symbol,
           receiveAmount: tradeType === "buy" ? buyTokenReceive : sellUsdtAmount,
           receiveLogo: tradeType === "buy" ? token.logo : receiveToken.logo,
-          exchangeRate: token.usdtRate,
+          exchangeRate: token.priceNum,
           networkFee: "0.0005 USDT",
           slippage: settings.slippage,
           aiRiskControl: settings.aiRiskControl,
