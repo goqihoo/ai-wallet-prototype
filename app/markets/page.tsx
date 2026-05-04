@@ -16,14 +16,6 @@ import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 
 const EXPLORE_GROUPS = [
   {
-    id: "stable",
-    labelKey: "explore.stableAssets",
-    tokens: [
-      { symbol: "USDC", tag: undefined, description: { en: "USD-backed stablecoin by Circle", "zh-CN": "Circle发行的美元稳定币" } },
-      { symbol: "USDT", tag: undefined, description: { en: "Most widely used stablecoin", "zh-CN": "使用最广泛的稳定币" } },
-    ],
-  },
-  {
     id: "rwa",
     labelKey: "explore.realWorldAssets",
     tokens: [
