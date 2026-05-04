@@ -1,7 +1,7 @@
 // Map of token symbols to their translation keys for tag and description
 export const TOKEN_TRANSLATION_KEYS: Record<string, { tagKey?: string; descriptionKey: string }> = {
-  USDC: { descriptionKey: "explore.usdc" },
-  USDT: { descriptionKey: "explore.usdt" },
+  USDC: { tagKey: "explore.usdcTag", descriptionKey: "explore.usdc" },
+  USDT: { tagKey: "explore.usdtTag", descriptionKey: "explore.usdt" },
   PAXG: { tagKey: "explore.paxgTag", descriptionKey: "explore.paxg" },
   USDY: { tagKey: "explore.usdyTag", descriptionKey: "explore.usdy" },
   ETH: { tagKey: "explore.ethTag", descriptionKey: "explore.eth" },
