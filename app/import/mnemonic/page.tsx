@@ -39,7 +39,7 @@ export default function ImportMnemonicPage() {
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-background">
       {/* Header */}
-      <header className="flex items-center justify-between px-4 pt-3 pb-3 shrink-0 border-b border-outline-variant/20">
+      <header className="flex items-center justify-between px-4 pt-12 pb-3 shrink-0 border-b border-outline-variant/20">
         <Link href="/" className="p-2 rounded-full hover:bg-surface-container-high transition-colors">
           <ChevronLeft className="w-6 h-6 text-foreground" />
         </Link>
@@ -100,7 +100,7 @@ export default function ImportMnemonicPage() {
           </div>
         ) : (
           /* Textarea (shown when editing) */
-          <div className="relative bg-surface-container border border-outline-variant/60 rounded-xl overflow-hidden shrink-0">
+          <div className="relative bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden shrink-0">
             <textarea
               value={mnemonic}
               onChange={(e) => setMnemonic(e.target.value)}
