@@ -263,14 +263,15 @@ export default function TokenDetailPage() {
   function handleTradeConfirm() {
     const paymentToken = tradeType === "buy" ? payToken : receiveToken
     
-    if (tradeType === "buy" && buyUsdtSpent > 0) {
+    if (tradeType === "buy" && buyAmountNum > 0) {
       const receiveAmt = parseFloat(buyTokenReceive)
+      const payTokenAmt = buyPayTokenAmount // Amount of payToken to spend
       swapTokens(
         paymentToken.symbol,
-        buyUsdtSpent,
+        payTokenAmt,
         paymentToken.name,
         paymentToken.logo,
-        1,
+        payTokenPriceUsd,
         token.symbol,
         receiveAmt,
         token.name,
@@ -283,9 +284,9 @@ export default function TokenDetailPage() {
         status: "success",
         symbol: token.symbol,
         amount: `+${receiveAmt}`,
-        usdValue: buyUsdtSpent,
+        usdValue: buyAmountNum, // Fiat value of the trade
         fromSymbol: paymentToken.symbol,
-        fromAmount: `-${buyUsdtSpent}`,
+        fromAmount: `-${payTokenAmt.toFixed(6)}`,
         toSymbol: token.symbol,
         toAmount: `+${receiveAmt}`,
       })
