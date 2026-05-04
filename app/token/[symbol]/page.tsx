@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, ShieldCheck, ChevronRight, Info, X } from "lucide-react"
-import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
+import { LineChart, Line, XAxis, YAxis, ResponsiveContainer, Tooltip } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ActionButton } from "@/components/action-button"
 import { GroupList } from "@/components/group-list"
@@ -75,30 +75,17 @@ const getTokenData = (tokenBalances: Record<string, any>, tokenSymbol: string): 
   }
 }
 
-function generateCandlestickData(basePrice: number, period: string) {
+function generateLineChartData(basePrice: number, period: string) {
   const points = period === "1H" ? 12 : period === "1D" ? 24 : period === "1W" ? 14 : 20
   const data = []
   let price = basePrice * 0.97
   for (let i = 0; i < points; i++) {
-    const open = price
     const change = (Math.random() - 0.48) * basePrice * 0.03
-    const close = Math.max(price + change, basePrice * 0.85)
-    const high = Math.max(open, close) + Math.random() * basePrice * 0.01
-    const low = Math.min(open, close) - Math.random() * basePrice * 0.01
-    const isUp = close >= open
+    price = Math.max(price + change, basePrice * 0.85)
     data.push({
       time: `${i}`,
-      open,
-      high,
-      low,
-      close,
-      // For stacked bar chart: bottom wick, body, top wick
-      bottomWick: low,
-      body: [Math.min(open, close), Math.max(open, close)],
-      topWick: high,
-      isUp,
+      price: price,
     })
-    price = close
   }
   return data
 }
@@ -236,7 +223,7 @@ export default function TokenDetailPage() {
   // Calculate payToken balance in fiat (current currency)
   const payTokenFiatValue = paymentTokenBalance * payTokenPriceUsd
 
-  const chartData = generateCandlestickData(token.priceNum, activePeriod)
+  const chartData = generateLineChartData(token.priceNum, activePeriod)
 
   // Buy computed values - input is in fiat currency
   const buyAmountNum = parseFloat(buyAmount) || 0 // Fiat amount (e.g. $100)
@@ -435,40 +422,27 @@ export default function TokenDetailPage() {
           </div>
         </div>
 
-        {/* Chart - Candlestick */}
+        {/* Chart - Line */}
         <div className="mb-3">
           <div className="h-[200px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={chartData} margin={{ top: 10, right: 8, bottom: 0, left: 8 }}>
+              <LineChart data={chartData} margin={{ top: 10, right: 8, bottom: 0, left: 8 }}>
                 <XAxis dataKey="time" hide />
                 <YAxis domain={["auto", "auto"]} hide />
                 <Tooltip
                   contentStyle={{ background: "var(--surface-container-high)", border: "1px solid var(--outline-variant)", borderRadius: 8 }}
                   labelStyle={{ color: "var(--on-surface-variant)", fontSize: 12 }}
-                  formatter={(value: number | number[], name: string) => {
-                    if (Array.isArray(value)) return [`$${value[0].toFixed(2)} - $${value[1].toFixed(2)}`, t("token.range")]
-                    return [`$${value.toFixed(2)}`, name === "high" ? t("token.high") : name === "low" ? t("token.low") : t("token.price")]
-                  }}
+                  formatter={(value: number) => [`$${value.toFixed(2)}`, "Price"]}
                 />
-                {/* Wick lines */}
-                {chartData.map((entry, index) => (
-                  <ReferenceLine
-                    key={`wick-${index}`}
-                    segment={[
-                      { x: entry.time, y: entry.low },
-                      { x: entry.time, y: entry.high }
-                    ]}
-                    stroke={entry.isUp ? "#30a46c" : "#e5484d"}
-                    strokeWidth={1}
-                  />
-                ))}
-                {/* Candle bodies */}
-                <Bar dataKey="body" barSize={8}>
-                  {chartData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.isUp ? "#30a46c" : "#e5484d"} />
-                  ))}
-                </Bar>
-              </ComposedChart>
+                <Line
+                  type="monotone"
+                  dataKey="price"
+                  stroke="var(--primary-container)"
+                  dot={false}
+                  strokeWidth={2}
+                  isAnimationActive={false}
+                />
+              </LineChart>
             </ResponsiveContainer>
           </div>
 
@@ -566,7 +540,7 @@ export default function TokenDetailPage() {
         </button>
         <button
           onClick={handleSellClick}
-          className="flex-1 h-12 rounded-2xl bg-primary-weak text-primary-container text-sm font-semibold transition-all active:scale-[0.98]"
+          className="flex-1 h-12 rounded-2xl bg-primary-container text-on-primary-container text-sm font-semibold transition-all active:scale-[0.98] glow-primary"
         >
           {t("token.sell")}
         </button>
