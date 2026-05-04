@@ -75,64 +75,20 @@ const getTokenData = (tokenBalances: Record<string, any>, tokenSymbol: string): 
   }
 }
 
-// Realistic candlestick data with proper OHLC values
-const MOCK_CURVES: Record<string, Array<{ open: number; high: number; low: number; close: number }>> = {
-  UP: [
-    { open: 100, high: 102, low: 99, close: 101 },
-    { open: 101, high: 103, low: 100, close: 102 },
-    { open: 102, high: 105, low: 101, close: 104 },
-    { open: 104, high: 107, low: 103, close: 106 },
-    { open: 106, high: 108, low: 105, close: 107 },
-    { open: 107, high: 110, low: 106, close: 109 },
-    { open: 109, high: 112, low: 108, close: 111 },
-    { open: 111, high: 114, low: 110, close: 113 },
-    { open: 113, high: 116, low: 112, close: 115 },
-    { open: 115, high: 118, low: 114, close: 117 },
-    { open: 117, high: 120, low: 116, close: 119 },
-    { open: 119, high: 122, low: 118, close: 121 },
-    { open: 121, high: 124, low: 120, close: 123 },
-    { open: 123, high: 126, low: 122, close: 125 },
-    { open: 125, high: 128, low: 124, close: 127 },
-    { open: 127, high: 130, low: 126, close: 129 },
-    { open: 129, high: 132, low: 128, close: 131 },
-    { open: 131, high: 134, low: 130, close: 133 },
-    { open: 133, high: 136, low: 132, close: 135 },
-    { open: 135, high: 138, low: 134, close: 137 },
-  ],
-  DOWN: [
-    { open: 137, high: 138, low: 135, close: 136 },
-    { open: 136, high: 137, low: 134, close: 135 },
-    { open: 135, high: 136, low: 133, close: 134 },
-    { open: 134, high: 135, low: 132, close: 133 },
-    { open: 133, high: 134, low: 131, close: 132 },
-    { open: 132, high: 133, low: 130, close: 131 },
-    { open: 131, high: 132, low: 129, close: 130 },
-    { open: 130, high: 131, low: 128, close: 129 },
-    { open: 129, high: 130, low: 127, close: 128 },
-    { open: 128, high: 129, low: 126, close: 127 },
-    { open: 127, high: 128, low: 125, close: 126 },
-    { open: 126, high: 127, low: 124, close: 125 },
-    { open: 125, high: 126, low: 123, close: 124 },
-    { open: 124, high: 125, low: 122, close: 123 },
-    { open: 123, high: 124, low: 121, close: 122 },
-    { open: 122, high: 123, low: 120, close: 121 },
-    { open: 121, high: 122, low: 119, close: 120 },
-    { open: 120, high: 121, low: 118, close: 119 },
-    { open: 119, high: 120, low: 117, close: 118 },
-    { open: 118, high: 119, low: 116, close: 117 },
-  ],
-}
-
-function generateCandlestickData(basePrice: number, changePercent: number) {
-  const curve = changePercent >= 0 ? MOCK_CURVES.UP : MOCK_CURVES.DOWN
-  const scale = basePrice / curve[curve.length - 1].close
-  return curve.map((candle, i) => {
-    const open = +(candle.open * scale).toFixed(4)
-    const high = +(candle.high * scale).toFixed(4)
-    const low = +(candle.low * scale).toFixed(4)
-    const close = +(candle.close * scale).toFixed(4)
+function generateCandlestickData(basePrice: number, period: string) {
+  const points = period === "1H" ? 12 : period === "1D" ? 24 : period === "1W" ? 14 : 20
+  const data = []
+  let price = basePrice * 0.95
+  
+  for (let i = 0; i < points; i++) {
+    const open = price
+    const change = (Math.random() - 0.48) * basePrice * 0.03
+    const close = Math.max(price + change, basePrice * 0.8)
+    const high = Math.max(open, close) + Math.random() * basePrice * 0.015
+    const low = Math.min(open, close) - Math.random() * basePrice * 0.015
     const isUp = close >= open
-    return {
+    
+    data.push({
       time: `${i}`,
       open,
       high,
@@ -140,8 +96,10 @@ function generateCandlestickData(basePrice: number, changePercent: number) {
       close,
       isUp,
       body: [Math.min(open, close), Math.max(open, close)],
-    }
-  })
+    })
+    price = close
+  }
+  return data
 }
 
 const periods = ["1H", "1D", "1W", "1M", "YTD", "ALL"]
@@ -277,7 +235,7 @@ export default function TokenDetailPage() {
   // Calculate payToken balance in fiat (current currency)
   const payTokenFiatValue = paymentTokenBalance * payTokenPriceUsd
 
-  const chartData = useMemo(() => generateCandlestickData(token.priceNum, token.change), [token.priceNum, token.change])
+  const chartData = useMemo(() => generateCandlestickData(token.priceNum, activePeriod), [token.priceNum, activePeriod])
 
   // Buy computed values - input is in fiat currency
   const buyAmountNum = parseFloat(buyAmount) || 0 // Fiat amount (e.g. $100)
