@@ -486,7 +486,12 @@ export default function TokenDetailPage() {
                 <Tooltip
                   contentStyle={{ background: "var(--surface-container-high)", border: "1px solid var(--outline-variant)", borderRadius: 8 }}
                   labelStyle={{ color: "var(--on-surface-variant)", fontSize: 12 }}
-                  formatter={(value: number) => [`$${value.toFixed(2)}`, ""]}
+                  formatter={(value: number | number[]) => {
+                    if (Array.isArray(value)) {
+                      return [`$${value[0].toFixed(2)} - $${value[1].toFixed(2)}`, ""]
+                    }
+                    return [`$${value.toFixed(2)}`, ""]
+                  }}
                 />
                 {/* Wick lines */}
                 {chartData.map((entry, index) => (
