@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ChevronLeft, Star, Send, QrCode, DollarSign, ClockIcon, ShieldCheck, ChevronRight, Info, X } from "lucide-react"
-import { LineChart, Line, XAxis, YAxis, ResponsiveContainer, Tooltip } from "recharts"
+import { ComposedChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, ReferenceLine } from "recharts"
 import { SendFlow } from "@/components/send-flow"
 import { ActionButton } from "@/components/action-button"
 import { GroupList } from "@/components/group-list"
@@ -75,26 +75,65 @@ const getTokenData = (tokenBalances: Record<string, any>, tokenSymbol: string): 
   }
 }
 
-// Realistic-looking price curves per symbol — stable, not random
-const MOCK_CURVES: Record<string, number[]> = {
+// Realistic candlestick data with proper OHLC values
+const MOCK_CURVES: Record<string, Array<{ open: number; high: number; low: number; close: number }>> = {
   UP: [
-    100, 99.2, 98.5, 99.8, 101.3, 100.6, 99.1, 97.8, 98.4, 100.1,
-    101.8, 103.2, 102.4, 101.0, 102.7, 104.5, 103.8, 102.1, 103.6, 105.2,
-    106.8, 105.4, 104.0, 105.7, 107.3, 108.9, 107.6, 106.2, 107.8, 109.5,
-    111.2, 110.0, 108.8, 110.4, 112.1, 113.8, 112.5, 111.3, 112.9, 114.6,
-    116.3, 115.1, 113.9, 115.5, 117.2, 118.9, 117.7, 116.5, 118.1, 119.8,
-    121.4, 120.2, 119.1, 120.7, 122.3, 124.0, 122.8, 121.6, 123.2, 124.9,
-    126.5, 125.3, 124.2, 125.8, 127.4, 129.1, 127.9, 126.7, 128.3, 130.0,
+    { open: 100, high: 102, low: 99, close: 101 },
+    { open: 101, high: 103, low: 100, close: 102 },
+    { open: 102, high: 105, low: 101, close: 104 },
+    { open: 104, high: 107, low: 103, close: 106 },
+    { open: 106, high: 108, low: 105, close: 107 },
+    { open: 107, high: 110, low: 106, close: 109 },
+    { open: 109, high: 112, low: 108, close: 111 },
+    { open: 111, high: 114, low: 110, close: 113 },
+    { open: 113, high: 116, low: 112, close: 115 },
+    { open: 115, high: 118, low: 114, close: 117 },
+    { open: 117, high: 120, low: 116, close: 119 },
+    { open: 119, high: 122, low: 118, close: 121 },
+    { open: 121, high: 124, low: 120, close: 123 },
+    { open: 123, high: 126, low: 122, close: 125 },
+    { open: 125, high: 128, low: 124, close: 127 },
+    { open: 127, high: 130, low: 126, close: 129 },
+    { open: 129, high: 132, low: 128, close: 131 },
+    { open: 131, high: 134, low: 130, close: 133 },
+    { open: 133, high: 136, low: 132, close: 135 },
+    { open: 135, high: 138, low: 134, close: 137 },
   ],
   DOWN: [
-    100, 100.5, 101.2, 101.8, 102.5, 103.2, 104.1, 105.2, 106.5, 108.0,
-    110.0, 112.5, 115.0, 118.0, 120.0, 119.5, 118.0, 116.0, 113.5, 110.5,
-    107.0, 103.0, 98.5, 94.0, 89.5, 85.5, 82.0, 78.5, 75.5, 72.5,
-    70.0, 67.5, 65.5, 63.5, 62.0, 60.5, 59.5, 58.5, 58.0, 57.5,
-    57.2, 57.0, 57.2, 57.5, 58.0, 58.5, 59.0, 59.5, 60.0, 60.5,
-    61.0, 61.5, 61.8, 62.0, 61.8, 61.5, 61.0, 60.5, 60.0, 59.5,
-    59.0, 58.5, 58.2, 58.0, 57.8, 57.5, 57.2, 57.0, 56.8, 56.5,
+    { open: 137, high: 138, low: 135, close: 136 },
+    { open: 136, high: 137, low: 134, close: 135 },
+    { open: 135, high: 136, low: 133, close: 134 },
+    { open: 134, high: 135, low: 132, close: 133 },
+    { open: 133, high: 134, low: 131, close: 132 },
+    { open: 132, high: 133, low: 130, close: 131 },
+    { open: 131, high: 132, low: 129, close: 130 },
+    { open: 130, high: 131, low: 128, close: 129 },
+    { open: 129, high: 130, low: 127, close: 128 },
+    { open: 128, high: 129, low: 126, close: 127 },
+    { open: 127, high: 128, low: 125, close: 126 },
+    { open: 126, high: 127, low: 124, close: 125 },
+    { open: 125, high: 126, low: 123, close: 124 },
+    { open: 124, high: 125, low: 122, close: 123 },
+    { open: 123, high: 124, low: 121, close: 122 },
+    { open: 122, high: 123, low: 120, close: 121 },
+    { open: 121, high: 122, low: 119, close: 120 },
+    { open: 120, high: 121, low: 118, close: 119 },
+    { open: 119, high: 120, low: 117, close: 118 },
+    { open: 118, high: 119, low: 116, close: 117 },
   ],
+}
+
+function generateCandlestickData(basePrice: number, changePercent: number) {
+  const curve = changePercent >= 0 ? MOCK_CURVES.UP : MOCK_CURVES.DOWN
+  const scale = basePrice / curve[curve.length - 1].close
+  return curve.map((candle, i) => ({
+    time: `${i}`,
+    open: +(candle.open * scale).toFixed(4),
+    high: +(candle.high * scale).toFixed(4),
+    low: +(candle.low * scale).toFixed(4),
+    close: +(candle.close * scale).toFixed(4),
+    isUp: candle.close >= candle.open,
+  }))
 }
 
 function generateLineChartData(basePrice: number, changePercent: number) {
@@ -237,9 +276,7 @@ export default function TokenDetailPage() {
   // Calculate payToken balance in fiat (current currency)
   const payTokenFiatValue = paymentTokenBalance * payTokenPriceUsd
 
-  const chartData = useMemo(() => generateLineChartData(token.priceNum, token.change), [token.priceNum, token.change])
-  const chartIsUp = chartData.length > 1 && chartData[chartData.length - 1].price >= chartData[0].price
-  const chartColor = chartIsUp ? "var(--color-positive)" : "var(--color-negative)"
+  const chartData = useMemo(() => generateCandlestickData(token.priceNum, token.change), [token.priceNum, token.change])
 
   // Buy computed values - input is in fiat currency
   const buyAmountNum = parseFloat(buyAmount) || 0 // Fiat amount (e.g. $100)
@@ -438,33 +475,40 @@ export default function TokenDetailPage() {
           </div>
         </div>
 
-        {/* Chart - Line */}
+        {/* Chart - Candlestick */}
         <div className="mb-3">
           <div className="h-[200px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={chartData} margin={{ top: 10, right: 16, bottom: 10, left: 8 }}>
+              <ComposedChart data={chartData} margin={{ top: 10, right: 8, bottom: 0, left: 8 }}>
                 <XAxis dataKey="time" hide />
                 <YAxis domain={["auto", "auto"]} hide />
                 <Tooltip
                   contentStyle={{ background: "var(--surface-container-high)", border: "1px solid var(--outline-variant)", borderRadius: 8 }}
                   labelStyle={{ color: "var(--on-surface-variant)", fontSize: 12 }}
-                  formatter={(value: number) => [`$${value.toFixed(2)}`, "Price"]}
+                  formatter={(value: number) => [`$${value.toFixed(2)}`, ""]}
                 />
-                <Line
-                  type="monotone"
-                  dataKey="price"
-                  stroke={chartColor}
-                  dot={(props) => {
-                    const { cx, cy, index } = props
-                    if (index === chartData.length - 1) {
-                      return <circle cx={cx} cy={cy} r={4} fill={chartColor} stroke="none" />
-                    }
-                    return <></>
-                  }}
-                  strokeWidth={2}
-                  isAnimationActive={false}
-                />
-              </LineChart>
+                {/* Wick lines */}
+                {chartData.map((entry, index) => (
+                  <ReferenceLine
+                    key={`wick-${index}`}
+                    segment={[
+                      { x: entry.time, y: entry.low },
+                      { x: entry.time, y: entry.high }
+                    ]}
+                    stroke={entry.isUp ? "var(--color-positive)" : "var(--color-negative)"}
+                    strokeWidth={1}
+                  />
+                ))}
+                {/* Candle bodies */}
+                <Bar dataKey="body" barSize={6} radius={[1, 1, 0, 0]}>
+                  {chartData.map((entry, index) => (
+                    <Cell
+                      key={`cell-${index}`}
+                      fill={entry.isUp ? "var(--color-positive)" : "var(--color-negative)"}
+                    />
+                  ))}
+                </Bar>
+              </ComposedChart>
             </ResponsiveContainer>
           </div>
 
