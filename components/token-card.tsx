@@ -93,8 +93,8 @@ export function TokenCard({ token, selected, onClick, href, quantity, right, cla
       }
 
   const cardClass = isLightMode
-    ? `w-full flex items-center gap-4 px-4 py-4 transition-colors text-left ${!selected ? "hover:bg-surface-container-low" : ""} ${className ?? ""}`
-    : `w-full flex items-center gap-4 px-5 py-5 transition-colors text-left ${!selected ? "hover:bg-surface-container-highest" : ""} ${className ?? ""}`
+    ? `w-full flex items-center gap-4 px-4 py-3 transition-colors text-left ${!selected ? "hover:bg-surface-container-low" : ""} ${className ?? ""}`
+    : `w-full flex items-center gap-4 px-5 py-3.5 transition-colors text-left ${!selected ? "hover:bg-surface-container-highest" : ""} ${className ?? ""}`
 
   if (href) {
     return (
