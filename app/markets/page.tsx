@@ -284,7 +284,7 @@ export default function MarketsPage() {
     })).filter((g) => g.tokens.length > 0)
   }, [search])
 
-  const cardProps = { isLightMode, isFavorite: false, onToggleFavorite: toggleFavorite, formatCurrency }
+  const cardProps = { isLightMode, onToggleFavorite: toggleFavorite, formatCurrency }
 
   return (
     <div className="h-screen overflow-hidden flex flex-col bg-background">
@@ -346,7 +346,9 @@ export default function MarketsPage() {
                         tag={tok.tag}
                         description={tok.description}
                         isFavorite={favorites.includes(tok.symbol)}
-                        {...cardProps}
+                        isLightMode={isLightMode}
+                        onToggleFavorite={toggleFavorite}
+                        formatCurrency={formatCurrency}
                       />
                     ))}
                   </div>
