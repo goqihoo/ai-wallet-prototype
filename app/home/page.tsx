@@ -366,8 +366,8 @@ export default function HomePage() {
     }
   }, [fromParam]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Use wallet context balances for new/exchange, mock data for import
-  const hasAssets = entryType === "import" || contextHasBalance
+  // Use wallet context balances - show assets if there's actually a balance, regardless of entry type
+  const hasAssets = contextHasBalance
 
   // Build token list from wallet context or use mock data for imported wallets
   // Only include tokens with balance > 0
