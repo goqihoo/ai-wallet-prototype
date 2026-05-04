@@ -241,18 +241,26 @@ export function TradeFlowSheet({ open, onClose, config }: TradeFlowSheetProps) {
               className="w-full transition-all duration-300"
               style={{ opacity: aiResult !== "checking" ? 1 : 0, pointerEvents: aiResult !== "checking" ? "auto" : "none" }}
             >
-              <button
-                onClick={handleAiContinue}
-                className={`w-full h-14 rounded-2xl text-base font-semibold active:scale-[0.98] transition-all duration-200 ${
-                  aiResult === "safe"
-                    ? "bg-primary-container text-on-primary-container glow-primary"
-                    : aiResult === "risky"
-                    ? "bg-[var(--color-warning-bg)] text-[var(--color-warning)] border border-[var(--color-warning)]/30"
-                    : "bg-destructive/10 text-[var(--color-error)] border border-[var(--color-error)]/30"
-                }`}
-              >
-                {aiResult === "safe" ? t("send.continue") : t("send.continueAnyway")}
-              </button>
+              {aiResult === "dangerous" ? (
+                /* Dangerous: only allow cancel, cannot continue */
+                <button
+                  onClick={handleClose}
+                  className="w-full h-14 rounded-2xl text-base font-semibold active:scale-[0.98] transition-all duration-200 bg-destructive/10 text-[var(--color-error)] border border-[var(--color-error)]/30"
+                >
+                  {t("send.cancel")}
+                </button>
+              ) : (
+                <button
+                  onClick={handleAiContinue}
+                  className={`w-full h-14 rounded-2xl text-base font-semibold active:scale-[0.98] transition-all duration-200 ${
+                    aiResult === "safe"
+                      ? "bg-primary-container text-on-primary-container glow-primary"
+                      : "bg-[var(--color-warning-bg)] text-[var(--color-warning)] border border-[var(--color-warning)]/30"
+                  }`}
+                >
+                  {aiResult === "safe" ? t("send.continue") : t("send.continueAnyway")}
+                </button>
+              )}
             </div>
 
             {/* Risk Dialog */}
