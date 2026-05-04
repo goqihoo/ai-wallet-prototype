@@ -138,7 +138,7 @@ export default function SwapPage() {
                 type="number"
                 value={payAmount}
                 onChange={e => setPayAmount(e.target.value)}
-                className="bg-transparent text-[36px] font-semibold text-foreground w-[55%] outline-none"
+                className="bg-transparent text-[36px] font-semibold text-foreground w-[55%] outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 placeholder="0"
               />
               <button
