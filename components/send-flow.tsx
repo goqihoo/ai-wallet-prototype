@@ -613,7 +613,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               )}
             </div>
             <div className="px-4 pb-8 pt-4 shrink-0">
-              <button onClick={onClose}
+              <button onClick={() => { setStep(1); onClose(); }}
                 className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container">
                 {t("send.done")}
               </button>
