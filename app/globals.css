@@ -29,15 +29,11 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #0B0F14;
+    background: #0B0F14 !important;
   }
 
-  html.theme-frost,
-  html.theme-pearl,
-  html.theme-dusk,
-  html.theme-sky,
-  html.theme-fuchsia {
-    background: #d0d0d0;
+  html:not(.dark) {
+    background: #d0d0d0 !important;
   }
 
   body {
@@ -46,6 +42,10 @@ body {
     border-radius: 40px;
     overflow: hidden;
     box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+  }
+
+  html.dark body {
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
   }
 }
 
