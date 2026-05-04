@@ -6,7 +6,6 @@ import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
 import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"
-import { SearchInput } from "@/components/search-input"
 import { useCurrency } from "@/lib/currency-context"
 import { useWallet } from "@/lib/wallet-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
@@ -37,7 +36,6 @@ export default function MarketsPage() {
   const { formatCurrency } = useCurrency()
   const { tokenBalances } = useWallet()
 
-  const [search, setSearch] = useState("")
   const [activeTab, setActiveTab] = useState<TabType>("hot")
   const [favorites, setFavorites] = useState<string[]>([])
 
@@ -64,23 +62,8 @@ export default function MarketsPage() {
     })
   }
 
-  // Filter groups by search
-  const filteredGroups = useMemo(() => {
-    if (!search) return EXPLORE_GROUPS
-
-    const q = search.toLowerCase()
-    return EXPLORE_GROUPS.map((group) => ({
-      ...group,
-      tokens: group.tokens.filter((tok) => {
-        const data = getTokenData(tok.symbol)
-        return (
-          tok.symbol.toLowerCase().includes(q) ||
-          data?.name.toLowerCase().includes(q) ||
-          tok.description.en.toLowerCase().includes(q)
-        )
-      }),
-    })).filter((g) => g.tokens.length > 0)
-  }, [search])
+  // Always show all groups since search is hidden
+  const filteredGroups = EXPLORE_GROUPS
 
   const cardProps = { isLightMode, onToggleFavorite: toggleFavorite, formatCurrency }
 
@@ -88,9 +71,9 @@ export default function MarketsPage() {
     <div className="h-screen overflow-hidden flex flex-col bg-background">
       <WalletHeader />
 
-      {/* Tabs + search */}
+      {/* Tabs */}
       <div className="px-5 pb-3 shrink-0">
-        <div className="flex gap-2 mb-3">
+        <div className="flex gap-2">
           <button
             onClick={() => setActiveTab("hot")}
             className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
@@ -113,8 +96,6 @@ export default function MarketsPage() {
             {t("markets.favorites")}
           </button>
         </div>
-
-        <SearchInput value={search} onChange={setSearch} placeholder={t("markets.searchPlaceholder")} />
       </div>
 
       {/* Content */}
