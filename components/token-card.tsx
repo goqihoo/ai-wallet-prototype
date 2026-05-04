@@ -49,16 +49,16 @@ function TokenCardInner({ token, quantity, right, tagKey, descriptionKey }: Pick
         />
       </div>
       <div className="flex-1 min-w-0">
-        {/* Row 1: name + verified + tag */}
+        {/* Row 1: name + tag + verified */}
         <div className="flex items-center gap-1.5 min-w-0">
           <span className="text-sm font-semibold text-foreground truncate">{token.name}</span>
-          {token.verified && (
-            <ShieldCheck className="w-3 h-3 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
-          )}
           {tag && (
             <span className="shrink-0 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide rounded-md bg-primary-container/60 text-on-primary-container">
               {tag}
             </span>
+          )}
+          {token.verified && (
+            <ShieldCheck className="w-3 h-3 text-on-surface-variant/40 shrink-0" strokeWidth={1.5} />
           )}
         </div>
         {/* Row 2: description when available, otherwise symbol + quantity */}
