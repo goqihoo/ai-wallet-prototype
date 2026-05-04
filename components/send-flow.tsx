@@ -168,11 +168,13 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   }
 
   const handleConfirmDialog = () => {
+    console.log("[v0] handleConfirmDialog called, calling handleConfirmSend")
     setShowConfirmDialog(false)
     handleConfirmSend()
   }
 
   const handleConfirmSend = () => {
+    console.log("[v0] handleConfirmSend called, current step:", step)
     if (selectedToken) {
       const tokenAmt = parseFloat(getTokenAmount())
       const usdValue = tokenAmt * selectedToken.price
@@ -188,6 +190,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         toAddress: address,
       })
     }
+    console.log("[v0] Setting step to 5")
     setStep(5)
   }
 
