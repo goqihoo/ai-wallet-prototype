@@ -185,12 +185,15 @@ export function TokenSelectSheet({
         </header>
 
       <TokenSelectContent
-        recommended={recommendedTokens}
-        popular={popularTokens}
+        tokens={tokens}
+        search={search}
+        onSearchChange={setSearch}
+        recommendedCount={recommendedCount}
         selectedSymbol={selectedSymbol}
         onSelect={onSelect}
         onClose={onClose}
         renderRight={renderRight}
+        emptyNode={emptyNode}
         showDescription={showDescription}
       />
       </SheetContent>
