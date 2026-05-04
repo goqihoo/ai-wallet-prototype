@@ -5,7 +5,6 @@ import { Settings2, ShieldCheck, ShieldOff, X, Zap, Info, BrainCircuit } from "l
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { Switch } from "@/components/ui/switch"
 import { useTranslation } from "@/lib/language-context"
-import { useAppTheme } from "@/lib/theme-context"
 
 const GAS_LABEL_KEY: Record<string, string> = {
   auto: "swap.settings.gasAuto",
@@ -41,15 +40,11 @@ interface SwapSettingsControlProps {
  */
 export function SwapSettingsControl({ values, onChange, className = "" }: SwapSettingsControlProps) {
   const { t } = useTranslation()
-  const { currentDef } = useAppTheme()
-  const isLightMode = currentDef?.mode === "light"
   const [open, setOpen] = useState(false)
   const [customSlippage, setCustomSlippage] = useState("")
   const [isCustom, setIsCustom] = useState(!SLIPPAGE_PRESETS.includes(values.slippage))
 
-  const cardStyle = isLightMode
-    ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
-    : { backgroundColor: "var(--surface-container-high)" }
+  const cardStyle = { backgroundColor: "var(--surface-container)", border: "1px solid var(--outline-variant)" }
 
   function handleSlippagePreset(v: string) {
     setIsCustom(false)
@@ -73,29 +68,29 @@ export function SwapSettingsControl({ values, onChange, className = "" }: SwapSe
         onClick={() => setOpen(true)}
         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all active:scale-95 ${className}`}
         style={{
-          backgroundColor: "var(--primary-weak)",
-          border: "1px solid var(--primary-accent)",
+          backgroundColor: "var(--surface-container-high)",
+          border: "1px solid var(--outline-variant)",
         }}
       >
         <Settings2
           className="w-3.5 h-3.5"
-          style={{ color: "var(--primary-container)" }}
+          style={{ color: "var(--on-surface-variant)" }}
           strokeWidth={2}
         />
         <span
           className="text-xs font-semibold tracking-wide"
-          style={{ color: "var(--primary-container)" }}
+          style={{ color: "var(--on-surface-variant)" }}
         >
           {values.slippage}% · {t(GAS_LABEL_KEY[values.gasPriority])}
         </span>
         <span
           className="w-px h-3 mx-0.5"
-          style={{ backgroundColor: "var(--primary-accent)" }}
+          style={{ backgroundColor: "var(--outline-variant)" }}
         />
         {values.aiRiskControl ? (
           <ShieldCheck
             className="w-3.5 h-3.5"
-            style={{ color: "var(--primary-container)" }}
+            style={{ color: "var(--on-surface-variant)" }}
             strokeWidth={2}
           />
         ) : (
