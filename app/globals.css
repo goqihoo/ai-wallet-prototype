@@ -1614,7 +1614,7 @@ body {
 
 /* ═══════════════════════════════════════════════════════════���═══
    PRIMARY COLOR SYSTEM — Three tiers for different use cases
-════════════════������══════════════════════════════════════════════ */
+════════════════��������══════════════════════════════════════════════ */
 
 /* Tier 1: Strong Primary — High emphasis actions (buttons, CTAs) */
 .bg-primary-strong {
@@ -1793,4 +1793,34 @@ body {
 .animate-check-draw {
   stroke-dasharray: 30;
   animation: check-draw 0.5s ease-out 0.3s forwards;
+}
+
+/* Send loading — 3 orbiting dots */
+@keyframes send-dot-orbit {
+  0%   { transform: rotate(0deg)   translateX(22px) scale(1);    opacity: 1; }
+  50%  { transform: rotate(180deg) translateX(22px) scale(0.6);  opacity: 0.4; }
+  100% { transform: rotate(360deg) translateX(22px) scale(1);    opacity: 1; }
+}
+.animate-send-dot-1 {
+  animation: send-dot-orbit 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.animate-send-dot-2 {
+  animation: send-dot-orbit 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite 0.47s;
+}
+.animate-send-dot-3 {
+  animation: send-dot-orbit 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite 0.93s;
+}
+
+/* Subtle success circle pop */
+@keyframes success-circle-pop {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.12); opacity: 1; }
+  80%  { transform: scale(0.96); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-success-circle-pop {
+  animation: success-circle-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.animate-success-check {
+  animation: scale-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
 }
