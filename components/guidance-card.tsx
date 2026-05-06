@@ -23,7 +23,7 @@ export function GuidanceCard({
     <div
       className="mx-5 mb-4 p-5 rounded-2xl"
       style={isLightMode
-        ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+        ? { backgroundColor: "var(--surface-container)" }
         : { backgroundColor: "var(--surface-container-high)" }
       }
     >

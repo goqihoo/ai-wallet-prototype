@@ -25,7 +25,7 @@ export function ActionCard({
       onClick={onClick}
       className="w-full flex items-center gap-4 p-4 rounded-2xl transition-all active:scale-[0.98]"
       style={isLightMode
-        ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+        ? { backgroundColor: "var(--surface-container)" }
         : { backgroundColor: "var(--surface-container-high)" }
       }
     >
