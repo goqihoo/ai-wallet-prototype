@@ -18,7 +18,7 @@ export function SearchInput({ value, onChange, placeholder, className = "" }: Se
     <div
       className={`flex items-center gap-2.5 px-4 py-3 rounded-2xl transition-colors ${className}`}
       style={isLightMode
-        ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+        ? { backgroundColor: "var(--surface-container)" }
         : { backgroundColor: "var(--surface-container-high)" }
       }
     >
