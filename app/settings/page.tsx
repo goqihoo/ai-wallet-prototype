@@ -666,12 +666,12 @@ export default function SettingsPage() {
             </div>
 
             {/* Options */}
-            <div className="px-4 py-4 space-y-2">
+            <div className="overflow-y-auto">
               {([
                 { id: "exchange", name: t("onboarding.exchangeUser"), desc: t("settings.exchangeUserDesc"), url: "/home?from=exchange", Icon: ArrowLeftRight },
                 { id: "new",      name: t("onboarding.newUser"),      desc: t("settings.newUserDesc"),      url: "/home?from=new",      Icon: Sparkles },
                 { id: "import",   name: t("onboarding.importUser"),   desc: t("settings.importUserDesc"),   url: "/home?from=import",   Icon: KeyRound },
-              ]).map(({ id, name, desc, url, Icon }) => (
+              ]).map(({ id, name, desc, url, Icon }, i, arr) => (
                 <button
                   key={id}
                   onClick={() => {
@@ -679,10 +679,12 @@ export default function SettingsPage() {
                     setShowHomeSwitchSheet(false)
                     router.push(url)
                   }}
-                  className="w-full flex items-center gap-3 p-4 rounded-2xl bg-surface-container-high hover:bg-surface-container-highest transition-all"
+                  className={`w-full flex items-center gap-3 px-5 py-4 transition-colors ${i < arr.length - 1 ? "border-b border-outline-variant/20" : ""} ${
+                    onboardingMethod === id ? "bg-primary-subtle" : "hover:bg-surface-container-high"
+                  }`}
                 >
                   {/* Icon */}
-                  <div className="w-10 h-10 rounded-full bg-primary-container/15 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5 text-primary-container" strokeWidth={1.8} />
                   </div>
 
@@ -692,8 +694,14 @@ export default function SettingsPage() {
                     <p className="text-xs text-on-surface-variant mt-0.5">{desc}</p>
                   </div>
 
-                  {/* Arrow */}
-                  <ChevronRight className="w-5 h-5" style={{ color: "var(--divider-variant)" }} />
+                  {/* Selection indicator */}
+                  {onboardingMethod === id ? (
+                    <div className="w-6 h-6 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
+                      <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
+                    </div>
+                  ) : (
+                    <div className="w-6 h-6 rounded-full border-2 border-outline-variant/40 shrink-0" />
+                  )}
                 </button>
               ))}
             </div>
@@ -726,7 +734,9 @@ export default function SettingsPage() {
                   language === lang ? "bg-primary-subtle" : "hover:bg-surface-container-high"
                 }`}
               >
-                <div className="text-2xl shrink-0">{languageFlags[lang]}</div>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+                  <span className="text-2xl leading-none">{languageFlags[lang]}</span>
+                </div>
                 <div className="flex-1 text-left min-w-0">
                   <p className="text-sm font-medium text-foreground">{languageNames[lang]}</p>
                 </div>
@@ -809,15 +819,15 @@ export default function SettingsPage() {
                   currency === curr ? "bg-primary-subtle" : "hover:bg-surface-container-high"
                 }`}
               >
-                <div className="w-8 h-8 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
-                  <span className="text-xs font-bold text-on-surface-variant">{CURRENCIES[curr].symbol}</span>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+                  <DollarSign className="w-5 h-5 text-primary-container" />
                 </div>
                 <div className="flex-1 text-left min-w-0">
                   <p className="text-sm font-medium text-foreground">{t(`currency.${curr}`)}</p>
-                  <p className="text-xs text-on-surface-variant">{curr}</p>
+                  <p className="text-xs text-on-surface-variant mt-0.5">{curr} ({CURRENCIES[curr].symbol})</p>
                 </div>
                 {currency === curr ? (
-                  <div className="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+                  <div className="w-6 h-6 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
                     <Check className="w-4 h-4 text-white" strokeWidth={2.5} />
                   </div>
                 ) : (

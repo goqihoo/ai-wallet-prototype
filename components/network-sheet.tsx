@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useCallback } from "react"
 import { X, Check } from "lucide-react"
 import Image from "next/image"
 import { useWallet, ChainType } from "@/lib/wallet-context"
@@ -16,10 +16,54 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
   const { t } = useTranslation()
   const { currentChain, setCurrentChain } = useWallet()
   const [selectedNetwork, setSelectedNetwork] = useState<ChainType>(currentChain)
+  const [isAnimating, setIsAnimating] = useState(false)
+
+  const triggerNetworkSwitchAnimation = useCallback(() => {
+    // Create overlay element
+    const overlay = document.createElement('div')
+    overlay.className = 'network-switch-overlay'
+    const ripple = document.createElement('div')
+    ripple.className = 'network-switch-ripple'
+    overlay.appendChild(ripple)
+    document.body.appendChild(overlay)
+
+    // Get main content and apply fade out
+    const mainContent = document.querySelector('body > div:first-child') as HTMLElement
+    if (mainContent) {
+      mainContent.classList.add('network-switch-fade-out')
+    }
+
+    // After fade out, apply fade in
+    setTimeout(() => {
+      if (mainContent) {
+        mainContent.classList.remove('network-switch-fade-out')
+        mainContent.classList.add('network-switch-fade-in')
+      }
+    }, 300)
+
+    // Clean up
+    setTimeout(() => {
+      overlay.remove()
+      if (mainContent) {
+        mainContent.classList.remove('network-switch-fade-in')
+      }
+    }, 700)
+  }, [])
 
   const handleConfirm = () => {
-    setCurrentChain(selectedNetwork)
-    onClose()
+    if (selectedNetwork !== currentChain) {
+      setIsAnimating(true)
+      onClose()
+      
+      // Trigger animation after sheet starts closing
+      setTimeout(() => {
+        triggerNetworkSwitchAnimation()
+        setCurrentChain(selectedNetwork)
+        setIsAnimating(false)
+      }, 150)
+    } else {
+      onClose()
+    }
   }
 
   if (!open) return null

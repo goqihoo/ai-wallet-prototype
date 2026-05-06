@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useSearchParams } from "next/navigation"
-import { ChevronDown, ArrowUpDown, ChevronUp, ShieldCheck, Wallet, Info } from "lucide-react"
+import { ChevronDown, ArrowUpDown, ChevronUp, ShieldCheck, Wallet } from "lucide-react"
 import { SwapSettingsControl, type SwapSettingsValues } from "@/components/swap-settings-control"
 import { WalletHeader } from "@/components/wallet-header"
 import { BottomNav } from "@/components/bottom-nav"
@@ -228,16 +228,7 @@ export default function SwapPage() {
 
         {/* Advanced Settings Row */}
         <div className="flex items-center justify-between mt-6 px-1">
-          <div className="flex items-center gap-1.5">
-            <span className="text-sm text-on-surface-variant">{t("swap.advancedSettings")}</span>
-            <button
-              onClick={() => setShowSettings(true)}
-              className="p-0.5 rounded-full hover:bg-surface-container-high transition-colors"
-              title={t("swap.advancedSettingsDesc")}
-            >
-              <Info className="w-4 h-4 text-on-surface-variant/60" />
-            </button>
-          </div>
+          <span className="text-sm text-on-surface-variant">{t("swap.advancedSettings")}</span>
           <SwapSettingsControl values={settings} onChange={setSettings} />
         </div>
 

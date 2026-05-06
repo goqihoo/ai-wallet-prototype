@@ -5,6 +5,7 @@ import { BottomSheet } from "@/components/bottom-sheet"
 import Link from "next/link"
 import { useState } from "react"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 
 interface ImportDrawerProps {
   children: React.ReactNode
@@ -12,7 +13,13 @@ interface ImportDrawerProps {
 
 export function ImportDrawer({ children }: ImportDrawerProps) {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
   const [open, setOpen] = useState(false)
+
+  const cardClass = isLightMode
+    ? "w-full flex items-center gap-4 p-4 bg-surface-container hover:bg-surface-container-high rounded-xl transition-all duration-200 active:scale-[0.98] group"
+    : "w-full flex items-center gap-4 p-4 bg-surface-container border border-outline-variant/60 hover:border-primary-accent hover:bg-surface-container-high rounded-xl transition-all duration-200 active:scale-[0.98] group"
 
   return (
     <>
@@ -30,7 +37,7 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
           <Link
             href="/import/mnemonic"
             onClick={() => setOpen(false)}
-            className="w-full flex items-center gap-4 p-4 bg-surface-container border border-outline-variant/60 hover:border-primary-accent hover:bg-surface-container-high rounded-xl transition-all duration-200 active:scale-[0.98] group"
+            className={cardClass}
           >
             <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-weak">
               <FileText className="w-6 h-6 text-primary-container" strokeWidth={1.5} />
@@ -52,7 +59,10 @@ export function ImportDrawer({ children }: ImportDrawerProps) {
           <Link
             href="/import/private-key"
             onClick={() => setOpen(false)}
-            className="w-full flex items-center gap-4 p-4 bg-surface-container border border-outline-variant/60 hover:border-outline hover:bg-surface-container-high rounded-xl transition-all duration-200 active:scale-[0.98] group"
+            className={isLightMode
+              ? "w-full flex items-center gap-4 p-4 bg-surface-container hover:bg-surface-container-high rounded-xl transition-all duration-200 active:scale-[0.98] group"
+              : "w-full flex items-center gap-4 p-4 bg-surface-container border border-outline-variant/60 hover:border-outline hover:bg-surface-container-high rounded-xl transition-all duration-200 active:scale-[0.98] group"
+            }
           >
             <div className="flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-high">
               <Key className="w-6 h-6 text-on-surface-variant group-hover:text-foreground transition-colors" strokeWidth={1.5} />

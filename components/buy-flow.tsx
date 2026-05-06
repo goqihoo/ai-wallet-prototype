@@ -372,8 +372,8 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
               {/* Traded state */}
               {tradingStatus === "traded" && (
                 <>
-                  <div className="w-24 h-24 rounded-full bg-primary-accent flex items-center justify-center mb-8 animate-success-circle-pop">
-                    <Check className="w-11 h-11 text-white animate-success-check" strokeWidth={2.5} />
+                  <div className="w-24 h-24 rounded-full bg-primary-container glow-primary flex items-center justify-center mb-8 animate-success-circle-pop">
+                    <Check className="w-11 h-11 text-on-primary-container animate-success-check" strokeWidth={2.5} />
                   </div>
                   <p className="text-xl font-bold text-foreground mb-2 [animation:fade-in-up_0.3s_0.1s_ease_both]">{t("token.traded")}</p>
                   <p className="text-[28px] font-bold text-primary-container leading-tight [animation:fade-in-up_0.3s_0.2s_ease_both]">

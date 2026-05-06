@@ -8,6 +8,7 @@ import { NumericKeypad } from "@/components/numeric-keypad"
 import Image from "next/image"
 import { useTranslation } from "@/lib/language-context"
 import { useCurrency } from "@/lib/currency-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
 import { useTransactions } from "@/lib/transaction-context"
@@ -33,6 +34,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const { currency, convertFromUSD, formatCurrency, formatNative } = useCurrency()
   const { tokenBalances, sellToken } = useWallet()
   const { addTransaction } = useTransactions()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
   const contacts = useMemo(() => loadContacts(), [])
 
   // Build token list from wallet context — only tokens with balance > 0
@@ -323,7 +326,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         {step === 2 && (
           <div className="flex flex-col h-[calc(100%-60px)]">
             <div className="flex-1 overflow-auto px-4 py-4">
-              <div className="flex items-center gap-2 px-4 py-3 rounded-2xl mb-3 bg-surface-container-high border border-outline-variant">
+              <div className={`flex items-center gap-2 px-4 py-3 rounded-2xl mb-3 bg-surface-container-high ${isLightMode ? "" : "border border-outline-variant"}`}>
                 <Search className="w-5 h-5 text-on-surface-variant shrink-0" />
                 <input
                   type="text" placeholder={t("send.addressPlaceholder")}
@@ -591,8 +594,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               {/* ── Sent state ── */}
               {sendingStatus === "sent" && (
                 <>
-                  <div className="w-24 h-24 rounded-full bg-primary-accent flex items-center justify-center mb-8 animate-success-circle-pop">
-                    <Check className="w-11 h-11 text-white animate-success-check" strokeWidth={2.5} />
+                  <div className="w-24 h-24 rounded-full bg-primary-container glow-primary flex items-center justify-center mb-8 animate-success-circle-pop">
+                    <Check className="w-11 h-11 text-on-primary-container animate-success-check" strokeWidth={2.5} />
                   </div>
                   <p className="text-xl font-bold text-foreground mb-2">{t("send.sent")}</p>
                   <p className="text-sm text-on-surface-variant [animation:fade-in-up_0.3s_0.2s_ease_both]">
