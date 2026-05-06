@@ -59,8 +59,8 @@ function useCubes(count: number): FloatingCube[] {
 // ─── Hero background with animations ──────────────────────────────────────────
 
 function HeroBg() {
-  const stars = useStars(35)
-  const cubes = useCubes(6)
+  const stars = useStars(20)
+  const cubes = useCubes(3)
 
   return (
     <div className="absolute inset-0" aria-hidden="true">
@@ -331,7 +331,7 @@ export default function OnboardingPage() {
       </div>
 
       {/* ── Header ── */}
-      <header className="relative z-50 flex items-center justify-between px-5 pt-12 pb-4 shrink-0">
+      <header className="relative z-50 flex items-center justify-between px-5 pt-8 pb-4 shrink-0">
         <div className="flex items-center gap-2">
           <Logo className="w-6 h-6" />
           <span className="text-base font-semibold text-foreground tracking-tight font-sans">
