@@ -5,6 +5,7 @@ import { Settings2, ShieldCheck, ShieldOff, X, Zap, Info, BrainCircuit } from "l
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { Switch } from "@/components/ui/switch"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme } from "@/lib/theme-context"
 
 const GAS_LABEL_KEY: Record<string, string> = {
   auto: "swap.settings.gasAuto",
@@ -40,6 +41,8 @@ interface SwapSettingsControlProps {
  */
 export function SwapSettingsControl({ values, onChange, className = "" }: SwapSettingsControlProps) {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
   const [open, setOpen] = useState(false)
   const [customSlippage, setCustomSlippage] = useState("")
   const [isCustom, setIsCustom] = useState(!SLIPPAGE_PRESETS.includes(values.slippage))
@@ -67,10 +70,10 @@ export function SwapSettingsControl({ values, onChange, className = "" }: SwapSe
       <button
         onClick={() => setOpen(true)}
         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all active:scale-95 ${className}`}
-        style={{
-          backgroundColor: "var(--surface-container-high)",
-          border: "1px solid var(--outline-variant)",
-        }}
+        style={isLightMode
+          ? { backgroundColor: "var(--surface-container)" }
+          : { backgroundColor: "var(--surface-container-high)", border: "1px solid var(--outline-variant)" }
+        }
       >
         <Settings2
           className="w-3.5 h-3.5"

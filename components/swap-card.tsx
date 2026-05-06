@@ -17,7 +17,7 @@ export function SwapCard({ label, children, className }: SwapCardProps) {
     <div
       className={`rounded-3xl px-5 py-4 ${className ?? ""}`}
       style={isLightMode
-        ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+        ? { backgroundColor: "var(--surface-container)" }
         : { backgroundColor: "var(--surface-container-high)" }
       }
     >

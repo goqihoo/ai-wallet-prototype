@@ -41,7 +41,7 @@ export function MarketTokenCard({
       prefetch
       className={`relative flex flex-col rounded-2xl p-4 transition-all active:scale-95 ${
         isLightMode
-          ? "bg-surface-container/70 border border-outline-variant/20"
+          ? "bg-surface-container"
           : "bg-surface-container-high/40 border border-outline-variant/10"
       }`}
     >
