@@ -363,7 +363,7 @@ export default function OnboardingPage() {
       </div>
 
       {/* ── Bottom content zone - options and footer ── */}
-      <div className="relative z-10 flex flex-col shrink-0 -mt-20">
+      <div className="relative z-10 flex flex-col shrink-0 -mt-24">
 
         <div className="relative flex flex-col gap-3 px-5 max-w-sm mx-auto w-full">
           {options.map((option, index) => (
