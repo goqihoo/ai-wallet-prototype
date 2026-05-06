@@ -19,26 +19,23 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
   const [isAnimating, setIsAnimating] = useState(false)
 
   const triggerNetworkSwitchAnimation = useCallback(() => {
-    // Get main content and apply flip out
-    const mainContent = document.querySelector('body > div:first-child') as HTMLElement
+    // Get main content - target the main app container
+    const mainContent = document.getElementById('__next') || document.querySelector('main') || document.body.firstElementChild as HTMLElement
     if (mainContent) {
+      // Apply flip out
       mainContent.classList.add('network-switch-flip-out')
-    }
-
-    // After flip out, apply flip in
-    setTimeout(() => {
-      if (mainContent) {
+      
+      // After flip out completes, switch to flip in
+      setTimeout(() => {
         mainContent.classList.remove('network-switch-flip-out')
         mainContent.classList.add('network-switch-flip-in')
-      }
-    }, 300)
+      }, 350)
 
-    // Clean up
-    setTimeout(() => {
-      if (mainContent) {
+      // Clean up after flip in completes
+      setTimeout(() => {
         mainContent.classList.remove('network-switch-flip-in')
-      }
-    }, 650)
+      }, 750)
+    }
   }, [])
 
   const handleConfirm = () => {

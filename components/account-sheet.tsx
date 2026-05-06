@@ -86,7 +86,7 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSelectedAddress(account.address) }}
               className={`w-full flex items-center gap-3 p-4 rounded-2xl transition-all cursor-pointer ${
                 selectedAddress === account.address
-                  ? "bg-primary-container/10 border-2 border-primary-container"
+                  ? "bg-surface-container-highest"
                   : "bg-surface-container-high hover:bg-surface-container-highest"
               }`}
             >
@@ -125,7 +125,7 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
                 <span className="text-sm font-medium text-foreground">{account.balance}</span>
                 {selectedAddress === account.address
                   ? <div className="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center"><Check className="w-3 h-3 text-white" strokeWidth={3} /></div>
-                  : <div className="w-5 h-5 rounded-full border-2 border-outline-variant" />
+                  : <div className="w-5 h-5 rounded-full border-2 border-outline-variant/50" />
                 }
               </div>
             </div>
