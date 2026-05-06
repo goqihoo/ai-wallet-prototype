@@ -340,7 +340,7 @@ export default function OnboardingPage() {
       </div>
 
       {/* ── Header ── */}
-      <header className="relative z-50 flex items-center justify-between px-5 pt-4 pb-4 shrink-0">
+      <header className="relative z-50 flex items-center justify-between px-5 pb-4 shrink-0">
         <div className="flex items-center gap-2">
           <Logo className="w-6 h-6" />
           <span className="text-base font-semibold text-foreground tracking-tight font-sans">
@@ -351,7 +351,7 @@ export default function OnboardingPage() {
       </header>
 
       {/* ── Animation area + Hero text ── */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-end pb-8 min-h-0">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-end pb-24 min-h-0">
         <div className="text-center px-5">
           <h1 className="text-2xl font-semibold text-foreground leading-snug tracking-tight mb-2 font-sans text-balance">
             {t("onboarding.heroTitle")}
