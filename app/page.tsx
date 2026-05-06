@@ -357,7 +357,7 @@ export default function OnboardingPage() {
       <div className="relative z-10 flex flex-col shrink-0 pb-4">
 
         {/* Hero text */}
-        <div className="text-center px-5 mb-10">
+        <div className="text-center px-5 mb-32">
           <h1 className="text-2xl font-semibold text-foreground leading-snug tracking-tight mb-2 font-sans text-balance">
             {t("onboarding.heroTitle")}
           </h1>
