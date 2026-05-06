@@ -8,6 +8,7 @@ import { Logo } from "@/components/logo"
 import { ImportDrawer } from "@/components/import-drawer"
 import { useTranslation } from "@/lib/language-context"
 import { useWallet } from "@/lib/wallet-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { Language, languageNames } from "@/lib/translations"
 
 const LANGUAGES = Object.keys(languageNames) as Language[]
@@ -59,8 +60,8 @@ function useCubes(count: number): FloatingCube[] {
 // ─── Hero background with animations ──────────────────────────────────────────
 
 function HeroBg() {
-  const stars = useStars(20)
-  const cubes = useCubes(3)
+  const stars = useStars(35)
+  const cubes = useCubes(6)
 
   return (
     <div className="absolute inset-0" aria-hidden="true">
@@ -177,6 +178,8 @@ function HeroBg() {
 
 function LanguagePicker() {
   const { language, setLanguage, languageFlags: flags, languageNames: names } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -201,7 +204,7 @@ function LanguagePicker() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-1.5 w-44 bg-surface-container border border-outline-variant rounded-[14px] overflow-hidden shadow-xl z-[9999]">
+        <div className={`absolute right-0 top-full mt-1.5 w-44 bg-surface-container rounded-[14px] overflow-hidden shadow-xl z-[9999] ${isLightMode ? "" : "border border-outline-variant"}`}>
           {LANGUAGES.map(lang => (
             <button
               key={lang}
@@ -234,6 +237,8 @@ interface OnboardingOption {
 
 function OnboardingCard({ option }: { option: OnboardingOption }) {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
 
   const cardContent = (
     <div className="flex items-center gap-4">
@@ -257,9 +262,13 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
     </div>
   )
 
-  const baseClass = `w-full p-4 rounded-[20px] transition-all duration-200 active:scale-[0.98] block border`
-  const primaryClass = `${baseClass} bg-primary-container border-primary-accent hover:border-primary-strong glow-primary`
-  const secondaryClass = `${baseClass} bg-primary-weak border-primary-accent/40 hover:border-primary-accent`
+  const baseClass = `w-full p-4 rounded-[20px] transition-all duration-200 active:scale-[0.98] block ${isLightMode ? "" : "border"}`
+  const primaryClass = isLightMode
+    ? `${baseClass} bg-primary-container hover:bg-primary-strong glow-primary`
+    : `${baseClass} bg-primary-container border-primary-accent hover:border-primary-strong glow-primary`
+  const secondaryClass = isLightMode
+    ? `${baseClass} bg-primary-weak`
+    : `${baseClass} bg-primary-weak border-primary-accent/40 hover:border-primary-accent`
 
   if (option.isDrawer) {
     return (
@@ -355,8 +364,6 @@ export default function OnboardingPage() {
 
       {/* ── Bottom content zone - options and footer ── */}
       <div className="relative z-10 flex flex-col shrink-0">
-        {/* 渐变背景让选项卡区域更清晰 */}
-        <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent 0%, var(--background) 25%)" }} />
 
         <div className="relative flex flex-col gap-3 px-5 max-w-sm mx-auto w-full">
           {options.map((option, index) => (
@@ -367,7 +374,7 @@ export default function OnboardingPage() {
         {/* Footer */}
         <footer className="relative px-5 pb-8 pt-5">
           <div className="text-center max-w-[70%] mx-auto">
-            <p className="text-[11px] text-on-surface-variant/50 leading-4">
+            <p className="text-[11px] text-on-surface-variant/60 leading-4">
               {t("onboarding.disclaimer")}
             </p>
           </div>
