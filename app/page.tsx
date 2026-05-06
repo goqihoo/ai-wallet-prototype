@@ -340,7 +340,7 @@ export default function OnboardingPage() {
       </div>
 
       {/* ── Header ── */}
-      <header className="relative z-50 flex items-center justify-between px-5 pt-8 pb-4 shrink-0">
+      <header className="relative z-50 flex items-center justify-between px-5 pt-4 pb-4 shrink-0">
         <div className="flex items-center gap-2">
           <Logo className="w-6 h-6" />
           <span className="text-base font-semibold text-foreground tracking-tight font-sans">
@@ -363,7 +363,7 @@ export default function OnboardingPage() {
       </div>
 
       {/* ── Bottom content zone - options and footer ── */}
-      <div className="relative z-10 flex flex-col shrink-0 -mt-8">
+      <div className="relative z-10 flex flex-col shrink-0">
 
         <div className="relative flex flex-col gap-3 px-5 max-w-sm mx-auto w-full">
           {options.map((option, index) => (
