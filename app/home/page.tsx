@@ -391,8 +391,6 @@ export default function HomePage() {
   return (
     <div className="h-full overflow-y-auto bg-background pb-20">
       <WalletHeader />
-      <div id="main-content" className="network-switch-content">
-
       <ImportedWalletHome
         onSendClick={() => setShowSendFlow(true)}
         onReceiveClick={() => setShowReceive(true)}
@@ -421,7 +419,6 @@ export default function HomePage() {
         }}
       />
 
-      </div>
       <BottomNav active="wallet" />
 
       <TransactionHistorySheet isOpen={showHistory} onClose={() => setShowHistory(false)} tokenSymbol="ALL" />

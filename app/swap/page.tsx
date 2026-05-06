@@ -156,7 +156,7 @@ export default function SwapPage() {
     <div className="h-screen overflow-hidden flex flex-col bg-background">
       <WalletHeader />
 
-      <main id="main-content" className="flex-1 flex flex-col px-5 min-h-0 overflow-y-auto pb-28">
+      <main className="flex-1 flex flex-col px-5 min-h-0 overflow-y-auto pb-28">
         <div className="relative mt-4">
 
           {/* Pay Card */}

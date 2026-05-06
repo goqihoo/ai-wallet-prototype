@@ -35,7 +35,7 @@ export default function AirdropPage() {
     <div className="h-full flex flex-col bg-background overflow-hidden">
       <WalletHeader />
 
-      <div id="main-content" className="flex-1 overflow-y-auto pb-24">
+      <div className="flex-1 overflow-y-auto pb-24">
         {/* Hero card */}
         <div
         className="mx-5 mb-5 rounded-2xl overflow-hidden"
