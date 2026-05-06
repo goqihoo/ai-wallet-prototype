@@ -602,18 +602,18 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
               )}
             </div>
 
-            {/* Done button */}
+            {/* Close button — always visible */}
             <div className="px-4 pb-8 pt-4 shrink-0">
-              {sendingStatus === "sent" ? (
-                <button
-                  onClick={onClose}
-                  className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container [animation:fade-in-up_0.3s_0.4s_ease_both]"
-                >
-                  {t("send.done")}
-                </button>
-              ) : (
-                <div className="h-14" />
-              )}
+              <button
+                onClick={onClose}
+                className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
+                  sendingStatus === "sent"
+                    ? "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"
+                    : "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"
+                } ${sendingStatus === "sent" ? "[animation:fade-in-up_0.3s_0.4s_ease_both]" : ""}`}
+              >
+                {t("common.close")}
+              </button>
             </div>
           </div>
         )}
