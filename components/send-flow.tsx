@@ -521,12 +521,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 )}
               </div>
 
-              {/* AI result banners — animate in */}
-              {aiResult === "safe" && (
-                <div className="[animation:fade-in-up_0.35s_0.15s_ease_both]">
-                  <AiCheckBanner variant="safe" title={t("send.safeConfirmTitle")} description={t("send.safeConfirmDesc")} />
-                </div>
-              )}
+              {/* AI result banners — animate in (safe = no banner) */}
               {aiResult === "risky" && (
                 <div className="[animation:fade-in-up_0.35s_0.15s_ease_both]">
                   <AiCheckBanner variant="risky" title={t("send.riskWarningTitle")} description={t("send.riskWarningDesc")} />
