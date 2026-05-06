@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, ChevronRight, Copy, Wallet, ShieldCheck, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Copy, Wallet, ShieldCheck, X, Check } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TokenSelectContent } from "@/components/token-select-sheet"
 import { NumericKeypad } from "@/components/numeric-keypad"
@@ -12,8 +12,7 @@ import { useCurrency, EXCHANGE_RATES } from "@/lib/currency-context"
 import { WHITELIST_TOKENS } from "@/lib/whitelist-tokens"
 import { useWallet } from "@/lib/wallet-context"
 import { useTransactions } from "@/lib/transaction-context"
-import { GroupList } from "@/components/group-list"
-import { SuccessIcon } from "@/components/success-icon"
+
 
 interface BuyFlowProps {
   open: boolean
@@ -58,6 +57,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
   const [showInFiat, setShowInFiat] = useState(true)
   const [copied, setCopied] = useState(false)
   const [searchToken, setSearchToken] = useState("")
+  const [tradingStatus, setTradingStatus] = useState<"trading" | "traded">("trading")
 
   useEffect(() => {
     if (open) {
@@ -72,6 +72,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
       setAmount("100")
       setCopied(false)
       setSearchToken("")
+      setTradingStatus("trading")
     } else {
       // When closing, reset after transition
       setTimeout(() => {
@@ -80,6 +81,7 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
         setAmount("100")
         setCopied(false)
         setSearchToken("")
+        setTradingStatus("trading")
       }, 300)
     }
   }, [open, preselectedToken, initialToken])
@@ -124,30 +126,36 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
 
   const handleContinue = () => {
     if (step < 4) {
-      // When moving from step 3 to step 4 (success), call buyToken
-      if (step === 3 && selectedToken) {
-        const tokenAmountNum = parseFloat(tokenAmount)
-        // receivedAmountUSD is the amount user wants to receive (in USD)
-        buyToken(
-          selectedToken.symbol,
-          selectedToken.name,
-          selectedToken.logo,
-          tokenAmountNum,
-          selectedToken.price,
-          0,
-          receivedAmountUSD
-        )
-        
-        // Record transaction
-        addTransaction({
-          type: "buy",
-          status: "success",
-          symbol: selectedToken.symbol,
-          amount: `+${tokenAmountNum}`,
-          usdValue: receivedAmountUSD,
-        })
+      if (step === 3) {
+        // Move to step 4 with trading status
+        setTradingStatus("trading")
+        setStep(4)
+        // Simulate network delay, then complete the transaction
+        setTimeout(() => {
+          if (selectedToken) {
+            const tokenAmountNum = parseFloat(tokenAmount)
+            buyToken(
+              selectedToken.symbol,
+              selectedToken.name,
+              selectedToken.logo,
+              tokenAmountNum,
+              selectedToken.price,
+              0,
+              receivedAmountUSD
+            )
+            addTransaction({
+              type: "buy",
+              status: "success",
+              symbol: selectedToken.symbol,
+              amount: `+${tokenAmountNum}`,
+              usdValue: receivedAmountUSD,
+            })
+          }
+          setTradingStatus("traded")
+        }, 2000)
+      } else {
+        setStep(step + 1)
       }
-      setStep(step + 1)
     }
   }
 
@@ -174,20 +182,22 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col" onOpenAutoFocus={(e) => e.preventDefault()}>
 
-        {/* Shared header — system default close button on Sheet */}
-        <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
-          {step > 1 && step < 4 ? (
-            <button onClick={() => setStep(step - 1)} className="p-1">
-              <ChevronLeft className="w-6 h-6 text-foreground" />
+        {/* Shared header — hidden on step 4 */}
+        {step !== 4 && (
+          <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30 shrink-0">
+            {step > 1 && step < 4 ? (
+              <button onClick={() => setStep(step - 1)} className="p-1">
+                <ChevronLeft className="w-6 h-6 text-foreground" />
+              </button>
+            ) : (
+              <div className="w-8" />
+            )}
+            <h1 className="text-base font-semibold text-foreground flex-1 text-center">{getTitle()}</h1>
+            <button onClick={onClose} className="p-1">
+              <X className="w-6 h-6 text-foreground" />
             </button>
-          ) : (
-            <div className="w-8" />
-          )}
-          <h1 className="text-base font-semibold text-foreground flex-1 text-center">{getTitle()}</h1>
-          <button onClick={onClose} className="p-1">
-            <X className="w-6 h-6 text-foreground" />
-          </button>
-        </header>
+          </header>
+        )}
 
         {/* Step 1: Select Token — uses shared TokenSelectContent (no nested Sheet) */}
         {step === 1 && (
@@ -335,58 +345,58 @@ export function BuyFlow({ open, onClose, preselectedToken }: BuyFlowProps) {
           </div>
         )}
 
-        {/* Step 4: Success */}
+        {/* Step 4: Trading / Traded */}
         {step === 4 && (
           <div className="flex flex-col flex-1 min-h-0 bg-background">
-            <div className="flex-1 flex flex-col items-center justify-center px-5 py-6 overflow-y-auto">
+            <div className="flex-1 flex flex-col items-center justify-center px-6 text-center">
 
-              {/* Success icon with token badge */}
-              <SuccessIcon
-                size="md"
-                className="mb-5"
-                badge={selectedToken && (
-                  <Image src={selectedToken.logo} alt={selectedToken.symbol} width={32} height={32} className="w-full h-full object-cover" />
-                )}
-              />
+              {/* Trading state */}
+              {tradingStatus === "trading" && (
+                <>
+                  {/* Orbiting dots loader */}
+                  <div className="relative w-24 h-24 mb-8 flex items-center justify-center">
+                    <div className="w-24 h-24 rounded-full bg-surface-container-high" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="absolute w-3 h-3 rounded-full bg-primary-container animate-send-dot-1" style={{ transformOrigin: "50% 50%" }} />
+                      <span className="absolute w-3 h-3 rounded-full bg-primary-container animate-send-dot-2" style={{ transformOrigin: "50% 50%" }} />
+                      <span className="absolute w-3 h-3 rounded-full bg-primary-container animate-send-dot-3" style={{ transformOrigin: "50% 50%" }} />
+                    </div>
+                  </div>
+                  <p className="text-xl font-bold text-foreground mb-2">{t("token.trading")}</p>
+                  <p className="text-sm text-on-surface-variant">
+                    {formatCurrency(receivedAmountInCurrency)} &rarr; {tokenAmount} {selectedToken?.symbol || "ETH"}
+                  </p>
+                </>
+              )}
 
-              {/* Amount */}
-              <p className="text-4xl font-bold text-foreground">
-                +{tokenAmount} {selectedToken?.symbol || "ETH"}
-              </p>
-              <p className="text-sm text-on-surface-variant mt-1">≈ {formatCurrency(receivedAmountInCurrency)}</p>
-
-              {/* Receipt card */}
-              <div className="w-full mt-8">
-                <GroupList
-                  items={[
-                    { label: t("buy.paymentChannel"), value: "MoonPay" },
-                    { label: t("buy.txTime"),          value: transactionTime },
-                    {
-                      label: t("buy.orderNumber"),
-                      value: (
-                        <div className="flex items-center gap-1.5">
-                          <span className="truncate max-w-[120px]">{orderNumber}</span>
-                          <button
-                            onClick={handleCopyOrder}
-                            className="shrink-0 p-1 rounded-lg hover:bg-surface-container-highest transition-colors"
-                          >
-                            <Copy className={`w-3.5 h-3.5 ${copied ? "text-primary-container" : "text-on-surface-variant"}`} />
-                          </button>
-                        </div>
-                      ),
-                    },
-                  ]}
-                />
-              </div>
+              {/* Traded state */}
+              {tradingStatus === "traded" && (
+                <>
+                  <div className="w-24 h-24 rounded-full bg-primary-accent flex items-center justify-center mb-8 animate-success-circle-pop">
+                    <Check className="w-11 h-11 text-white animate-success-check" strokeWidth={2.5} />
+                  </div>
+                  <p className="text-xl font-bold text-foreground mb-2 [animation:fade-in-up_0.3s_0.1s_ease_both]">{t("token.traded")}</p>
+                  <p className="text-[28px] font-bold text-primary-container leading-tight [animation:fade-in-up_0.3s_0.2s_ease_both]">
+                    +{tokenAmount} {selectedToken?.symbol || "ETH"}
+                  </p>
+                  <p className="text-sm text-on-surface-variant mt-2 [animation:fade-in-up_0.3s_0.3s_ease_both]">
+                    ≈ {formatCurrency(receivedAmountInCurrency)}
+                  </p>
+                </>
+              )}
             </div>
 
-            {/* CTA */}
-            <div className="px-5 pb-8 pt-3 shrink-0">
+            {/* Close button — always visible */}
+            <div className="px-5 pb-8 pt-4 shrink-0">
               <button
                 onClick={onClose}
-                className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container active:scale-[0.98] transition-all"
+                className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
+                  tradingStatus === "traded"
+                    ? "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest [animation:fade-in-up_0.3s_0.4s_ease_both]"
+                    : "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"
+                }`}
               >
-                {t("common.done")}
+                {t("common.close")}
               </button>
             </div>
           </div>

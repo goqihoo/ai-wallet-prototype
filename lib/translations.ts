@@ -394,6 +394,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.networkFeeLabel": "Network Fee",
     "send.done": "Done",
     "send.noTokensToSend": "No tokens available to send",
+    // token trade
+    "token.trading": "Trading...",
+    "token.traded": "Trade Complete!",
     // settings
     "settings.about": "About",
     "settings.aboutApp": "About App",
@@ -833,7 +836,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "home.airdropDesc": "เข้าร่วมกิจกรรมและรับรางวัล",
     "home.airdropSubDesc": "ทำภารกิจหรือชวนเพื่อนเพื่อรับโทเค็น Airdrop",
     "home.airdropBannerText": "กิจกรรม Airdrop เริ่มแล้ว — สะสมคะแนน",
-    "home.airdropTitle": "Airdrop พิเศษสำหรับผู้ใช้ใหม่",
+    "home.airdropTitle": "Airdrop พิเศษสำห��ับผู้ใช้ใหม่",
     "home.buy": "ซื้อเงินสด",
     "home.swap": "สลับ",
     "home.cashBuy": "ซื้อเงินสด",
@@ -913,7 +916,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "explore.uni": "โปรโตคอลแลกเปลี่ยนแบบกระจายศูนย์ที่ใช้มากที่สุดในโลก",
     "explore.usdc": "สกุลเงินเสถียรดอลลาร์ออกโดย Circle หนุนหลัง 1:1 ด้วย USD",
     "explore.usdcTag": "USD",
-    "explore.usdt": "สกุลเงินเสถียรดอลลาร์ที่ใช้กันมากที่สุดในโลก",
+    "explore.usdt": "สกุลเงินเสถียรดอลลาร์ที่ใช้กันมาก��ี่สุดในโลก",
     "explore.usdtTag": "USD",
     // markets
     "markets.change": "เปลี่ยนแปลง",
@@ -1018,9 +1021,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.recipientShort": "ผู้รับ",
     "send.estimatedFee": "ค่าธรรมเนียมโดยประมาณ",
     "send.riskWarningTitle": "ที่อยู่ผู้รับมีความเสี่ยง",
-    "send.riskWarningDesc": "ที่อยู่นี้มีประวัติธุรกรรมน่าสงสัย การดำเนินการต่อถือเป็นความเสี่ยงของคุณเอง",
+    "send.riskWarningDesc": "ที่อยู่นี้มีป���ะวัติธุรกรรมน่าสงสัย การดำเนินการต่อถือเป็นความเสี่ยงของคุณเอง",
     "send.riskAcknowledge": "ฉัน��ข้าใจความเสี่ยงและต้องการดำเนินการต่อ",
-    "send.dangerousTitle": "ที่อยู่ผู้รับอันตรายสูง",
+    "send.dangerousTitle": "ที่อยู่ผู้ร��บอันตรายสูง",
     "send.dangerousDesc": "ตรวจพบรูปแบบธุรกรรมผิดปกติ สอดคล้องกับการหลอกลวงที่รู้จัก ธุรกรรมถูกบล็อกโดยอัตโนมัติ",
     "send.goBack": "กลับ",
     "send.confirmSend2": "ยืนยันการส่ง",
@@ -1040,6 +1043,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.networkFeeLabel": "ค่าธรรมเนียมเครือข่าย",
     "send.done": "เสร็จสิ้น",
     "send.noTokensToSend": "ไม่มีโทเค็นที่พร้อมส่ง",
+    // token trade
+    "token.trading": "กำลังซื้อขาย...",
+    "token.traded": "ซื้อขายสำเร็จ!",
     // settings
     "settings.about": "เกี่ยวกับ",
     "settings.aboutApp": "เกี่ยวกับแอป",
@@ -1462,7 +1468,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "home.joinNow": "Tham gia ngay",
     "home.learnWhy": "Vì sao một số token bị ẩn?",
     "home.myAssets": "Tài sản của tôi",
-    "home.stableAssets": "Tài sản ổn định",
+    "home.stableAssets": "Tài s���n ổn định",
     "home.stableAssetsHelp": "Stablecoin được neo giá với tiền tệ fiat như USD, ít biến động và phù hợp để thanh toán, chuyển khoản và bảo toàn giá trị.",
     "home.investmentAssets": "Tài sản đầu tư",
     "home.investmentAssetsHelp": "Các tài sản crypto có giá trị biến động theo thị trường. Rủi ro cao hơn nhưng có thể mang lại lợi nhuận cao hơn. Hãy đầu tư theo khả năng chịu rủi ro của bạn.",
@@ -1624,6 +1630,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.networkFeeLabel": "Phí mạng",
     "send.done": "Hoàn tất",
     "send.noTokensToSend": "Không có token nào để gửi",
+    // token trade
+    "token.trading": "Đang giao dịch...",
+    "token.traded": "Giao dịch hoàn tất!",
     // settings
     "settings.about": "Giới thiệu",
     "settings.aboutApp": "Về ứng dụng",
@@ -2221,6 +2230,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.networkFeeLabel": "Biaya Jaringan",
     "send.done": "Selesai",
     "send.noTokensToSend": "Tidak ada token yang tersedia untuk dikirim",
+    // token trade
+    "token.trading": "Memproses...",
+    "token.traded": "Transaksi Selesai!",
     // settings
     "settings.about": "Tentang",
     "settings.aboutApp": "Tentang Aplikasi",
@@ -2816,6 +2828,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.networkFeeLabel": "Yuran Rangkaian",
     "send.done": "Selesai",
     "send.noTokensToSend": "Tidak ada token yang tersedia untuk dikirim",
+    // token trade
+    "token.trading": "Memproses...",
+    "token.traded": "Transaksi Selesai!",
     // settings
     "settings.about": "Tentang",
     "settings.aboutApp": "Tentang Aplikasi",
@@ -3414,7 +3429,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.risky": "有风险",
     "send.dangerous": "已拦截",
     "send.dangerousBlockTitle": "该地址存在高风险，已阻止交易",
-    "send.dangerousBlockDesc": "安全库记录显示此地址近期涉及多起钓鱼和欺诈活动。为保障您的资金安全，系统已强制拦截此笔转账。",
+    "send.dangerousBlockDesc": "安全库记录显示此地址近期涉及多起钓鱼和��诈活动。为保障您的资金安全，系统已强制拦截此笔转账。",
     "send.transferSuccess": "转账成功",
     "send.sending": "正在发送...",
     "send.sent": "已发送！",
@@ -3428,6 +3443,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "send.networkFeeLabel": "网络手续费",
     "send.done": "完成",
     "send.noTokensToSend": "暂无可发送的代币",
+    // token trade
+    "token.trading": "正在交易...",
+    "token.traded": "交易完成！",
     // settings
     "settings.about": "关于",
     "settings.aboutApp": "关于应用",
