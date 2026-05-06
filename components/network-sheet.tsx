@@ -19,35 +19,26 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
   const [isAnimating, setIsAnimating] = useState(false)
 
   const triggerNetworkSwitchAnimation = useCallback(() => {
-    // Create overlay element
-    const overlay = document.createElement('div')
-    overlay.className = 'network-switch-overlay'
-    const ripple = document.createElement('div')
-    ripple.className = 'network-switch-ripple'
-    overlay.appendChild(ripple)
-    document.body.appendChild(overlay)
-
-    // Get main content and apply fade out
+    // Get main content and apply flip out
     const mainContent = document.querySelector('body > div:first-child') as HTMLElement
     if (mainContent) {
-      mainContent.classList.add('network-switch-fade-out')
+      mainContent.classList.add('network-switch-flip-out')
     }
 
-    // After fade out, apply fade in
+    // After flip out, apply flip in
     setTimeout(() => {
       if (mainContent) {
-        mainContent.classList.remove('network-switch-fade-out')
-        mainContent.classList.add('network-switch-fade-in')
+        mainContent.classList.remove('network-switch-flip-out')
+        mainContent.classList.add('network-switch-flip-in')
       }
     }, 300)
 
     // Clean up
     setTimeout(() => {
-      overlay.remove()
       if (mainContent) {
-        mainContent.classList.remove('network-switch-fade-in')
+        mainContent.classList.remove('network-switch-flip-in')
       }
-    }, 700)
+    }, 650)
   }, [])
 
   const handleConfirm = () => {
@@ -100,7 +91,7 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
               onClick={() => setSelectedNetwork(network.id as ChainType)}
               className={`w-full flex items-center gap-3 p-4 rounded-2xl transition-all ${
                 selectedNetwork === network.id
-                  ? "bg-primary-container/10 border-2 border-primary-container"
+                  ? "bg-surface-container-highest"
                   : "bg-surface-container-high hover:bg-surface-container-highest"
               }`}
             >
@@ -116,11 +107,11 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
 
               {/* Selection indicator */}
               {selectedNetwork === network.id ? (
-                <div className="w-5 h-5 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
+                <div className="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center shrink-0">
                   <Check className="w-3 h-3 text-white" strokeWidth={3} />
                 </div>
               ) : (
-                <div className="w-5 h-5 rounded-full border-2 border-outline-variant shrink-0" />
+                <div className="w-5 h-5 rounded-full border-2 border-outline-variant/50 shrink-0" />
               )}
             </button>
           ))}
