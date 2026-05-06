@@ -354,7 +354,7 @@ export default function OnboardingPage() {
       <div className="flex-1" />
 
       {/* ── Hero + Options — fixed block ── */}
-      <div className="relative z-10 flex flex-col shrink-0">
+      <div className="relative z-10 flex flex-col shrink-0 -mt-16">
 
         {/* Hero text */}
         <div className="text-center px-5 mb-32">
