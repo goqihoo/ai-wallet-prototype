@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useMemo, useRef } from "react"
-import { ChevronLeft, ChevronRight, Search, Clipboard, QrCode, Clock, ArrowUpDown, Wallet, AlertTriangle, Copy, ChevronDown, X, Check } from "lucide-react"
+import { ChevronLeft, ChevronRight, Clipboard, QrCode, Clock, ArrowUpDown, Wallet, AlertTriangle, Copy, ChevronDown, X, Check } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TradeAmountDisplay } from "@/components/trade-amount-display"
 import { NumericKeypad } from "@/components/numeric-keypad"
@@ -327,7 +327,6 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
           <div className="flex flex-col h-[calc(100%-60px)]">
             <div className="flex-1 overflow-auto px-4 py-4">
               <div className={`flex items-center gap-2 px-4 py-3 rounded-2xl mb-3 bg-surface-container-high ${isLightMode ? "" : "border border-outline-variant"}`}>
-                <Search className="w-5 h-5 text-on-surface-variant shrink-0" />
                 <input
                   type="text" placeholder={t("send.addressPlaceholder")}
                   value={address} onChange={(e) => setAddress(e.target.value)}
