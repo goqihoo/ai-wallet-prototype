@@ -49,12 +49,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
       }))
   }, [tokenBalances])
 
-  // If preselectedToken provided, skip step 1 (token selection)
-  const initialToken = preselectedToken ? tokens.find(t => t.symbol === preselectedToken) || null : null
-  const initialStep = preselectedToken && initialToken ? 2 : 1
-  
-  const [step, setStep] = useState(initialStep)
-  const [selectedToken, setSelectedToken] = useState<typeof tokens[0] | null>(initialToken)
+  const [step, setStep] = useState(1)
+  const [selectedToken, setSelectedToken] = useState<typeof tokens[0] | null>(null)
   const [address, setAddress] = useState("")
   const [addressRisk, setAddressRisk] = useState<RiskLevel>("safe")
   const [transactionRisk, setTransactionRisk] = useState<RiskLevel>("safe")
@@ -80,10 +76,16 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         setShowInFiat(false); setShowTxDetails(false)
         setSendingStatus("sending")
       }, 300)
-    } else if (open && !prevOpenRef.current && preselectedToken && initialToken) {
-      // Only initialize when open transitions from false to true
-      setStep(2)
-      setSelectedToken(initialToken)
+    } else if (open && !prevOpenRef.current) {
+      // Initialize when open transitions from false to true
+      const preselected = preselectedToken ? tokens.find(t => t.symbol === preselectedToken) : null
+      if (preselected) {
+        setStep(2)
+        setSelectedToken(preselected)
+      } else {
+        setStep(1)
+        setSelectedToken(null)
+      }
       setAddress("")
       setAddressRisk("safe")
       setTransactionRisk("safe")
@@ -94,9 +96,10 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
       setAddressChecked(false)
       setShowInFiat(false)
       setShowTxDetails(false)
+      setSendingStatus("sending")
     }
     prevOpenRef.current = open
-  }, [open, preselectedToken, initialToken])
+  }, [open, preselectedToken, tokens])
 
   // Address scanning animation when entering step 3
   useEffect(() => {
