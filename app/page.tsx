@@ -8,6 +8,7 @@ import { Logo } from "@/components/logo"
 import { ImportDrawer } from "@/components/import-drawer"
 import { useTranslation } from "@/lib/language-context"
 import { useWallet } from "@/lib/wallet-context"
+import { useAppTheme } from "@/lib/theme-context"
 import { Language, languageNames } from "@/lib/translations"
 
 const LANGUAGES = Object.keys(languageNames) as Language[]
@@ -177,6 +178,8 @@ function HeroBg() {
 
 function LanguagePicker() {
   const { language, setLanguage, languageFlags: flags, languageNames: names } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -201,7 +204,7 @@ function LanguagePicker() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-1.5 w-44 bg-surface-container border border-outline-variant rounded-[14px] overflow-hidden shadow-xl z-[9999]">
+        <div className={`absolute right-0 top-full mt-1.5 w-44 bg-surface-container rounded-[14px] overflow-hidden shadow-xl z-[9999] ${isLightMode ? "" : "border border-outline-variant"}`}>
           {LANGUAGES.map(lang => (
             <button
               key={lang}
@@ -234,13 +237,15 @@ interface OnboardingOption {
 
 function OnboardingCard({ option }: { option: OnboardingOption }) {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
 
   const cardContent = (
     <div className="flex items-center gap-4">
       <div
-        className={`flex items-center justify-center w-12 h-12 rounded-full shrink-0 ${option.isPrimary
-          ? "bg-primary-strong text-on-primary-container"
-          : "bg-primary-weak text-primary-container"
+        className={`flex items-center justify-center w-12 h-12 shrink-0 ${option.isPrimary
+          ? "text-on-primary-container"
+          : "text-primary-container"
           }`}
       >
         {option.icon}
@@ -257,9 +262,13 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
     </div>
   )
 
-  const baseClass = `w-full p-4 rounded-[20px] transition-all duration-200 active:scale-[0.98] block border`
-  const primaryClass = `${baseClass} bg-primary-container border-primary-accent hover:border-primary-strong glow-primary`
-  const secondaryClass = `${baseClass} bg-primary-weak border-primary-accent/40 hover:border-primary-accent`
+  const baseClass = `w-full p-4 rounded-[20px] transition-all duration-200 active:scale-[0.98] block ${isLightMode ? "" : "border"}`
+  const primaryClass = isLightMode
+    ? `${baseClass} bg-primary-container hover:bg-primary-strong glow-primary`
+    : `${baseClass} bg-primary-container border-primary-accent hover:border-primary-strong glow-primary`
+  const secondaryClass = isLightMode
+    ? `${baseClass} bg-primary-weak`
+    : `${baseClass} bg-primary-weak border-primary-accent/40 hover:border-primary-accent`
 
   if (option.isDrawer) {
     return (
@@ -331,7 +340,7 @@ export default function OnboardingPage() {
       </div>
 
       {/* ── Header ── */}
-      <header className="relative z-50 flex items-center justify-between px-5 pt-12 pb-4 shrink-0">
+      <header className="relative z-50 flex items-center justify-between px-5 pt-8 pb-4 shrink-0">
         <div className="flex items-center gap-2">
           <Logo className="w-6 h-6" />
           <span className="text-base font-semibold text-foreground tracking-tight font-sans">
@@ -341,9 +350,14 @@ export default function OnboardingPage() {
         <LanguagePicker />
       </header>
 
-      {/* ── Animation area + Hero text ── */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center pb-8 min-h-0">
-        <div className="text-center px-5">
+      {/* ── Spacer to push content down from header ── */}
+      <div className="flex-1 min-h-0" />
+
+      {/* ── Hero + Options — fixed block ── */}
+      <div className="relative z-10 flex flex-col shrink-0 pt-12 mb-12">
+
+        {/* Hero text */}
+        <div className="text-center px-5 mb-32">
           <h1 className="text-2xl font-semibold text-foreground leading-snug tracking-tight mb-2 font-sans text-balance">
             {t("onboarding.heroTitle")}
           </h1>
@@ -351,28 +365,23 @@ export default function OnboardingPage() {
             {t("onboarding.heroSubtitle")}
           </p>
         </div>
-      </div>
 
-      {/* ── Bottom content zone - options and footer ── */}
-      <div className="relative z-10 flex flex-col shrink-0">
-        {/* 渐变背景让选项卡区域更清晰 */}
-        <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent 0%, var(--background) 25%)" }} />
-
+        {/* Options */}
         <div className="relative flex flex-col gap-3 px-5 max-w-sm mx-auto w-full">
           {options.map((option, index) => (
             <OnboardingCard key={index} option={option} />
           ))}
         </div>
-
-        {/* Footer */}
-        <footer className="relative px-5 pb-8 pt-5">
-          <div className="text-center max-w-[70%] mx-auto">
-            <p className="text-[11px] text-on-surface-variant/50 leading-4">
-              {t("onboarding.disclaimer")}
-            </p>
-          </div>
-        </footer>
       </div>
+
+      {/* ── Footer — fixed at bottom ── */}
+      <footer className="relative px-5 pb-8 pt-5 shrink-0">
+        <div className="text-center max-w-[70%] mx-auto">
+          <p className="text-[11px] text-on-surface-variant/60 leading-4">
+            {t("onboarding.disclaimer")}
+          </p>
+        </div>
+      </footer>
     </div>
   )
 }

@@ -4,9 +4,12 @@ import { useState, useEffect } from 'react'
 import { Lock, Eye, EyeOff } from 'lucide-react'
 import { Logo } from './logo'
 import { useTranslation } from '@/lib/language-context'
+import { useAppTheme } from '@/lib/theme-context'
 
 export function PasswordGuard({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation()
+  const { currentDef } = useAppTheme()
+  const isLightMode = currentDef?.mode === "light"
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -66,7 +69,7 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
                     setError('')
                   }}
                   placeholder={t('password.placeholder')}
-                  className="w-full px-4 py-3 rounded-[12px] bg-surface-container border border-outline-variant text-foreground placeholder:text-muted-foreground outline-none focus:border-primary transition-colors"
+                  className={`w-full px-4 py-3 rounded-[12px] bg-surface-container text-foreground placeholder:text-muted-foreground outline-none transition-colors ${isLightMode ? "" : "border border-outline-variant focus:border-primary"}`}
                   autoFocus
                 />
                 <button
