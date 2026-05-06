@@ -73,7 +73,7 @@ function SheetContent({
             'data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top inset-x-0 top-0 h-auto border-b',
           side === 'bottom' &&
             'data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] border-t',
-          side === 'bottom' && variant === 'default' && 'h-auto max-h-[85vh]',
+          side === 'bottom' && variant === 'default' && 'h-auto max-h-[95vh]',
           side === 'bottom' && variant === 'alert' && 'h-fit',
           className,
         )}
