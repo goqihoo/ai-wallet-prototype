@@ -353,8 +353,8 @@ export default function OnboardingPage() {
       {/* ── Spacer to push content down from header ── */}
       <div className="flex-1" />
 
-      {/* ── Hero + Options — fixed block sitting above footer ── */}
-      <div className="relative z-10 flex flex-col shrink-0 pb-8">
+      {/* ── Hero + Options — fixed block ── */}
+      <div className="relative z-10 flex flex-col shrink-0">
 
         {/* Hero text */}
         <div className="text-center px-5 mb-32">
@@ -372,16 +372,16 @@ export default function OnboardingPage() {
             <OnboardingCard key={index} option={option} />
           ))}
         </div>
-
-        {/* Footer */}
-        <footer className="relative px-5 pb-2 pt-5">
-          <div className="text-center max-w-[70%] mx-auto">
-            <p className="text-[11px] text-on-surface-variant/60 leading-4">
-              {t("onboarding.disclaimer")}
-            </p>
-          </div>
-        </footer>
       </div>
+
+      {/* ── Footer — fixed at bottom ── */}
+      <footer className="relative px-5 pb-8 pt-5 shrink-0">
+        <div className="text-center max-w-[70%] mx-auto">
+          <p className="text-[11px] text-on-surface-variant/60 leading-4">
+            {t("onboarding.disclaimer")}
+          </p>
+        </div>
+      </footer>
     </div>
   )
 }
