@@ -531,7 +531,7 @@ export default function SettingsPage() {
       <WalletHeader />
 
       {/* Scrollable content */}
-      <main className="flex-1 overflow-y-auto min-h-0 px-4 pb-24">
+      <main id="main-content" className="flex-1 overflow-y-auto min-h-0 px-4 pb-24">
         <div className="flex flex-col gap-4">
 
           {/* Group 1: Wallet management */}
