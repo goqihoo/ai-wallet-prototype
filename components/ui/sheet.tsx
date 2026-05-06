@@ -49,9 +49,11 @@ function SheetContent({
   className,
   children,
   side = 'right',
+  variant = 'default',
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
   side?: 'top' | 'right' | 'bottom' | 'left'
+  variant?: 'default' | 'alert'
 }) {
   return (
     <SheetPortal>
@@ -61,7 +63,8 @@ function SheetContent({
         onOpenAutoFocus={(e) => e.preventDefault()}
         aria-describedby={undefined}
         className={cn(
-          'bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-50 flex flex-col shadow-lg transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500',
+          'bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-50 shadow-lg transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500',
+          variant === 'default' && 'flex flex-col',
           side === 'right' &&
             'data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm',
           side === 'left' &&
@@ -69,7 +72,9 @@ function SheetContent({
           side === 'top' &&
             'data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top inset-x-0 top-0 h-auto border-b',
           side === 'bottom' &&
-            'data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] h-auto border-t',
+            'data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] border-t',
+          side === 'bottom' && variant === 'default' && 'h-auto max-h-[95vh]',
+          side === 'bottom' && variant === 'alert' && 'h-fit',
           className,
         )}
         {...props}
