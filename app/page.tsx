@@ -351,7 +351,7 @@ export default function OnboardingPage() {
       </header>
 
       {/* ── Spacer to push content down from header ── */}
-      <div className="flex-1" />
+      <div className="flex-1 max-h-40" />
 
       {/* ── Hero + Options — fixed block ── */}
       <div className="relative z-10 flex flex-col shrink-0 -mt-16">
