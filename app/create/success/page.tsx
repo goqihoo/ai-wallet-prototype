@@ -85,7 +85,7 @@ function SuccessContent() {
   }, [])
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container relative">
+    <div className="h-screen overflow-hidden flex flex-col bg-background relative">
       {/* Confetti celebration */}
       {showConfetti && <Confetti />}
 
@@ -158,7 +158,7 @@ function SuccessContent() {
 
 export default function WalletSuccessPage() {
   return (
-    <Suspense fallback={<div className="h-screen bg-surface-container" />}>
+    <Suspense fallback={<div className="h-screen bg-background" />}>
       <SuccessContent />
     </Suspense>
   )
