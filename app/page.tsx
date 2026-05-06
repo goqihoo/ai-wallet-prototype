@@ -243,9 +243,9 @@ function OnboardingCard({ option }: { option: OnboardingOption }) {
   const cardContent = (
     <div className="flex items-center gap-4">
       <div
-        className={`flex items-center justify-center w-12 h-12 rounded-full shrink-0 ${option.isPrimary
-          ? "bg-primary-strong text-on-primary-container"
-          : "bg-primary-weak text-primary-container"
+        className={`flex items-center justify-center w-12 h-12 shrink-0 ${option.isPrimary
+          ? "text-on-primary-container"
+          : "text-primary-container"
           }`}
       >
         {option.icon}
