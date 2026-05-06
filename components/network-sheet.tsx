@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useCallback } from "react"
 import { X, Check } from "lucide-react"
 import Image from "next/image"
 import { useWallet, ChainType } from "@/lib/wallet-context"
@@ -16,10 +16,36 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
   const { t } = useTranslation()
   const { currentChain, setCurrentChain } = useWallet()
   const [selectedNetwork, setSelectedNetwork] = useState<ChainType>(currentChain)
+  const [isAnimating, setIsAnimating] = useState(false)
+
+  const triggerNetworkSwitchAnimation = useCallback(() => {
+    const el = document.body
+    el.classList.add('network-switch-flip-out')
+
+    setTimeout(() => {
+      el.classList.remove('network-switch-flip-out')
+      el.classList.add('network-switch-flip-in')
+    }, 400)
+
+    setTimeout(() => {
+      el.classList.remove('network-switch-flip-in')
+    }, 850)
+  }, [])
 
   const handleConfirm = () => {
-    setCurrentChain(selectedNetwork)
-    onClose()
+    if (selectedNetwork !== currentChain) {
+      setIsAnimating(true)
+      onClose()
+      
+      // Trigger animation after sheet starts closing
+      setTimeout(() => {
+        triggerNetworkSwitchAnimation()
+        setCurrentChain(selectedNetwork)
+        setIsAnimating(false)
+      }, 150)
+    } else {
+      onClose()
+    }
   }
 
   if (!open) return null
@@ -56,7 +82,7 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
               onClick={() => setSelectedNetwork(network.id as ChainType)}
               className={`w-full flex items-center gap-3 p-4 rounded-2xl transition-all ${
                 selectedNetwork === network.id
-                  ? "bg-primary-container/10 border-2 border-primary-container"
+                  ? "bg-surface-container-highest"
                   : "bg-surface-container-high hover:bg-surface-container-highest"
               }`}
             >
@@ -72,11 +98,11 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
 
               {/* Selection indicator */}
               {selectedNetwork === network.id ? (
-                <div className="w-5 h-5 rounded-full bg-primary-container glow-primary flex items-center justify-center shrink-0">
+                <div className="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center shrink-0">
                   <Check className="w-3 h-3 text-white" strokeWidth={3} />
                 </div>
               ) : (
-                <div className="w-5 h-5 rounded-full border-2 border-outline-variant shrink-0" />
+                <div className="w-5 h-5 rounded-full border-2 border-outline-variant/50 shrink-0" />
               )}
             </button>
           ))}

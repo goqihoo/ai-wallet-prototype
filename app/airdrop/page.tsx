@@ -40,7 +40,7 @@ export default function AirdropPage() {
         <div
         className="mx-5 mb-5 rounded-2xl overflow-hidden"
         style={isLightMode
-          ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+          ? { backgroundColor: "var(--surface-container)" }
           : { backgroundColor: "var(--surface-container-high)" }
         }
       >
@@ -88,7 +88,7 @@ export default function AirdropPage() {
           <div
             className="rounded-2xl overflow-hidden"
             style={isLightMode
-              ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+              ? { backgroundColor: "var(--surface-container)" }
               : { backgroundColor: "var(--surface-container-high)" }
             }
           >
@@ -103,7 +103,7 @@ export default function AirdropPage() {
                   style={{
                     backgroundColor: task.completed
                       ? "var(--color-positive-bg)"
-                      : "var(--surface-container-highest)",
+                      : isLightMode ? "transparent" : "var(--surface-container-highest)",
                   }}
                 >
                   {task.completed ? (
@@ -164,11 +164,11 @@ export default function AirdropPage() {
                 key={id}
                 className="flex flex-col items-center gap-2.5 p-4 rounded-2xl active:scale-95 transition-all"
                 style={isLightMode
-                  ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+                  ? { backgroundColor: "var(--surface-container)" }
                   : { backgroundColor: "var(--surface-container-high)" }
                 }
               >
-                <div className="w-10 h-10 rounded-xl bg-primary-weak flex items-center justify-center">
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${isLightMode ? "" : "bg-primary-weak"}`}>
                   <Icon className="w-5 h-5 text-primary-container" />
                 </div>
                 <p className="text-xs font-medium text-foreground text-center leading-tight">

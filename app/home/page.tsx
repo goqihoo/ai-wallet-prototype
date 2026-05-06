@@ -391,7 +391,6 @@ export default function HomePage() {
   return (
     <div className="h-full overflow-y-auto bg-background pb-20">
       <WalletHeader />
-
       <ImportedWalletHome
         onSendClick={() => setShowSendFlow(true)}
         onReceiveClick={() => setShowReceive(true)}

@@ -1614,7 +1614,7 @@ body {
 
 /* ═══════════════════════════════════════════════════════════���═══
    PRIMARY COLOR SYSTEM — Three tiers for different use cases
-════════════════��������══════════════════════════════════════════════ */
+════════════════�������������������══════════════════════════════════════════════ */
 
 /* Tier 1: Strong Primary — High emphasis actions (buttons, CTAs) */
 .bg-primary-strong {
@@ -1823,4 +1823,32 @@ body {
 }
 .animate-success-check {
   animation: scale-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+/* Network switch flip animation */
+/* perspective lives on <html> so the entire <body> can rotate in 3D */
+html:has(body.network-switch-flip-out),
+html:has(body.network-switch-flip-in) {
+  perspective: 1200px;
+  perspective-origin: center center;
+}
+
+@keyframes network-switch-flip-out {
+  0%   { transform: rotateY(0deg)   scale(1);    opacity: 1; }
+  100% { transform: rotateY(-90deg) scale(0.92); opacity: 0; }
+}
+@keyframes network-switch-flip-in {
+  0%   { transform: rotateY(90deg) scale(0.92); opacity: 0; }
+  100% { transform: rotateY(0deg)  scale(1);    opacity: 1; }
+}
+
+body.network-switch-flip-out {
+  animation: network-switch-flip-out 0.4s ease-in forwards !important;
+  transform-origin: center center;
+  backface-visibility: hidden;
+}
+body.network-switch-flip-in {
+  animation: network-switch-flip-in 0.45s ease-out forwards !important;
+  transform-origin: center center;
+  backface-visibility: hidden;
 }
