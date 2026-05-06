@@ -17,7 +17,8 @@ export function BackupReminderSheet({ open, onClose, onBackupClick }: BackupRemi
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent
         side="bottom"
-        className="h-fit bg-background rounded-t-[24px] p-0 border-0 outline-none"
+        variant="alert"
+        className="bg-background rounded-t-[24px] p-0 border-0 outline-none"
       >
         <div className="flex flex-col items-center px-6 py-8">
           {/* Icon */}
