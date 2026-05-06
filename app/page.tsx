@@ -350,9 +350,14 @@ export default function OnboardingPage() {
         <LanguagePicker />
       </header>
 
-      {/* ── Animation area + Hero text ── */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-end pb-24 min-h-0">
-        <div className="text-center px-5">
+      {/* ── Spacer to push content down from header ── */}
+      <div className="flex-1" />
+
+      {/* ── Hero + Options — fixed block sitting above footer ── */}
+      <div className="relative z-10 flex flex-col shrink-0 pb-4">
+
+        {/* Hero text */}
+        <div className="text-center px-5 mb-10">
           <h1 className="text-2xl font-semibold text-foreground leading-snug tracking-tight mb-2 font-sans text-balance">
             {t("onboarding.heroTitle")}
           </h1>
@@ -360,11 +365,8 @@ export default function OnboardingPage() {
             {t("onboarding.heroSubtitle")}
           </p>
         </div>
-      </div>
 
-      {/* ── Bottom content zone - options and footer ── */}
-      <div className="relative z-10 flex flex-col shrink-0 -mt-12">
-
+        {/* Options */}
         <div className="relative flex flex-col gap-3 px-5 max-w-sm mx-auto w-full">
           {options.map((option, index) => (
             <OnboardingCard key={index} option={option} />
@@ -372,7 +374,7 @@ export default function OnboardingPage() {
         </div>
 
         {/* Footer */}
-        <footer className="relative px-5 pb-8 pt-5">
+        <footer className="relative px-5 pb-2 pt-5">
           <div className="text-center max-w-[70%] mx-auto">
             <p className="text-[11px] text-on-surface-variant/60 leading-4">
               {t("onboarding.disclaimer")}
