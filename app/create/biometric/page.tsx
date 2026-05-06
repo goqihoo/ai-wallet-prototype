@@ -100,7 +100,7 @@ function BiometricSetupContent() {
   }, [scanComplete, successUrl, router])
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container">
+    <div className="h-screen overflow-hidden flex flex-col bg-background">
       {/* Header with back button */}
       <header className="flex items-center px-4 pt-12 pb-2 shrink-0">
         <Link
@@ -151,7 +151,7 @@ function BiometricSetupContent() {
 
 export default function BiometricSetupPage() {
   return (
-    <Suspense fallback={<div className="h-screen bg-surface-container" />}>
+    <Suspense fallback={<div className="h-screen bg-background" />}>
       <BiometricSetupContent />
     </Suspense>
   )

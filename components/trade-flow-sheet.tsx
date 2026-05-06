@@ -38,8 +38,9 @@ interface TradeFlowSheetProps {
 export function TradeFlowSheet({ open, onClose, config }: TradeFlowSheetProps) {
   const { t } = useTranslation()
   
-  // Flow: aiCheck -> confirm -> success
+  // Flow: aiCheck -> confirm -> success (with sub-states trading -> traded)
   const [step, setStep] = useState<"aiCheck" | "confirm" | "success">("aiCheck")
+  const [tradingStatus, setTradingStatus] = useState<"trading" | "traded">("trading")
   const [aiResult, setAiResult] = useState<"checking" | "safe" | "risky" | "dangerous">("checking")
   const [scanProgress, setScanProgress] = useState(0)
   const [scanMessages, setScanMessages] = useState<string[]>([])
@@ -97,6 +98,7 @@ export function TradeFlowSheet({ open, onClose, config }: TradeFlowSheetProps) {
     setTimeout(() => {
       setStep("aiCheck")
       setAiResult("checking")
+      setTradingStatus("trading")
     }, 300)
   }
   
@@ -114,8 +116,13 @@ export function TradeFlowSheet({ open, onClose, config }: TradeFlowSheetProps) {
   }
   
   function handleConfirmTrade() {
-    config.onConfirm()
+    setTradingStatus("trading")
     setStep("success")
+    // Simulate network delay, then call onConfirm and mark as traded
+    setTimeout(() => {
+      config.onConfirm()
+      setTradingStatus("traded")
+    }, 2000)
   }
   
   function handleCopy() {
@@ -150,29 +157,27 @@ export function TradeFlowSheet({ open, onClose, config }: TradeFlowSheetProps) {
   return (
     <Sheet open={open} onOpenChange={(o) => { if (!o) handleClose() }}>
       <SheetContent side="bottom" className="h-auto bg-background rounded-t-[28px] p-0 border-0 outline-none flex flex-col">
-        {/* Header */}
-        <header className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
-          {step === "confirm" ? (
-            <button onClick={() => setStep("aiCheck")} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
-              <ChevronLeft className="w-6 h-6 text-foreground" />
-            </button>
-          ) : (
-            <div className="w-8" />
-          )}
-          <h2 className={`text-base font-semibold flex-1 text-center transition-colors duration-300 ${
-            step === "aiCheck" && aiResult === "safe" ? "text-[var(--color-positive)]" :
-            step === "aiCheck" && aiResult === "risky" ? "text-[var(--color-warning)]" :
-            step === "aiCheck" && aiResult === "dangerous" ? "text-[var(--color-error)]" :
-            "text-foreground"
-          }`}>{getTitle()}</h2>
-          {step !== "success" ? (
+        {/* Header — hidden on success step */}
+        {step !== "success" && (
+          <header className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
+            {step === "confirm" ? (
+              <button onClick={() => setStep("aiCheck")} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+                <ChevronLeft className="w-6 h-6 text-foreground" />
+              </button>
+            ) : (
+              <div className="w-8" />
+            )}
+            <h2 className={`text-base font-semibold flex-1 text-center transition-colors duration-300 ${
+              step === "aiCheck" && aiResult === "safe" ? "text-[var(--color-positive)]" :
+              step === "aiCheck" && aiResult === "risky" ? "text-[var(--color-warning)]" :
+              step === "aiCheck" && aiResult === "dangerous" ? "text-[var(--color-error)]" :
+              "text-foreground"
+            }`}>{getTitle()}</h2>
             <button onClick={handleClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
               <X className="w-5 h-5 text-foreground" />
             </button>
-          ) : (
-            <div className="w-8" />
-          )}
-        </header>
+          </header>
+        )}
 
         {/* AI Check Step — scanning + result in one continuous view */}
         {step === "aiCheck" && (
@@ -327,26 +332,58 @@ export function TradeFlowSheet({ open, onClose, config }: TradeFlowSheetProps) {
           </div>
         )}
 
-        {/* Success Step */}
+        {/* Success Step — Trading / Traded */}
         {step === "success" && (
-          <div className="px-6 pt-10 pb-8 flex flex-col items-center">
-            <div className="w-20 h-20 rounded-full bg-primary-weak flex items-center justify-center mb-5">
-              <div className="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center">
-                <Check className="w-7 h-7 text-primary-container" strokeWidth={2.5} />
-              </div>
-            </div>
-            <h2 className="text-xl font-bold text-foreground mb-2">{t("token.tradeSuccess")}</h2>
-            <p className="text-[32px] font-bold text-primary-container leading-tight">
-              +{config.receiveAmount} {config.receiveSymbol}
-            </p>
-            <p className="text-sm text-on-surface-variant mt-1 mb-10">{txTime}</p>
+          <div className="flex flex-col min-h-[420px]">
+            <div className="flex-1 flex flex-col items-center justify-center px-6 text-center py-10">
 
-            <button
-              onClick={handleClose}
-              className="w-full h-14 rounded-2xl bg-primary-container text-on-primary-container text-base font-semibold active:scale-[0.98] transition-transform glow-primary"
-            >
-              {t("token.done")}
-            </button>
+              {/* Trading state */}
+              {tradingStatus === "trading" && (
+                <>
+                  {/* Orbiting dots loader */}
+                  <div className="relative w-24 h-24 mb-8 flex items-center justify-center">
+                    <div className="w-24 h-24 rounded-full bg-surface-container-high" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="absolute w-3 h-3 rounded-full bg-primary-container animate-send-dot-1" style={{ transformOrigin: "50% 50%" }} />
+                      <span className="absolute w-3 h-3 rounded-full bg-primary-container animate-send-dot-2" style={{ transformOrigin: "50% 50%" }} />
+                      <span className="absolute w-3 h-3 rounded-full bg-primary-container animate-send-dot-3" style={{ transformOrigin: "50% 50%" }} />
+                    </div>
+                  </div>
+                  <p className="text-xl font-bold text-foreground mb-2">{t("token.trading")}</p>
+                  <p className="text-sm text-on-surface-variant">
+                    {config.payAmount} {config.paySymbol} &rarr; {config.receiveAmount} {config.receiveSymbol}
+                  </p>
+                </>
+              )}
+
+              {/* Traded state */}
+              {tradingStatus === "traded" && (
+                <>
+                  <div className="w-24 h-24 rounded-full bg-primary-accent flex items-center justify-center mb-8 animate-success-circle-pop">
+                    <Check className="w-11 h-11 text-white animate-success-check" strokeWidth={2.5} />
+                  </div>
+                  <p className="text-xl font-bold text-foreground mb-2 [animation:fade-in-up_0.3s_0.1s_ease_both]">{t("token.traded")}</p>
+                  <p className="text-[28px] font-bold text-primary-container leading-tight [animation:fade-in-up_0.3s_0.2s_ease_both]">
+                    +{config.receiveAmount} {config.receiveSymbol}
+                  </p>
+                  <p className="text-sm text-on-surface-variant mt-2 [animation:fade-in-up_0.3s_0.3s_ease_both]">{txTime}</p>
+                </>
+              )}
+            </div>
+
+            {/* Close button — always visible */}
+            <div className="px-5 pb-8 pt-4 shrink-0">
+              <button
+                onClick={handleClose}
+                className={`w-full h-14 rounded-2xl text-base font-semibold transition-all ${
+                  tradingStatus === "traded"
+                    ? "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest [animation:fade-in-up_0.3s_0.4s_ease_both]"
+                    : "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"
+                }`}
+              >
+                {t("common.close")}
+              </button>
+            </div>
           </div>
         )}
       </SheetContent>

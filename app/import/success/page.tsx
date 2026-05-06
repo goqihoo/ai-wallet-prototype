@@ -137,7 +137,7 @@ function ImportSuccessContent() {
 
 export default function ImportSuccessPage() {
   return (
-    <Suspense fallback={<div className="h-screen bg-surface-container" />}>
+    <Suspense fallback={<div className="h-screen bg-background" />}>
       <ImportSuccessContent />
     </Suspense>
   )

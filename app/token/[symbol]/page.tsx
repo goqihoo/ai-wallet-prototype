@@ -520,7 +520,7 @@ export default function TokenDetailPage() {
             <div
               className="p-4 rounded-2xl"
               style={isLightMode
-                ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+                ? { backgroundColor: "var(--surface-container)" }
                 : { backgroundColor: "var(--surface-container-high)" }
               }
             >
@@ -530,7 +530,7 @@ export default function TokenDetailPage() {
             <div
               className="p-4 rounded-2xl"
               style={isLightMode
-                ? { backgroundColor: "var(--surface-container)", border: "1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent)" }
+                ? { backgroundColor: "var(--surface-container)" }
                 : { backgroundColor: "var(--surface-container-high)" }
               }
             >

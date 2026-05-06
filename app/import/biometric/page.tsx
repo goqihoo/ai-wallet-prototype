@@ -145,7 +145,7 @@ function BiometricSetupContent() {
 
 export default function ImportBiometricPage() {
   return (
-    <Suspense fallback={<div className="h-screen bg-surface-container" />}>
+    <Suspense fallback={<div className="h-screen bg-background" />}>
       <BiometricSetupContent />
     </Suspense>
   )

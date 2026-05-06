@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Check, Sparkles, Key } from "lucide-react"
+import { Check, Sparkles } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { Suspense } from "react"
@@ -85,7 +85,7 @@ function SuccessContent() {
   }, [])
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col bg-surface-container relative">
+    <div className="h-screen overflow-hidden flex flex-col bg-background relative">
       {/* Confetti celebration */}
       {showConfetti && <Confetti />}
 
@@ -142,9 +142,8 @@ function SuccessContent() {
         {!isBackedUp && (
           <button
             onClick={() => setShowBackupFlow(true)}
-            className="flex items-center justify-center gap-1.5 py-2 text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors"
+            className="flex items-center justify-center py-2 text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors"
           >
-            <Key className="w-3.5 h-3.5" strokeWidth={2} />
             {t("success.backupMnemonic")}
           </button>
         )}
@@ -158,7 +157,7 @@ function SuccessContent() {
 
 export default function WalletSuccessPage() {
   return (
-    <Suspense fallback={<div className="h-screen bg-surface-container" />}>
+    <Suspense fallback={<div className="h-screen bg-background" />}>
       <SuccessContent />
     </Suspense>
   )

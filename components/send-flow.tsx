@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useMemo, useRef } from "react"
-import { ChevronLeft, ChevronRight, Search, Clipboard, QrCode, Clock, ArrowUpDown, Wallet, AlertTriangle, Copy, ChevronDown, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Search, Clipboard, QrCode, Clock, ArrowUpDown, Wallet, AlertTriangle, Copy, ChevronDown, X, Check } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { TradeAmountDisplay } from "@/components/trade-amount-display"
 import { NumericKeypad } from "@/components/numeric-keypad"
@@ -15,7 +15,6 @@ import { RecipientAddressCard, type RiskLevel } from "@/components/recipient-add
 import { AiCheckBanner } from "@/components/ai-check-banner"
 import { AiCheckStatus } from "@/components/ai-check-status"
 import { RiskConfirmDialog } from "@/components/risk-confirm-dialog"
-import { SuccessIcon } from "@/components/success-icon"
 import { TokenCard } from "@/components/token-card"
 import { ContactItem } from "@/components/contact-item"
 import { SearchInput } from "@/components/search-input"
@@ -50,12 +49,8 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
       }))
   }, [tokenBalances])
 
-  // If preselectedToken provided, skip step 1 (token selection)
-  const initialToken = preselectedToken ? tokens.find(t => t.symbol === preselectedToken) || null : null
-  const initialStep = preselectedToken && initialToken ? 2 : 1
-  
-  const [step, setStep] = useState(initialStep)
-  const [selectedToken, setSelectedToken] = useState<typeof tokens[0] | null>(initialToken)
+  const [step, setStep] = useState(1)
+  const [selectedToken, setSelectedToken] = useState<typeof tokens[0] | null>(null)
   const [address, setAddress] = useState("")
   const [addressRisk, setAddressRisk] = useState<RiskLevel>("safe")
   const [transactionRisk, setTransactionRisk] = useState<RiskLevel>("safe")
@@ -68,6 +63,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   const [showInFiat, setShowInFiat] = useState(false)
   const [showConfirmDialog, setShowConfirmDialog] = useState(false)
   const [showTxDetails, setShowTxDetails] = useState(false)
+  const [sendingStatus, setSendingStatus] = useState<"sending" | "sent">("sending")
 
   const prevOpenRef = useRef(open)
 
@@ -78,11 +74,18 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
         setAmount(""); setSearchToken(""); setAiResult(null)
         setAddressChecking(false); setAddressChecked(false)
         setShowInFiat(false); setShowTxDetails(false)
+        setSendingStatus("sending")
       }, 300)
-    } else if (open && !prevOpenRef.current && preselectedToken && initialToken) {
-      // Only initialize when open transitions from false to true
-      setStep(2)
-      setSelectedToken(initialToken)
+    } else if (open && !prevOpenRef.current) {
+      // Initialize when open transitions from false to true
+      const preselected = preselectedToken ? tokens.find(t => t.symbol === preselectedToken) : null
+      if (preselected) {
+        setStep(2)
+        setSelectedToken(preselected)
+      } else {
+        setStep(1)
+        setSelectedToken(null)
+      }
       setAddress("")
       setAddressRisk("safe")
       setTransactionRisk("safe")
@@ -93,9 +96,10 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
       setAddressChecked(false)
       setShowInFiat(false)
       setShowTxDetails(false)
+      setSendingStatus("sending")
     }
     prevOpenRef.current = open
-  }, [open, preselectedToken, initialToken])
+  }, [open, preselectedToken, tokens])
 
   // Address scanning animation when entering step 3
   useEffect(() => {
@@ -177,22 +181,25 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   }
 
   const handleConfirmSend = () => {
-    if (selectedToken) {
-      const tokenAmt = parseFloat(getTokenAmount())
-      const usdValue = tokenAmt * selectedToken.price
-      sellToken(selectedToken.symbol, tokenAmt, usdValue)
-      
-      // Record transaction
-      addTransaction({
-        type: "send",
-        status: "success",
-        symbol: selectedToken.symbol,
-        amount: `-${tokenAmt}`,
-        usdValue,
-        toAddress: address,
-      })
-    }
+    setSendingStatus("sending")
     setStep(5)
+    // Simulate network delay then mark as sent
+    setTimeout(() => {
+      if (selectedToken) {
+        const tokenAmt = parseFloat(getTokenAmount())
+        const usdValue = tokenAmt * selectedToken.price
+        sellToken(selectedToken.symbol, tokenAmt, usdValue)
+        addTransaction({
+          type: "send",
+          status: "success",
+          symbol: selectedToken.symbol,
+          amount: `-${tokenAmt}`,
+          usdValue,
+          toAddress: address,
+        })
+      }
+      setSendingStatus("sent")
+    }, 2000)
   }
 
   const handleKeyPress = (key: string) => {
@@ -266,20 +273,22 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
   return (
     <Sheet open={open} onOpenChange={(o) => !o && onClose()}>
       <SheetContent side="bottom" className="h-[92vh] bg-background rounded-t-[28px] p-0 border-0 outline-none">
-        {/* Header */}
-        <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30">
-          {step > 1 && step < 5 ? (
-            <button onClick={handleBack} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
-              <ChevronLeft className="w-6 h-6 text-foreground" />
+        {/* Header — hidden on step 5 */}
+        {step !== 5 && (
+          <header className="flex items-center justify-between px-4 py-4 border-b border-outline-variant/30">
+            {step > 1 && step < 5 ? (
+              <button onClick={handleBack} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+                <ChevronLeft className="w-6 h-6 text-foreground" />
+              </button>
+            ) : (
+              <div className="w-8" />
+            )}
+            <h1 className="text-base font-semibold text-foreground flex-1 text-center">{getTitle()}</h1>
+            <button onClick={onClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
+              <X className="w-6 h-6 text-foreground" />
             </button>
-          ) : (
-            <div className="w-8" />
-          )}
-          <h1 className="text-base font-semibold text-foreground flex-1 text-center">{getTitle()}</h1>
-          <button onClick={onClose} className="p-1 rounded-full hover:bg-surface-container-high transition-colors">
-            <X className="w-6 h-6 text-foreground" />
-          </button>
-        </header>
+          </header>
+        )}
 
         {/* ── Step 1: Select Token ── */}
         {step === 1 && (
@@ -515,12 +524,7 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
                 )}
               </div>
 
-              {/* AI result banners — animate in */}
-              {aiResult === "safe" && (
-                <div className="[animation:fade-in-up_0.35s_0.15s_ease_both]">
-                  <AiCheckBanner variant="safe" title={t("send.safeConfirmTitle")} description={t("send.safeConfirmDesc")} />
-                </div>
-              )}
+              {/* AI result banners — animate in (safe = no banner) */}
               {aiResult === "risky" && (
                 <div className="[animation:fade-in-up_0.35s_0.15s_ease_both]">
                   <AiCheckBanner variant="risky" title={t("send.riskWarningTitle")} description={t("send.riskWarningDesc")} />
@@ -557,65 +561,61 @@ export function SendFlow({ open, onClose, preselectedToken }: SendFlowProps) {
           </div>
         )}
 
-        {/* ��─ Step 5: Success ── */}
+        {/* ── Step 5: Sending / Sent ── */}
         {step === 5 && (
           <div className="flex flex-col flex-1 min-h-0">
-            <div className="flex-1 flex flex-col items-center px-4 py-10 overflow-y-auto">
-              <SuccessIcon size="md" className="mb-4" />
-              <p className="text-[20px] font-semibold text-primary-container mb-6">{t("send.transferSuccess")}</p>
-              <p className="text-[40px] font-bold text-foreground mb-1">
-                {getTokenAmount()} <span className="text-[24px] font-medium text-on-surface-variant">{selectedToken?.symbol}</span>
-              </p>
-              <p className="text-sm text-on-surface-variant mb-5">
-                {selectedToken && getSendFiatValue()}
-              </p>
-              <button
-                onClick={() => setShowTxDetails(v => !v)}
-                className="flex items-center gap-1 text-sm text-on-surface-variant mb-6"
-              >
-                {t("send.viewDetails")}
-                <ChevronDown className={`w-4 h-4 transition-transform ${showTxDetails ? "rotate-180" : ""}`} />
-              </button>
+            <div className="flex-1 flex flex-col items-center justify-center px-6 text-center">
 
-              {/* Expandable Transaction Details */}
-              {showTxDetails && (
-                <div className="w-full bg-surface-container-high rounded-2xl p-4 space-y-3">
-                  <div>
-                    <p className="text-xs text-primary-container mb-2">{t("send.fromAddress")}</p>
-                    <div className="flex items-start justify-between gap-3">
-                      <p className="text-xs text-foreground break-words flex-1">0x71C7656EC7ab88b098defB751B7401B5f6d8976F</p>
-                      <button className="p-1.5 rounded-full hover:bg-surface-container-highest shrink-0">
-                        <Copy className="w-4 h-4 text-on-surface-variant" />
-                      </button>
+              {/* ── Sending state ── */}
+              {sendingStatus === "sending" && (
+                <>
+                  {/* Orbiting dots loader */}
+                  <div className="relative w-24 h-24 mb-8 flex items-center justify-center">
+                    <div className="w-24 h-24 rounded-full bg-surface-container-high" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="absolute w-3 h-3 rounded-full bg-primary-container animate-send-dot-1" style={{ transformOrigin: "50% 50%" }} />
+                      <span className="absolute w-3 h-3 rounded-full bg-primary-container animate-send-dot-2" style={{ transformOrigin: "50% 50%" }} />
+                      <span className="absolute w-3 h-3 rounded-full bg-primary-container animate-send-dot-3" style={{ transformOrigin: "50% 50%" }} />
                     </div>
                   </div>
-                  <div className="border-t border-outline-variant/30" />
-                  <div>
-                    <p className="text-xs text-primary-container mb-2">{t("send.toAddress")}</p>
-                    <div className="flex items-start justify-between gap-3">
-                      <p className="text-xs text-foreground break-words flex-1">0x3A12b456Eb7ab88b098defB751B7401B5f6d89123</p>
-                      <button className="p-1.5 rounded-full hover:bg-surface-container-highest shrink-0">
-                        <Copy className="w-4 h-4 text-on-surface-variant" />
-                      </button>
-                    </div>
+                  <p className="text-xl font-bold text-foreground mb-2">{t("send.sending")}</p>
+                  <p className="text-sm text-on-surface-variant">
+                    {getTokenAmount()} {selectedToken?.symbol} {t("send.sendingDesc").replace("{{address}}", formatAddress(address))}
+                  </p>
+                  <button className="mt-6 text-sm font-medium text-primary-container hover:opacity-70 transition-opacity">
+                    {t("send.viewTx")}
+                  </button>
+                </>
+              )}
+
+              {/* ── Sent state ── */}
+              {sendingStatus === "sent" && (
+                <>
+                  <div className="w-24 h-24 rounded-full bg-primary-accent flex items-center justify-center mb-8 animate-success-circle-pop">
+                    <Check className="w-11 h-11 text-white animate-success-check" strokeWidth={2.5} />
                   </div>
-                  <div className="border-t border-outline-variant/30" />
-                  <div className="flex items-center justify-between gap-4">
-                    <p className="text-xs text-on-surface-variant shrink-0">{t("send.txTime")}</p>
-                    <p className="text-xs font-medium text-foreground">2024-05-20 14:30:45</p>
-                  </div>
-                  <div className="border-t border-outline-variant/30" />
-                  <div className="flex items-center justify-between gap-4">
-                    <p className="text-xs text-on-surface-variant shrink-0">{t("send.networkFeeLabel")}</p>
-                    <p className="text-xs font-medium text-foreground">0.00042 ETH</p>
-                  </div>
-                </div>
+                  <p className="text-xl font-bold text-foreground mb-2">{t("send.sent")}</p>
+                  <p className="text-sm text-on-surface-variant [animation:fade-in-up_0.3s_0.2s_ease_both]">
+                    {getTokenAmount()} {selectedToken?.symbol} {t("send.sentDesc").replace("{{address}}", formatAddress(address))}
+                  </p>
+                  <button className="mt-6 text-sm font-medium text-primary-container hover:opacity-70 transition-opacity [animation:fade-in-up_0.3s_0.3s_ease_both]">
+                    {t("send.viewTx")}
+                  </button>
+                </>
               )}
             </div>
+
+            {/* Close button — always visible */}
             <div className="px-4 pb-8 pt-4 shrink-0">
-              <button onClick={onClose}
-                className="w-full py-4 rounded-2xl text-base font-semibold bg-primary-container glow-primary text-on-primary-container">
-                {t("send.done")}
+              <button
+                onClick={onClose}
+                className={`w-full py-4 rounded-2xl text-base font-semibold transition-all ${
+                  sendingStatus === "sent"
+                    ? "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"
+                    : "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"
+                } ${sendingStatus === "sent" ? "[animation:fade-in-up_0.3s_0.4s_ease_both]" : ""}`}
+              >
+                {t("common.close")}
               </button>
             </div>
           </div>
