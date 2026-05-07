@@ -698,9 +698,181 @@ body {
   --ring: var(--primary-container);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   LIGHT THEMES
-═══════════════════════════════════════════════════════════════ */
+/* THEME: Slate (Dark Gray × Dark)
+   Ethereum's neutral, professional aesthetic */
+.theme-slate {
+  --background: #0B0F14;
+  --surface-container-lowest: #0B0F14;
+  --surface-container-low: #0f1419;
+  --surface-container: #1a1a1c;
+  --surface-container-high: #151D28;
+  --surface-container-highest: #1a2230;
+  --surface-bright: #48484a;
+
+  --on-surface: #f9fafb;
+  --on-surface-variant: #9ca3af;
+  --outline: #6b7280;
+  --outline-variant: #374151;
+
+  /* Primary tier system - Slate Gray */
+  --primary: #4b5563;
+  --on-primary: #f9fafb;
+  --primary-container: #64748B;
+  --on-primary-container: #ffffff;
+  --primary-strong: #64748B;
+  --primary-weak: rgba(100, 116, 139, 0.12);
+  --primary-weak-hover: rgba(100, 116, 139, 0.08);
+  --primary-accent: rgba(100, 116, 139, 0.40);
+  --inverse-primary: #cbd5e1;
+  --surface-tint: #f1f5f9;
+  --primary-gradient-start: #4b5563;
+  --primary-gradient-end: #64748B;
+  --icon-container-bg: #1A2230;
+  --glow-primary-color: 100, 116, 139;
+
+  /* Onboarding effects */
+  --onboarding-glow-light: rgba(100, 116, 139, 0.25);
+  --onboarding-glow-dark: rgba(71, 85, 105, 0.10);
+  --onboarding-glow-bright: rgba(100, 116, 139, 0.40);
+  --onboarding-ripple-1: rgba(100, 116, 139, 0.4);
+  --onboarding-ripple-2: rgba(71, 85, 105, 0.25);
+  --onboarding-ripple-3: rgba(100, 116, 139, 0.2);
+  --onboarding-cube-border: rgba(100, 116, 139, 0.5);
+  --onboarding-cube-bg: rgba(100, 116, 139, 0.1);
+  --onboarding-cube-shadow: rgba(100, 116, 139, 0.2);
+  --onboarding-star-shadow: rgba(203, 213, 225, 0.4);
+  --onboarding-bottom-gradient: rgba(100, 116, 139, 0.08);
+
+  --secondary: #6a7a90;
+  --on-secondary: #0d2830;
+  --secondary-container: #1a2a3a;
+  --on-secondary-container: #c0ccd8;
+
+  --tertiary: #7a8898;
+  --on-tertiary: #0a1420;
+  --tertiary-container: #1a2434;
+  --on-tertiary-container: #c8d4e0;
+
+  --error: #f87171;
+  --on-error: #450a0a;
+  --error-container: #3b1214;
+  --on-error-container: #fecaca;
+
+  --safe: #40c4be;
+  --card-highlight: rgba(255, 255, 255, 0.08);
+  --card-gradient-start: rgba(255, 255, 255, 0.04);
+  --card-gradient-end: rgba(255, 255, 255, 0.01);
+  --card-gradient-start-hover: rgba(255, 255, 255, 0.06);
+  --card-gradient-end-hover: rgba(255, 255, 255, 0.02);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --card-border-top: rgba(255, 255, 255, 0.16);
+  --card-inset-light: rgba(255, 255, 255, 0.10);
+  --safe-subtle: rgba(64, 196, 190, 0.12);
+  --safe-border: rgba(64, 196, 190, 0.30);
+
+  --foreground: var(--on-surface);
+  --card: var(--surface-container);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-container-highest);
+  --popover-foreground: var(--on-surface);
+  --muted: var(--surface-container-high);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface-container-high);
+  --accent-foreground: var(--on-surface);
+  --destructive: var(--error);
+  --destructive-foreground: #ffffff;
+  --border: var(--outline-variant);
+  --input: var(--surface-container-lowest);
+  --ring: var(--primary-container);
+}
+
+/* THEME: Rose (Dark Red × Dark)
+   Optimism's vibrant red aesthetic */
+.theme-rose {
+  --background: #0B0F14;
+  --surface-container-lowest: #0B0F14;
+  --surface-container-low: #0f1419;
+  --surface-container: #1a1a1c;
+  --surface-container-high: #151D28;
+  --surface-container-highest: #1a2230;
+  --surface-bright: #48484a;
+
+  --on-surface: #f9fafb;
+  --on-surface-variant: #9ca3af;
+  --outline: #6b7280;
+  --outline-variant: #374151;
+
+  /* Primary tier system - Rose Red */
+  --primary: #e74c3c;
+  --on-primary: #ffffff;
+  --primary-container: #F43F5E;
+  --on-primary-container: #ffffff;
+  --primary-strong: #F43F5E;
+  --primary-weak: rgba(244, 63, 94, 0.12);
+  --primary-weak-hover: rgba(244, 63, 94, 0.08);
+  --primary-accent: rgba(244, 63, 94, 0.40);
+  --inverse-primary: #ffa4b3;
+  --surface-tint: #ffe0e6;
+  --primary-gradient-start: #e74c3c;
+  --primary-gradient-end: #F43F5E;
+  --icon-container-bg: #1A2230;
+  --glow-primary-color: 244, 63, 94;
+
+  /* Onboarding effects */
+  --onboarding-glow-light: rgba(244, 63, 94, 0.25);
+  --onboarding-glow-dark: rgba(220, 53, 69, 0.10);
+  --onboarding-glow-bright: rgba(244, 63, 94, 0.40);
+  --onboarding-ripple-1: rgba(244, 63, 94, 0.4);
+  --onboarding-ripple-2: rgba(220, 53, 69, 0.25);
+  --onboarding-ripple-3: rgba(244, 63, 94, 0.2);
+  --onboarding-cube-border: rgba(244, 63, 94, 0.5);
+  --onboarding-cube-bg: rgba(244, 63, 94, 0.1);
+  --onboarding-cube-shadow: rgba(244, 63, 94, 0.2);
+  --onboarding-star-shadow: rgba(255, 164, 179, 0.4);
+  --onboarding-bottom-gradient: rgba(244, 63, 94, 0.08);
+
+  --secondary: #6a7a90;
+  --on-secondary: #0d2830;
+  --secondary-container: #1a2a3a;
+  --on-secondary-container: #c0ccd8;
+
+  --tertiary: #7a8898;
+  --on-tertiary: #0a1420;
+  --tertiary-container: #1a2434;
+  --on-tertiary-container: #c8d4e0;
+
+  --error: #f87171;
+  --on-error: #450a0a;
+  --error-container: #3b1214;
+  --on-error-container: #fecaca;
+
+  --safe: #40c4be;
+  --card-highlight: rgba(255, 255, 255, 0.08);
+  --card-gradient-start: rgba(255, 255, 255, 0.04);
+  --card-gradient-end: rgba(255, 255, 255, 0.01);
+  --card-gradient-start-hover: rgba(255, 255, 255, 0.06);
+  --card-gradient-end-hover: rgba(255, 255, 255, 0.02);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --card-border-top: rgba(255, 255, 255, 0.16);
+  --card-inset-light: rgba(255, 255, 255, 0.10);
+  --safe-subtle: rgba(64, 196, 190, 0.12);
+  --safe-border: rgba(64, 196, 190, 0.30);
+
+  --foreground: var(--on-surface);
+  --card: var(--surface-container);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-container-highest);
+  --popover-foreground: var(--on-surface);
+  --muted: var(--surface-container-high);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface-container-high);
+  --accent-foreground: var(--on-surface);
+  --destructive: var(--error);
+  --destructive-foreground: #ffffff;
+  --border: var(--outline-variant);
+  --input: var(--surface-container-lowest);
+  --ring: var(--primary-container);
+}
 
 /* THEME: Frost (Blue × White)
    Inspired by Revolut — #0075EB on white. Clean, institutional.
@@ -1162,6 +1334,190 @@ body {
   --onboarding-bottom-gradient: rgba(192, 38, 211, 0.06);
 }
 
+/* THEME: Charcoal (Dark Gray × Light)
+   Ethereum's neutral, professional light aesthetic */
+.theme-charcoal {
+  --background: #ffffff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f8f8f8;
+  --surface-container: #f4f4f4;
+  --surface-container-high: #ececec;
+  --surface-container-highest: #e5e5e5;
+  --surface-bright: #ffffff;
+
+  --on-surface: #111111;
+  --on-surface-variant: #6b7280;
+  --outline: #a0a0a0;
+  --outline-variant: #d0d0d0;
+
+  --primary: #334155;
+  --on-primary: #ffffff;
+  --primary-container: #1E293B;
+  --on-primary-container: #ffffff;
+  --inverse-primary: #cbd5e1;
+  --surface-tint: #f1f5f9;
+  --primary-gradient-start: #475569;
+  --primary-gradient-end: #1E293B;
+  --glow-primary-color: 30, 41, 59;
+  
+  /* Primary tier system */
+  --primary-strong: #1E293B;
+  --primary-weak: rgba(30, 41, 59, 0.08);
+  --primary-weak-hover: rgba(30, 41, 59, 0.04);
+  --primary-accent: rgba(30, 41, 59, 0.30);
+  --icon-container-bg: #f2f2f2;
+
+  --secondary: #1e3a5f;
+  --on-secondary: #ffffff;
+  --secondary-container: #e0e7ff;
+  --on-secondary-container: #001a40;
+  --divider-variant: #f0f0f2;
+  --token-card-divider: #efefef;
+
+  --tertiary: #4338ca;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #e0e7ff;
+  --on-tertiary-container: #140078;
+
+  --error: #dc2626;
+  --on-error: #ffffff;
+  --error-container: #fee2e2;
+  --on-error-container: #7f1d1d;
+
+  --safe: #047857;
+  --divider-variant: #f0f0f2;
+  --card-highlight: rgba(0, 0, 0, 0.06);
+  --card-gradient-start: rgba(0, 0, 0, 0.02);
+  --card-gradient-end: rgba(0, 0, 0, 0.005);
+  --card-gradient-start-hover: rgba(0, 0, 0, 0.03);
+  --card-gradient-end-hover: rgba(0, 0, 0, 0.01);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-border-top: rgba(0, 0, 0, 0.12);
+  --card-inset-light: rgba(0, 0, 0, 0.04);
+  --safe-subtle: rgba(4, 120, 87, 0.08);
+  --safe-border: rgba(4, 120, 87, 0.25);
+
+  --foreground: var(--on-surface);
+  --card: var(--surface-container-lowest);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-container-lowest);
+  --popover-foreground: var(--on-surface);
+  --muted: var(--surface-container-low);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface-container);
+  --accent-foreground: var(--on-surface);
+  --destructive: var(--error);
+  --destructive-foreground: var(--on-error);
+  --border: var(--outline-variant);
+  --input: var(--surface-container-lowest);
+  --ring: var(--primary-container);
+
+  /* Onboarding effects - Charcoal */
+  --onboarding-glow-light: rgba(30, 41, 59, 0.18);
+  --onboarding-glow-dark: rgba(15, 23, 42, 0.08);
+  --onboarding-glow-bright: rgba(51, 65, 85, 0.28);
+  --onboarding-ripple-1: rgba(30, 41, 59, 0.35);
+  --onboarding-ripple-2: rgba(15, 23, 42, 0.22);
+  --onboarding-ripple-3: rgba(30, 41, 59, 0.16);
+  --onboarding-cube-border: rgba(51, 65, 85, 0.45);
+  --onboarding-cube-bg: rgba(30, 41, 59, 0.08);
+  --onboarding-cube-shadow: rgba(30, 41, 59, 0.18);
+  --onboarding-star-shadow: rgba(203, 213, 225, 0.35);
+  --onboarding-bottom-gradient: rgba(30, 41, 59, 0.06);
+}
+
+/* THEME: Scarlet (Dark Red × Light)
+   Optimism's vibrant red light aesthetic */
+.theme-scarlet {
+  --background: #ffffff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f8f8f8;
+  --surface-container: #f4f4f4;
+  --surface-container-high: #ececec;
+  --surface-container-highest: #e5e5e5;
+  --surface-bright: #ffffff;
+
+  --on-surface: #111111;
+  --on-surface-variant: #6b7280;
+  --outline: #a0a0a0;
+  --outline-variant: #d0d0d0;
+
+  --primary: #be123c;
+  --on-primary: #ffffff;
+  --primary-container: #E11D48;
+  --on-primary-container: #ffffff;
+  --inverse-primary: #ff9bc5;
+  --surface-tint: #ffe0e6;
+  --primary-gradient-start: #e0305c;
+  --primary-gradient-end: #E11D48;
+  --glow-primary-color: 225, 29, 72;
+  
+  /* Primary tier system */
+  --primary-strong: #E11D48;
+  --primary-weak: rgba(225, 29, 72, 0.08);
+  --primary-weak-hover: rgba(225, 29, 72, 0.04);
+  --primary-accent: rgba(225, 29, 72, 0.30);
+  --icon-container-bg: #f2f2f2;
+
+  --secondary: #9d174d;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffe0eb;
+  --on-secondary-container: #3d0019;
+  --divider-variant: #f0f0f2;
+  --token-card-divider: #efefef;
+
+  --tertiary: #dc2626;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #fee2e2;
+  --on-tertiary-container: #7f1d1d;
+
+  --error: #dc2626;
+  --on-error: #ffffff;
+  --error-container: #fee2e2;
+  --on-error-container: #7f1d1d;
+
+  --safe: #047857;
+  --divider-variant: #f0f0f2;
+  --card-highlight: rgba(0, 0, 0, 0.06);
+  --card-gradient-start: rgba(0, 0, 0, 0.02);
+  --card-gradient-end: rgba(0, 0, 0, 0.005);
+  --card-gradient-start-hover: rgba(0, 0, 0, 0.03);
+  --card-gradient-end-hover: rgba(0, 0, 0, 0.01);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-border-top: rgba(0, 0, 0, 0.12);
+  --card-inset-light: rgba(0, 0, 0, 0.04);
+  --safe-subtle: rgba(4, 120, 87, 0.08);
+  --safe-border: rgba(4, 120, 87, 0.25);
+
+  --foreground: var(--on-surface);
+  --card: var(--surface-container-lowest);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-container-lowest);
+  --popover-foreground: var(--on-surface);
+  --muted: var(--surface-container-low);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface-container);
+  --accent-foreground: var(--on-surface);
+  --destructive: var(--error);
+  --destructive-foreground: var(--on-error);
+  --border: var(--outline-variant);
+  --input: var(--surface-container-lowest);
+  --ring: var(--primary-container);
+
+  /* Onboarding effects - Scarlet */
+  --onboarding-glow-light: rgba(225, 29, 72, 0.18);
+  --onboarding-glow-dark: rgba(159, 18, 57, 0.08);
+  --onboarding-glow-bright: rgba(236, 72, 88, 0.28);
+  --onboarding-ripple-1: rgba(225, 29, 72, 0.35);
+  --onboarding-ripple-2: rgba(190, 24, 93, 0.22);
+  --onboarding-ripple-3: rgba(220, 38, 38, 0.16);
+  --onboarding-cube-border: rgba(236, 72, 88, 0.45);
+  --onboarding-cube-bg: rgba(225, 29, 72, 0.08);
+  --onboarding-cube-shadow: rgba(225, 29, 72, 0.18);
+  --onboarding-star-shadow: rgba(255, 155, 197, 0.35);
+  --onboarding-bottom-gradient: rgba(225, 29, 72, 0.06);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -1614,7 +1970,7 @@ body {
 
 /* ═══════════════════════════════════════════════════════════���═══
    PRIMARY COLOR SYSTEM — Three tiers for different use cases
-════════════════�������������������══════════════════════════════════════════════ */
+════════════════���������������������══════════════════════════════════════════════ */
 
 /* Tier 1: Strong Primary — High emphasis actions (buttons, CTAs) */
 .bg-primary-strong {

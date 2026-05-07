@@ -9,11 +9,15 @@ export type AppTheme =
   | 'cyan'
   | 'midnight'
   | 'coral'
+  | 'slate'
+  | 'rose'
   | 'frost'
   | 'pearl'
   | 'dusk'
   | 'sky'
   | 'fuchsia'
+  | 'charcoal'
+  | 'scarlet'
 
 export interface ThemeDefinition {
   id: AppTheme
@@ -82,6 +86,24 @@ export const THEMES: ThemeDefinition[] = [
     className: 'theme-coral',
     htmlBg: '#020B15',
   },
+  {
+    id: 'slate',
+    nameKey: 'theme.slate',
+    descKey: 'theme.slateDesc',
+    mode: 'dark',
+    swatches: ['#020B15', '#64748B', '#0CA678'],
+    className: 'theme-slate',
+    htmlBg: '#020B15',
+  },
+  {
+    id: 'rose',
+    nameKey: 'theme.rose',
+    descKey: 'theme.roseDesc',
+    mode: 'dark',
+    swatches: ['#020B15', '#F43F5E', '#0CA678'],
+    className: 'theme-rose',
+    htmlBg: '#020B15',
+  },
   // ── Light themes ─────────────────────────────────────────────
   {
     id: 'frost',
@@ -126,6 +148,24 @@ export const THEMES: ThemeDefinition[] = [
     mode: 'light',
     swatches: ['#ffffff', '#C026D3', '#0CA678'],
     className: 'theme-fuchsia',
+    htmlBg: '#ffffff',
+  },
+  {
+    id: 'charcoal',
+    nameKey: 'theme.charcoal',
+    descKey: 'theme.charcoalDesc',
+    mode: 'light',
+    swatches: ['#ffffff', '#1E293B', '#0CA678'],
+    className: 'theme-charcoal',
+    htmlBg: '#ffffff',
+  },
+  {
+    id: 'scarlet',
+    nameKey: 'theme.scarlet',
+    descKey: 'theme.scarletDesc',
+    mode: 'light',
+    swatches: ['#ffffff', '#E11D48', '#0CA678'],
+    className: 'theme-scarlet',
     htmlBg: '#ffffff',
   },
 ]
@@ -202,4 +242,12 @@ export function useAppTheme() {
   const ctx = useContext(ThemeContext)
   if (!ctx) throw new Error('useAppTheme must be used within AppThemeProvider')
   return ctx
+}
+
+// Network to theme mapping (network id -> {dark theme, light theme})
+export const NETWORK_THEME_MAP: Record<string, { dark: AppTheme; light: AppTheme }> = {
+  ethereum: { dark: 'slate', light: 'charcoal' },
+  base: { dark: 'midnight', light: 'frost' },
+  arbitrum: { dark: 'cyan', light: 'sky' },
+  optimism: { dark: 'rose', light: 'scarlet' },
 }
