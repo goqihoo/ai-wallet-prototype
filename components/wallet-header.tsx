@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { Copy, Check, IdCard } from "lucide-react"
+import { Copy, Check, Contact } from "lucide-react"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 import { AccountSheet } from "@/components/account-sheet"
@@ -45,7 +45,7 @@ export function WalletHeader() {
           onKeyDown={(e) => canSwitch && (e.key === "Enter" || e.key === " ") && setShowAccountSheet(true)}
         >
           <div className="flex items-center justify-center">
-            <IdCard className="w-9 h-9 text-primary-container" />
+            <Contact className="w-9 h-9 text-primary-container" />
           </div>
           <div className="text-left">
             <div className="flex items-center gap-2 mb-0.5">
