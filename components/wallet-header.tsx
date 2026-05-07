@@ -45,7 +45,7 @@ export function WalletHeader() {
           onKeyDown={(e) => canSwitch && (e.key === "Enter" || e.key === " ") && setShowAccountSheet(true)}
         >
           <div className="flex items-center justify-center">
-            <CircleUser className="w-6 h-6 text-primary-container" />
+            <CircleUser className="w-12 h-12 text-primary-container" />
           </div>
           <div className="text-left">
             <div className="flex items-center gap-2 mb-0.5">
@@ -77,7 +77,7 @@ export function WalletHeader() {
           className={`flex items-center justify-center transition-opacity ${canSwitch ? "active:opacity-70" : "cursor-default opacity-80"}`}
           title={chain.name}
         >
-          <Image src={chain.logo} alt={chain.name} width={24} height={24} className="w-6 h-6 rounded-full object-cover" />
+          <Image src={chain.logo} alt={chain.name} width={48} height={48} className="w-12 h-12 rounded-full object-cover" />
         </button>
       </header>
 
