@@ -198,7 +198,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
 
           {/* Network warning */}
           <p className="text-xs text-on-surface-variant text-center leading-relaxed">
-            {t("receive.networkWarning")}
+            {t("receive.networkWarning", { network: chain.name })}
           </p>
 
           {/* Spacer to push buttons down */}
