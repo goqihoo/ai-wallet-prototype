@@ -6,6 +6,7 @@ import Image from "next/image"
 import { useWallet, ChainType } from "@/lib/wallet-context"
 import { NETWORKS } from "@/lib/networks"
 import { useTranslation } from "@/lib/language-context"
+import { useAppTheme, NETWORK_THEME_MAP, THEMES } from "@/lib/theme-context"
 
 interface NetworkSheetProps {
   open: boolean
@@ -15,6 +16,7 @@ interface NetworkSheetProps {
 export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
   const { t } = useTranslation()
   const { currentChain, setCurrentChain } = useWallet()
+  const { setTheme, currentDef } = useAppTheme()
   const [selectedNetwork, setSelectedNetwork] = useState<ChainType>(currentChain)
   const [isAnimating, setIsAnimating] = useState(false)
 
@@ -40,8 +42,20 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
       // Trigger animation after sheet starts closing
       setTimeout(() => {
         triggerNetworkSwitchAnimation()
-        setCurrentChain(selectedNetwork)
-        setIsAnimating(false)
+        
+        // Wait for flip-out animation to complete (~400ms), then switch network and theme
+        setTimeout(() => {
+          setCurrentChain(selectedNetwork)
+          
+          // Switch theme based on network and current dark/light mode
+          const themeMapping = NETWORK_THEME_MAP[selectedNetwork]
+          if (themeMapping) {
+            const targetTheme = currentDef.mode === 'dark' ? themeMapping.dark : themeMapping.light
+            setTheme(targetTheme)
+          }
+          
+          setIsAnimating(false)
+        }, 400)
       }, 150)
     } else {
       onClose()

@@ -544,15 +544,20 @@ export default function SettingsPage() {
           <SettingsList items={[
             { icon: Globe,      label: t("settings.language"), right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{languageNames[language]} {chevron}</span>, onClick: () => setShowLanguageSheet(true) },
             { icon: DollarSign, label: t("settings.currency"), right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{t(`currency.${currency}`)} {chevron}</span>, onClick: () => setShowCurrencySheet(true) },
-            { icon: Palette,    label: t("settings.appTheme"), right: (
-              <span className="flex items-center gap-2 shrink-0">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-full border border-black/10" style={{ background: currentDef.swatches[1] }} />
-                  <span className="text-xs text-on-surface-variant">{currentDef.id.charAt(0).toUpperCase() + currentDef.id.slice(1)}</span>
+            ...(userType === 'professional' ? [{
+              icon: Palette,
+              label: t("settings.appTheme"),
+              right: (
+                <span className="flex items-center gap-2 shrink-0">
+                  <span className="flex items-center gap-1.5">
+                    <span className="w-3 h-3 rounded-full border border-black/10" style={{ background: currentDef.swatches[1] }} />
+                    <span className="text-xs text-on-surface-variant">{currentDef.id.charAt(0).toUpperCase() + currentDef.id.slice(1)}</span>
+                  </span>
+                  <ChevronRight className="w-5 h-5" style={{ color: isLightMode ? "var(--on-surface-variant)" : "var(--divider-variant)" }} strokeWidth={1.5} />
                 </span>
-                <ChevronRight className="w-5 h-5" style={{ color: isLightMode ? "var(--on-surface-variant)" : "var(--divider-variant)" }} strokeWidth={1.5} />
-              </span>
-            ), onClick: () => setShowThemeSheet(true) },
+              ),
+              onClick: () => setShowThemeSheet(true)
+            }] : [])
           ]} />
 
           {/* Group 3: Advanced */}

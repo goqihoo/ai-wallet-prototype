@@ -9,11 +9,15 @@ export type AppTheme =
   | 'cyan'
   | 'midnight'
   | 'coral'
+  | 'slate'
+  | 'rose'
   | 'frost'
   | 'pearl'
   | 'dusk'
   | 'sky'
   | 'fuchsia'
+  | 'charcoal'
+  | 'scarlet'
 
 export interface ThemeDefinition {
   id: AppTheme
@@ -82,6 +86,24 @@ export const THEMES: ThemeDefinition[] = [
     className: 'theme-coral',
     htmlBg: '#020B15',
   },
+  {
+    id: 'slate',
+    nameKey: 'theme.slate',
+    descKey: 'theme.slateDesc',
+    mode: 'dark',
+    swatches: ['#020B15', '#64748B', '#0CA678'],
+    className: 'theme-slate',
+    htmlBg: '#020B15',
+  },
+  {
+    id: 'rose',
+    nameKey: 'theme.rose',
+    descKey: 'theme.roseDesc',
+    mode: 'dark',
+    swatches: ['#020B15', '#F43F5E', '#0CA678'],
+    className: 'theme-rose',
+    htmlBg: '#020B15',
+  },
   // ── Light themes ─────────────────────────────────────────────
   {
     id: 'frost',
@@ -128,6 +150,24 @@ export const THEMES: ThemeDefinition[] = [
     className: 'theme-fuchsia',
     htmlBg: '#ffffff',
   },
+  {
+    id: 'charcoal',
+    nameKey: 'theme.charcoal',
+    descKey: 'theme.charcoalDesc',
+    mode: 'light',
+    swatches: ['#ffffff', '#1E293B', '#0CA678'],
+    className: 'theme-charcoal',
+    htmlBg: '#ffffff',
+  },
+  {
+    id: 'scarlet',
+    nameKey: 'theme.scarlet',
+    descKey: 'theme.scarletDesc',
+    mode: 'light',
+    swatches: ['#ffffff', '#E11D48', '#0CA678'],
+    className: 'theme-scarlet',
+    htmlBg: '#ffffff',
+  },
 ]
 
 interface ThemeContextValue {
@@ -139,14 +179,19 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null)
 
 const STORAGE_KEY = 'app-theme'
+const DARK_MODE_STORAGE_KEY = 'app-dark-mode'
 
 export function AppThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<AppTheme>('lavender')
+  const [theme, setThemeState] = useState<AppTheme>('frost')
 
   useEffect(() => {
     // Apply initial theme on mount
     const stored = localStorage.getItem(STORAGE_KEY) as AppTheme | null
-    const themeToApply = (stored && THEMES.find(t => t.id === stored)) ? stored : 'lavender'
+    const isDarkMode = localStorage.getItem(DARK_MODE_STORAGE_KEY) === 'true'
+    
+    // Default to Base theme: frost (light) or midnight (dark)
+    const defaultTheme = isDarkMode ? 'midnight' : 'frost'
+    const themeToApply = (stored && THEMES.find(t => t.id === stored)) ? stored : defaultTheme
     applyTheme(themeToApply)
     setThemeState(themeToApply)
   }, [])
@@ -171,12 +216,15 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
     }
 
     // Toggle dark/light mode on <html>
-    if (def.mode === 'light') {
-      html.classList.remove('dark')
-      body.style.boxShadow = '0 0 40px rgba(0,0,0,0.18)'
-    } else {
+    const isDarkMode = def.mode === 'dark'
+    if (isDarkMode) {
       html.classList.add('dark')
       body.style.boxShadow = '0 0 40px rgba(0,0,0,0.8)'
+      localStorage.setItem(DARK_MODE_STORAGE_KEY, 'true')
+    } else {
+      html.classList.remove('dark')
+      body.style.boxShadow = '0 0 40px rgba(0,0,0,0.18)'
+      localStorage.setItem(DARK_MODE_STORAGE_KEY, 'false')
     }
 
     // Update html background color
@@ -202,4 +250,12 @@ export function useAppTheme() {
   const ctx = useContext(ThemeContext)
   if (!ctx) throw new Error('useAppTheme must be used within AppThemeProvider')
   return ctx
+}
+
+// Network to theme mapping (network id -> {dark theme, light theme})
+export const NETWORK_THEME_MAP: Record<string, { dark: AppTheme; light: AppTheme }> = {
+  ethereum: { dark: 'slate', light: 'charcoal' },
+  base: { dark: 'midnight', light: 'frost' },
+  arbitrum: { dark: 'cyan', light: 'sky' },
+  optimism: { dark: 'rose', light: 'scarlet' },
 }
