@@ -77,8 +77,15 @@ export function WalletHeader() {
           className={`w-9 h-9 flex items-center justify-center transition-opacity ${canSwitch ? "active:opacity-70" : "cursor-default opacity-80"}`}
           title={chain.name}
         >
-          <Image src={chain.logo} alt={chain.name} width={32} height={32} className="w-8 h-8 rounded-full object-cover" />
+          <Image src={chain.logo} alt={chain.name} width={32} height={32} className="w-8 h-8 rounded-full object-cover" priority />
         </button>
+
+        {/* Preload all network icons */}
+        <div className="hidden">
+          {NETWORKS.map((network) => (
+            <Image key={network.id} src={network.logo} alt="" width={32} height={32} priority />
+          ))}
+        </div>
       </header>
 
       <AccountSheet open={showAccountSheet} onClose={() => setShowAccountSheet(false)} />
