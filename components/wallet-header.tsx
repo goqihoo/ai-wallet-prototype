@@ -45,7 +45,7 @@ export function WalletHeader() {
           onKeyDown={(e) => canSwitch && (e.key === "Enter" || e.key === " ") && setShowAccountSheet(true)}
         >
           <div className="flex items-center justify-center">
-            <UserCircle className="w-9 h-9 text-primary-container" />
+            <UserCircle className="w-9 h-9 text-primary-container" strokeWidth={1.5} />
           </div>
           <div className="text-left">
             <div className="flex items-center gap-2 mb-0.5">
