@@ -44,7 +44,7 @@ export function WalletHeader() {
           tabIndex={canSwitch ? 0 : -1}
           onKeyDown={(e) => canSwitch && (e.key === "Enter" || e.key === " ") && setShowAccountSheet(true)}
         >
-          <div className="w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center">
+          <div className="flex items-center justify-center">
             <CircleUser className="w-6 h-6 text-primary-container" />
           </div>
           <div className="text-left">
@@ -74,7 +74,7 @@ export function WalletHeader() {
         <button
           onClick={() => canSwitch && setShowNetworkSheet(true)}
           disabled={!canSwitch}
-          className={`w-9 h-9 rounded-lg bg-surface-container-high border border-outline-variant flex items-center justify-center transition-opacity ${canSwitch ? "active:opacity-70" : "cursor-default opacity-80"}`}
+          className={`flex items-center justify-center transition-opacity ${canSwitch ? "active:opacity-70" : "cursor-default opacity-80"}`}
           title={chain.name}
         >
           <Image src={chain.logo} alt={chain.name} width={24} height={24} className="w-6 h-6 rounded-full object-cover" />
