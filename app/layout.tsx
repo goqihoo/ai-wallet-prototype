@@ -79,6 +79,15 @@ export default function RootLayout({
         <link rel="preload" href="/networks/base.png" as="image" />
         <link rel="preload" href="/networks/arbitrum.png" as="image" />
         <link rel="preload" href="/networks/optimism.png" as="image" />
+        {/* Preload commonly used token icons */}
+        <link rel="preload" href="/tokens/eth.png" as="image" />
+        <link rel="preload" href="/tokens/usdc.png" as="image" />
+        <link rel="preload" href="/tokens/usdt.png" as="image" />
+        <link rel="preload" href="/tokens/dai.png" as="image" />
+        <link rel="preload" href="/tokens/weth.png" as="image" />
+        <link rel="preload" href="/tokens/link.png" as="image" />
+        <link rel="preload" href="/tokens/uni.png" as="image" />
+        <link rel="preload" href="/tokens/aave.png" as="image" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
