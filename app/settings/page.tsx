@@ -11,7 +11,7 @@ import {
 import { useWallet, UserType } from '@/lib/wallet-context'
 import { useTranslation } from '@/lib/language-context'
 import { useCurrency, CURRENCIES, Currency } from '@/lib/currency-context'
-import { useAppTheme, THEMES } from '@/lib/theme-context'
+import { useAppTheme, THEMES, NETWORK_THEME_MAP } from '@/lib/theme-context'
 import { Language } from '@/lib/translations'
 import { WalletHeader } from '@/components/wallet-header'
 import { BottomNav } from '@/components/bottom-nav'
@@ -492,7 +492,7 @@ function Toggle({ value, onChange }: { value: boolean; onChange: () => void }) {
 
 export default function SettingsPage() {
   const router = useRouter()
-  const { userType, setUserType, onboardingMethod, setOnboardingMethod, clearWalletData } = useWallet()
+  const { userType, setUserType, onboardingMethod, setOnboardingMethod, clearWalletData, currentChain } = useWallet()
   const { language, setLanguage, t, languageNames, languageFlags } = useTranslation()
   const { currency, setCurrency } = useCurrency()
 
@@ -508,8 +508,17 @@ export default function SettingsPage() {
     import: t("onboarding.importUser"),
   }
   const currentOnboardingLabel = onboardingMethod ? onboardingLabelMap[onboardingMethod] ?? t("settings.notSet") : t("settings.notSet")
-  const { theme, setTheme, currentDef } = useAppTheme()
-  const isLightMode = currentDef?.mode === "light"
+  const { theme, setTheme, currentDef, syncThemeWithNetwork } = useAppTheme()
+  const isLightMode = currentDef?.mode === 'light'
+  const isDarkMode = !isLightMode
+
+  const handleDarkModeToggle = () => {
+    const newIsDark = !isDarkMode
+    const mapping = NETWORK_THEME_MAP[currentChain]
+    if (mapping) {
+      setTheme(newIsDark ? mapping.dark : mapping.light)
+    }
+  }
   const [activityConfig, setActivityConfig] = useState(false)
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const [showUserLevelSheet, setShowUserLevelSheet] = useState(false)
@@ -544,26 +553,15 @@ export default function SettingsPage() {
           <SettingsList items={[
             { icon: Globe,      label: t("settings.language"), right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{languageNames[language]} {chevron}</span>, onClick: () => setShowLanguageSheet(true) },
             { icon: DollarSign, label: t("settings.currency"), right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{t(`currency.${currency}`)} {chevron}</span>, onClick: () => setShowCurrencySheet(true) },
+            { icon: Moon, label: t("settings.darkMode"), right: (
+              <Toggle value={isDarkMode} onChange={handleDarkModeToggle} />
+            )},
           ]} />
 
           {/* Group 3: Advanced */}
           <SettingsList items={[
             { icon: BadgeCheck, label: t("settings.userLevel"),     right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{userTypeLabelMap[userType]} {chevron}</span>, onClick: () => setShowUserLevelSheet(true) },
             { icon: LayoutGrid, label: t("settings.walletState"),   right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{currentOnboardingLabel} {chevron}</span>,    onClick: () => setShowHomeSwitchSheet(true) },
-            ...(userType === 'professional' ? [{
-              icon: Palette,
-              label: t("settings.appTheme"),
-              right: (
-                <span className="flex items-center gap-2 shrink-0">
-                  <span className="flex items-center gap-1.5">
-                    <span className="w-3 h-3 rounded-full border border-black/10" style={{ background: currentDef.swatches[1] }} />
-                    <span className="text-xs text-on-surface-variant">{currentDef.id.charAt(0).toUpperCase() + currentDef.id.slice(1)}</span>
-                  </span>
-                  <ChevronRight className="w-5 h-5" style={{ color: isLightMode ? "var(--on-surface-variant)" : "var(--divider-variant)" }} strokeWidth={1.5} />
-                </span>
-              ),
-              onClick: () => setShowThemeSheet(true)
-            }] : []),
             { icon: Trash2,     label: t("settings.clearCache"),                                                                                                                                     onClick: () => setShowClearCacheConfirm(true) },
             { icon: LayoutGrid, label: t("settings.activityConfig"), right: (
               <div className="flex items-center gap-2">
