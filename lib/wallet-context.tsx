@@ -102,7 +102,23 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     }
     return 'beginner'
   })
-  const [currentChain, setCurrentChain] = useState<ChainType>("base")
+  const [currentChain, setCurrentChainState] = useState<ChainType>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('wallet_currentChain')
+      if (saved === 'base' || saved === 'ethereum' || saved === 'arbitrum' || saved === 'optimism') {
+        return saved as ChainType
+      }
+    }
+    return 'base'
+  })
+
+  // Persist currentChain to localStorage
+  const setCurrentChain = useCallback((chain: ChainType) => {
+    setCurrentChainState(chain)
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('wallet_currentChain', chain)
+    }
+  }, [])
   const [currentAccount, setCurrentAccount] = useState<Account>(defaultAccount)
   const [hasBalance, setHasBalance] = useState(false)
   const [tokenBalances, setTokenBalancesState] = useState<Record<string, TokenBalance>>({})
@@ -321,6 +337,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       localStorage.removeItem('wallet_tokenBalances')
       localStorage.removeItem('wallet_fiatBalance')
       localStorage.removeItem('wallet_transactions')
+      localStorage.removeItem('wallet_currentChain')
       localStorage.removeItem('userType')
       localStorage.removeItem('contacts')
       localStorage.removeItem('market_favorites')
@@ -334,7 +351,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     setHasBalance(false)
     setFiatBalanceState(10000)
     setUserTypeState("beginner")
-    setCurrentChain("base")
+    setCurrentChainState("base")
     setCurrentAccount(defaultAccount)
   }, [])
 
