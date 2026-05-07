@@ -42,16 +42,20 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
       // Trigger animation after sheet starts closing
       setTimeout(() => {
         triggerNetworkSwitchAnimation()
-        setCurrentChain(selectedNetwork)
         
-        // Switch theme based on network and current dark/light mode
-        const themeMapping = NETWORK_THEME_MAP[selectedNetwork]
-        if (themeMapping) {
-          const targetTheme = currentDef.mode === 'dark' ? themeMapping.dark : themeMapping.light
-          setTheme(targetTheme)
-        }
-        
-        setIsAnimating(false)
+        // Wait for flip-out animation to complete (~400ms), then switch network and theme
+        setTimeout(() => {
+          setCurrentChain(selectedNetwork)
+          
+          // Switch theme based on network and current dark/light mode
+          const themeMapping = NETWORK_THEME_MAP[selectedNetwork]
+          if (themeMapping) {
+            const targetTheme = currentDef.mode === 'dark' ? themeMapping.dark : themeMapping.light
+            setTheme(targetTheme)
+          }
+          
+          setIsAnimating(false)
+        }, 400)
       }, 150)
     } else {
       onClose()
