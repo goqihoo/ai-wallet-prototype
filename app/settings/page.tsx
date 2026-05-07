@@ -544,6 +544,12 @@ export default function SettingsPage() {
           <SettingsList items={[
             { icon: Globe,      label: t("settings.language"), right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{languageNames[language]} {chevron}</span>, onClick: () => setShowLanguageSheet(true) },
             { icon: DollarSign, label: t("settings.currency"), right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{t(`currency.${currency}`)} {chevron}</span>, onClick: () => setShowCurrencySheet(true) },
+          ]} />
+
+          {/* Group 3: Advanced */}
+          <SettingsList items={[
+            { icon: BadgeCheck, label: t("settings.userLevel"),     right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{userTypeLabelMap[userType]} {chevron}</span>, onClick: () => setShowUserLevelSheet(true) },
+            { icon: LayoutGrid, label: t("settings.walletState"),   right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{currentOnboardingLabel} {chevron}</span>,    onClick: () => setShowHomeSwitchSheet(true) },
             ...(userType === 'professional' ? [{
               icon: Palette,
               label: t("settings.appTheme"),
@@ -557,13 +563,7 @@ export default function SettingsPage() {
                 </span>
               ),
               onClick: () => setShowThemeSheet(true)
-            }] : [])
-          ]} />
-
-          {/* Group 3: Advanced */}
-          <SettingsList items={[
-            { icon: BadgeCheck, label: t("settings.userLevel"),     right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{userTypeLabelMap[userType]} {chevron}</span>, onClick: () => setShowUserLevelSheet(true) },
-            { icon: LayoutGrid, label: t("settings.walletState"),   right: <span className="flex items-center gap-1 text-xs text-on-surface-variant">{currentOnboardingLabel} {chevron}</span>,    onClick: () => setShowHomeSwitchSheet(true) },
+            }] : []),
             { icon: Trash2,     label: t("settings.clearCache"),                                                                                                                                     onClick: () => setShowClearCacheConfirm(true) },
             { icon: LayoutGrid, label: t("settings.activityConfig"), right: (
               <div className="flex items-center gap-2">
