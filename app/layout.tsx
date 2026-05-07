@@ -74,6 +74,20 @@ export default function RootLayout({
   return (
     <html lang="zh-CN" className={`${inter.variable} ${manrope.variable} bg-background`} suppressHydrationWarning>
       <head>
+        {/* Preload network icons for faster switching */}
+        <link rel="preload" href="/networks/ethereum.png" as="image" />
+        <link rel="preload" href="/networks/base.png" as="image" />
+        <link rel="preload" href="/networks/arbitrum.png" as="image" />
+        <link rel="preload" href="/networks/optimism.png" as="image" />
+        {/* Preload commonly used token icons */}
+        <link rel="preload" href="/tokens/eth.png" as="image" />
+        <link rel="preload" href="/tokens/usdc.png" as="image" />
+        <link rel="preload" href="/tokens/usdt.png" as="image" />
+        <link rel="preload" href="/tokens/dai.png" as="image" />
+        <link rel="preload" href="/tokens/weth.png" as="image" />
+        <link rel="preload" href="/tokens/link.png" as="image" />
+        <link rel="preload" href="/tokens/uni.png" as="image" />
+        <link rel="preload" href="/tokens/aave.png" as="image" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -87,11 +101,15 @@ export default function RootLayout({
                     'cyan': 'theme-cyan',
                     'midnight': 'theme-midnight',
                     'coral': 'theme-coral',
+                    'slate': 'theme-slate',
+                    'rose': 'theme-rose',
                     'frost': 'theme-frost',
                     'pearl': 'theme-pearl',
                     'dusk': 'theme-dusk',
                     'sky': 'theme-sky',
-                    'fuchsia': 'theme-fuchsia'
+                    'fuchsia': 'theme-fuchsia',
+                    'charcoal': 'theme-charcoal',
+                    'scarlet': 'theme-scarlet'
                   };
                   var htmlBgMap = {
                     'violet': '#020B15',
@@ -100,11 +118,15 @@ export default function RootLayout({
                     'cyan': '#020B15',
                     'midnight': '#020B15',
                     'coral': '#020B15',
+                    'slate': '#020B15',
+                    'rose': '#020B15',
                     'frost': '#ffffff',
                     'pearl': '#ffffff',
                     'dusk': '#ffffff',
                     'sky': '#ffffff',
-                    'fuchsia': '#ffffff'
+                    'fuchsia': '#ffffff',
+                    'charcoal': '#ffffff',
+                    'scarlet': '#ffffff'
                   };
                   var html = document.documentElement;
                   var selectedTheme = theme || 'lavender';
@@ -114,7 +136,8 @@ export default function RootLayout({
                   // Set background immediately to avoid flash
                   html.style.background = htmlBgMap[selectedTheme] || '#020B15';
                   // Set dark/light mode
-                  if (selectedTheme === 'frost' || selectedTheme === 'pearl' || selectedTheme === 'dusk' || selectedTheme === 'sky' || selectedTheme === 'fuchsia') {
+                  var lightThemes = ['frost', 'pearl', 'dusk', 'sky', 'fuchsia', 'charcoal', 'scarlet'];
+                  if (lightThemes.indexOf(selectedTheme) !== -1) {
                     html.classList.remove('dark');
                   } else {
                     html.classList.add('dark');
