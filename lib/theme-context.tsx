@@ -174,6 +174,8 @@ interface ThemeContextValue {
   theme: AppTheme
   setTheme: (theme: AppTheme) => void
   currentDef: ThemeDefinition
+  // Sync theme with network for non-professional users
+  syncThemeWithNetwork: (networkId: string) => void
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null)
@@ -188,10 +190,25 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
     // Apply initial theme on mount
     const stored = localStorage.getItem(STORAGE_KEY) as AppTheme | null
     const isDarkMode = localStorage.getItem(DARK_MODE_STORAGE_KEY) === 'true'
+    const userType = localStorage.getItem('userType') || 'beginner'
+    const currentChain = localStorage.getItem('wallet_currentChain') || 'base'
     
-    // Default to Base theme: frost (light) or midnight (dark)
-    const defaultTheme = isDarkMode ? 'midnight' : 'frost'
-    const themeToApply = (stored && THEMES.find(t => t.id === stored)) ? stored : defaultTheme
+    let themeToApply: AppTheme
+    
+    if (userType === 'professional' && stored && THEMES.find(t => t.id === stored)) {
+      // Professional users can use their saved theme
+      themeToApply = stored
+    } else {
+      // Non-professional users follow the network theme
+      const themeMapping = NETWORK_THEME_MAP[currentChain]
+      if (themeMapping) {
+        themeToApply = isDarkMode ? themeMapping.dark : themeMapping.light
+      } else {
+        // Fallback to Base theme
+        themeToApply = isDarkMode ? 'midnight' : 'frost'
+      }
+    }
+    
     applyTheme(themeToApply)
     setThemeState(themeToApply)
   }, [])
@@ -237,10 +254,22 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(STORAGE_KEY, next)
   }
 
+  // Sync theme with network (for non-professional users)
+  function syncThemeWithNetwork(networkId: string) {
+    const themeMapping = NETWORK_THEME_MAP[networkId]
+    if (themeMapping) {
+      const currentMode = THEMES.find(t => t.id === theme)?.mode || 'light'
+      const targetTheme = currentMode === 'dark' ? themeMapping.dark : themeMapping.light
+      applyTheme(targetTheme)
+      setThemeState(targetTheme)
+      // Don't save to localStorage for non-professional users - they follow network
+    }
+  }
+
   const currentDef = THEMES.find(t => t.id === theme)!
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, currentDef }}>
+    <ThemeContext.Provider value={{ theme, setTheme, currentDef, syncThemeWithNetwork }}>
       {children}
     </ThemeContext.Provider>
   )

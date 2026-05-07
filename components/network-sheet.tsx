@@ -15,8 +15,8 @@ interface NetworkSheetProps {
 
 export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
   const { t } = useTranslation()
-  const { currentChain, setCurrentChain } = useWallet()
-  const { setTheme, currentDef } = useAppTheme()
+  const { currentChain, setCurrentChain, userType } = useWallet()
+  const { setTheme, currentDef, syncThemeWithNetwork } = useAppTheme()
   const [selectedNetwork, setSelectedNetwork] = useState<ChainType>(currentChain)
   const [isAnimating, setIsAnimating] = useState(false)
 
@@ -48,10 +48,16 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
           setCurrentChain(selectedNetwork)
           
           // Switch theme based on network and current dark/light mode
-          const themeMapping = NETWORK_THEME_MAP[selectedNetwork]
-          if (themeMapping) {
-            const targetTheme = currentDef.mode === 'dark' ? themeMapping.dark : themeMapping.light
-            setTheme(targetTheme)
+          if (userType === 'professional') {
+            // Professional users can keep custom themes, but we still update on network switch
+            const themeMapping = NETWORK_THEME_MAP[selectedNetwork]
+            if (themeMapping) {
+              const targetTheme = currentDef.mode === 'dark' ? themeMapping.dark : themeMapping.light
+              setTheme(targetTheme)
+            }
+          } else {
+            // Non-professional users always sync theme with network (no save to localStorage)
+            syncThemeWithNetwork(selectedNetwork)
           }
           
           setIsAnimating(false)
