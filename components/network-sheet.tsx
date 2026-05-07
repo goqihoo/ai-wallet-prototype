@@ -68,10 +68,8 @@ export function NetworkSheet({ open, onClose }: NetworkSheetProps) {
     }
   }
 
-  if (!open) return null
-
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end items-center">
+    <div className={`fixed inset-0 z-50 flex flex-col justify-end items-center transition-opacity duration-200 ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
