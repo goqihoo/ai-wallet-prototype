@@ -931,6 +931,8 @@ export default function SettingsPage() {
               <button
                 onClick={() => {
                   clearWalletData()
+                  // Reset theme to default Base network light theme
+                  setTheme('frost')
                   setShowResetConfirm(false)
                   router.push("/")
                 }}
