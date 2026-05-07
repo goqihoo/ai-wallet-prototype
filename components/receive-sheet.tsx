@@ -1,12 +1,14 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import { X, Copy, Share2, Info, Check } from "lucide-react"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
 import { BackupFlow } from "@/components/backup-flow"
 import { useWallet } from "@/lib/wallet-context"
 import { useTranslation } from "@/lib/language-context"
 import { useAppTheme } from "@/lib/theme-context"
+import { NETWORKS } from "@/lib/networks"
 
 interface ReceiveSheetProps {
   open: boolean
@@ -16,10 +18,13 @@ interface ReceiveSheetProps {
 export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
   const { t } = useTranslation()
   const { currentDef } = useAppTheme()
+  const { isBackedUp, onboardingMethod, currentChain } = useWallet()
   const isLightMode = currentDef?.mode === 'light'
   const [showBackupFlow, setShowBackupFlow] = useState(false)
   const [copied, setCopied] = useState(false)
-  const { isBackedUp, onboardingMethod } = useWallet()
+  
+  // Get current network
+  const chain = NETWORKS.find(n => n.id === currentChain) || NETWORKS[0]
   
   // Only require backup for newly created wallets, not imported ones
   const needsBackup = onboardingMethod === "new" && !isBackedUp
@@ -129,7 +134,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
             )
 
             return (
-              <div className="rounded-3xl p-5 w-full max-w-xs shrink-0" style={cardStyle}>
+              <div className="rounded-3xl p-5 w-full max-w-xs shrink-0 relative" style={cardStyle}>
                 <svg width="100%" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" className="aspect-square">
                   <BgRect />
                   {/* Top-left finder */}
@@ -166,6 +171,19 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
                     i % 2 === 0 ? <M key={`tv-${y}`} x={62} y={y} /> : null
                   )}
                 </svg>
+                
+                {/* Network icon overlay in center */}
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <div className="rounded-full w-14 h-14 flex items-center justify-center" style={cardStyle}>
+                    <Image 
+                      src={chain.logo} 
+                      alt={chain.name} 
+                      width={48} 
+                      height={48} 
+                      className="w-12 h-12 rounded-full object-cover"
+                    />
+                  </div>
+                </div>
               </div>
             )
           })()}
@@ -180,7 +198,7 @@ export function ReceiveSheet({ open, onClose }: ReceiveSheetProps) {
 
           {/* Network warning */}
           <p className="text-xs text-on-surface-variant text-center leading-relaxed">
-            {t("receive.networkWarning")}
+            {t("receive.networkWarning", { network: chain.name })}
           </p>
 
           {/* Spacer to push buttons down */}
