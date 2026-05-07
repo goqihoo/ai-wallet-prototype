@@ -182,14 +182,14 @@ const STORAGE_KEY = 'app-theme'
 const DARK_MODE_STORAGE_KEY = 'app-dark-mode'
 
 export function AppThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<AppTheme>('midnight')
+  const [theme, setThemeState] = useState<AppTheme>('frost')
 
   useEffect(() => {
     // Apply initial theme on mount
     const stored = localStorage.getItem(STORAGE_KEY) as AppTheme | null
-    const isDarkMode = localStorage.getItem(DARK_MODE_STORAGE_KEY) !== 'false'
+    const isDarkMode = localStorage.getItem(DARK_MODE_STORAGE_KEY) === 'true'
     
-    // Default to Base theme: midnight (dark) or frost (light)
+    // Default to Base theme: frost (light) or midnight (dark)
     const defaultTheme = isDarkMode ? 'midnight' : 'frost'
     const themeToApply = (stored && THEMES.find(t => t.id === stored)) ? stored : defaultTheme
     applyTheme(themeToApply)
