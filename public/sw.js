@@ -1,8 +1,12 @@
-const CACHE_NAME = 'omniporta-v2'
+const CACHE_NAME = 'veyra-v2'
 const URLS_TO_CACHE = [
   '/',
   '/manifest.json',
+  '/veyra.svg',
   '/logo.png',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/apple-touch-icon.png',
 ]
 
 self.addEventListener('install', (event) => {

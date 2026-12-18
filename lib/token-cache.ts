@@ -8,7 +8,7 @@ const TOKEN_LOGOS: Record<string, string> = {
   cbbtc: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-y6iw39r45rL7UpQWEu3tH0BDZ0vzk5.png",
 }
 
-const CACHE_NAME = "omniporta-token-logos-v1"
+const CACHE_NAME = "veyra-token-logos-v1"
 const CACHE_KEY_PREFIX = "token-logo:"
 
 export async function initializeTokenCache() {
@@ -25,7 +25,7 @@ export async function initializeTokenCache() {
 
 function openTokenDB(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open("omniporta", 1)
+    const request = indexedDB.open("veyra", 1)
 
     request.onerror = () => reject(request.error)
     request.onsuccess = () => resolve(request.result)

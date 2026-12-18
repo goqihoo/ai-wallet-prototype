@@ -6,6 +6,22 @@ import { Logo } from './logo'
 import { useTranslation } from '@/lib/language-context'
 import { useAppTheme } from '@/lib/theme-context'
 
+const PASSWORD_SALT = '0b4b88109a2adbbd792cbb8ed28a3ae5'
+const PASSWORD_HASH = 'vMTkVQh1Fxv/UAfLzvV0hb4C1cB+hNyhNKfkBswPvNM='
+
+async function matchesPassword(password: string) {
+  const encoder = new TextEncoder()
+  const key = await crypto.subtle.importKey(
+    'raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']
+  )
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: encoder.encode(PASSWORD_SALT), iterations: 600_000, hash: 'SHA-256' },
+    key,
+    256
+  )
+  return btoa(String.fromCharCode(...new Uint8Array(bits))) === PASSWORD_HASH
+}
+
 export function PasswordGuard({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation()
   const { currentDef } = useAppTheme()
@@ -15,24 +31,28 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
-  const CORRECT_PASSWORD = 'Omniporta2026'
 
   useEffect(() => {
     // Check if authentication is saved in localStorage
     const saved = localStorage.getItem('app_authenticated')
-    if (saved === 'true') {
+    if (saved === PASSWORD_SALT) {
       setIsAuthenticated(true)
     }
     setIsLoading(false)
   }, [])
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
 
-    if (password === CORRECT_PASSWORD) {
+    if (!crypto.subtle) {
+      setError('Please open this prototype via HTTPS or localhost.')
+      return
+    }
+
+    if (await matchesPassword(password)) {
       setIsAuthenticated(true)
-      localStorage.setItem('app_authenticated', 'true')
+      localStorage.setItem('app_authenticated', PASSWORD_SALT)
       setPassword('')
     } else {
       setError(t('password.wrongPassword'))
@@ -50,10 +70,9 @@ export function PasswordGuard({ children }: { children: React.ReactNode }) {
         <div className="w-full max-w-sm px-6">
           {/* Logo */}
           <div className="flex flex-col items-center gap-2 mb-12">
-            <div className="w-16 h-16 rounded-full bg-primary-weak flex items-center justify-center">
-              <Logo className="w-8 h-8" />
-            </div>
-            <h1 className="text-[24px] font-bold text-foreground">Omniporta</h1>
+            <Logo className="w-16 h-16" />
+            <h1 className="text-3xl font-bold tracking-tight text-foreground">Veyra</h1>
+            <p className="text-sm text-muted-foreground">{t('brand.descriptor')}</p>
           </div>
 
           {/* Password Form */}

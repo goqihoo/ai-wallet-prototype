@@ -52,7 +52,7 @@ body {
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Omniporta Design System v3.0 — "Bank-like Wallet" */
+  /* Veyra Design System v3.0 — "Bank-like Wallet" */
   
   /* ═══════════════════════════════════════════════════════════════
      SURFACE LAYERS — Clear depth hierarchy for information architecture

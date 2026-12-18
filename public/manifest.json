@@ -1,16 +1,16 @@
 {
-  "name": "Omniporta - AI 智能钱包",
-  "short_name": "Omniporta",
-  "description": "让你的币真正属于你。AI 驱动的安全自托管钱包。",
+  "name": "Veyra - AI 安全钱包",
+  "short_name": "Veyra",
+  "description": "Veyra 是一款自托管 AI 安全钱包。签名前，AI 帮你看懂资产和授权的变化，由你决定是否签名。",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#15121b",
-  "theme_color": "#a078ff",
+  "background_color": "#020B15",
+  "theme_color": "#020B15",
   "orientation": "portrait-primary",
   "icons": [
     {
       "src": "/logo.png",
-      "sizes": "251x251",
+      "sizes": "256x256",
       "type": "image/png",
       "purpose": "any"
     },

@@ -21,16 +21,16 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: 'Omniporta - AI 智能钱包',
-  description: '让你的币真正属于你。AI 驱动的安全自托管钱包。',
+  title: 'Veyra - AI 安全钱包',
+  description: 'Veyra 是一款自托管 AI 安全钱包。签名前，AI 帮你看懂资产和授权的变化，由你决定是否签名。',
   generator: 'v0.app',
   manifest: '/manifest.json',
   // PWA / Add to Home Screen
-  applicationName: 'Omniporta',
+  applicationName: 'Veyra',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'Omniporta',
+    title: 'Veyra',
   },
   formatDetection: {
     telephone: false,
@@ -38,9 +38,14 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
+        url: '/veyra.svg',
+        type: 'image/svg+xml',
+        sizes: 'any',
+      },
+      {
         url: '/logo.png',
         type: 'image/png',
-        sizes: '251x251',
+        sizes: '256x256',
       },
       {
         url: '/icon-192.png',
